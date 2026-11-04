@@ -1,0 +1,5 @@
+figure,source_video,frame_index_zero_based,time_seconds,source_size,crop_left_top_right_bottom,annotation
+case_glare.png,data/raw/pilot/IMG_0417.MOV,16,0.5333333333333333,3840x2160,1450 650 2050 1250,arrow; no enhancement
+case_blur.png,data/raw/pilot/IMG_0417.MOV,6,0.2,3840x2160,1000 1050 1600 1650,arrow; no enhancement
+case_background.png top,data/raw/pilot/IMG_0417.MOV,44,1.4666666666666666,3840x2160,2080 1120 2480 1320,arrow; proportional 1.5x display scaling
+case_background.png bottom,data/raw/pilot/IMG_0417.MOV,45,1.5,3840x2160,2080 1120 2480 1320,dashed approximate location from adjacent frames; proportional 1.5x scaling; no enhancement

@@ -1,0 +1,14 @@
+{
+  "sources": [
+    {
+      "name": "Pickleball Detector",
+      "provider": "pickleball ball detection / Roboflow Universe",
+      "version": "6",
+      "url": "https://universe.roboflow.com/pickleball-ball-detection/pickleball-detector/dataset/6",
+      "listed_license": "CC BY 4.0",
+      "status": "planned; not downloaded or audited",
+      "local_directory": "data/external/roboflow/pickleball-detector-v6",
+      "included_in_pilot_upload": false
+    }
+  ]
+}

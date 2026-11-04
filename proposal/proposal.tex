@@ -1,0 +1,151 @@
+\documentclass{article}
+\usepackage{spconf,amsmath,graphicx,tikz,flushend,hyperref}
+\usetikzlibrary{arrows.meta,positioning}
+\hypersetup{hidelinks}
+\graphicspath{{figures/}}
+\newcommand{\method}[1]{\textbf{#1}}
+\title{Image Preprocessing for Robust Pickleball Detection}
+\name{Yu-Shu Chen \qquad Chi-Han Chiu \qquad Yuan Lin Huang}
+\address{University of California, San Diego\\
+\texttt{yuc067@ucsd.edu}, \texttt{c8chiu@ucsd.edu}, \texttt{ylinhuang@ucsd.edu}\\
+ECE 253: Digital Image Processing --- Project Proposal}
+\begin{document}
+\ninept
+\raggedbottom
+\maketitle
+\section{Project Objective}
+We propose to investigate whether image preprocessing improves pickleball detection in individual smartphone video frames. Our study addresses three issues: glare and uneven illumination near court lights, motion blur of the ball, and low color contrast between the ball and its background. Each team member will compare two methods for one issue, including at least one conventional image processing algorithm. Original and processed versions of identical frames will be evaluated using the same frozen YOLO detector. We will combine an existing annotated pickleball dataset with our own daytime and nighttime recordings, manually label selected frames, and separate recording sessions across training, validation, and testing. The main outcomes will be detection precision, recall, average precision, localization error, and processing cost. This is a proposal for planned experiments; the included pilot frames illustrate capture conditions and do not establish performance improvements.
+
+\section{Introduction}
+\label{sec:intro}
+Affordable smartphone recordings could support sports practice review and provide observations for future court-analysis systems. Detecting a small, fast ball reliably is an important first step. In our nighttime recordings, bright court lights coexist with dark surroundings, players move rapidly, and a yellow-green ball appears against varied surfaces and clothing. These conditions can obscure the ball or create competing structures that resemble it. Missed detections interrupt later analysis, while false detections can produce incorrect ball locations.
+
+We will address these issues through illumination normalization and flare suppression, motion deconvolution, and local luminance or chromatic contrast enhancement, respectively. The goal is to recover or emphasize useful visual evidence before detection; improving apparent image quality alone is insufficient.
+
+We evaluate individual frames while holding the detector and evaluation settings constant. Video serves as a source of still images, with recording-session information retained to prevent data leakage. Temporal tracking, camera synchronization, three-dimensional reconstruction, and line-call decisions are beyond the scope of this study.
+
+The three investigations share one evaluation pipeline but examine different failure mechanisms. Yu-Shu Chen will study illumination and glare, Chi-Han Chiu will study ball motion blur, and Yuan Lin Huang will study similar-colored backgrounds. We hypothesize that restrained, artifact-specific processing can improve difficult subsets without substantially increasing false positives on easier images. This hypothesis may fail: visual enhancement can amplify noise, distort useful colors, or shift images away from the detector's training distribution.
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{0.32\textwidth}\centering
+\includegraphics[width=\linewidth]{case_glare.png}\\
+(a) Ball near a court-light halo
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\centering
+\includegraphics[width=\linewidth]{case_blur.png}\\
+(b) Motion-blurred ball
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\centering
+\includegraphics[width=\linewidth]{case_background.png}\\
+(c) Ball entering a similar-colored background
+\end{minipage}
+\caption{Three issues illustrated by original frames from \texttt{IMG\_0417.MOV}: (a) approximately 0.53 s; (b) 0.20 s; (c) 1.47 s (top) and 1.50 s (bottom). Arrows locate the ball; the dashed marker in the lower image of (c) denotes its approximate location identified from the adjacent frames, where its contrast against the yellow-green grass is weak. Only cropping, proportional scaling, and annotation were applied. Blur co-occurs in these examples. These are motivation images, not measured YOLO failures or processing results.}
+\label{fig:pilot}
+\end{figure*}
+
+\section{Literature Review and Method Selection}
+\label{sec:lit}
+\subsection{Illumination and Glare}
+Classical approaches include gamma correction, histogram equalization, local contrast enhancement, and Retinex illumination normalization. Multiscale Retinex (MSR) combines center--surround responses at several spatial scales to compress dynamic range and reveal detail; its original study reports successful color-restored enhancement across diverse scenes \cite{jobson1997}. Learned approaches include Zero-DCE's image-dependent enhancement curves \cite{guo2020} and Retinexformer's illumination-guided restoration \cite{cai2023}. Flare7K models scattering and reflective artifacts from artificial lights \cite{dai2022}. Its extension, Flare7K++, reports improved restoration around light sources using mixed real/synthetic flare data and provides pretrained restoration models \cite{dai2024}. These published successes motivate candidates, rather than establish performance on pickleball footage.
+
+We select \method{MSR} as the conventional illumination-normalization baseline and a \method{pretrained Flare7K++ Uformer} as the learned flare-removal comparison. MSR offers interpretable scale and gain parameters; Uformer targets optical flare rather than merely brightening dark regions. We will use released weights without training a restoration network from scratch. Saturated regions will be analyzed separately because neither method can guarantee faithful reconstruction of a ball whose information was lost. Zero-DCE remains part of the literature review rather than a required third implementation.
+
+\subsection{Motion Blur}
+Conventional image restoration models blur as convolution with a point-spread function (PSF). Wiener filtering balances inversion against noise amplification; a linear-motion PSF is parameterized by its length and direction, with restoration demonstrated on a real moving-subject image \cite{opencvdeblur}. Richardson--Lucy (RL) deconvolution uses Bayesian multiplicative updates to retain nonnegative estimates. Its foundational studies demonstrate recovery of degraded distributions/images under their modeling assumptions \cite{richardson1972,lucy1974}. Iteration count controls restoration and noise amplification. Learned alternatives include Nah et al.'s coarse-to-fine multiscale CNN \cite{nah2017} and Restormer's transformer-based restoration \cite{zamir2022}, evaluated on dynamic-scene/single-image deblurring benchmarks. A tiny moving ball against a largely sharp background differs from these settings.
+
+We select \method{Wiener deconvolution} and \method{early-stopped RL deconvolution}. Both are conventional algorithms, satisfying the requirement while keeping computation manageable. Their different regularization mechanisms enable an informative comparison under uncertain PSFs. Restormer will be reviewed as an ML alternative rather than made a required training or inference dependency.
+
+\subsection{Low Ball--Background Color Contrast}
+Conventional approaches increase local intensity contrast or expand weak channel differences. CLAHE limits local histogram peaks; its published examples improve low-contrast structures with less noise amplification than unrestricted adaptive equalization \cite{zuiderveld1994}. Decorrelation stretching uses principal-component analysis to expand weak chromatic variation; Gillespie et al. compare its color separation with conventional stretches on correlated multispectral imagery \cite{gillespie1986}. This supports investigating the mechanism, not assuming transfer to smartphone RGB images. Learned contrast enhancers such as Zero-DCE alter image appearance \cite{guo2020}. For a directly related recognition approach, SINet searches for and identifies camouflaged objects whose color, texture, or boundaries resemble their surroundings; its reported benchmark comparisons improve over generic baselines \cite{fan2020}. Such networks change the recognition system; our study instead holds YOLO fixed to isolate preprocessing.
+
+We select \method{CLAHE on CIELAB luminance} and \method{regularized color decorrelation stretching}. This contrasts enhancement of existing intensity boundaries with enhancement of weak chromatic differences. We will preserve the original image geometry and evaluate whether the transformed RGB input remains useful to YOLO. Similar background color is an issue rather than necessarily a camera distortion, and will be analyzed separately from illumination.
+
+\section{Artifacts and Data Collection}
+\label{sec:data}
+\subsection{Artifact Definitions and Expected Effects}
+\method{Illumination/glare:} A ball close to a bright source in the image may lose local contrast, while halos and flare can produce misleading bright structures. Dark regions can also obscure ball detail. Image-plane proximity to a lamp is distinct from the ball being physically close to that lamp. We will annotate visible light overlap, halo proximity, and saturation separately; brightness alone will not be treated as proof of detection failure.
+
+\method{Motion blur:} Ball motion during exposure spreads its appearance over several pixels, weakens boundaries, and changes its apparent shape. A detector may miss the ball or predict an inaccurate box. Frame rate alone does not determine this effect; exposure time and image-plane motion also matter. Camera shake, defocus, and compression will be recorded as possible confounds rather than automatically labeled ball-motion blur.
+
+\method{Similar-colored background:} The yellow-green ball may have weak luminance or chromatic contrast against grass, court areas, clothing, or other objects. This can increase misses and confusion with background features. We will distinguish weak contrast from player occlusion: a completely hidden ball does not provide a recoverable visual target.
+
+\subsection{Existing and Self-Collected Data}
+We plan to use the public \emph{Pickleball Detector} dataset, version 6, attributed to ``pickleball ball detection'' on Roboflow Universe. Its page lists object-detection annotations, YOLO-format export, and a CC BY 4.0 license \cite{dataset}. We will audit class definitions, box quality, duplicates, and source grouping. Public images principally provide external examples and optional detector adaptation data; balanced coverage of the three issues is not assumed.
+
+Our current four recordings provide illustrative proposal frames (Fig.~\ref{fig:pilot}). We will collect additional daytime and nighttime clips using a stationary smartphone within each recording. The initial target is 20--30 short clips and approximately 600--900 selected, nonredundant annotated frames, adjusted after an annotation pilot. We will include both artifact-heavy cases and easier controls, as well as ball-absent frames for measuring false positives. Natural footage is the primary evaluation source.
+
+Camera position and day/night conditions influence ball size, glare alignment, image-plane speed, and contrast. We will repeat comparable shots within a camera setup and vary lighting or background where practical. Additional camera distances and angles will test generalization. Resolution, frame rate, available exposure settings, ball appearance, camera position, and recording session will be logged. Calibration between phones is unnecessary for the single-image task.
+
+\subsection{Annotation and Splits}
+Selected frames will receive visible-ball bounding boxes, visibility flags, and labels for the three issues, allowing multiple labels per frame. Strongly ambiguous or fully occluded examples will be flagged; visible-ball localization scores will exclude fully occluded targets. A second member will review a sample of labels. Background contrast and blur severity will initially be assessed using a written visual rubric, with optional box-based measurements used only for analysis.
+
+Own-data splits will be grouped by complete recording session, targeting approximately 60/20/20\% for training, validation, and testing with day/night coverage where available. Adjacent frames and repeated shots from the same session will remain in one split. Public duplicates and augmented variants will also be grouped. If source-session identities cannot be recovered for public images, our separately captured held-out sessions will remain the primary test set. Original images and all processed derivatives inherit the same split.
+
+\section{Proposed Approach and Evaluation}
+\label{sec:approach}
+\subsection{Shared Detector and Paired Comparison}
+We will first attempt to recover and document the YOLO checkpoint used in our earlier ball-detection demo. If it is unavailable or unsuitable, our planned fallback is YOLO11n initialized from published weights \cite{yolo}. A generic pretrained sports-ball class will be treated as an initial baseline, not assumed to be a validated pickleball detector. If its recall is too low for a useful comparison, we will fine-tune one common ball detector using training data, choose its checkpoint on validation data, and then freeze it for every preprocessing arm.
+
+Figure~\ref{fig:pipeline} shows the paired design. Detector weights, class mapping, confidence threshold, nonmaximum suppression, and image-size policy will be identical across arms. Parameters will be chosen using validation data only. For \emph{each issue}, the comparison is raw input, standard method A, adapted A, standard method B, and adapted B. Thus we test both the benefit of processing and the added value of our modification against another method. A combined pipeline is optional after individual analysis. We will report positive, null, and negative gains. Separately retraining a detector for each method would confound preprocessing with detector adaptation and is outside the primary experiment.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small, node distance=5mm and 6mm,
+ box/.style={draw,rounded corners=1pt,align=center,text width=28mm,minimum height=10mm},
+ arr/.style={-{Latex[length=1.4mm]},semithick}]
+\node[box,text width=72mm] (frame) at (0,0) {Same held-out frame $I$};
+\node[box] (raw) at (-1.9,-1.6) {Identity\\$I$};
+\node[box] (proc) at (1.9,-1.6) {One method\\$T_m(I)$};
+\node[box] (d1) at (-1.9,-3.1) {Frozen YOLO\\$D_\theta$};
+\node[box] (d2) at (1.9,-3.1) {Same YOLO\\$D_\theta$};
+\node[box,text width=72mm] (eval) at (0,-4.8) {Paired comparison against the same labels\\AP, precision/recall, center error, runtime};
+\draw[arr] (frame.south -| raw.north) -- (raw.north);
+\draw[arr] (frame.south -| proc.north) -- (proc.north);
+\draw[arr] (raw) -- (d1); \draw[arr] (proc) -- (d2);
+\draw[arr] (d1.south) -- (d1.south |- eval.north);
+\draw[arr] (d2.south) -- (d2.south |- eval.north);
+\end{tikzpicture}
+\caption{Planned evaluation. Preprocessing changes the detector input; the detector and ground-truth labels remain fixed. No test annotations are available to preprocessing.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Issue-Specific Processing and Adaptations}
+For illumination, the MSR response for channel $c$ is
+\begin{equation}
+R_c=\sum_s w_s\big[\log(I_c+\epsilon)-\log(G_s*I_c+\epsilon)\big],
+\end{equation}
+where $G_s$ is a Gaussian surround and $w_s$ are normalized weights. We will tune scales and output gain on validation frames. Uformer encodes and decodes features at multiple resolutions using locally enhanced window attention and skip connections \cite{wang2022}; pretrained Flare7K++ weights map corrupted RGB images to restored output. We will use fixed overlapping tiles if memory requires it. Our adaptation blends each output with the original using a validation-selected strength and a smooth mask protecting large saturated lamp cores. The mask uses input brightness and connected-component size, never ball labels. We will inspect halos, noise, and accidental suppression of small bright targets. This cannot reconstruct lost ball detail.
+
+For blur, we use the approximate model $B=k*X+n$, with observed image $B$, latent image $X$, noise $n$, and motion kernel $k$. Wiener filtering uses
+\begin{equation}
+\widehat X=\frac{K^*}{|K|^2+\lambda}\,\widehat B,
+\end{equation}
+where $K$ is the Fourier transform of $k$ and $\lambda$ controls noise sensitivity. With a normalized PSF and positive initialization, RL updates
+\begin{equation}
+X^{(t+1)}=X^{(t)}\odot\left[k^{\mathrm{rev}}*\frac{B}{k*X^{(t)}+\epsilon}\right],
+\end{equation}
+where $\odot$ and the fraction are pixelwise operations. We will tune a small kernel bank, regularization, and iteration limits on validation data and test PSF mismatch. Our adaptation uses overlapping tiles, restrained blending, and early stopping to limit damage to a sharp background. An image-derived edge/noise score selects kernels with its rule fixed before testing. Ground-truth ball crops never guide processing. Synthetic blur supports training/validation diagnostics; real moving-ball blur remains the final test.
+
+For color contrast, CLAHE clips each local lightness histogram, redistributes excess counts, maps values through its cumulative distribution, and bilinearly interpolates neighboring mappings \cite{zuiderveld1994}. We retain CIELAB chromatic channels and tune tile size/clip limit. Decorrelation uses RGB covariance $\Sigma=U\Lambda U^\top$ and a regularized transform
+\begin{equation}
+z'=\mu+\alpha U(\Lambda+\delta I)^{-1/2}U^\top(z-\mu),
+\end{equation}
+where $z$ is RGB, $\mu$ is its regional mean, $\delta>0$ limits small-eigenvalue gain, and $\alpha$ sets scale. The result is range-limited and blended with the original. Our adaptations reduce gains in uniform/noisy areas and limit color shifts. Statistics use input pixels or a fixed play-area rectangle including airborne-ball locations; test boxes are only for scoring. Neither method can recover separation from indistinguishable recorded evidence.
+
+\subsection{Metrics and Comparison Plan}
+Primary outcomes are single-class AP at IoU 0.50 (AP50), precision and recall at a validation-selected fixed confidence threshold, and false positives per image. AP across IoU 0.50--0.95 will be a secondary measure because tiny boxes are sensitive to small boundary errors. Matched detections will also be scored by ball-center distance, mapped back to original-image coordinates and normalized by annotated ball diameter. Center error will always be reported alongside recall to avoid hiding missed targets.
+
+Results will be stratified by issue, severity, day/night condition, and ball size, with an overall test-set comparison. We will report paired AP/recall changes against raw images and compare original methods with the proposed modifications. Recording-session variability, and session-level resampling when sufficient sessions exist, will indicate uncertainty. A common resize or fixed tiling policy will apply to every arm; it will not be silently credited as artifact removal. Runtime will include preprocessing and detector inference on the same hardware. PSNR/SSIM will be restricted to synthetic experiments with an actual clean reference, not used as substitutes for detection accuracy on natural footage.
+
+\section{Discussion, Feasibility, and Work Allocation}
+\label{sec:discussion}
+The main risk is that preprocessing improves appearance while degrading recognition. Glare may destroy information through saturation, blur kernels may be inaccurate, and color remapping may weaken features learned from natural RGB images. Artifacts can also co-occur. We will therefore retain easy controls, show failures as well as successes, and report issue-specific results rather than promise universal improvement. A fully occluded ball and a visually indistinguishable target will be treated as limitations of the available input.
+
+Implementation will use Python image-processing libraries and Ultralytics YOLO. Offline frame evaluation, conventional filters, and a small detector are a practical starting point on a Mac; actual memory use and throughput will be measured in a pilot. Apple-silicon MPS is supported by Ultralytics for training \cite{mps}, while CPU execution remains an option. The pretrained flare-removal network is the main compute risk: compatibility and tiled inference cost will be checked early, and we will report this cost rather than assume real-time execution. Detector fine-tuning, if needed, precedes the frozen paired experiment.
+
+Yu-Shu Chen will own MSR/Uformer and lighting labels; Chi-Han Chiu will own Wiener/RL and blur labels; Yuan Lin Huang will own CLAHE/decorrelation and background-contrast labels. All members will collect data, review annotations, and use the shared detector/evaluation script. The work proceeds through four milestones: data/annotation pilot and detector recovery; data collection and baseline method implementation; validation-only parameter selection followed by locked test evaluation; and comparison figures, failure analysis, and final reporting. These milestones will be aligned with the confirmed course schedule. Deliverables are the annotated data manifest, reproducible preprocessing configurations, paired detector outputs, and an evidence-based comparison of when processing helps or hurts.
+
+\bibliographystyle{IEEEbib}
+\bibliography{references}
+\end{document}

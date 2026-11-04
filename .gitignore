@@ -1,0 +1,47 @@
+/tmp/
+
+# Local data payloads live on Hugging Face; manifests remain in Git.
+/data/raw/
+/data/frames/
+/data/annotations/
+/data/processed/
+/data/external/
+
+# Downloaded and trained model payloads.
+/models/pretrained/
+/models/checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+
+# Catch recordings accidentally copied outside data/raw.
+*.[mM][oO][vV]
+*.mp4
+*.MP4
+*.avi
+*.mkv
+
+# Local runs, caches, credentials, and platform files.
+/runs/
+/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.cache/
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# LaTeX intermediates; the small deliverable PDF stays in Git.
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.synctex.gz
