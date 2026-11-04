@@ -40,11 +40,13 @@ and [storage instructions](docs/huggingface/README.md) to restore them later.
 | Selected report figures and small metrics tables | Our trained model weights and large experiment outputs |
 | Data manifests, checksums, source attribution | Dataset card; model card when a trained model exists |
 
-One **dataset** repository is sufficient initially. Create a separate **model**
-repository when we have a checkpoint to preserve. Start the dataset private for
-course/team work. Third-party datasets and pretrained models are downloaded from
-their original sources, with their own attribution and terms; they are not part
-of the pilot upload bundle. No project-wide or dataset license has been selected.
+The four pilot recordings are stored in the private **dataset** repository
+[`CourtRef/ece-253`](https://huggingface.co/datasets/CourtRef/ece-253), with the
+verified revision pinned in `configs/storage.json`. Create a separate **model**
+repository when we have a checkpoint to preserve. Third-party datasets and
+pretrained models are downloaded from their original sources, with their own
+attribution and terms; they are not part of the pilot upload bundle. No
+project-wide or dataset license has been selected.
 
 ## Common commands
 
