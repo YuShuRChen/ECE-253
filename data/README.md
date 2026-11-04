@@ -29,6 +29,46 @@ Log capture settings and method parameters when those experiments are implemente
 Put compact aggregate metrics in `results/`; bulk per-image outputs belong with
 the experiment data rather than in Git history.
 
+## Planned annotation and evaluation protocol
+
+These are proposed collection/evaluation rules, not completed annotations or
+implemented processing. A session is one continuous capture visit; file boundaries
+and brief recording pauses do not create independent sessions. Related clips and
+repeated shots stay in one split. The approximate 60/20/20 split targets whole
+sessions rather than exact frame counts. The four existing pilot clips remain
+development-only.
+
+For each visible ball, annotate an axis-aligned box covering its visible extent,
+including the entire discernible streak when blurred. The localization target is
+the streak midpoint, not an inferred instantaneous physical position. Store blur
+length and orientation separately. A second member reviews a sample, emphasizing
+blurred examples. Mark ambiguous/fully occluded targets as ignore regions rather
+than negative examples. Allow multiple issue labels per frame. Test annotations
+never guide preprocessing.
+
+Initial targets are 600–900 nonredundant annotated frames. Held-out coverage targets
+are at least 30 interpretable frames per issue across at least two sessions per
+issue, plus at least 20 easier frames and 20 ball-absent frames. Issue subsets may
+overlap. Adjust collection based on pilot feasibility before locking the test
+set; these targets have not been met. Report frame, target, and session counts
+for every subset. Prioritize overall and issue-specific comparisons; secondary
+severity/day/night/size analyses require adequate coverage.
+
+Report center error in original-image pixels and normalized by image diagonal,
+not streak length or an ambiguous ball diameter. For blurred targets, also use
+one-to-one center-distance matching with a validation-fixed normalized tolerance;
+report its precision/recall alongside matched center error. Keep the original
+streak boxes for AP reporting and document the box-size mismatch after restoration.
+
+## Public-data baseline
+
+Roboflow Pickleball Detector v6 lists auto-orientation, stretching to 640×640,
+and three training outputs per example with brightness/exposure augmentation
+within ±5%. Its baseline means the downloaded version before our additional
+processing, not camera-original imagery. Record this provenance, audit annotation
+conventions, and keep source/augmentation families together. Evaluate public data
+separately from our session-held-out benchmark. See `external-sources.json`.
+
 The current upload preparation script intentionally includes only the four pilot
 MOV files listed in the manifest. Adding annotation/frame releases will require
 an explicit manifest and an updated upload plan. It does not upload `external/`.

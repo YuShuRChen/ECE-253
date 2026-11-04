@@ -6,6 +6,17 @@
       "version": "6",
       "url": "https://universe.roboflow.com/pickleball-ball-detection/pickleball-detector/dataset/6",
       "listed_license": "CC BY 4.0",
+      "listed_preprocessing": {
+        "auto_orient": true,
+        "resize": "stretch to 640x640"
+      },
+      "listed_training_augmentations": {
+        "outputs_per_example": 3,
+        "brightness_percent": [-5, 5],
+        "exposure_percent": [-5, 5]
+      },
+      "baseline_definition": "Downloaded v6 images before our additional processing; not camera-original images",
+      "split_policy": "Keep source images, duplicate captures, and augmentation families together; use independently captured held-out sessions as the primary benchmark",
       "status": "planned; not downloaded or audited",
       "local_directory": "data/external/roboflow/pickleball-detector-v6",
       "included_in_pilot_upload": false

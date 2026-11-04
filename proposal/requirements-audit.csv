@@ -1,25 +1,25 @@
 handout_item,proposal_evidence,status
-4 pages double column ICASSP 2027 template,"4 pages; spconf.sty and IEEEbib.bst supplied with ICASSP2027 template",Verified
+4 pages double column ICASSP 2027 template,ICASSP 2027 spconf/IEEEbib retained; 122-word Abstract and five Index Terms added; desktop compiler succeeded; final page count requires preview verification,Compiled in desktop editor; final page count not independently checked
 Project title and team members,Title block page 1,Covered
-Project objective summary and artifacts,Section 1 names all three issues and defines frozen-detector comparison,Covered
-Introduction overview importance broad impact,Section 2 sports practice review and future court analysis,Covered
-Introduction artifact effects and broad solutions,Section 2 detector failure effects and three corresponding processing directions,Covered
-Literature review classical and ML methods,Sections 3.1-3.3 review both categories for every issue,Covered
-Two selected methods with performance rationale and detailed description,"Section 3 candidate selection and published-domain evidence; Section 5.2 steps/equations for all six methods",Covered
-Artifacts and degradation of overall system,Section 4.1 defines issues and detector effects,Covered
-Existing dataset,Section 4.2 Pickleball Detector v6 with attribution and audit plan,Covered
-Must collect own data in addition to existing data,Section 4.2 daytime/nighttime recordings and proposed frame counts,Covered as a collection plan
-Data collection plan,"Sections 4.2-4.3 capture variables; annotation; negatives; grouped train/validation/test splits",Covered
-Proposed approach details and performance mechanism,Section 5 paired design and artifact-specific processing,Covered
-Block diagrams and figures,Figure 1 real-footage examples for all three issues; Figure 2 processing/evaluation diagram,Covered
-Discussion potential issues,Section 6 saturation and irrecoverable detail; PSF mismatch; color shifts; compute and combined artifacts,Covered
-Real-life image processing problem,Sections 1-2 smartphone pickleball detection,Covered
-Separate issue for each member,"Sections 2 and 6 assign Chen lighting; Chiu blur; Huang background contrast",Covered
+Project objective summary and artifacts,Abstract names the three issues and planned frozen-detector study; Section 1 states three planned contributions,Covered as a proposal
+Introduction overview importance broad impact,Section 1 motivates sports practice review and future court analysis,Covered
+Introduction artifact effects and broad solutions,Section 1 outlines detector failure mechanisms and corresponding processing directions,Covered
+Literature review classical and ML methods,Sections 2.1–2.3 review both categories for each issue,Covered
+Two selected methods with performance rationale and detailed description,"Section 2 motivates six methods; Section 4.2 gives processing models; Table 1 separates standard configurations, proposed adaptations, and validation parameters",Covered as planned methods
+Artifacts and degradation of overall system,Section 3.1 defines the three issues and their possible detector effects,Covered
+Existing dataset,"Section 3.2 documents Roboflow v6 attribution, 640x640 stretch and training augmentations; downloaded inputs are not camera originals",Covered as a source-page check; download audit pending
+Must collect own data in addition to existing data,Section 3.2 distinguishes one existing pilot session from future collection and held-out coverage targets,Covered as a collection plan
+Data collection plan,"Sections 3.2–3.3 define coverage targets, session grouping, streak-aware labels, negatives and approximate splits",Covered as a plan; target counts not achieved
+Proposed approach details and performance mechanism,"Section 4 gives paired design, method adaptations, input-only PSF candidates, bounded kernel selection and identity fallback",Covered as proposed methods; not implemented
+Block diagrams and figures,Figure 1 contains pilot examples; Figure 2 defines the paired evaluation; Table 1 specifies method comparisons,Covered
+Discussion potential issues,"Section 5 covers saturation, unreliable PSF selection, color shift, coupled artifacts and compute feasibility",Covered
+Real-life image processing problem,Abstract and Section 1 define smartphone pickleball detection,Covered
+Separate issue for each member,"Sections 1 and 5 assign illumination/glare, blur and background contrast to the three members",Covered
 At least two methods per issue,MSR/Uformer; Wiener/RL; CLAHE/decorrelation,Covered
 At least one conventional method per issue,MSR; Wiener and RL; CLAHE and decorrelation,Covered
 Second method may be conventional or AI,Lighting uses one learned method; blur and contrast use two conventional methods,Covered
-Modify existing methods for own data,Section 5.2 highlight-protected blending; tile/blend/stop blur modifications; noise/gain-limited contrast transformations,Covered as proposed modifications
-Comparison with other methods and with/without proposed method,Section 5.1 explicit raw/standard A/adapted A/standard B/adapted B design,Covered as an experiment plan
-Discuss whether proposed method improves performance,"Sections 5.1 and 5.3 require positive/null/negative gains; precision/recall/AP/center error/runtime and subset analysis",Covered as planned analysis; no completed results claimed
+Modify existing methods for own data,"Table 1 and Section 4.2 specify highlight protection, candidate-region blur processing and bounded contrast adaptations",Covered as proposed modifications
+Comparison with other methods and with/without proposed method,Section 4.1 defines unprocessed/standard A/adapted A/standard B/adapted B; comparable validation budgets; frozen detector,Covered as an experiment plan
+Discuss whether proposed method improves performance,"Section 4.3 defines paired AP/recall, center-based blur evaluation, runtime and limited subset analysis; Section 5 requires failure reporting",Covered as planned analysis; no measured gains claimed
 Literature-search log or fixed number of references,Not specified in Handout 3; cited literature review provided,Not an explicit requirement
 One example for each issue,Not explicitly mandated individually; all three provided in Figure 1,Included to strengthen explanation
