@@ -33,3 +33,10 @@ held-out labels or present illustrative images as measured gains.
 - Add candidate-region selection, blending and identity fallback incrementally.
 - The sharp background can dominate edge scores. Test annotations/streak labels
   are never supplied to the preprocessing function.
+
+## Current seed implementation
+
+Standard Wiener is implemented and covered by shared/owner tests.
+RL remains pending. Diagnostic settings are fixed examples, not tuned
+parameters or evidence of detection gains. See
+[the baseline experiment](../../docs/development-baselines.md).

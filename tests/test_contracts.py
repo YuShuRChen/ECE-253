@@ -1,6 +1,8 @@
 import importlib
 import numpy as np
 import pytest
+from pathlib import Path
+import yaml
 
 from ece253.processing import apply_method, validate_rgb
 
@@ -18,11 +20,13 @@ def test_reject_invalid_rgb_inputs(image):
         validate_rgb(image)
 
 
-def test_research_entrypoints_fail_explicitly():
-    for workspace, methods in {'illumination': ['msr', 'uformer'], 'deblurring': ['wiener', 'richardson_lucy'], 'contrast': ['clahe', 'decorrelation']}.items():
-        for method in methods:
+def test_pending_research_entrypoints_fail_explicitly():
+    root = Path(__file__).resolve().parents[1]
+    for path in (root / 'workspaces').glob('*/configs/*.yaml'):
+        config = yaml.safe_load(path.read_text())
+        if config['status'] == 'pending':
             with pytest.raises(NotImplementedError):
-                apply_method(np.zeros((3, 4, 3), dtype=np.uint8), {'entrypoint': f'workspaces.{workspace}.methods:{method}', 'params': {}})
+                apply_method(np.zeros((16, 16, 3), dtype=np.uint8), config)
 
 
 def test_reject_method_geometry_change(monkeypatch):

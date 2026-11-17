@@ -5,8 +5,9 @@ We will compare YOLO detections on original and processed versions of identical
 images, studying illumination/glare, motion blur, and similar-colored backgrounds.
 The repository includes a shared uv environment, provenance-aware development
 preparation, a common method runner, and pretrained YOLO11n diagnostic inference.
-The six research implementations, reviewed labels, detector fine-tuning, and
-accuracy evaluation remain planned work. Start with [team onboarding](docs/team-workspaces.md).
+Initial standard MSR, Wiener and luminance CLAHE implementations are available.
+Uformer, Richardson–Lucy, decorrelation, adaptations, reviewed labels, detector
+fine-tuning and accuracy evaluation remain planned work. Start with [team onboarding](docs/team-workspaces.md).
 
 ## Repository layout
 
@@ -95,3 +96,7 @@ original frames and every processed derivative stay in the same split.
 
 Ownership, API contracts, annotation rules, branch commands and setup limitations
 are documented in [team-workspaces.md](docs/team-workspaces.md).
+
+The four-arm unlabeled development experiment is described in
+[development-baselines.md](docs/development-baselines.md). Its diagnostic report
+contains predictions and previews, not accuracy claims.

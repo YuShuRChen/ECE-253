@@ -21,7 +21,8 @@ for labels. The proposal remains the research specification.
   extract them as equivalent to SDR inputs. Use the configured SDR pilot for now.
 - Methods accept RGB uint8 and return RGB uint8 of exactly the same shape.
 - Never use held-out labels/boxes to guide processing or tune parameters.
-- Identity is the implemented baseline. Pending methods raise NotImplementedError;
+- Identity and initial standard MSR/Wiener/CLAHE are implemented. Pending methods
+  raise NotImplementedError;
   do not substitute identity or report placeholder outputs as algorithm results.
 - Use one shared detector/checkpoint/configuration for paired comparisons.
 - Diagnostics without reviewed labels are not accuracy measurements.

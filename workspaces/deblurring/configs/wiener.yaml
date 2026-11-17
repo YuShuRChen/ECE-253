@@ -1,7 +1,11 @@
-# Owner supplies documented parameters and implements the corresponding function.
+# Fixed development diagnostics; not validation-selected final parameters.
 method: wiener
 workspace: deblurring
 variant: standard
-status: pending
+status: implemented
 entrypoint: workspaces.deblurring.methods:wiener
-params: {}
+params:
+  length_px: 7
+  angle_deg: 0
+  regularization: 0.01
+  pad: 16

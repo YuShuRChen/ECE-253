@@ -77,6 +77,9 @@ def detect_processed_run(root, run, config, *, limit=None):
         raise FileExistsError('Detector output already exists; use a fresh processing run')
     checkpoint, model_record = validate_checkpoint(root, config)
     processed = json.loads((run / 'run.json').read_text())
+    from .pipeline import capture_source_hashes
+    if processed.get('source_hashes') != capture_source_hashes(root):
+        raise ValueError('Code/config changed since processing; use a new processing run')
     rows = processed['frames'][:limit] if limit is not None else processed['frames']
     if not rows:
         raise ValueError('No processed frames for inference')
@@ -100,6 +103,7 @@ def detect_processed_run(root, run, config, *, limit=None):
                             'class_ids': boxes.cls.cpu().int().tolist(), 'image_shape': list(result.orig_shape),
                             'library_timings_ms': result.speed})
     result = {'model': model_record, 'ultralytics_version': importlib.metadata.version('ultralytics'),
+              'source_hashes': processed['source_hashes'],
               'config': config, 'processing_config': processed['config'], 'code_commit': processed['code_commit'],
               'working_tree_dirty': processed['working_tree_dirty'], 'frames': predictions,
               'evaluation_status': 'unlabeled diagnostic inference only; AP/precision/recall not computed',

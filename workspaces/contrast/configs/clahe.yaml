@@ -1,7 +1,11 @@
-# Owner supplies documented parameters and implements the corresponding function.
+# Fixed development diagnostics; not validation-selected final parameters.
 method: clahe
 workspace: contrast
 variant: standard
-status: pending
+status: implemented
 entrypoint: workspaces.contrast.methods:clahe
-params: {}
+params:
+  clip_limit: 2.0
+  tile_grid:
+  - 8
+  - 8

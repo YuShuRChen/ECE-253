@@ -84,8 +84,8 @@ uv run --frozen --extra detector ece253 process \
 ```
 
 Each config selects its output namespace: `runs/<workspace>/<run-id>/`. Existing
-run IDs are never overwritten. Pending methods raise `NotImplementedError`; no
-research algorithm is implemented by this bootstrap. The runner records input/output
+run IDs are never overwritten. Pending methods raise `NotImplementedError`. The initial standard MSR, Wiener
+and CLAHE functions now work; Uformer, RL and decorrelation remain pending. The runner records input/output
 checksums, method config, data recipe and code revision. Dirty-tree runs are marked.
 
 ## Shared detector diagnostics
@@ -103,8 +103,8 @@ thresholds are diagnostic settings, not validation-selected final thresholds.
 
 Predictions and library timings are diagnostics, not AP/recall evidence or a
 repeated end-to-end benchmark. No reviewed annotations or evaluation metrics are
-created automatically. Detector adaptation, formal evaluation and six research
-implementations remain next-stage work.
+created automatically. Detector adaptation, formal evaluation, the remaining three methods and
+standard/adapted comparisons remain next-stage work.
 
 ## Personal branch workflow
 
@@ -125,3 +125,6 @@ members. Merge shared-main updates into your branch regularly, and integrate via
 reviewed PRs. A method change must pass its workspace tests, `make test`,
 `make workspace-check` and `make check`. Keep dataset splits and the shared detector
 fixed during a comparison; proposed changes go through team coordination.
+
+For the first four-arm development experiment and its limitations, see
+[development-baselines.md](development-baselines.md).

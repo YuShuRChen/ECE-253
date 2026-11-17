@@ -33,3 +33,10 @@ held-out labels or present illustrative images as measured gains.
 - Later adaptations: highlight-core protection and original/output blending.
 - Shared HDR sources are gated; do not compare an untreated HDR decode with SDR
   while attributing differences to illumination enhancement.
+
+## Current seed implementation
+
+Standard MSR is implemented and covered by shared/owner tests.
+Uformer remains pending. Diagnostic settings are fixed examples, not tuned
+parameters or evidence of detection gains. See
+[the baseline experiment](../../docs/development-baselines.md).

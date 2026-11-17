@@ -34,3 +34,10 @@ held-out labels or present illustrative images as measured gains.
   blending. Compare each adaptation with a documented standard configuration.
 - Similar hue is not proof of low luminance contrast; label the actual failure
   mechanism and report cases that enhancement cannot separate.
+
+## Current seed implementation
+
+Standard CLAHE is implemented and covered by shared/owner tests.
+decorrelation remains pending. Diagnostic settings are fixed examples, not tuned
+parameters or evidence of detection gains. See
+[the baseline experiment](../../docs/development-baselines.md).

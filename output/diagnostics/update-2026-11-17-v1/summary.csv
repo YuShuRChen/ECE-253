@@ -1,0 +1,5 @@
+method,frames,frames_with_predictions,total_predicted_boxes,median_prediction_confidence,observed_preprocessing_mean_seconds,timing_status
+identity,55,18,19,0.08970878273248672,0.0007370250405405055,one pass; not a repeated end-to-end benchmark
+msr,55,26,34,0.06884803995490074,0.8056897893463346,one pass; not a repeated end-to-end benchmark
+wiener,55,24,33,0.08739869296550751,0.6313710567996499,one pass; not a repeated end-to-end benchmark
+clahe,55,11,11,0.15219181776046753,0.014950171270704067,one pass; not a repeated end-to-end benchmark

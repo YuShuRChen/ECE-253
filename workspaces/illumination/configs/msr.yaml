@@ -1,7 +1,15 @@
-# Owner supplies documented parameters and implements the corresponding function.
+# Fixed development diagnostics; not validation-selected final parameters.
 method: msr
 workspace: illumination
 variant: standard
-status: pending
+status: implemented
 entrypoint: workspaces.illumination.methods:msr
-params: {}
+params:
+  sigmas:
+  - 5
+  - 15
+  - 45
+  epsilon: 1.0
+  percentiles:
+  - 1
+  - 99

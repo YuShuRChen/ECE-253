@@ -14,6 +14,10 @@ def test_identity_runner_and_refuse_output_overwrite(tmp_path):
     np.testing.assert_array_equal(np.asarray(Image.open(output / 'a.png')), image)
     assert result[0]['frame_id'] == 'a' and result[0]['output_path'] == 'a.png'
     assert result[0]['input_sha256'] == result[0]['output_sha256']
+    metadata = json.loads((output / 'run.json').read_text())
+    assert metadata['source_hashes']
+    for relative in metadata['source_hashes']:
+        assert (output / 'source' / relative).is_file()
     with pytest.raises(FileExistsError):
         process_frames([{'frame_id': 'a', 'path': str(path)}], {'entrypoint': 'identity', 'params': {}}, output)
 
