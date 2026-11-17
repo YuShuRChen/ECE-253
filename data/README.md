@@ -12,6 +12,13 @@ All belong to one nighttime pilot session and are reserved for proposal examples
 and pilot/development work, not a held-out test set. They currently have no
 dataset-wide ball annotations or formal train/validation/test splits.
 
+Three additional original clips (`IMG_2041.MOV`, `IMG_2044.MOV`, `IMG_2045.MOV`)
+were uploaded on November 17, 2026 and are preserved locally and on the Hub under
+`raw/incoming/2026-11-17/`. Their sizes and SHA-256 checksums are recorded in
+`manifests/captures-2026-11-17.csv` and were verified by re-downloading each remote
+file at the pinned revision. The directory date denotes the upload batch; capture
+sessions, lighting conditions, and evaluation split roles have not been confirmed.
+
 Future layout:
 
 ```text

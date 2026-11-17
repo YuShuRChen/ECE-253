@@ -1,0 +1,4 @@
+video_id,path,bytes,sha256,session_id,split,purpose
+IMG_2041,raw/incoming/2026-11-17/IMG_2041.MOV,7816551,6a72e8fbbb4473bd78ec84c7b9a8a9a591d1e06b7f47779dc7cace34cd8fff95,,unassigned,new capture; capture session and evaluation role pending confirmation
+IMG_2044,raw/incoming/2026-11-17/IMG_2044.MOV,9532940,b4431bcf8f3c2f2bdb5c2850ce8945f563b5bc5cc172242db53ae6555ab45824,,unassigned,new capture; capture session and evaluation role pending confirmation
+IMG_2045,raw/incoming/2026-11-17/IMG_2045.MOV,14161133,72c2de68525c74778bfa8f15cb919f3bdeaf32f35e9f991f84d186e33bd127e8,,unassigned,new capture; capture session and evaluation role pending confirmation

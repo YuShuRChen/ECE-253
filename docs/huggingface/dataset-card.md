@@ -1,5 +1,5 @@
 ---
-pretty_name: ECE 253 Pickleball Pilot Captures
+pretty_name: ECE 253 Pickleball Captures
 language:
 - en
 task_categories:
@@ -13,9 +13,9 @@ tags:
 - pilot-data
 ---
 
-# ECE 253 Pickleball Pilot Captures
+# ECE 253 Pickleball Captures
 
-Self-collected nighttime smartphone recordings supporting the ECE 253 project
+Self-collected smartphone recordings supporting the ECE 253 project
 **Image Preprocessing for Robust Pickleball Detection** by Yu-Shu Chen,
 Chi-Han Chiu, and Yuan Lin Huang.
 
@@ -23,24 +23,33 @@ Code and report: [GitHub repository](https://github.com/YuShuRChen/ECE-253).
 
 ## Current contents
 
-Four original MOV recordings, totaling 71,312,722 bytes, from one nighttime pilot
-session on November 3, 2026. The clips show pickleball play under court lighting.
-They currently support proposal illustrations and pilot/development work; they
-are not a held-out benchmark, an annotated object-detection dataset, or evidence
-of measured preprocessing gains. Daytime footage and larger-scale data collection
-are planned and are not included in this initial bundle.
+Seven original MOV recordings, totaling 102,823,346 bytes. The original four clips
+come from one nighttime pilot session on November 3, 2026 and remain reserved for
+proposal illustrations and pilot/development work. Three additional clips
+(`IMG_2041.MOV`, `IMG_2044.MOV`, `IMG_2045.MOV`) were uploaded on November 17, 2026,
+totaling 31,510,624 bytes. Their capture session, lighting conditions, annotations,
+and train/validation/test roles have not yet been confirmed. The date in their
+storage path identifies the upload batch, not the capture date.
+
+These are unmodified source recordings, not a held-out benchmark or evidence of
+measured preprocessing gains.
 
 ```text
 README.md
 manifests/pilot-videos.csv
+manifests/captures-2026-11-17.csv
 raw/pilot/IMG_0416.MOV
 raw/pilot/IMG_0417.MOV
 raw/pilot/IMG_0419.MOV
 raw/pilot/IMG_0420.MOV
+raw/incoming/2026-11-17/IMG_2041.MOV
+raw/incoming/2026-11-17/IMG_2044.MOV
+raw/incoming/2026-11-17/IMG_2045.MOV
 ```
 
-The manifest records the video ID, path, size in bytes, SHA-256 checksum,
-session ID, split role (`pilot`), and purpose. Paths are relative to this dataset
+The manifests record video ID, path, size in bytes, SHA-256 checksum, session ID,
+split role, and purpose. New clips have an empty session ID and `unassigned` split
+until confirmed; existing pilot roles are unchanged. Paths are relative to this dataset
 repository. The original recordings are unmodified, including embedded metadata.
 
 ## Intended experiments
@@ -54,13 +63,14 @@ processed derivatives with their source frames.
 
 ## Sources and limitations
 
-This initial bundle includes only the team's four pilot recordings. It does not
+This repository includes only the team's seven source recordings and their manifests. It does not
 contain Roboflow data, upstream restoration datasets, pretrained model weights,
 or prediction results. The external dataset candidate is documented in the
 GitHub repository and must be downloaded/audited separately.
 
-One short nighttime session cannot establish coverage of other courts, lighting,
-camera settings, or ball appearances. Blur, glare, background similarity, and
+The four pilot clips represent one short nighttime session. Session independence
+and conditions for the new clips have not yet been verified; broad coverage of
+courts, lighting, camera settings, or ball appearances is not established. Blur, glare, background similarity, and
 occlusion can co-occur; individual frames are not isolated controlled trials.
 
 ## Access and licensing

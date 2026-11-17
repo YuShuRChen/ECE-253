@@ -2,10 +2,13 @@
 
 The dataset destination is the existing **dataset** repository
 [`CourtRef/ece-253`](https://huggingface.co/datasets/CourtRef/ece-253).
-It is private for course/team work and contains four pilot recordings, their
-checksum manifest, and a dataset card. Remote file sizes and content hashes were
-verified after upload. `configs/storage.json` pins the verified dataset revision
-`e12a685a13818af01dbd41809b606ac47c2835a7`. A separate model repo can wait until
+It is private for course/team work and contains seven original recordings,
+checksum manifests, and a dataset card. Four are the original pilot clips; three
+were added in the November 17, 2026 upload batch under `raw/incoming/2026-11-17/`.
+The new files were re-downloaded at the pinned revision and their byte sizes and
+SHA-256 checksums matched the supplied originals. Their session IDs and split
+roles remain unassigned; the upload date is not an asserted capture date. `configs/storage.json` pins the verified dataset revision
+`4fa17a48233b7ef3f92518e7a9f1c3e6f20d006d`. A separate model repo can wait until
 there is a trained checkpoint.
 
 ## Authenticate and prepare
@@ -53,12 +56,15 @@ does not replace the GitHub data-layout guide:
 
 ```sh
 hf download CourtRef/ece-253 --repo-type dataset \
-  --revision e12a685a13818af01dbd41809b606ac47c2835a7 --local-dir data \
-  --include "raw/pilot/*" --include "manifests/pilot-videos.csv"
+  --revision 4fa17a48233b7ef3f92518e7a9f1c3e6f20d006d --local-dir data \
+  --include "raw/pilot/*" --include "raw/incoming/*" --include "manifests/*.csv"
 make data-check
 ```
 
-The Hub's `raw/pilot/` and `manifests/` paths match this local layout.
+The Hub's `raw/pilot/`, `raw/incoming/`, and `manifests/` paths match this local
+layout. `make data-check` currently verifies only the four original pilot clips;
+the new recordings are inventoried separately in
+`data/manifests/captures-2026-11-17.csv`.
 
 ## Storage roles
 
