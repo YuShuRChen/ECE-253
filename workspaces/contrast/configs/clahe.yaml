@@ -1,0 +1,7 @@
+# Owner supplies documented parameters and implements the corresponding function.
+method: clahe
+workspace: contrast
+variant: standard
+status: pending
+entrypoint: workspaces.contrast.methods:clahe
+params: {}

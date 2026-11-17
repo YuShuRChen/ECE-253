@@ -1,0 +1,7 @@
+# Owner supplies documented parameters and implements the corresponding function.
+method: decorrelation
+workspace: contrast
+variant: standard
+status: pending
+entrypoint: workspaces.contrast.methods:decorrelation
+params: {}

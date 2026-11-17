@@ -26,7 +26,7 @@ make hf-prepare
 ```
 
 `make hf-prepare` prints a new `tmp/hf-dataset-...` directory each time. It copies
-only the dataset card, pilot manifest, and the four checksum-verified recordings.
+the dataset card, all registered capture manifests, and their seven checksum-verified recordings.
 It never creates a remote repo or uploads anything. It excludes third-party data,
 model weights, local environment files, and the rest of the working directory.
 
@@ -62,9 +62,8 @@ make data-check
 ```
 
 The Hub's `raw/pilot/`, `raw/incoming/`, and `manifests/` paths match this local
-layout. `make data-check` currently verifies only the four original pilot clips;
-the new recordings are inventoried separately in
-`data/manifests/captures-2026-11-17.csv`.
+layout. `make data-check` now verifies both manifests and all seven recordings,
+including `data/manifests/captures-2026-11-17.csv`.
 
 ## Storage roles
 

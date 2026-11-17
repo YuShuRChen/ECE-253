@@ -1,0 +1,7 @@
+# Owner supplies documented parameters and implements the corresponding function.
+method: uformer
+workspace: illumination
+variant: standard
+status: pending
+entrypoint: workspaces.illumination.methods:uformer
+params: {}

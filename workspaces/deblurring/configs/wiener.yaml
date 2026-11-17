@@ -1,0 +1,7 @@
+# Owner supplies documented parameters and implements the corresponding function.
+method: wiener
+workspace: deblurring
+variant: standard
+status: pending
+entrypoint: workspaces.deblurring.methods:wiener
+params: {}

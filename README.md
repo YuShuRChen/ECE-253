@@ -3,8 +3,10 @@
 ECE 253 project by Yu-Shu Chen, Chi-Han Chiu, and Yuan Lin Huang.
 We will compare YOLO detections on original and processed versions of identical
 images, studying illumination/glare, motion blur, and similar-colored backgrounds.
-The current repository contains the proposal and data preparation infrastructure;
-the preprocessing algorithms, detector training, and evaluation are planned work.
+The repository includes a shared uv environment, provenance-aware development
+preparation, a common method runner, and pretrained YOLO11n diagnostic inference.
+The six research implementations, reviewed labels, detector fine-tuning, and
+accuracy evaluation remain planned work. Start with [team onboarding](docs/team-workspaces.md).
 
 ## Repository layout
 
@@ -12,7 +14,10 @@ the preprocessing algorithms, detector training, and evaluation are planned work
 proposal/                 Proposal LaTeX, bibliography, selected figures, audit
 output/pdf/               Small, shareable report PDFs
 templates/icassp2027/      Original supplied ICASSP template and examples
-configs/storage.json      HF repository IDs/revisions; no tokens
+workspaces/               Three human-owned method/config/test directories
+src/ece253/               Shared data, frame, preprocessing and detector tools
+tests/                    Shared integrity and interface checks
+configs/                  Pinned storage and shared development/detector settings
 scripts/                  Repository checks and local upload-bundle preparation
 data/manifests/           Small capture inventory with SHA-256 checksums
 data/raw/pilot/           Four original MOV recordings [local / Hugging Face]
@@ -40,7 +45,7 @@ and [storage instructions](docs/huggingface/README.md) to restore them later.
 | Selected report figures and small metrics tables | Our trained model weights and large experiment outputs |
 | Data manifests, checksums, source attribution | Dataset card; model card when a trained model exists |
 
-The four pilot recordings are stored in the private **dataset** repository
+All seven original recordings are stored in the private **dataset** repository
 [`CourtRef/ece-253`](https://huggingface.co/datasets/CourtRef/ece-253), with the
 verified revision pinned in `configs/storage.json`. Create a separate **model**
 repository when we have a checkpoint to preserve. Third-party datasets and
@@ -50,16 +55,23 @@ project-wide or dataset license has been selected.
 
 ## Common commands
 
-Python 3.9+ is sufficient for the repository scripts; they use the standard
-library. Building the proposal requires LaTeX with the packages used in
-`proposal/proposal.tex` and BibTeX. MacTeX is detected automatically on macOS;
-otherwise the build uses `/usr/bin`. Set `TEXBIN=/path/to/tex/bin` if needed.
+Use uv and Python 3.12; `uv.lock` fixes the resolved dependencies. Each member
+uses their own checkout, environment, and personal branch, with shared data
+revision and detector settings. Building the proposal separately requires LaTeX
+and BibTeX; research setup does not rebuild or modify the proposal.
 
 ```sh
-make check          # Check the files that GitHub would receive
-make proposal       # Build output/pdf/project-proposal.pdf
-make data-check     # Verify the original pilot files against their checksums
-make hf-prepare     # Prepare a local, explicit upload bundle under tmp/
+make bootstrap        # Sync locked shared + detector environment
+make data-restore     # Authenticate to HF first; restore the pinned recordings
+make data-check       # Verify every registered capture (currently seven)
+make data-inventory   # Record source formats; no session inference
+make frames           # Extract SDR pilot development frames with provenance
+make annotations      # Create an unreviewed template; preserve existing edits
+make model-prepare    # Official YOLO11n asset + checksum metadata
+make workspace-check # Validate ownership and the six pending method entries
+make test             # Shared and workspace tests
+make check            # Reject bulk data, weights and oversized Git files
+make hf-prepare       # Stage a local dataset bundle; no upload
 ```
 
 The proposal builds from its committed figure assets without raw video access.
@@ -80,3 +92,6 @@ and files larger than this project's 10 MiB per-file Git budget.
 Fine-tune one detector if needed, then freeze its weights and settings for the
 paired preprocessing comparisons. Group recording sessions across splits;
 original frames and every processed derivative stay in the same split.
+
+Ownership, API contracts, annotation rules, branch commands and setup limitations
+are documented in [team-workspaces.md](docs/team-workspaces.md).

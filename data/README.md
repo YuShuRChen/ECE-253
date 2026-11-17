@@ -76,6 +76,12 @@ processing, not camera-original imagery. Record this provenance, audit annotatio
 conventions, and keep source/augmentation families together. Evaluate public data
 separately from our session-held-out benchmark. See `external-sources.json`.
 
-The current upload preparation script intentionally includes only the four pilot
-MOV files listed in the manifest. Adding annotation/frame releases will require
-an explicit manifest and an updated upload plan. It does not upload `external/`.
+The preparation script now verifies and stages all registered capture manifests
+and their seven original MOV files. It never uploads. Annotation/frame releases
+still require an explicit release manifest and plan; `external/` is excluded.
+
+Shared development setup is in `docs/team-workspaces.md`. `make data-inventory`
+records media metadata, `make frames` extracts only the configured SDR pilot clips,
+and `make annotations` creates an unreviewed template. The new clips are HLG HDR
+and remain unassigned; direct SDR extraction is rejected pending a common
+tone-mapping policy. No automatic annotations or accuracy metrics are produced.

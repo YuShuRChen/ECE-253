@@ -1,0 +1,35 @@
+# Deblurring workspace
+
+Owner: **Chi-Han Chiu**. Methods: Wiener and Richardson–Lucy.
+Personal branch: `member/chi-han-deblurring`.
+
+## Own here
+
+- `methods.py`: implement the two supplied RGB uint8, same-shape method entry points.
+- `configs/`: concrete standard/adapted parameters; pending configs currently raise an error.
+- `tests/`: method-specific correctness/behavior tests.
+
+## Shared prerequisites
+
+Follow [team onboarding](../../docs/team-workspaces.md). Use the same
+`data/frames/pilot-v1/frames.json`, annotation protocol and shared detector.
+Write outputs under `runs/deblurring/<unique-run-id>/` through the common runner.
+Never copy/relabel the raw dataset here or change another owner's files.
+
+## First deliverable
+
+Implement a standard version and verify output shape/dtype, original-input
+immutability, edge cases and a small real-image example. Record upstream code,
+licenses and parameters. Then implement the separately configured adaptation and
+compare against the standard version using the shared pipeline. Do not tune on
+held-out labels or present illustrative images as measured gains.
+
+## Method-specific preparation
+
+- Start with a specified, unit-sum linear-motion PSF and fixed Wiener/RL settings.
+- Validate on synthetic known-kernel blur before testing real moving balls.
+- Document PSF centering, convolution boundaries, noise regularization, RL
+  initialization and iteration cap; preserve RGB channels and geometry.
+- Add candidate-region selection, blending and identity fallback incrementally.
+- The sharp background can dominate edge scores. Test annotations/streak labels
+  are never supplied to the preprocessing function.

@@ -1,0 +1,179 @@
+{
+  "dataset": {
+    "hf_dataset_repo": "CourtRef/ece-253",
+    "hf_dataset_revision": "4fa17a48233b7ef3f92518e7a9f1c3e6f20d006d",
+    "hf_model_repo": null,
+    "hf_model_revision": null
+  },
+  "videos": [
+    {
+      "video_id": "IMG_2041",
+      "path": "raw/incoming/2026-11-17/IMG_2041.MOV",
+      "bytes": "7816551",
+      "sha256": "6a72e8fbbb4473bd78ec84c7b9a8a9a591d1e06b7f47779dc7cace34cd8fff95",
+      "session_id": "",
+      "split": "unassigned",
+      "purpose": "new capture; capture session and evaluation role pending confirmation",
+      "media": {
+        "width": 1920,
+        "height": 1080,
+        "average_fps": 29.974811083123427,
+        "duration_seconds": 3.968333,
+        "codec": "hevc",
+        "pixel_format": "yuv420p10le",
+        "color_transfer": 18,
+        "color_primaries": 9,
+        "color_space": 9,
+        "metadata": {
+          "creation_time": "2026-11-14T05:14:36.000000Z"
+        },
+        "orientation_policy": "stored raster; no automatic rotation or geometric warp"
+      }
+    },
+    {
+      "video_id": "IMG_2044",
+      "path": "raw/incoming/2026-11-17/IMG_2044.MOV",
+      "bytes": "9532940",
+      "sha256": "b4431bcf8f3c2f2bdb5c2850ce8945f563b5bc5cc172242db53ae6555ab45824",
+      "session_id": "",
+      "split": "unassigned",
+      "purpose": "new capture; capture session and evaluation role pending confirmation",
+      "media": {
+        "width": 1920,
+        "height": 1080,
+        "average_fps": 29.980532121998703,
+        "duration_seconds": 5.1367,
+        "codec": "hevc",
+        "pixel_format": "yuv420p10le",
+        "color_transfer": 18,
+        "color_primaries": 9,
+        "color_space": 9,
+        "metadata": {
+          "creation_time": "2026-11-14T05:15:32.000000Z"
+        },
+        "orientation_policy": "stored raster; no automatic rotation or geometric warp"
+      }
+    },
+    {
+      "video_id": "IMG_2045",
+      "path": "raw/incoming/2026-11-17/IMG_2045.MOV",
+      "bytes": "14161133",
+      "sha256": "72c2de68525c74778bfa8f15cb919f3bdeaf32f35e9f991f84d186e33bd127e8",
+      "session_id": "",
+      "split": "unassigned",
+      "purpose": "new capture; capture session and evaluation role pending confirmation",
+      "media": {
+        "width": 1920,
+        "height": 1080,
+        "average_fps": 29.974048442906575,
+        "duration_seconds": 7.705,
+        "codec": "hevc",
+        "pixel_format": "yuv420p10le",
+        "color_transfer": 18,
+        "color_primaries": 9,
+        "color_space": 9,
+        "metadata": {
+          "creation_time": "2026-11-14T05:15:41.000000Z"
+        },
+        "orientation_policy": "stored raster; no automatic rotation or geometric warp"
+      }
+    },
+    {
+      "video_id": "IMG_0416",
+      "path": "raw/pilot/IMG_0416.MOV",
+      "bytes": "15568153",
+      "sha256": "9755a9d12669d50812ee072f50907f5978432cb6125a69e7d0dbd1a9d6b82eb8",
+      "session_id": "2026-11-03-night-pilot",
+      "split": "pilot",
+      "purpose": "proposal illustration; not held-out test",
+      "media": {
+        "width": 3840,
+        "height": 2160,
+        "average_fps": 30.0,
+        "duration_seconds": 2.898333,
+        "codec": "hevc",
+        "pixel_format": "yuv420p",
+        "color_transfer": 1,
+        "color_primaries": 1,
+        "color_space": 1,
+        "metadata": {
+          "creation_time": "2026-11-04T03:12:25.000000Z"
+        },
+        "orientation_policy": "stored raster; no automatic rotation or geometric warp"
+      }
+    },
+    {
+      "video_id": "IMG_0417",
+      "path": "raw/pilot/IMG_0417.MOV",
+      "bytes": "18280711",
+      "sha256": "7e38c4b233c5b23bf8eb73704c9999e6fb03adaed51801f28388adaedf531f2d",
+      "session_id": "2026-11-03-night-pilot",
+      "split": "pilot",
+      "purpose": "proposal illustration; not held-out test",
+      "media": {
+        "width": 3840,
+        "height": 2160,
+        "average_fps": 30.0,
+        "duration_seconds": 3.466667,
+        "codec": "hevc",
+        "pixel_format": "yuv420p",
+        "color_transfer": 1,
+        "color_primaries": 1,
+        "color_space": 1,
+        "metadata": {
+          "creation_time": "2026-11-04T03:12:34.000000Z"
+        },
+        "orientation_policy": "stored raster; no automatic rotation or geometric warp"
+      }
+    },
+    {
+      "video_id": "IMG_0419",
+      "path": "raw/pilot/IMG_0419.MOV",
+      "bytes": "14712827",
+      "sha256": "a2a7fc2acdc3a06890208815912bb49e46c0af690fe4e21415d07feb7181766b",
+      "session_id": "2026-11-03-night-pilot",
+      "split": "pilot",
+      "purpose": "proposal illustration; not held-out test",
+      "media": {
+        "width": 3840,
+        "height": 2160,
+        "average_fps": 30.0,
+        "duration_seconds": 2.733333,
+        "codec": "hevc",
+        "pixel_format": "yuv420p",
+        "color_transfer": 1,
+        "color_primaries": 1,
+        "color_space": 1,
+        "metadata": {
+          "creation_time": "2026-11-04T03:13:03.000000Z"
+        },
+        "orientation_policy": "stored raster; no automatic rotation or geometric warp"
+      }
+    },
+    {
+      "video_id": "IMG_0420",
+      "path": "raw/pilot/IMG_0420.MOV",
+      "bytes": "22751031",
+      "sha256": "fd68b45d03e92f8075f6cb450d7dc8d971affa4c3cfb53b1d1911b8c609f85a1",
+      "session_id": "2026-11-03-night-pilot",
+      "split": "pilot",
+      "purpose": "proposal illustration; not held-out test",
+      "media": {
+        "width": 3840,
+        "height": 2160,
+        "average_fps": 30.0,
+        "duration_seconds": 4.331667,
+        "codec": "hevc",
+        "pixel_format": "yuv420p",
+        "color_transfer": 1,
+        "color_primaries": 1,
+        "color_space": 1,
+        "metadata": {
+          "creation_time": "2026-11-04T03:13:12.000000Z"
+        },
+        "orientation_policy": "stored raster; no automatic rotation or geometric warp"
+      }
+    }
+  ],
+  "note": "Container creation_time is metadata, not a confirmed capture/session assignment"
+}

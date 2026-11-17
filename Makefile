@@ -1,15 +1,42 @@
-PYTHON ?= python3
+UV ?= uv
 
-.PHONY: proposal check data-check hf-prepare
+.PHONY: bootstrap doctor proposal check test data-check data-restore data-inventory hf-prepare frames annotations workspace-check model-prepare
+
+bootstrap:
+	$(UV) sync --frozen --extra detector
+
+doctor:
+	$(UV) run --frozen --extra detector ece253 doctor
 
 proposal:
 	$(MAKE) -C proposal
 
 check:
-	$(PYTHON) scripts/check_repository.py
+	$(UV) run --frozen --extra detector python scripts/check_repository.py
+
+test:
+	$(UV) run --frozen --extra detector python -m pytest -q
 
 data-check:
-	$(PYTHON) scripts/prepare_hf_dataset.py --verify-only
+	$(UV) run --frozen --extra detector ece253 data-check
+
+data-restore:
+	$(UV) run --frozen --extra detector ece253 data-restore
+
+data-inventory:
+	$(UV) run --frozen --extra detector ece253 data-inventory
 
 hf-prepare:
-	$(PYTHON) scripts/prepare_hf_dataset.py
+	$(UV) run --frozen --extra detector ece253 hf-prepare
+
+frames:
+	$(UV) run --frozen --extra detector ece253 frames
+
+annotations:
+	$(UV) run --frozen --extra detector ece253 annotation-template
+
+workspace-check:
+	$(UV) run --frozen --extra detector ece253 workspace-check
+
+model-prepare:
+	$(UV) run --frozen --extra detector ece253 model-prepare

@@ -27,6 +27,9 @@
 # Local runs, caches, credentials, and platform files.
 /runs/
 /.venv/
+**/.venv/
+*.egg-info/
+/dist/
 __pycache__/
 *.py[cod]
 .pytest_cache/
