@@ -2,31 +2,47 @@
 
 The dataset destination is the existing **dataset** repository
 [`CourtRef/ece-253`](https://huggingface.co/datasets/CourtRef/ece-253).
-It is private for course/team work and contains seven original recordings,
-checksum manifests, and a dataset card. Four are the original pilot clips; three
-were added in the November 17, 2026 upload batch under `raw/incoming/2026-11-17/`.
-The new files were re-downloaded at the pinned revision and their byte sizes and
-SHA-256 checksums matched the supplied originals. Their session IDs and split
-roles remain unassigned; the upload date is not an asserted capture date. `configs/storage.json` pins the verified dataset revision
-`4fa17a48233b7ef3f92518e7a9f1c3e6f20d006d`. A separate model repo can wait until
-there is a trained checkpoint.
+It is private for course/team work. `configs/storage.json` pins the verified
+release **`1c45e18a486fd40770e54011b4af55fa37709a94`** (seven100-v1), which contains:
+
+- seven unmodified recordings: the four original pilot clips under `raw/pilot/`
+  and three clips from the November 17, 2026 upload batch under
+  `raw/incoming/2026-11-17/` (the directory date is the upload batch, not an
+  asserted capture date);
+- **seven100-v1**: 100 native PNGs (`frames/seven100-v1/`), AI-proposed labels and
+  the 90/10 split (`annotations/seven100-v1/`), source/checksum metadata
+  (`manifests/`) and recipe snapshots (`recipes/seven100-v1/`), plus a dataset card.
+
+Orders 001–090 are training from the original four clips; 091–100 are validation
+from the new three, which form a separate confirmed session. **All labels are
+unreviewed AI proposals**; human review is required before training or accuracy
+scoring. The release was verified by re-downloading all 117 released files and
+matching byte sizes and SHA-256. A separate model repo can wait until there is a
+trained checkpoint.
 
 ## Authenticate and prepare
 
 Sign in through your own terminal; do not put a token in this repository or in
-chat. A fine-grained token must include repository read/write permissions for
-`CourtRef/ece-253` or the `CourtRef` organization. Personal `yctree` repository
-permissions alone do not grant access to the organization's private dataset.
+chat. A fine-grained token needs read access to `CourtRef/ece-253` (or the
+`CourtRef` organization) to download, and write access to upload. Personal
+repository permissions alone do not grant access to the organization's private
+dataset. On `main`, run the pinned HF CLI through uv as in the top-level README:
 
 ```sh
-hf auth login --force
-hf auth whoami
+uvx --from huggingface-hub==1.33.0 hf auth login
+uvx --from huggingface-hub==1.33.0 hf auth whoami
+```
+
+Upload preparation (maintainers only):
+
+```sh
 make data-check
 make hf-prepare
 ```
 
-`make hf-prepare` prints a new `tmp/hf-dataset-...` directory each time. It copies
-only the dataset card, pilot manifest, and the four checksum-verified recordings.
+`make hf-prepare` prints a new `tmp/hf-dataset-...` directory each time. On `main`
+it copies only the dataset card, pilot manifest, and the four checksum-verified
+pilot recordings; it does not stage frames, labels or the three new recordings.
 It never creates a remote repo or uploads anything. It excludes third-party data,
 model weights, local environment files, and the rest of the working directory.
 
@@ -35,7 +51,7 @@ model weights, local environment files, and the rest of the working directory.
 Use the exact prepared directory printed above, not the project root:
 
 ```sh
-hf upload CourtRef/ece-253 tmp/hf-dataset-REPLACE_WITH_ACTUAL_SUFFIX . \
+uvx --from huggingface-hub==1.33.0 hf upload CourtRef/ece-253 tmp/hf-dataset-REPLACE_WITH_ACTUAL_SUFFIX . \
   --repo-type dataset --private \
   --commit-message "Add ECE 253 pilot captures and manifest"
 ```
@@ -55,16 +71,24 @@ dataset revision into `data/`. Include only the payload paths so the Hub card
 does not replace the GitHub data-layout guide:
 
 ```sh
-hf download CourtRef/ece-253 --repo-type dataset \
-  --revision 4fa17a48233b7ef3f92518e7a9f1c3e6f20d006d --local-dir data \
-  --include "raw/pilot/*" --include "raw/incoming/*" --include "manifests/*.csv"
+uvx --from huggingface-hub==1.33.0 hf download CourtRef/ece-253 --repo-type dataset \
+  --revision 1c45e18a486fd40770e54011b4af55fa37709a94 --local-dir data \
+  --include "raw/**" --include "frames/seven100-v1/**" \
+  --include "annotations/seven100-v1/**" --include "manifests/**" \
+  --include "recipes/seven100-v1/**"
 make data-check
 ```
 
-The Hub's `raw/pilot/`, `raw/incoming/`, and `manifests/` paths match this local
-layout. `make data-check` currently verifies only the four original pilot clips;
-the new recordings are inventoried separately in
-`data/manifests/captures-2026-11-17.csv`.
+The Hub's `raw/`, `frames/`, `annotations/`, `manifests/` and `recipes/` paths
+match this local layout; keep it, because frame/label records use project-relative
+`data/...` paths. Downloaded manifests that are also tracked in Git are identical
+at this revision. The per-file SHA-256 ledger for the release is
+`data/manifests/seven100-v1.sha256.json`.
+
+On `main`, `make data-check` verifies only the four original pilot clips; the new
+recordings are inventoried in `data/manifests/captures-2026-11-17.csv`. Frame,
+label and split verification, the annotation review page and the shared uv
+environment live on the `stage/update-baselines` branch (see its README).
 
 ## Storage roles
 
