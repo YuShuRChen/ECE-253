@@ -53,3 +53,7 @@ __pycache__/
 *.fls
 *.log
 *.synctex.gz
+
+# Office editor lock files (contain user/host names)
+.~lock.*#
+~$*
