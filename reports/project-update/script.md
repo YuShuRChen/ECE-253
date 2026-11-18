@@ -51,9 +51,9 @@ Putting the four running methods side by side: at the frozen threshold, none of 
 
 ## 8. Limitations and Next Steps
 
-*Presenter: to be assigned · 97 words · 40 s budget, ~42 s spoken*
+*Presenter: to be assigned · 124 words · 55 s budget, ~53 s spoken*
 
-A few limits apply to every number we showed. The labels have a single reviewer. Validation is only ten frames, and it changes the session, the resolution and the SDR-versus-HLG input all at once. Precision is a lower bound, and every parameter is still a default. Next, each owner runs a bounded parameter sweep on the training frames and freezes the choice before validation. Uformer and decorrelation get finished, then each method's adaptation. Finally, we add a second label review and a new held-out session as a real test set. Thank you, we're happy to take questions.
+To wrap up: with every method in place and tuned, preprocessing alone does not reliably beat the original frames. The best configurations roughly match the original on the training frames, and most fall behind on validation. We also know our data has room to improve: our labels were made in-house without a rigorous protocol, and one hundred frames from two sessions is a small dataset. So our next steps are three. First, a small-scale fine-tune of YOLO, to see whether preprocessing helps a detector that actually knows what a pickleball looks like. Second, learning-based methods for each of the three problems. Third, more data: more sessions, including daytime, labelled more carefully, with a new held-out test session. Thank you, we're happy to take questions.
 
 ## 9. Backup: Scoring Record and Validation
 

@@ -80,16 +80,16 @@
 - section: Comparison and outlook
 - short: Cross-method comparison
 
-## 8. Small, domain-shifted validation means tuning stays on training and a test set comes next.
-- purpose: Limits that bound every score, and the ordered next steps (~40 s).
-- evidence: validation-limits sketch and limits/next-step cards
-- source: reports/project-update/figures/validation-limits.png
+## 8. Preprocessing alone does not beat the original frames; next we adapt detector and data.
+- purpose: What we learned with all methods in place, and the next steps (~55 s).
+- evidence: 'What we learned' and 'Next steps' cards
+- source: results/best-settings-v1/README.md
 - status: filled
-- takeaway: Validation mixes method effect with session and domain shift; tuning stays on training frames and a second review plus a new session come before final claims.
+- takeaway: With every method in place, preprocessing alone does not reliably beat the original frames; next we fine-tune YOLO on a small scale, try learning-based methods and grow a more carefully labelled dataset.
 - presenter: unassigned
 - title: Limitations and Next Steps
 - section: Comparison and outlook
-- short: Limitations and next steps
+- short: Lessons and next steps
 
 ## 9. Backup: best configs were scored once on validation, after selection on training frames.
 - purpose: Backup for questions — threshold, run record and the counts behind every rate (0 s).

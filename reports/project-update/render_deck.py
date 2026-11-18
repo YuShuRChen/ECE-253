@@ -108,13 +108,26 @@ LAYOUTS = {
          'headers': {'ap50': 'AP50', 'median_matched_iou': 'IoU', 'median_center_error_px': 'center err (px)',
                      'center_coverage': 'centers'},
          'formats': {'ap50': '.2f', 'median_matched_iou': '.2f', 'median_center_error_px': '.1f'}}],
-    8: [{'kind': 'image', 'src': F + 'validation-limits.png', 'box': (0.55, 1.5, 6.6, 4.8)},
-        {'kind': 'cards', 'box': (7.45, 1.55, 5.35, 4.7), 'items': [
-            ('Limits', 'Single reviewer; precision is a lower bound. Best configs were chosen on training frames: on the 10 validation frames '
-                       'only CLAHE holds up, as deblurring kernels tuned in 4K pixels are too long at 1080p (backup).'),
-            ('Next 1 — scale-aware tuning', 'Express kernel and filter sizes relative to resolution, then re-tune on training frames.'),
-            ('Next 2 — finish methods', 'Uformer (Yu-Shu) and decorrelation (Yuan Lin), then each owner’s adaptation.'),
-            ('Next 3 — test set', 'Second-member label review and a new held-out session for the final comparison.')]}],
+    8: [{'kind': 'cards', 'box': (0.55, 1.95, 5.95, 4.35), 'title': 'What we learned', 'items': [
+            ('Preprocessing alone is not enough',
+             'With every method tuned, the best configs roughly match the original frames on training, '
+             'and most fall behind on validation. The zero-shot detector does not reward cleaner images.'),
+            ('Our labels and dataset can improve',
+             'Labels were made in-house (AI-assisted, checked by our team) without a rigorous protocol, '
+             'and 100 frames from two sessions is a small dataset.'),
+            ('Validation is small and shifted',
+             '10 frames from another session, at a different resolution and input type, so differences mix '
+             'method effects with domain shift.')]},
+        {'kind': 'cards', 'box': (6.85, 1.95, 5.95, 4.35), 'title': 'Next steps', 'items': [
+            ('Small-scale YOLO fine-tune',
+             'Adapt the detector to pickleballs, then rerun the same paired comparison to see whether '
+             'preprocessing helps a detector that knows the target.'),
+            ('Learning-based methods for the three problems',
+             'Try learned enhancement for glare, learned deblurring for motion blur and learned colour/contrast '
+             'enhancement for look-alike backgrounds.'),
+            ('More and better data',
+             'Collect more sessions, including daytime play, label them more carefully, and keep a new held-out '
+             'session as the final test set.')]}],
     9: [{'kind': 'kv', 'box': (0.55, 1.5, 4.3, 2.6), 'title': 'Threshold and run record', 'rows': [
             ('threshold', '{{thr}} (identity / train F1 {{f1}})'), ('code commit', '{{commit}}'),
             ('label revision', '{{label_rev}}'), ('best configs', 'highest S on 90 training frames')]},
@@ -284,13 +297,15 @@ def render_kv(slide, p, col, values):
 
 def render_cards(slide, p, col):
     x, y, w, h = p['box']
+    if p.get('title'):
+        text(slide, x, y - 0.42, w, 0.36, p['title'], 16, bold=True, color=INK)
     n = len(p['items']); gap = 0.14
     ch = (h - gap * (n - 1)) / n
     for i, (head, body) in enumerate(p['items']):
         cy = y + i * (ch + gap)
         rect(slide, x, cy, w, ch, PAPER, line=LINE)
         rect(slide, x, cy, 0.07, ch, col, shape=MSO_SHAPE.RECTANGLE)
-        text(slide, x + 0.2, cy + 0.08, w - 0.3, 0.32, head, 13, bold=True, color=col)
+        text(slide, x + 0.2, cy + 0.08, w - 0.3, 0.32, head, 13, bold=True, color=INK if col == GRAY else col)
         text(slide, x + 0.2, cy + 0.4, w - 0.3, ch - 0.45, body, 12, color=INK)
 
 
