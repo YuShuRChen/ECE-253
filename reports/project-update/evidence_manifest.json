@@ -223,6 +223,12 @@
             },
             "column": "best_iou",
             "format": ".2f"
+          },
+          "wx": {
+            "filter": {
+              "method": "wiener"
+            },
+            "column": "best_extra"
           }
         }
       }
@@ -378,6 +384,26 @@
           },
           "commit": "code_commit",
           "label_rev": "label_revision"
+        }
+      }
+    ],
+    "1": [
+      {
+        "kind": "values",
+        "source": "reports/project-update/data/kpi.csv",
+        "keys": {
+          "o": {
+            "filter": {
+              "method": "msr"
+            },
+            "column": "original_found"
+          },
+          "n": {
+            "filter": {
+              "method": "msr"
+            },
+            "column": "balls"
+          }
         }
       }
     ]
@@ -6460,6 +6486,348 @@
             {
               "source": "reports/project-update/data/validation-best.csv",
               "sha256": "cd13a149385698d4811dcd63c78901da67726b12bfa750d231534bb32b270fd4"
+            },
+            {
+              "source": "results/seven100-v1-review1/scoring-record.json",
+              "sha256": "09bf722400ff2385cd8837e85a2338fa3827161612d0723beffad722def537ef"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "built": "2026-11-18T02:11:45",
+      "renderer": "reports/project-update/render_deck.py",
+      "output": "reports/project-update/ece253-project-update.pptx",
+      "records": [
+        {
+          "slide": 1,
+          "files": [
+            {
+              "source": "reports/project-update/data/kpi.csv",
+              "sha256": "1b8b755e534aeacd10d58e6c9050c0a16b0bcec0e69af484e31ffdd082ae044f"
+            },
+            {
+              "source": "reports/project-update/figures/failure-modes.png",
+              "sha256": "edd97aacdd820e5a49b7ef403101deb86f30ed70ee7e94e0fffd3348aa6e03e1"
+            }
+          ]
+        },
+        {
+          "slide": 2,
+          "files": [
+            {
+              "source": "reports/project-update/data/method-status.csv",
+              "sha256": "1dab94dd4bb655917b96ebda938ad7aa616c1dc66f6cbefc324a5e4011aaf9d7"
+            },
+            {
+              "source": "reports/project-update/figures/paired-pipeline.png",
+              "sha256": "7de846370ff12bfd1b0c5219e0e1b829d0ed3fedd9258dbf1b114e8d18e362f0"
+            }
+          ]
+        },
+        {
+          "slide": 3,
+          "files": [
+            {
+              "source": "data/manifests/seven100-v1-review1.json",
+              "sha256": "a617947f5a3db446284ac3c13e509cd6f893e77139b9b673790d2d3f6b775b3a"
+            },
+            {
+              "source": "reports/project-update/data/split-summary.csv",
+              "sha256": "1f20b80e92058b664fc00facc8b338b9a7535d1e0174c73b442cc3030d4dd7f4"
+            },
+            {
+              "source": "reports/project-update/figures/data-release.png",
+              "sha256": "e23b51213502efe0ab7c7a05a9de932e4d27e1d2df38c69fd80670e2f448537f"
+            },
+            {
+              "source": "results/seven100-v1-review1/scoring-record.json",
+              "sha256": "09bf722400ff2385cd8837e85a2338fa3827161612d0723beffad722def537ef"
+            }
+          ]
+        },
+        {
+          "slide": 4,
+          "files": [
+            {
+              "source": "reports/project-update/data/best-illumination.csv",
+              "sha256": "5b96eef97ff96865d19171bd09535053bb1dc5bdde549a542f07ed85dff15b10"
+            },
+            {
+              "source": "reports/project-update/data/kpi.csv",
+              "sha256": "1b8b755e534aeacd10d58e6c9050c0a16b0bcec0e69af484e31ffdd082ae044f"
+            },
+            {
+              "source": "reports/project-update/figures/best-illumination.png",
+              "sha256": "8272e78333ad4ff4744963dfefcfae943e8541f6689b3605676c6e1c0ab2acb5"
+            },
+            {
+              "source": "reports/project-update/figures/compare-msr.png",
+              "sha256": "86f3f803e378985aadfa2ae9ab37bf7daf2fc89efa7fb1bfd097bd6b9f91ca96"
+            },
+            {
+              "source": "reports/project-update/figures/compare-uformer.png",
+              "sha256": "50d442538d0f94d542729d9c8543df66f231418519f57700c670952b5bec3300"
+            }
+          ]
+        },
+        {
+          "slide": 5,
+          "files": [
+            {
+              "source": "reports/project-update/data/best-deblurring.csv",
+              "sha256": "102efca823db40f04d61d794fddb2c61c699e778f27c1f4a10bf23dee63184cf"
+            },
+            {
+              "source": "reports/project-update/data/kpi.csv",
+              "sha256": "1b8b755e534aeacd10d58e6c9050c0a16b0bcec0e69af484e31ffdd082ae044f"
+            },
+            {
+              "source": "reports/project-update/figures/best-deblurring.png",
+              "sha256": "025da141ef2b317d61a06645677185f8e2d48b6ac172628ea1406c6c9c12e072"
+            },
+            {
+              "source": "reports/project-update/figures/compare-rl.png",
+              "sha256": "b89d9b7e182e15e75d200b95524ba7de5f3d588cad4cc81f14354e8c87ed31c3"
+            },
+            {
+              "source": "reports/project-update/figures/compare-wiener.png",
+              "sha256": "8fd557dda8c8c6a3dc0729c22c7e7ff12925aab8116101b6962bbff1338e93c4"
+            }
+          ]
+        },
+        {
+          "slide": 6,
+          "files": [
+            {
+              "source": "reports/project-update/data/best-contrast.csv",
+              "sha256": "2bc5cfd86671ab171318df610830c39da896fa15b5f6ad28ab707087fc23ee6a"
+            },
+            {
+              "source": "reports/project-update/data/kpi.csv",
+              "sha256": "1b8b755e534aeacd10d58e6c9050c0a16b0bcec0e69af484e31ffdd082ae044f"
+            },
+            {
+              "source": "reports/project-update/figures/best-contrast.png",
+              "sha256": "8913edaaab47418cac66af92f638583eddd9feafddfe376781d33c39e41ba6d8"
+            },
+            {
+              "source": "reports/project-update/figures/compare-clahe.png",
+              "sha256": "ebf781c4cd2a3b654d521dfa73a0446e53a1e0600a104704b813eb01bd57ee5f"
+            },
+            {
+              "source": "reports/project-update/figures/compare-decorrelation.png",
+              "sha256": "ef8f9bf2e057514db8a4142164cf7983f7a5a7e11208e82cdb7466a3f87dfe30"
+            }
+          ]
+        },
+        {
+          "slide": 7,
+          "files": [
+            {
+              "source": "reports/project-update/data/comparison.csv",
+              "sha256": "02553cd415b940cfd248f56121764a0aeff7446ed8609ab197a668fa6cede74e"
+            },
+            {
+              "source": "reports/project-update/data/kpi.csv",
+              "sha256": "1b8b755e534aeacd10d58e6c9050c0a16b0bcec0e69af484e31ffdd082ae044f"
+            },
+            {
+              "source": "reports/project-update/data/s-decomposition.csv",
+              "sha256": "0d2c1900fbd75955270512969fb379b9b2679b7c1825ed5b34f3ff2fb2ed6db0"
+            },
+            {
+              "source": "reports/project-update/figures/decomposition.png",
+              "sha256": "a46b3108bcd39c7e77ec2fe5ec8a84e28f646528968cbcef2653cabc55c46018"
+            }
+          ]
+        },
+        {
+          "slide": 8,
+          "files": []
+        },
+        {
+          "slide": 9,
+          "files": [
+            {
+              "source": "reports/project-update/data/validation-best.csv",
+              "sha256": "cd13a149385698d4811dcd63c78901da67726b12bfa750d231534bb32b270fd4"
+            },
+            {
+              "source": "reports/project-update/figures/validation-forest.png",
+              "sha256": "f8b0a03f82138ef6d474364f4b01f25e882e90f83525fdf620c2600f26735b73"
+            },
+            {
+              "source": "results/seven100-v1-review1/scoring-record.json",
+              "sha256": "09bf722400ff2385cd8837e85a2338fa3827161612d0723beffad722def537ef"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "built": "2026-11-18T02:14:04",
+      "renderer": "reports/project-update/render_deck.py",
+      "output": "reports/project-update/ece253-project-update.pptx",
+      "records": [
+        {
+          "slide": 1,
+          "files": [
+            {
+              "source": "reports/project-update/data/kpi.csv",
+              "sha256": "1b8b755e534aeacd10d58e6c9050c0a16b0bcec0e69af484e31ffdd082ae044f"
+            },
+            {
+              "source": "reports/project-update/figures/failure-modes.png",
+              "sha256": "edd97aacdd820e5a49b7ef403101deb86f30ed70ee7e94e0fffd3348aa6e03e1"
+            }
+          ]
+        },
+        {
+          "slide": 2,
+          "files": [
+            {
+              "source": "reports/project-update/data/method-status.csv",
+              "sha256": "1dab94dd4bb655917b96ebda938ad7aa616c1dc66f6cbefc324a5e4011aaf9d7"
+            },
+            {
+              "source": "reports/project-update/figures/paired-pipeline.png",
+              "sha256": "7de846370ff12bfd1b0c5219e0e1b829d0ed3fedd9258dbf1b114e8d18e362f0"
+            }
+          ]
+        },
+        {
+          "slide": 3,
+          "files": [
+            {
+              "source": "data/manifests/seven100-v1-review1.json",
+              "sha256": "a617947f5a3db446284ac3c13e509cd6f893e77139b9b673790d2d3f6b775b3a"
+            },
+            {
+              "source": "reports/project-update/data/split-summary.csv",
+              "sha256": "1f20b80e92058b664fc00facc8b338b9a7535d1e0174c73b442cc3030d4dd7f4"
+            },
+            {
+              "source": "reports/project-update/figures/data-release.png",
+              "sha256": "e23b51213502efe0ab7c7a05a9de932e4d27e1d2df38c69fd80670e2f448537f"
+            },
+            {
+              "source": "results/seven100-v1-review1/scoring-record.json",
+              "sha256": "09bf722400ff2385cd8837e85a2338fa3827161612d0723beffad722def537ef"
+            }
+          ]
+        },
+        {
+          "slide": 4,
+          "files": [
+            {
+              "source": "reports/project-update/data/best-illumination.csv",
+              "sha256": "5b96eef97ff96865d19171bd09535053bb1dc5bdde549a542f07ed85dff15b10"
+            },
+            {
+              "source": "reports/project-update/data/kpi.csv",
+              "sha256": "1b8b755e534aeacd10d58e6c9050c0a16b0bcec0e69af484e31ffdd082ae044f"
+            },
+            {
+              "source": "reports/project-update/figures/best-illumination.png",
+              "sha256": "8272e78333ad4ff4744963dfefcfae943e8541f6689b3605676c6e1c0ab2acb5"
+            },
+            {
+              "source": "reports/project-update/figures/compare-msr.png",
+              "sha256": "86f3f803e378985aadfa2ae9ab37bf7daf2fc89efa7fb1bfd097bd6b9f91ca96"
+            },
+            {
+              "source": "reports/project-update/figures/compare-uformer.png",
+              "sha256": "c649f3950bd8c20555976b594a467df1758c6a97cd8377763cd4e4a60e9dd0ff"
+            }
+          ]
+        },
+        {
+          "slide": 5,
+          "files": [
+            {
+              "source": "reports/project-update/data/best-deblurring.csv",
+              "sha256": "102efca823db40f04d61d794fddb2c61c699e778f27c1f4a10bf23dee63184cf"
+            },
+            {
+              "source": "reports/project-update/data/kpi.csv",
+              "sha256": "1b8b755e534aeacd10d58e6c9050c0a16b0bcec0e69af484e31ffdd082ae044f"
+            },
+            {
+              "source": "reports/project-update/figures/best-deblurring.png",
+              "sha256": "025da141ef2b317d61a06645677185f8e2d48b6ac172628ea1406c6c9c12e072"
+            },
+            {
+              "source": "reports/project-update/figures/compare-rl.png",
+              "sha256": "b89d9b7e182e15e75d200b95524ba7de5f3d588cad4cc81f14354e8c87ed31c3"
+            },
+            {
+              "source": "reports/project-update/figures/compare-wiener.png",
+              "sha256": "8fd557dda8c8c6a3dc0729c22c7e7ff12925aab8116101b6962bbff1338e93c4"
+            }
+          ]
+        },
+        {
+          "slide": 6,
+          "files": [
+            {
+              "source": "reports/project-update/data/best-contrast.csv",
+              "sha256": "2bc5cfd86671ab171318df610830c39da896fa15b5f6ad28ab707087fc23ee6a"
+            },
+            {
+              "source": "reports/project-update/data/kpi.csv",
+              "sha256": "1b8b755e534aeacd10d58e6c9050c0a16b0bcec0e69af484e31ffdd082ae044f"
+            },
+            {
+              "source": "reports/project-update/figures/best-contrast.png",
+              "sha256": "8913edaaab47418cac66af92f638583eddd9feafddfe376781d33c39e41ba6d8"
+            },
+            {
+              "source": "reports/project-update/figures/compare-clahe.png",
+              "sha256": "ebf781c4cd2a3b654d521dfa73a0446e53a1e0600a104704b813eb01bd57ee5f"
+            },
+            {
+              "source": "reports/project-update/figures/compare-decorrelation.png",
+              "sha256": "50d4cd7fdceadfa1f14d67132a795a81dc0fa54179bcd60225eb7bdf77ec17eb"
+            }
+          ]
+        },
+        {
+          "slide": 7,
+          "files": [
+            {
+              "source": "reports/project-update/data/comparison.csv",
+              "sha256": "02553cd415b940cfd248f56121764a0aeff7446ed8609ab197a668fa6cede74e"
+            },
+            {
+              "source": "reports/project-update/data/kpi.csv",
+              "sha256": "1b8b755e534aeacd10d58e6c9050c0a16b0bcec0e69af484e31ffdd082ae044f"
+            },
+            {
+              "source": "reports/project-update/data/s-decomposition.csv",
+              "sha256": "0d2c1900fbd75955270512969fb379b9b2679b7c1825ed5b34f3ff2fb2ed6db0"
+            },
+            {
+              "source": "reports/project-update/figures/decomposition.png",
+              "sha256": "a46b3108bcd39c7e77ec2fe5ec8a84e28f646528968cbcef2653cabc55c46018"
+            }
+          ]
+        },
+        {
+          "slide": 8,
+          "files": []
+        },
+        {
+          "slide": 9,
+          "files": [
+            {
+              "source": "reports/project-update/data/validation-best.csv",
+              "sha256": "cd13a149385698d4811dcd63c78901da67726b12bfa750d231534bb32b270fd4"
+            },
+            {
+              "source": "reports/project-update/figures/validation-forest.png",
+              "sha256": "f8b0a03f82138ef6d474364f4b01f25e882e90f83525fdf620c2600f26735b73"
             },
             {
               "source": "results/seven100-v1-review1/scoring-record.json",

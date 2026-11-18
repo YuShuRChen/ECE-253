@@ -8,7 +8,7 @@
 - evidence: three proposal example crops with a callout per failure, plus one card per failure mode
 - source: reports/project-update/figures/failure-modes.png
 - status: filled
-- takeaway: A small, fast ball fails in three distinct ways, so each needs a different correction.
+- takeaway: A small, fast ball fails in three distinct ways; even on the original frames, the off-the-shelf detector finds only {{o}} of {{n}} training balls.
 - presenter: unassigned
 - title: Motivation: Three Failure Modes
 - section: Problem and setup
@@ -19,7 +19,7 @@
 - evidence: paired-pipeline sketch and an owner/method/status table derived from the workspace configs
 - source: reports/project-update/data/method-status.csv
 - status: filled
-- takeaway: Three owners, two methods each: Wiener and RL both run; MSR and CLAHE run while Uformer and decorrelation are pending.
+- takeaway: Three owners, two methods each: MSR, Wiener, RL and CLAHE run end to end, and Uformer and decorrelation are in progress.
 - presenter: unassigned
 - title: Study Design and Team
 - section: Problem and setup
@@ -41,7 +41,7 @@
 - evidence: comparison strips (original | default | best ★ | extreme) for MSR, Uformer reserved; default-vs-best table and S / confidence / IoU charts
 - source: reports/project-update/data/kpi.csv
 - status: filled
-- takeaway: MSR's best config (larger scales, wider percentiles) lifts S from {{sd}} to {{sb}} and confidence from {{cd}} to {{cb}} at similar IoU ({{ub}}), but stays below the original frame's S ({{so}}). Uformer is not built yet.
+- takeaway: MSR's best config (larger scales, wider percentiles) lifts S from {{sd}} to {{sb}} and confidence from {{cd}} to {{cb}} at similar IoU ({{ub}}), but stays below the original frame's S ({{so}}). Uformer is in progress.
 - presenter: Yu-Shu Chen
 - title: Illumination: MSR and Uformer
 - section: Illumination
@@ -52,7 +52,7 @@
 - evidence: comparison strips (original | default | best ★ | extreme) for Wiener and RL; default-vs-best table and S / confidence / IoU charts
 - source: reports/project-update/data/kpi.csv
 - status: filled
-- takeaway: Tuning the blur kernel lifts S for both methods, Wiener {{wsd}} → {{wsb}} and RL {{rsd}} → {{rsb}}, to the original frame's level ({{so}}) or above, while mean IoU stays at {{ru}}–{{wu}}.
+- takeaway: Tuning the blur kernel lifts S to the original frame's level ({{so}}) or above: Wiener {{wsd}} → {{wsb}}, though with {{wx}} extra boxes, and RL {{rsd}} → {{rsb}}, with IoU at {{ru}}–{{wu}}.
 - presenter: Chi-Han Chiu
 - title: Deblurring: Wiener and Richardson–Lucy
 - section: Deblurring
@@ -63,13 +63,13 @@
 - evidence: comparison strips (original | default | best ★ | extreme) for CLAHE, decorrelation reserved; default-vs-best table and S / confidence / IoU charts
 - source: reports/project-update/data/kpi.csv
 - status: filled
-- takeaway: CLAHE's best config (clip 1, tiles 16×16) lifts S from {{sd}} to {{sb}}, level with the original frame ({{so}}), at nearly the same confidence ({{cb}} vs {{co}}) and IoU ({{ub}} vs {{uo}}). Decorrelation is not built yet.
+- takeaway: CLAHE's best config (clip 1, tiles 16×16) lifts S from {{sd}} to {{sb}}, level with the original frame ({{so}}), at nearly the same confidence ({{cb}} vs {{co}}) and IoU ({{ub}} vs {{uo}}). Decorrelation is in progress.
 - presenter: Yuan Lin Huang
 - title: Contrast: CLAHE and Decorrelation
 - section: Contrast
 - short: CLAHE and decorrelation
 
-## 7. Tuning recovers lost detections, but the detector, not the image, sets the ceiling.
+## 7. Tuning recovers lost detections, but the detector appears to set the ceiling.
 - purpose: Cross-method synthesis — where the best configs gain, and what limits them (~55 s).
 - evidence: S decomposition chart (detection rate × quality per detected ball, default → best per method), best-config table with validation outcome, two insight cards
 - source: reports/project-update/data/s-decomposition.csv
@@ -80,12 +80,12 @@
 - section: Comparison and outlook
 - short: Cross-method comparison
 
-## 8. Preprocessing alone does not beat the original frames; next we adapt detector and data.
+## 8. Preprocessing alone does not reliably beat the original frames; next we adapt detector and data.
 - purpose: What we learned with all methods in place, and the next steps (~55 s).
 - evidence: 'What we learned' and 'Next steps' cards
 - source: results/best-settings-v1/README.md
 - status: filled
-- takeaway: With every method in place, preprocessing alone does not reliably beat the original frames; next we fine-tune YOLO on a small scale, try learning-based methods and grow a more carefully labelled dataset.
+- takeaway: With each method tuned, preprocessing alone does not reliably beat the original frames; next we fine-tune YOLO on a small scale, try learning-based methods and grow a more carefully labelled dataset.
 - presenter: unassigned
 - title: Limitations and Next Steps
 - section: Comparison and outlook

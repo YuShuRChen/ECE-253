@@ -9,15 +9,15 @@ Hi, we're CourtRef: Yu-Shu, Chi-Han and Yuan Lin. Our project asks a simple ques
 
 ## 1. Motivation: Three Failure Modes
 
-*Presenter: to be assigned · 77 words · 35 s budget, ~33 s spoken*
+*Presenter: to be assigned · 97 words · 35 s budget, ~42 s spoken*
 
-These three frames come from our own night-time footage. On the left, floodlight glare washes the ball out. In the middle, a fast ball smears into a streak that no longer looks round. On the right, the ball's colour sits close to the court and the fence behind it. These are three different ways a small, fast ball disappears, so we don't expect one fix to cover all of them. Each failure mode needs its own correction.
+These three frames come from our own night-time footage. On the left, floodlight glare washes the ball out. In the middle, a fast ball smears into a streak that no longer looks round. On the right, the ball's colour sits close to the court and the fence behind it. These are three different ways a small, fast ball disappears, so we don't expect one fix to cover all of them. Each failure mode needs its own correction. And the problem is real: even on these original frames, the off-the-shelf detector finds only 43 of 90 training balls.
 
 ## 2. Study Design and Team
 
-*Presenter: to be assigned · 103 words · 45 s budget, ~44 s spoken*
+*Presenter: to be assigned · 105 words · 45 s budget, ~45 s spoken*
 
-Our design is a paired comparison. We take exactly the same frame and either leave it unchanged, which we call identity, or run one preprocessing method. Both versions then go through the same frozen YOLO11n detector, with the same weights and settings. Because only the preprocessing changes, any difference in detections belongs to the method. Each of us owns one failure mode and two methods. Yu-Shu has MSR and Uformer for glare, Chi-Han has Wiener and Richardson–Lucy for blur, and Yuan Lin has CLAHE and decorrelation stretch for low contrast. Four of the six run today; Uformer and decorrelation are still being built.
+Our design is a paired comparison. We take exactly the same frame and either leave it unchanged, which we call identity, or run one preprocessing method. Both versions then go through the same frozen YOLO11n detector, with the same weights and settings. Because only the preprocessing changes, any difference in detections belongs to the method. Each of us owns one failure mode and two methods. Yu-Shu has MSR and Uformer for glare, Chi-Han has Wiener and Richardson–Lucy for blur, and Yuan Lin has CLAHE and decorrelation stretch for low contrast. MSR, Wiener, Richardson–Lucy and CLAHE run end to end; Uformer and decorrelation are in progress.
 
 ## 3. Data, Labels and Scoring Protocol
 
@@ -27,9 +27,9 @@ Our dataset, seven100-v1, has one hundred frames from seven videos. The ninety t
 
 ## 4. Illumination: MSR and Uformer
 
-*Presenter: Yu-Shu Chen · 122 words · 60 s budget, ~52 s spoken*
+*Presenter: Yu-Shu Chen · 121 words · 60 s budget, ~52 s spoken*
 
-For glare I have two methods. MSR, multi-scale Retinex, removes the smooth, bright illumination at three fixed scales; Uformer, a pretrained flare-removal network, is not implemented yet. The strips show the original, the default, the best configuration with a star, and one extreme. I tried five MSR configurations plus one combination on the training frames and picked the one with the highest confidence times IoU. The best combines larger Gaussian scales with wider output percentiles: it recovers 3 balls, from 34 to 37 out of 90, and cut the extra boxes from 38 to 31. MSR still finds fewer balls than the original frame's 43, so for glare the next step is Uformer and an adaptation that only touches the bright region.
+For glare I have two methods. MSR, multi-scale Retinex, removes the smooth, bright illumination at three fixed scales; Uformer, a pretrained flare-removal network, is in progress. The strips show the original, the default, the best configuration with a star, and one extreme. I tried five MSR configurations plus one combination on the training frames and picked the one with the highest confidence times IoU. The best combines larger Gaussian scales with wider output percentiles: it recovers 3 balls, from 34 to 37 out of 90, and cut the extra boxes from 38 to 31. MSR still finds fewer balls than the original frame's 43, so for glare the next step is Uformer and an adaptation that only touches the bright region.
 
 ## 5. Deblurring: Wiener and Richardson–Lucy
 
@@ -41,19 +41,19 @@ For motion blur, we model the streak as the sharp ball convolved with a linear-m
 
 *Presenter: Yuan Lin Huang · 118 words · 60 s budget, ~51 s spoken*
 
-For look-alike backgrounds, the goal is a bigger gap between the ball and what's behind it. CLAHE equalises lightness tile by tile, with a clip limit so it doesn't boost noise; my second method, decorrelation stretch, isn't built yet. I tried six CLAHE configurations plus one combination on the training frames. The pattern is clear: the stronger the CLAHE, the more balls the detector misses, so the best configuration is the gentlest one, clip one with sixteen-by-sixteen tiles. It reaches the original frame's score, 0.123 against 0.122, with as few extra boxes, 3 against 3, and finds 41 of 90 balls against 43. It is also the only method whose best configuration holds up on the validation frames.
+For look-alike backgrounds, the goal is a bigger gap between the ball and what's behind it. CLAHE equalises lightness tile by tile, with a clip limit so it doesn't boost noise; my second method, decorrelation stretch, is in progress. I tried six CLAHE configurations plus one combination on the training frames. The pattern is clear: the stronger the CLAHE, the more balls the detector misses, so the best configuration is the gentlest one, clip one with sixteen-by-sixteen tiles. It reaches the original frame's score, 0.123 against 0.122, with as few extra boxes, 3 against 3, and finds 41 of 90 balls against 43. It is also the only method whose best configuration holds up on the validation frames.
 
 ## 7. Cross-Method Comparison
 
-*Presenter: to be assigned · 116 words · 55 s budget, ~50 s spoken*
+*Presenter: to be assigned · 118 words · 55 s budget, ~51 s spoken*
 
-Putting all four running methods together tells one story. This chart splits our score into two parts: how many balls the detector finds, on the horizontal axis, and how good each detection is, on the vertical axis; the grey curves are equal scores. Each arrow goes from a method's default to its best configuration. Every arrow points right: tuning mainly recovers detections that preprocessing had lost, ending at 40–45 of 90 balls, close to the original detector's 43. Meanwhile, quality per detected ball barely moves, staying at 0.22–0.27. CLAHE's best lands almost exactly on the original frame. So the detector, not the image, sets the ceiling, and only CLAHE also holds up on the validation frames.
+Putting all four running methods together tells one story. This chart splits our score into two parts: how many balls the detector finds, on the horizontal axis, and how good each detection is, on the vertical axis; the grey curves are equal scores. Each arrow goes from a method's default to its best configuration. Every arrow points right: tuning mainly recovers detections that preprocessing had lost, ending at 40–45 of 90 balls, close to the original detector's 43. Meanwhile, quality per detected ball barely moves, staying at 0.22–0.27. CLAHE's best lands almost exactly on the original frame. So the detector, not the image, appears to set the ceiling, and only CLAHE also holds up on the validation frames.
 
 ## 8. Limitations and Next Steps
 
-*Presenter: to be assigned · 124 words · 55 s budget, ~53 s spoken*
+*Presenter: to be assigned · 121 words · 55 s budget, ~52 s spoken*
 
-To wrap up: with every method in place and tuned, preprocessing alone does not reliably beat the original frames. The best configurations roughly match the original on the training frames, and most fall behind on validation. We also know our data has room to improve: our labels were made in-house without a rigorous protocol, and one hundred frames from two sessions is a small dataset. So our next steps are three. First, a small-scale fine-tune of YOLO, to see whether preprocessing helps a detector that actually knows what a pickleball looks like. Second, learning-based methods for each of the three problems. Third, more data: more sessions, including daytime, labelled more carefully, with a new held-out test session. Thank you, we're happy to take questions.
+To wrap up: with each method tuned, preprocessing alone does not reliably beat the original frames. The best configurations roughly match the original on the training frames, and most fall behind on validation. We also know our data has room to improve: our labels were made in-house without a rigorous protocol, and one hundred frames from two sessions is a small dataset. So our next steps are three. First, a small-scale fine-tune of YOLO, to see whether preprocessing helps a detector that actually knows what a pickleball looks like. Second, learning-based methods for each of the three problems. Third, more data: more sessions, including daytime, labelled more carefully, with a new held-out test session. Thank you, we're happy to take questions.
 
 ## 9. Backup: Scoring Record and Validation
 

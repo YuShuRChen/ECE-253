@@ -48,7 +48,7 @@ METRIC_HEAD = {'recall_at_thr': 'recall', 'ap50': 'AP50', 'precision_at_thr_lowe
 
 def metric_table(methods, box, title, pending_methods=()):
     return {'kind': 'table', 'src': RES + 'summary.csv', 'box': box, 'title': title,
-            'extra': [{'method': m, 'split': 'train + val', 'recall_at_thr': 'not implemented yet'} for m in pending_methods],
+            'extra': [{'method': m, 'split': 'train + val', 'recall_at_thr': 'in progress'} for m in pending_methods],
             'rows': lambda r: r['method'] in methods, 'columns': METRIC_COLS, 'headers': METRIC_HEAD,
             'formats': {'recall_at_thr': '.2f', 'ap50': '.2f', 'precision_at_thr_lower_bound': '.2f',
                         'median_center_error_px': '.1f'}}
@@ -64,7 +64,7 @@ LAYOUTS = {
         {'kind': 'pairs', 'src': 'reports/project-update/data/method-status.csv', 'box': (7.75, 1.5, 5.05, 2.25),
          'title': 'Two methods per teammate'},
         {'kind': 'cards', 'box': (7.75, 3.95, 5.05, 2.35), 'items': [
-            ('Same contract for all six', 'RGB uint8 in, same-shape RGB uint8 out; pending methods raise an error, never copy the input.'),
+            ('Same contract for all six', 'RGB uint8 in, same-shape RGB uint8 out; a method in progress raises an error instead of copying the input.'),
             ('Then one adaptation each', 'Every method gets a data-specific adapted version, compared with its standard version.')]}],
     3: [{'kind': 'image', 'src': F + 'data-release.png', 'box': (0.55, 1.5, 6.95, 3.6)},
         {'kind': 'table', 'src': 'reports/project-update/data/split-summary.csv', 'box': (0.55, 5.2, 6.95, 1.15),
@@ -76,7 +76,7 @@ LAYOUTS = {
             ('match', 'one-to-one, IoU ≥ 0.5'),
             ('threshold', 'conf ≥ {{thr}}, chosen on identity / train'),
             ('detector', 'YOLO11n, imgsz {{imgsz}}, conf {{conf}}'),
-            ('not reported', 'FP/image (positives-only frames)')]}],
+            ('main score', 'S = mean conf × IoU of the ball\'s detection (0 if missed)')]}],
     4: [{'kind': 'image', 'src': F + 'compare-msr.png', 'box': (0.55, 1.5, 6.95, 2.35)},
         {'kind': 'image', 'src': F + 'compare-uformer.png', 'box': (0.55, 3.95, 6.95, 2.35)},
         {'kind': 'table', 'src': 'reports/project-update/data/best-illumination.csv', 'box': (7.75, 1.5, 5.05, 1.55),
@@ -110,13 +110,13 @@ LAYOUTS = {
          'columns': ['method', 'best config', 'S train', 'validation'], 'colors': True,
          'headers': {'S train': 'S', 'validation': 'validation'}},
         {'kind': 'cards', 'box': (7.75, 4.6, 5.05, 1.75), 'items': [
-            ('Insight: the detector sets the ceiling',
+            ('Insight: the detector appears to set the ceiling',
              'Best configs recover detections that preprocessing lost ({{dr}} of 90 vs the original\'s {{do}}), '
              'but quality per detected ball stays at {{qr}}. Cleaner images alone do not push far past what YOLO already finds, '
              'so next we fine-tune it on a small scale.')]}],
     8: [{'kind': 'cards', 'box': (0.55, 1.95, 5.95, 4.35), 'title': 'What we learned', 'items': [
             ('Preprocessing alone is not enough',
-             'With every method tuned, the best configs roughly match the original frames on training, '
+             'With each method tuned, the best configs roughly match the original frames on training, '
              'and most fall behind on validation. The zero-shot detector does not reward cleaner images.'),
             ('Our labels and dataset can improve',
              'Labels were made in-house (AI-assisted, checked by our team) without a rigorous protocol, '
@@ -142,7 +142,8 @@ LAYOUTS = {
           'columns': ['method', 'best config', 'found', 'original', 'ΔS', '95% CI', 'verdict']},
          {'kind': 'note', 'box': (5.1, 4.25, 7.7, 0.5),
           'text': 'ΔS = mean change in conf × IoU vs the original frame; CI from 10,000 bootstrap resamples (seed 253). '
-                  'Validation is 1080p HLG from another session; training is 4K SDR.'}],
+                  'Validation is 1080p HLG from another session; training is 4K SDR.'},
+         {'kind': 'image', 'src': F + 'validation-forest.png', 'box': (5.1, 4.75, 7.7, 1.6)}],
 }
 
 
@@ -294,7 +295,7 @@ def render_pairs(slide, p, col, used):
                         radius=0.25, width=1.5)
             if not runs:
                 chip.line.dash_style = 4
-            text(slide, cx, ry + 0.06, chip_w, rh - 0.18, f"{r[f'method {j}']}\n{'runs' if runs else 'pending'}", 12,
+            text(slide, cx, ry + 0.06, chip_w, rh - 0.18, f"{r[f'method {j}']}\n{'runs' if runs else 'in progress'}", 12,
                  bold=runs, color='FFFFFF' if runs else c, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 
 

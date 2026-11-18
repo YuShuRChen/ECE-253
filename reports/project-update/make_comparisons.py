@@ -2,7 +2,7 @@
 
 Frame choice is fixed by rules on the ORIGINAL training frame and its reviewed ball box,
 never by how a result looks or scores:
-  MSR (glare)        brightest 16-px ring around the ball (mean grey)
+  MSR (glare)        most near-saturated pixels (grey >= 245) within 300 px of the ball
   Wiener, RL (blur)  most elongated reviewed ball box (long/short side)
   CLAHE (contrast)   smallest ball-vs-ring Lab colour distance
 Settings vary one knob around the committed default (middle panel):
@@ -17,6 +17,7 @@ the scored predictions. Boxes: thin white = reviewed ball; green = detection mat
     uv run --frozen --extra detector python reports/project-update/make_comparisons.py
 """
 import copy
+import math
 import hashlib
 import json
 import os
@@ -83,11 +84,11 @@ def select_frames(labels):
         score['blur'][f['frame_id']] = max(w, h) / max(1, min(w, h))
         img = load_rgb(ROOT / f['path'])
         gray = img.astype(np.float32).mean(axis=2)
-        r = 16
+        r = 300   # glare: share of near-saturated pixels (grey >= 245) within 300 px of the ball, ball box excluded
         px1, py1, px2, py2 = max(0, x1 - r), max(0, y1 - r), min(img.shape[1], x2 + r), min(img.shape[0], y2 + r)
         patch = gray[py1:py2, px1:px2].copy()
         mask = np.ones(patch.shape, bool); mask[y1 - py1:y2 - py1, x1 - px1:x2 - px1] = False
-        score['glare'][f['frame_id']] = float(patch[mask].mean())
+        score['glare'][f['frame_id']] = float((patch[mask] >= 245).mean())
         score['contrast'][f['frame_id']] = image_effects(img, img, [x1, y1, x2, y2])['roi_ring_lab_distance']
     pick = {'glare': max(score['glare'], key=score['glare'].get), 'blur': max(score['blur'], key=score['blur'].get),
             'contrast': min((k for k, v in score['contrast'].items() if v is not None), key=score['contrast'].get)}
@@ -151,7 +152,7 @@ def placeholder(title, path, size=380, gap=14):
     d = ImageDraw.Draw(canvas)
     d.text((0, 2), title, fill=INK, font=head)
     d.rounded_rectangle([0, 44, W - 1, 44 + size], radius=18, outline=GRAY, width=3)
-    d.text((W / 2, 44 + size / 2), 'not implemented yet — comparison strip reserved', fill=GRAY, font=font, anchor='mm')
+    d.text((W / 2, 44 + size / 2), 'in progress — comparison strip reserved', fill=GRAY, font=font, anchor='mm')
     canvas.save(path)
 
 
@@ -166,7 +167,7 @@ def main():
         fid = pick[which[key]]
         lab = labels[fid]; ref = lab['objects'][0]['bbox_xyxy']
         original = load_rgb(ROOT / lab['path'])
-        crop = crop_box(ref, original.shape)
+        crop = crop_box(ref, original.shape, side_min=640 if which[key] == 'glare' else 200)   # glare crop shows the 300-px rule window
         ob, oc = det(ROOT / lab['path'])
         panels, names, checks = [panel(original, ref, ob, oc, crop)], ['original'], {}
         choice_path = ROOT / 'workspaces' / WS[key] / 'experiments/train-sweep-v1' / f'{key}-choice.json'
@@ -176,8 +177,12 @@ def main():
             if ch['params'] != config['params']:
                 star = ch
         if star is not None:   # original | default | star (selected on train) | one extreme setting
-            extreme = next(v for v in variants if v[2] is not None and
-                           {**config['params'], v[0]: v[2]} != star['params'])
+            def gap(v):   # how far a variant's value is from the selected setting's value (log scale)
+                a = v[2][0] if isinstance(v[2], list) else v[2]
+                b = star['params'][v[0]]; b = b[0] if isinstance(b, list) else b
+                return abs(math.log(a / b)) if a > 0 and b > 0 else 0.0
+            extreme = max((v for v in variants if v[2] is not None and
+                           {**config['params'], v[0]: v[2]} != star['params']), key=gap)
             plan = [(None, variants[1][1], None), ('*', 'selected on train', star['params']), extreme]
         else:
             plan = variants
@@ -205,7 +210,7 @@ def main():
                 ImageDraw.Draw(p_img).rectangle([0, 0, p_img.width - 1, p_img.height - 1], outline=(217, 160, 30), width=8)
             panels.append(p_img)
             names.append(label + (' (default)' if value is None and param != '*' else ''))
-        rule = {'glare': 'brightest ball surroundings', 'blur': 'most elongated ball box',
+        rule = {'glare': 'most floodlight glare near the ball', 'blur': 'most elongated ball box',
                 'contrast': 'smallest ball/background colour gap'}[which[key]]
         strip(panels, names, name, f'{fid} · chosen by rule: {rule}', FIG / f'compare-{key}.png')
         record['strips'][key] = {'frame': fid, 'crop_native_px': crop, 'default_checks': checks}

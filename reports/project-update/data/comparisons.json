@@ -1,22 +1,22 @@
 {
   "threshold": 0.058215562254190445,
   "selection": {
-    "glare": "IMG_0417_f000007",
+    "glare": "IMG_0417_f000022",
     "blur": "IMG_0420_f000050",
     "contrast": "IMG_0417_f000013"
   },
   "selection_score": {
-    "glare": 173.72,
+    "glare": 0.01,
     "blur": 2.292,
     "contrast": 4.583
   },
   "strips": {
     "msr": {
-      "frame": "IMG_0417_f000007",
+      "frame": "IMG_0417_f000022",
       "crop_native_px": [
-        1132,
-        1247,
-        300
+        1641,
+        602,
+        640
       ],
       "default_checks": {
         "output_sha256_matches_run": true,

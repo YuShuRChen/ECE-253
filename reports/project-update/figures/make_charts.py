@@ -166,6 +166,34 @@ def decomposition_chart():
     save(fig, 'decomposition.png')
 
 
+def validation_chart():
+    """Best configs on the 10 validation frames: change in S vs the original frame, with 95% bootstrap CI."""
+    path = HERE.parents[2] / 'results/best-settings-v1/summary.csv'
+    if not path.exists():
+        return
+    with open(path, newline='') as f:
+        rows = list(csv.DictReader(f))
+    label = {'msr': 'MSR', 'clahe': 'CLAHE', 'wiener': 'Wiener', 'rl': 'RL'}
+    fig, ax = plt.subplots(figsize=(10, 2.6))
+    fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
+    for i, r in enumerate(rows):
+        y = len(rows) - 1 - i
+        d = float(r['val_dS']); lo, hi = (float(x) for x in r['val_dS_ci'].strip('[]').split(','))
+        c = '#B42318' if r['val_dS_verdict'] == 'worse' else ('#0F7C80' if r['val_dS_verdict'] == 'better' else '#6B7280')
+        ax.plot([lo, hi], [y, y], color=c, lw=3, solid_capstyle='round')
+        ax.plot([d], [y], 'o', ms=11, color=c, mec=INK, mew=1)
+        ax.text(hi + 0.006, y, r['val_dS_verdict'], va='center', fontsize=11, color=c)
+    ax.axvline(0, color=INK, ls='--', lw=1.4)
+    ax.text(0.002, len(rows) - 0.45, 'same as original', fontsize=10, color=INK)
+    ax.set_yticks(range(len(rows)), [label[r['method']] for r in reversed(rows)], fontsize=12)
+    ax.tick_params(axis='y', length=0)
+    ax.set_xlabel('change in S vs original frame on validation (95% CI)', fontsize=11)
+    ax.set_xlim(-0.27, 0.09); ax.set_ylim(-0.6, len(rows) - 0.4)
+    for side in ('left', 'right', 'top'):
+        ax.spines[side].set_visible(False)
+    save(fig, 'validation-forest.png')
+
+
 if __name__ == '__main__':
     plt.xkcd(scale=1.0, length=120, randomness=2)
     plt.rcParams['font.family'] = ['Comic Sans MS']
@@ -177,3 +205,4 @@ if __name__ == '__main__':
     best_chart('deblurring', '#0F7C80')
     best_chart('contrast', '#2563EB')
     decomposition_chart()
+    validation_chart()
