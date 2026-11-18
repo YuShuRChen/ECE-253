@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path.home() / '.claude/skills/_shared/deck'))
 import spec as specmod  # noqa: E402
 from build import resolve_value  # noqa: E402
 from pptx import Presentation  # noqa: E402
+from fix_pptx_notes_master import register_notes_master  # noqa: E402
 
 here = Path(__file__).resolve().parent
 root = here.parents[1]
@@ -58,6 +59,7 @@ for sl, s in zip(deck.slides, slides[2:]):
 if 0 in SCRIPT:
     slides[0].notes_slide.notes_text_frame.text += '\n\n' + SCRIPT[0][1]
 prs.save(str(pptx))
+register_notes_master(pptx)
 
 # Readable script with word counts against each slide's time budget (~140 spoken words per minute).
 lines = ['# CourtRef project update — speaker script', '',
