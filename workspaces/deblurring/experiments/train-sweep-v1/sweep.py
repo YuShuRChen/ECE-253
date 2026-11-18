@@ -43,7 +43,7 @@ def name(method, params):
     d = DEFAULT[method]
     diff = [f'{k.split("_")[0]}{params[k]}' for k in ('length_px', 'angle_deg', 'regularization', 'iterations')
             if k in params and params[k] != d[k]]
-    return f"{SHORT[method]}-{'-'.join(diff) if diff else 'default'}"
+    return f"{SHORT[method]}-{'-'.join(diff) if diff else 'default'}".replace('.', 'p')  # run IDs allow [A-Za-z0-9_-] only
 
 
 def write_config(method, params, stage):
