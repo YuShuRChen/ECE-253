@@ -200,7 +200,14 @@ def select(arg):
                   + [{**r, 'params': json.dumps(r['params'])} for r in sorted(rows, key=key)])
         choice = {'method': m, 'selected': top['setting'], 'params': top['params'], 'train_S': top['S'],
                   'train_matched': top['matched'], 'identity_train_S': base['S'], 'identity_train_matched': base['matched'],
-                  'settings_scored': len(rows), 'rule': 'max mean(conf x IoU) on train; ties: matched, fewer changes'}
+                  'settings_scored': len(rows), 'rule': 'max mean(conf x IoU) on train; ties: matched, fewer changes',
+                  'train_metrics': {k: top[k] for k in ('S', 'matched', 'balls', 'recall', 'ap50', 'kept', 'precision_lb')},
+                  'identity_train_metrics': {k: base[k] for k in ('S', 'matched', 'balls', 'recall', 'ap50', 'kept', 'precision_lb')},
+                  'default_train_metrics': next(({k: r[k] for k in ('S', 'matched', 'kept', 'precision_lb')}
+                                                 for r in rows if r['setting'].endswith('-default')), None),
+                  'combined_setting_pending': any(not (ROOT / f"runs/{SPECS[m]['ws']}/sweep-v1-{c.stem}/predictions.json").exists()
+                                                  for c in (cfg_dir(m, 'combo').glob(f"{SPECS[m]['short']}-*.yaml")
+                                                            if cfg_dir(m, 'combo').exists() else []))}
         (ws / f'{m}-choice.json').write_text(json.dumps(choice, indent=2) + '\n')
         vd = cfg_dir(m, 'validation'); vd.mkdir(parents=True, exist_ok=True)
         for old in vd.glob(f"{SPECS[m]['short']}-*.yaml"):

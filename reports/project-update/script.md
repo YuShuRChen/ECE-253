@@ -33,9 +33,9 @@ For glare I have two methods. MSR, multi-scale Retinex, treats the image as illu
 
 ## 5. Deblurring: Wiener and Richardson–Lucy
 
-*Presenter: Chi-Han Chiu · 136 words · 60 s budget, ~58 s spoken*
+*Presenter: Chi-Han Chiu · 152 words · 60 s budget, ~65 s spoken*
 
-For motion blur, we model the streak as the sharp ball convolved with a linear-motion blur kernel, and we try to undo that. Wiener does it in one step, and its regularisation, lambda, caps how much it amplifies noise; the curve shows that bound. Richardson–Lucy undoes the blur iteratively. With our untuned default, a seven-pixel horizontal kernel, Wiener finds 32 and RL finds 35 of the 90 training balls, against 43 for identity. Neither recovers a ball that identity missed: they gain 0 and 0, and lose 11 and 8. On validation, Wiener and RL find 5 and 5 of 10, and identity finds 5. The kernel length and direction are guesses, so I'm now running a bounded sweep over length, angle, lambda and iterations, on training frames only, with the selection rule fixed in advance.
+For motion blur, we model the streak as the sharp ball convolved with a linear-motion blur kernel, and we try to undo it: Wiener in one step, Richardson–Lucy iteratively. Our first default guessed a seven-pixel horizontal kernel, and both methods lost balls. So I ran a bounded sweep over kernel length, angle, lambda and iterations, on the training frames only, and picked the setting with the highest confidence times IoU, a rule we fixed before scoring. The strips show the original, the default, the selected setting with a star, and one extreme. With the best settings the gap closes on training frames: RL at forty-five degrees finds 43 of 90 balls, the same as identity's 43. Wiener's best, an eleven-pixel kernel, raises the score to 0.130 against 0.122, but it keeps 155 boxes instead of 46, so it also adds false alarms. Each selected setting now runs once on the validation frames.
 
 ## 6. Contrast: CLAHE and Decorrelation
 

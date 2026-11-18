@@ -81,8 +81,12 @@ LAYOUTS = {
         {'kind': 'image', 'src': F + 'paired-illumination.png', 'box': (7.75, 4.05, 5.05, 2.3)}],
     5: [{'kind': 'image', 'src': F + 'compare-wiener.png', 'box': (0.55, 1.5, 6.95, 2.35)},
         {'kind': 'image', 'src': F + 'compare-rl.png', 'box': (0.55, 3.95, 6.95, 2.35)},
-        metric_table({'identity', 'wiener', 'rl'}, (7.75, 1.5, 5.05, 2.75), 'Identity vs Wiener vs RL (reviewed labels)'),
-        {'kind': 'image', 'src': F + 'paired-deblurring.png', 'box': (7.75, 4.35, 5.05, 2.0)}],
+        {'kind': 'table', 'src': 'reports/project-update/data/best-deblurring.csv', 'box': (7.75, 1.5, 5.05, 2.9),
+         'title': 'Best setting per method — training frames', 'columns': ['method', 'setting', 'S', 'balls found',
+                                                                          'boxes kept', 'precision ≥']},
+        {'kind': 'cards', 'box': (7.75, 4.6, 5.05, 1.75), 'items': [
+            ('How ★ was chosen', 'Highest mean confidence × IoU on the 90 training frames, among 19 settings + 2 combined (rule fixed before scoring).'),
+            ('Validation: pending', 'Each ★ runs once on the 10 validation frames; nothing changes after that.')]}],
     6: [{'kind': 'image', 'src': F + 'compare-clahe.png', 'box': (0.55, 1.5, 6.95, 2.35)},
         {'kind': 'image', 'src': F + 'compare-decorrelation.png', 'box': (0.55, 3.95, 6.95, 2.35)},
         metric_table({'identity', 'clahe'}, (7.75, 1.5, 5.05, 2.4), 'Identity vs CLAHE vs decorrelation (reviewed labels)', ['decorrelation']),
@@ -190,7 +194,7 @@ def render_table(slide, p, col, used):
     tbl = shape.table
     first = tbl.first_row
     if cols[0] == 'method' and len(cols) > 2:   # give method/split names room; split the rest evenly
-        fixed = [1.3] + ([0.95] if cols[1] == 'split' else [])
+        fixed = [1.3] + ([0.95] if cols[1] == 'split' else ([1.45] if cols[1] == 'setting' else []))
         for j, fw in enumerate(fixed):
             tbl.columns[j].width = Inches(fw)
         for j in range(len(fixed), len(cols)):

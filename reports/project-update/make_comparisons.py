@@ -38,6 +38,7 @@ from workspaces.deblurring.methods import richardson_lucy, wiener  # noqa: E402
 from workspaces.illumination.methods import msr  # noqa: E402
 
 FIG = HERE / 'figures'
+WS = {'msr': 'illumination', 'clahe': 'contrast', 'wiener': 'deblurring', 'rl': 'deblurring'}
 TMP = ROOT / 'tmp/comparisons'
 LABELS = ROOT / 'data/annotations/seven100-v1-review1/labels.json'
 THR = json.loads((ROOT / 'results/seven100-v1-review1/scoring-record.json').read_text())['threshold']['value']
@@ -134,7 +135,9 @@ def strip(panels, labels, title, note, path, size=380, gap=14):
     for i, (p, lab) in enumerate(zip(panels, labels)):
         x = i * (size + gap)
         canvas.paste(p, (x, 44))
-        d.text((x + size / 2, 44 + size + 10), lab, fill=INK if i else GRAY, font=font, anchor='ma')
+        uni = '/System/Library/Fonts/Supplemental/Arial Unicode.ttf'   # Helvetica has no ★ glyph
+        f = ImageFont.truetype(uni if lab.startswith('★') else FONT, 26 if d.textlength(lab, font=font) <= size else 19)
+        d.text((x + size / 2, 44 + size + 10), lab, fill=(150, 105, 10) if lab.startswith('★') else (INK if i else GRAY), font=f, anchor='ma')
     canvas.save(path)
 
 
@@ -163,15 +166,30 @@ def main():
         crop = crop_box(ref, original.shape)
         ob, oc = det(ROOT / lab['path'])
         panels, names, checks = [panel(original, ref, ob, oc, crop)], ['original'], {}
-        for param, label, value in variants:
+        choice_path = ROOT / 'workspaces' / WS[key] / 'experiments/train-sweep-v1' / f'{key}-choice.json'
+        star = None
+        if choice_path.exists():
+            ch = json.loads(choice_path.read_text())
+            if ch['params'] != config['params']:
+                star = ch
+        if star is not None:   # original | default | star (selected on train) | one extreme setting
+            extreme = next(v for v in variants if v[2] is not None and
+                           {**config['params'], v[0]: v[2]} != star['params'])
+            plan = [(None, variants[1][1], None), ('*', 'selected on train', star['params']), extreme]
+        else:
+            plan = variants
+        for param, label, value in plan:
             params = copy.deepcopy(config['params'])
-            if value is not None:
+            if param == '*':
+                params = copy.deepcopy(value)
+                label = '★ ' + star['selected'].split('-', 1)[1].replace('_', ' ') + ' (selected on train)'
+            elif value is not None:
                 params[param] = value
             out = fn(original, params)
-            png = TMP / f'{key}-{label.replace(" ", "_")}.png'
+            png = TMP / f'{key}-{abs(hash(json.dumps(params, sort_keys=True)))}.png'
             Image.fromarray(out).save(png)
             boxes, confs = det(png)
-            if value is None:   # default must reproduce the scored run exactly
+            if value is None and param != '*':   # default must reproduce the scored run exactly
                 run = json.loads((ROOT / run_dir / 'run.json').read_text())
                 row = next(r for r in run['frames'] if r['frame_id'] == fid)
                 scored = next(r for r in json.loads((ROOT / run_dir / 'predictions.json').read_text())['frames']
@@ -179,8 +197,11 @@ def main():
                 checks = {'output_sha256_matches_run': sha(png) == row['output_sha256'],
                           'detections_match_run': (len(boxes) == len(scored['boxes_xyxy']) and
                                                    all(abs(a - b) < 1e-3 for x, y in zip(boxes, scored['boxes_xyxy']) for a, b in zip(x, y)))}
-            panels.append(panel(out, ref, boxes, confs, crop))
-            names.append(label + (' (default)' if value is None else ''))
+            p_img = panel(out, ref, boxes, confs, crop)
+            if param == '*':
+                ImageDraw.Draw(p_img).rectangle([0, 0, p_img.width - 1, p_img.height - 1], outline=(217, 160, 30), width=8)
+            panels.append(p_img)
+            names.append(label + (' (default)' if value is None and param != '*' else ''))
         rule = {'glare': 'brightest ball surroundings', 'blur': 'most elongated ball box',
                 'contrast': 'smallest ball/background colour gap'}[which[key]]
         strip(panels, names, name, f'{fid} · chosen by rule: {rule}', FIG / f'compare-{key}.png')

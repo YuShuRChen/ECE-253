@@ -49,10 +49,10 @@
 
 ## 5. With the untuned default PSF, Wiener and RL find fewer training balls than identity.
 - purpose: Deblurring — both methods and identity vs Wiener vs RL scores (~60 s).
-- evidence: comparison strips (original + three Wiener lambda settings and three RL PSF lengths on the most elongated-ball training frame), score table, gained/lost chart
-- source: results/seven100-v1-review1/summary.csv
+- evidence: comparison strips (original | default | ★ selected on train | one extreme) for Wiener and RL, best-setting table on training frames, validation pending
+- source: workspaces/deblurring/experiments/train-sweep-v1/rl-choice.json
 - status: filled
-- takeaway: Train: Wiener {{w}} and RL {{r}} vs identity {{i}} of {{n}} balls; they gain {{wg}} and {{rg}} but lose {{wl}} and {{rl}}. Validation {{wv}}, {{rv}} vs {{iv}} of {{nv}}. The PSF is untuned; a training sweep is running.
+- takeaway: On training frames the best settings close the gap: RL at 45° finds {{rm}} of {{n}} balls, like identity's {{im}}; Wiener at 11 px lifts S to {{ws}} vs {{is}} but keeps {{wk}} boxes vs {{ik}}. Validation pending.
 - presenter: Chi-Han Chiu
 - title: Deblurring: Wiener and Richardson–Lucy
 - section: Deblurring

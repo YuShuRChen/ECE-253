@@ -1,0 +1,6 @@
+method,setting,S,balls found,boxes kept,prec. ≥
+identity,—,0.122,43/90,46,0.93
+Wiener,default,0.108,32/90,69,0.46
+Wiener,★ length11,0.130,40/90,155,0.26
+RL,default,0.116,35/90,80,0.44
+RL,★ angle45,0.122,43/90,77,0.56

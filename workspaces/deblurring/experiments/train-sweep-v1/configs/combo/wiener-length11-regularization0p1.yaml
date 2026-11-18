@@ -1,0 +1,11 @@
+# best-settings-v1; see results/seven100-v1-review1/EVALUATION_PLAN_ADDENDUM_2.md
+method: wiener
+workspace: deblurring
+variant: sweep-combo
+status: implemented
+entrypoint: workspaces.deblurring.methods:wiener
+params:
+  length_px: 11
+  angle_deg: 0
+  regularization: 0.1
+  pad: 16

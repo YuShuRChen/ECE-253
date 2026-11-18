@@ -67,6 +67,29 @@ def main():
                 paired.append({'method': m, 'split': split, 'frames': len(ids), 'gained': sum(x > 0 for x in d),
                                'lost': sum(x < 0 for x in d), 'same': sum(x == 0 for x in d)})
         write('paired-outcomes.csv', paired)
+
+    # Best setting per method (selected on train by EVALUATION_PLAN_ADDENDUM_2), one table per workspace.
+    ws_of = {'msr': 'illumination', 'clahe': 'contrast', 'wiener': 'deblurring', 'rl': 'deblurring'}
+    label = {'msr': 'MSR', 'clahe': 'CLAHE', 'wiener': 'Wiener', 'rl': 'RL'}
+    for ws in ('illumination', 'contrast', 'deblurring'):
+        rows, ident = [], None
+        for m in [m for m, w in ws_of.items() if w == ws]:
+            cp = ROOT / 'workspaces' / ws / 'experiments/train-sweep-v1' / f'{m}-choice.json'
+            if not cp.exists():
+                continue
+            ch = json.loads(cp.read_text())
+            ident = ident or ch['identity_train_metrics']
+            d, t = ch['default_train_metrics'], ch['train_metrics']
+            rows.append({'method': label[m], 'setting': 'default', 'S': f"{d['S']:.3f}", 'balls found': f"{d['matched']}/{t['balls']}",
+                         'boxes kept': d['kept'], 'prec. ≥': f"{d['precision_lb']:.2f}"})
+            rows.append({'method': label[m], 'setting': '★ ' + ch['selected'].split('-', 1)[1].replace('_', ' '),
+                         'S': f"{t['S']:.3f}", 'balls found': f"{t['matched']}/{t['balls']}", 'boxes kept': t['kept'],
+                         'prec. ≥': f"{t['precision_lb']:.2f}"})
+        if rows:
+            rows.insert(0, {'method': 'identity', 'setting': '—', 'S': f"{ident['S']:.3f}",
+                            'balls found': f"{ident['matched']}/{ident['balls']}", 'boxes kept': ident['kept'],
+                            'prec. ≥': f"{ident['precision_lb']:.2f}"})
+            write(f'best-{ws}.csv', rows)
     print('wrote method-status.csv and split-summary.csv')
 
 

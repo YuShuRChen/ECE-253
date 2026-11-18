@@ -1,0 +1,12 @@
+setting,stage,S,matched,balls,recall,ap50,kept,precision_lb,median_center_error_px,changed,params
+identity,reference,0.1223,43,90,0.4778,0.4696,46,0.9348,1.87,,
+wiener-length11,grid,0.13,40,90,0.4444,0.3366,155,0.2581,1.94,1,"{""length_px"": 11, ""angle_deg"": 0, ""regularization"": 0.01, ""pad"": 16}"
+wiener-regularization0p1,grid,0.1154,37,90,0.4111,0.3877,49,0.7551,1.85,1,"{""length_px"": 7, ""angle_deg"": 0, ""regularization"": 0.1, ""pad"": 16}"
+wiener-length3,grid,0.1151,39,90,0.4333,0.4292,45,0.8667,2.2,1,"{""length_px"": 3, ""angle_deg"": 0, ""regularization"": 0.01, ""pad"": 16}"
+wiener-default,grid,0.1085,32,90,0.3556,0.3076,69,0.4638,1.94,0,"{""length_px"": 7, ""angle_deg"": 0, ""regularization"": 0.01, ""pad"": 16}"
+wiener-length11-regularization0p1,combo,0.1048,36,90,0.4,0.4078,41,0.878,1.65,2,"{""length_px"": 11, ""angle_deg"": 0, ""regularization"": 0.1, ""pad"": 16}"
+wiener-regularization0p001,grid,0.1005,31,90,0.3444,0.2636,115,0.2696,2.18,1,"{""length_px"": 7, ""angle_deg"": 0, ""regularization"": 0.001, ""pad"": 16}"
+wiener-angle135,grid,0.0973,34,90,0.3778,0.3754,43,0.7907,1.86,1,"{""length_px"": 7, ""angle_deg"": 135, ""regularization"": 0.01, ""pad"": 16}"
+wiener-length15,grid,0.0934,30,90,0.3333,0.3027,53,0.566,2.04,1,"{""length_px"": 15, ""angle_deg"": 0, ""regularization"": 0.01, ""pad"": 16}"
+wiener-angle45,grid,0.0923,32,90,0.3556,0.328,47,0.6809,2.18,1,"{""length_px"": 7, ""angle_deg"": 45, ""regularization"": 0.01, ""pad"": 16}"
+wiener-angle90,grid,0.076,28,90,0.3111,0.3123,30,0.9333,2.15,1,"{""length_px"": 7, ""angle_deg"": 90, ""regularization"": 0.01, ""pad"": 16}"

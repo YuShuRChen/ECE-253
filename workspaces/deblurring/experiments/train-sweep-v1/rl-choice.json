@@ -1,0 +1,42 @@
+{
+  "method": "rl",
+  "selected": "rl-angle45",
+  "params": {
+    "length_px": 7,
+    "angle_deg": 45,
+    "iterations": 20,
+    "epsilon": 1e-06,
+    "pad": 16
+  },
+  "train_S": 0.1225,
+  "train_matched": 43,
+  "identity_train_S": 0.1223,
+  "identity_train_matched": 43,
+  "settings_scored": 11,
+  "rule": "max mean(conf x IoU) on train; ties: matched, fewer changes",
+  "train_metrics": {
+    "S": 0.1225,
+    "matched": 43,
+    "balls": 90,
+    "recall": 0.4778,
+    "ap50": 0.429,
+    "kept": 77,
+    "precision_lb": 0.5584
+  },
+  "identity_train_metrics": {
+    "S": 0.1223,
+    "matched": 43,
+    "balls": 90,
+    "recall": 0.4778,
+    "ap50": 0.4696,
+    "kept": 46,
+    "precision_lb": 0.9348
+  },
+  "default_train_metrics": {
+    "S": 0.1158,
+    "matched": 35,
+    "kept": 80,
+    "precision_lb": 0.4375
+  },
+  "combined_setting_pending": false
+}
