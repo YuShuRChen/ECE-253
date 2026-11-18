@@ -22,15 +22,19 @@ for labels. The proposal remains the research specification.
   the explicit annotation-only HLG policy is `docs/annotation-hlg-policy.md`.
 - For `seven100-v1`, orders 1–90 are training from the original four clips;
   91–100 are validation from the new three. The user confirmed distinct old/new
-  sessions. Never move a clip or its derivatives across this split. All AI label
-  drafts require human review before training or accuracy scoring.
+  sessions. Never move a clip or its derivatives across this split. AI label
+  drafts require human review before training or accuracy scoring; for seven100-v1
+  that review is recorded as `seven100-v1-review1`
+  (`data/manifests/seven100-v1-review1.json`; single reviewer, no second review).
+  Score only against labels built from a review record.
 - Methods accept RGB uint8 and return RGB uint8 of exactly the same shape.
 - Never use held-out labels/boxes to guide processing or tune parameters.
 - Identity and initial standard MSR/Wiener/RL/CLAHE are implemented. Pending methods
   raise NotImplementedError;
   do not substitute identity or report placeholder outputs as algorithm results.
 - Use one shared detector/checkpoint/configuration for paired comparisons.
-- Diagnostics without reviewed labels are not accuracy measurements.
+- Diagnostics without reviewed labels are not accuracy measurements. Follow
+  `results/seven100-v1-review1/EVALUATION_PLAN.md`; change it only with a new dated plan.
 
 ## Commands
 

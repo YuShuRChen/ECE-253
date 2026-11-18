@@ -1,0 +1,379 @@
+"""Render the project-update deck with planned two-panel layouts.
+
+Text (claims, takeaways, presenter, section, status) comes from deck_spec.md; numbers
+come only from files: {{key}} placeholders resolve through the `values` entries in
+evidence_manifest.json, tables are read from CSV/JSON. Each slide's panels are defined
+in LAYOUTS below. Every file a slide reads is hashed into the manifest's build record.
+
+    uv run --with python-pptx python reports/project-update/render_deck.py
+"""
+import csv
+import datetime as dt
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(Path.home() / '.claude/skills/_shared/deck'))
+import spec as specmod  # noqa: E402
+from build import resolve_value  # noqa: E402
+from pptx import Presentation  # noqa: E402
+from pptx.dml.color import RGBColor  # noqa: E402
+from pptx.enum.shapes import MSO_SHAPE  # noqa: E402
+from pptx.enum.text import MSO_ANCHOR, PP_ALIGN  # noqa: E402
+from pptx.util import Inches, Pt  # noqa: E402
+
+OUT = HERE / 'ece253-project-update.pptx'
+MANIFEST = HERE / 'evidence_manifest.json'
+W, H = 13.333, 7.5
+BG, PAPER, ALT, INK, GRAY, LINE = 'F6F1E7', 'FFFDF8', 'EFE8DA', '1F2A44', '6B7280', 'D9D0BE'
+PRESENTER = {'Yu-Shu Chen': 'B7791F', 'Chi-Han Chiu': '0F7C80', 'Yuan Lin Huang': '2563EB', 'backup': '6B7280'}
+STATUS = {'planned': 'A8A29E', 'partial': 'B7791F', 'filled': '0F7C80'}
+F = 'reports/project-update/figures/'
+RES = 'results/seven100-v1-review1/'
+
+# Content area: y 1.45 .. 6.35. Left panel x 0.55..7.55, right panel x 7.8..12.8 unless noted.
+L, R = (0.55, 1.5, 6.95, 4.8), (7.75, 1.5, 5.05, 4.8)
+METRIC_COLS = ['method', 'split', 'recall_at_thr', 'ap50', 'precision_at_thr_lower_bound', 'median_center_error_px']
+METRIC_HEAD = {'recall_at_thr': 'recall', 'ap50': 'AP50', 'precision_at_thr_lower_bound': 'precision ≥',
+               'median_center_error_px': 'center err (px)'}
+
+
+def metric_table(methods, box, title):
+    return {'kind': 'table', 'src': RES + 'summary.csv', 'box': box, 'title': title,
+            'rows': lambda r: r['method'] in methods, 'columns': METRIC_COLS, 'headers': METRIC_HEAD,
+            'formats': {'recall_at_thr': '.2f', 'ap50': '.2f', 'precision_at_thr_lower_bound': '.2f',
+                        'median_center_error_px': '.1f'}}
+
+
+LAYOUTS = {
+    1: [{'kind': 'image', 'src': F + 'failure-modes.png', 'box': (0.55, 1.5, 8.2, 4.8)},
+        {'kind': 'cards', 'box': (9.0, 1.6, 3.8, 4.6), 'items': [
+            ('Glare', 'Floodlights wash out the ball; the detector loses its outline.'),
+            ('Motion blur', 'A fast ball smears into a streak that no longer looks round.'),
+            ('Look-alike background', 'Ball colour sits close to court, fence and clothing.')]}],
+    2: [{'kind': 'image', 'src': F + 'paired-pipeline.png', 'box': (0.55, 1.55, 6.95, 4.0)},
+        {'kind': 'table', 'src': 'reports/project-update/data/method-status.csv', 'box': R,
+         'title': 'Who owns what, and what runs today', 'columns': ['problem', 'owner', 'method', 'status']}],
+    3: [{'kind': 'image', 'src': F + 'data-release.png', 'box': (0.55, 1.5, 6.95, 3.6)},
+        {'kind': 'table', 'src': 'reports/project-update/data/split-summary.csv', 'box': (0.55, 5.2, 6.95, 1.15),
+         'columns': ['split', 'frames', 'videos', 'session', 'native size', 'input']},
+        {'kind': 'kv', 'box': (7.75, 1.5, 5.05, 2.15), 'title': 'Human label review', 'rows': [
+            ('reviewer', '{{reviewer}}'), ('date', '{{review_date}}'),
+            ('decision', '{{outcome}}'), ('second review', 'not yet performed')]},
+        {'kind': 'kv', 'box': (7.75, 3.85, 5.05, 2.5), 'title': 'Scoring rules (fixed before scoring)', 'rows': [
+            ('match', 'one-to-one, IoU ≥ 0.5'),
+            ('threshold', 'conf ≥ {{thr}}, chosen on identity / train'),
+            ('detector', 'YOLO11n, imgsz {{imgsz}}, conf {{conf}}'),
+            ('not reported', 'FP/image (positives-only frames)')]}],
+    4: [{'kind': 'image', 'src': F + 'illumination-method.png', 'box': L},
+        metric_table({'identity', 'msr'}, R, 'Identity vs MSR (reviewed labels)')],
+    5: [{'kind': 'image', 'src': F + 'blur-model.png', 'box': (0.55, 1.5, 6.95, 2.55)},
+        {'kind': 'image', 'src': F + 'wiener-gain-sketch.png', 'box': (0.55, 4.1, 6.95, 2.3)},
+        metric_table({'identity', 'wiener', 'rl'}, R, 'Identity vs Wiener vs RL (reviewed labels)')],
+    6: [{'kind': 'image', 'src': F + 'paired-outcomes.png', 'box': L},
+        {'kind': 'table', 'src': RES + 'summary.csv', 'box': R, 'title': 'Kept predictions vs matched balls',
+         'rows': lambda r: r['method'] in {'identity', 'wiener', 'rl'},
+         'columns': ['method', 'split', 'references', 'predictions_at_thr', 'matched'],
+         'headers': {'predictions_at_thr': 'kept boxes', 'references': 'balls'}}],
+    7: [{'kind': 'image', 'src': F + 'contrast-method.png', 'box': L},
+        metric_table({'identity', 'clahe'}, R, 'Identity vs CLAHE (reviewed labels)')],
+    8: [{'kind': 'image', 'src': F + 'recall-by-method.png', 'box': L},
+        {'kind': 'table', 'src': RES + 'summary.csv', 'box': R, 'title': 'All methods, same detector and threshold',
+         'columns': ['method', 'split', 'ap50', 'median_matched_iou', 'median_center_error_px', 'center_coverage'],
+         'headers': {'ap50': 'AP50', 'median_matched_iou': 'IoU', 'median_center_error_px': 'center err (px)',
+                     'center_coverage': 'centers'},
+         'formats': {'ap50': '.2f', 'median_matched_iou': '.2f', 'median_center_error_px': '.1f'}}],
+    9: [{'kind': 'image', 'src': F + 'validation-limits.png', 'box': (0.55, 1.5, 6.6, 4.8)},
+        {'kind': 'cards', 'box': (7.45, 1.55, 5.35, 4.7), 'items': [
+            ('Limits', 'Single reviewer; 10 validation frames from one other session; precision is a lower bound; method parameters are untuned.'),
+            ('Next 1 — tune on train', 'Bounded parameter sweeps per owner on the 90 training frames; freeze before validation.'),
+            ('Next 2 — finish methods', 'Uformer (Yu-Shu) and decorrelation (Yuan Lin), then each owner’s adaptation.'),
+            ('Next 3 — test set', 'Second-member label review and a new held-out session for the final comparison.')]}],
+    10: [{'kind': 'kv', 'box': (0.55, 1.5, 5.6, 3.0), 'title': 'Threshold and run record', 'rows': [
+            ('threshold', '{{thr}} (identity / train F1 {{f1}})'), ('code commit', '{{commit}}'),
+            ('label revision', '{{label_rev}}'), ('runs', 'five arms, paired checks passed')]},
+         {'kind': 'table', 'src': RES + 'summary.csv', 'box': (6.45, 1.5, 6.35, 4.85), 'title': 'Counts behind every rate',
+          'columns': ['method', 'split', 'references', 'predictions_at_thr', 'matched', 'center_coverage'],
+          'headers': {'references': 'balls', 'predictions_at_thr': 'kept', 'center_coverage': 'centers'}}],
+}
+
+
+def rgb(h):
+    return RGBColor.from_string(h)
+
+
+def sha256(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def text(slide, x, y, w, h, s, size=14, bold=False, color=INK, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP, italic=False):
+    tb = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
+    tf = tb.text_frame
+    tf.word_wrap, tf.vertical_anchor = True, anchor
+    tf.margin_left = tf.margin_right = Inches(0.06)
+    tf.margin_top = tf.margin_bottom = Inches(0.03)
+    for i, line in enumerate(s.split('\n')):
+        p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+        p.alignment = align
+        r = p.add_run(); r.text = line
+        r.font.size, r.font.bold, r.font.italic = Pt(size), bold, italic
+        r.font.color.rgb, r.font.name = rgb(color), 'Calibri'
+    return tb
+
+
+def rect(slide, x, y, w, h, fill, line=None, shape=MSO_SHAPE.ROUNDED_RECTANGLE, width=1.0, radius=0.06):
+    s = slide.shapes.add_shape(shape, Inches(x), Inches(y), Inches(w), Inches(h))
+    s.fill.solid(); s.fill.fore_color.rgb = rgb(fill)
+    if line:
+        s.line.color.rgb = rgb(line); s.line.width = Pt(width)
+    else:
+        s.line.fill.background()
+    if shape == MSO_SHAPE.ROUNDED_RECTANGLE:
+        s.adjustments[0] = radius
+    s.shadow.inherit = False
+    return s
+
+
+def fmt(value, f):
+    if value in ('', None) or not f:
+        return value
+    return format(float(value), f)
+
+
+def pending(slide, box, col, src):
+    x, y, w, h = box
+    r = rect(slide, x, y, w, h, PAPER, line=col)
+    r.line.dash_style = 4
+    text(slide, x + 0.15, y + h / 2 - 0.35, w - 0.3, 0.7, 'Scores pending\n' + src, 12, color=GRAY,
+         align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+
+
+def fit_image(slide, path, box):
+    from PIL import Image
+    x, y, w, h = box
+    with Image.open(path) as im:
+        iw, ih = im.size
+    scale = min(w / iw, h / ih)
+    pw, ph = iw * scale, ih * scale
+    slide.shapes.add_picture(str(path), Inches(x + (w - pw) / 2), Inches(y + (h - ph) / 2), Inches(pw), Inches(ph))
+
+
+def panel_title(slide, x, y, w, title, col):
+    text(slide, x, y, w, 0.34, title, 13, bold=True, color=col)
+    return 0.38
+
+
+def render_table(slide, p, col, used):
+    src = ROOT / p['src']; used.add(p['src'])
+    with open(src, newline='') as f:
+        rows = [r for r in csv.DictReader(f) if p.get('rows', lambda r: True)(r)]
+    x, y, w, h = p['box']
+    if p.get('title'):
+        y += panel_title(slide, x, y, w, p['title'], col); h -= 0.38
+    cols, heads, fmts = p['columns'], p.get('headers', {}), p.get('formats', {})
+    n = len(rows) + 1
+    row_h = min(0.4, h / n)
+    size = 12 if row_h >= 0.36 else (11 if row_h >= 0.3 else 10)
+    shape = slide.shapes.add_table(n, len(cols), Inches(x), Inches(y), Inches(w), Inches(row_h * n))
+    tbl = shape.table
+    first = tbl.first_row
+    for i in range(n):
+        tbl.rows[i].height = Inches(row_h)
+        for j, c in enumerate(cols):
+            cell = tbl.cell(i, j)
+            val = heads.get(c, c.replace('_', ' ')) if i == 0 else str(fmt(rows[i - 1].get(c, ''), fmts.get(c)))
+            cell.text = val
+            cell.margin_left = cell.margin_right = Inches(0.05)
+            cell.margin_top = cell.margin_bottom = Inches(0.01)
+            cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+            cell.fill.solid()
+            cell.fill.fore_color.rgb = rgb(INK if i == 0 else (PAPER if i % 2 else ALT))
+            for para in cell.text_frame.paragraphs:
+                para.alignment = PP_ALIGN.LEFT if j < 2 else PP_ALIGN.RIGHT
+                for r in para.runs:
+                    r.font.size, r.font.name = Pt(size), 'Calibri'
+                    r.font.bold = i == 0
+                    r.font.color.rgb = rgb('FFFFFF' if i == 0 else INK)
+    del first
+
+
+def render_kv(slide, p, col, values):
+    x, y, w, h = p['box']
+    rect(slide, x, y, w, h, PAPER, line=LINE)
+    yy = y + 0.1 + panel_title(slide, x + 0.12, y + 0.08, w - 0.24, p['title'], col)
+    row_h = (h - (yy - y) - 0.08) / len(p['rows'])
+    for k, v in p['rows']:
+        v = re.sub(r'\{\{(\w+)\}\}', lambda m: str(values.get(m.group(1), "…")), v)
+        text(slide, x + 0.12, yy, 1.45, row_h, k, 12, color=GRAY)
+        text(slide, x + 1.55, yy, w - 1.7, row_h, v, 12, color=INK)
+        yy += row_h
+
+
+def render_cards(slide, p, col):
+    x, y, w, h = p['box']
+    n = len(p['items']); gap = 0.14
+    ch = (h - gap * (n - 1)) / n
+    for i, (head, body) in enumerate(p['items']):
+        cy = y + i * (ch + gap)
+        rect(slide, x, cy, w, ch, PAPER, line=LINE)
+        rect(slide, x, cy, 0.07, ch, col, shape=MSO_SHAPE.RECTANGLE)
+        text(slide, x + 0.2, cy + 0.08, w - 0.3, 0.32, head, 13, bold=True, color=col)
+        text(slide, x + 0.2, cy + 0.4, w - 0.3, ch - 0.45, body, 12, color=INK)
+
+
+def chrome(slide, sl, n_total):
+    who = sl.extra.get('presenter', '')
+    col = PRESENTER.get(who, GRAY)
+    rect(slide, 0, 0, 0.16, H, col, shape=MSO_SHAPE.RECTANGLE)
+    tag = sl.extra.get('section', '') if who == 'backup' else f"{sl.extra.get('section', '')}  ·  {who}"
+    text(slide, 0.55, 0.14, 9, 0.3, tag.upper(), 10.5, bold=True, color=col)
+    chip = rect(slide, W - 1.75, 0.18, 1.2, 0.3, STATUS[sl.status], radius=0.5)
+    text(slide, W - 1.75, 0.18, 1.2, 0.3, sl.status.upper(), 9.5, bold=True, color='FFFFFF',
+         align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    del chip
+    return col
+
+
+def render_content(slide, sl, values, n_total, used):
+    col = chrome(slide, sl, n_total)
+    claim = re.sub(r'\{\{(\w+)\}\}', lambda m: str(values.get(m.group(1), "…")), sl.claim)
+    take = re.sub(r'\{\{(\w+)\}\}', lambda m: str(values.get(m.group(1), "…")), sl.takeaway)
+    text(slide, 0.55, 0.45, W - 2.6, 0.95, claim, 24, bold=True, anchor=MSO_ANCHOR.MIDDLE)
+    for p in LAYOUTS.get(sl.number, []):
+        if 'src' in p and not (ROOT / p['src']).exists():
+            pending(slide, p['box'], col, p['src'])
+        elif p['kind'] == 'image':
+            used.add(p['src']); fit_image(slide, ROOT / p['src'], p['box'])
+        elif p['kind'] == 'table':
+            render_table(slide, p, col, used)
+        elif p['kind'] == 'kv':
+            render_kv(slide, p, col, values)
+        elif p['kind'] == 'cards':
+            render_cards(slide, p, col)
+    if sl.status == 'planned' and not LAYOUTS.get(sl.number):
+        rect(slide, 0.55, 1.5, W - 1.1, 4.8, PAPER, line=col)
+        text(slide, 0.8, 1.7, W - 1.6, 2, f'RESERVED · {sl.evidence}\nsource: {sl.source}', 14, color=GRAY)
+    rect(slide, 0.55, 6.5, W - 1.1, 0.68, PAPER, line=LINE)
+    rect(slide, 0.55, 6.5, 0.07, 0.68, col, shape=MSO_SHAPE.RECTANGLE)
+    text(slide, 0.75, 6.5, W - 1.5, 0.68, take, 13.5, bold=True, color=INK, anchor=MSO_ANCHOR.MIDDLE)
+    text(slide, W - 1.6, 7.2, 1.1, 0.25, f'{sl.number} / {n_total}', 9, color=GRAY, align=PP_ALIGN.RIGHT)
+
+
+def seconds(sl):
+    m = re.search(r'~(\d+)\s*s', sl.purpose)
+    return int(m.group(1)) if m else 0
+
+
+def render_title(slide, deck):
+    # full-bleed photo strip on the right: the three failure modes from our own footage
+    strip_w = 2.5
+    for i, name in enumerate(('case_glare.png', 'case_blur.png', 'case_background.png')):
+        slide.shapes.add_picture(str(ROOT / 'proposal/figures' / name), Inches(W - strip_w), Inches(i * H / 3),
+                                 Inches(strip_w), Inches(H / 3))
+    for i in (1, 2):
+        rect(slide, W - strip_w, i * H / 3 - 0.02, strip_w, 0.04, BG, shape=MSO_SHAPE.RECTANGLE)
+    x, tw = 0.85, W - strip_w - 1.5
+    text(slide, x, 0.75, tw, 0.4, 'COURTREF', 15, bold=True, color=INK)
+    text(slide, x, 1.12, tw, 0.35, 'ECE 253  ·  Project update', 13, color=GRAY)
+    text(slide, x, 2.25, tw, 1.7, 'Image Preprocessing for\nRobust Pickleball Detection', 40, bold=True)
+    text(slide, x, 3.95, tw, 0.95, 'Glare, motion blur and look-alike backgrounds: six preprocessing methods,\n'
+         'one frozen YOLO11n detector, first scores on human-reviewed labels.', 16, color=GRAY)
+    rect(slide, x + 0.06, 5.25, 1.6, 0.04, INK, shape=MSO_SHAPE.RECTANGLE)
+    text(slide, x, 5.42, tw, 0.4, 'Yu-Shu Chen   ·   Chi-Han Chiu   ·   Yuan Lin Huang', 17, color=INK)
+    text(slide, x, 5.85, tw, 0.35, 'November 17, 2026', 13, color=GRAY)
+
+
+def render_storyline(slide, deck):
+    talk = [s for s in deck.slides if s.extra.get('section') != 'Backup']
+    backup = [s for s in deck.slides if s.extra.get('section') == 'Backup']
+    total = sum(seconds(s) for s in talk)
+    text(slide, 0.6, 0.4, 7, 0.6, 'Storyline', 30, bold=True)
+    text(slide, 6.5, 0.55, W - 7.1, 0.4, f'{len(talk)} slides  ·  {total // 60}:{total % 60:02d} min  ·  3 presenters',
+         14, color=GRAY, align=PP_ALIGN.RIGHT)
+    # column grid (inches): start, presenter, section, #, slide, duration
+    cx = {'start': 0.6, 'bar': 1.55, 'who': 1.72, 'sec': 3.85, 'num': 6.35, 'slide': 6.85, 'dur': 11.7}
+    right = W - 0.6
+    y0, rh = 1.45, 0.5
+    for key, label, align in (('start', 'START', PP_ALIGN.LEFT), ('who', 'PRESENTER', PP_ALIGN.LEFT),
+                              ('sec', 'SECTION', PP_ALIGN.LEFT), ('num', '#', PP_ALIGN.LEFT),
+                              ('slide', 'SLIDE', PP_ALIGN.LEFT)):
+        text(slide, cx[key], y0, 2.2, 0.3, label, 10, bold=True, color=GRAY, align=align)
+    text(slide, cx['dur'], y0, right - cx['dur'], 0.3, 'TIME', 10, bold=True, color=GRAY, align=PP_ALIGN.RIGHT)
+    rect(slide, 0.6, y0 + 0.34, right - 0.6, 0.02, INK, shape=MSO_SHAPE.RECTANGLE)
+    y_first = y0 + 0.42
+    mid = MSO_ANCHOR.MIDDLE
+    # one continuous colour bar and one name per presenter run
+    runs, start = [], 0
+    for i in range(1, len(talk) + 1):
+        if i == len(talk) or talk[i].extra.get('presenter') != talk[start].extra.get('presenter'):
+            runs.append((start, i)); start = i
+    for a, b in runs:
+        who = talk[a].extra.get('presenter', '')
+        col = PRESENTER.get(who, GRAY)
+        rect(slide, cx['bar'], y_first + a * rh + 0.08, 0.07, (b - a) * rh - 0.16, col, shape=MSO_SHAPE.RECTANGLE)
+        text(slide, cx['who'], y_first + a * rh, 2.1, rh, who, 13, bold=True, color=col, anchor=mid)
+    y, t, prev = y_first, 0, None
+    for i, sl in enumerate(talk):
+        sec = sl.extra.get('section', '')
+        if sec != prev:
+            if prev is not None:
+                rect(slide, 0.6, y - 0.008, right - 0.6, 0.016, LINE, shape=MSO_SHAPE.RECTANGLE)
+            text(slide, cx['sec'], y, 2.45, rh, sec, 13, color=INK, anchor=mid)
+        text(slide, cx['start'], y, 0.9, rh, f'{t // 60}:{t % 60:02d}', 12, color=GRAY, anchor=mid)
+        text(slide, cx['num'], y, 0.45, rh, str(sl.number), 13, color=GRAY, anchor=mid)
+        text(slide, cx['slide'], y, 3.6, rh, sl.extra.get('short', sl.claim), 14, color=INK, anchor=mid)
+        if sl.status == 'planned':
+            text(slide, cx['slide'] + 3.6, y, cx['dur'] - cx['slide'] - 3.7, rh, 'scores pending', 11,
+                 color=GRAY, anchor=mid, italic=True)
+        text(slide, cx['dur'], y, right - cx['dur'], rh, f'{seconds(sl)} s', 12, color=GRAY, anchor=mid, align=PP_ALIGN.RIGHT)
+        t += seconds(sl); y += rh; prev = sec
+    rect(slide, 0.6, y + 0.02, right - 0.6, 0.02, INK, shape=MSO_SHAPE.RECTANGLE)
+    text(slide, cx['start'], y + 0.08, 0.9, 0.4, f'{t // 60}:{t % 60:02d}', 12, bold=True, color=INK)
+    text(slide, cx['slide'], y + 0.08, 4.5, 0.4, 'end of talk', 12, color=GRAY)
+    for sl in backup:
+        y += 0.5
+        text(slide, cx['who'], y, 2.1, 0.4, 'Backup', 12, bold=True, color=GRAY)
+        text(slide, cx['num'], y, 0.45, 0.4, str(sl.number), 12, color=GRAY)
+        text(slide, cx['slide'], y, 4.8, 0.4, sl.extra.get('short', sl.claim) + '  (questions only)', 12, color=GRAY)
+
+
+def main():
+    deck = specmod.parse(HERE / 'deck_spec.md')
+    manifest = json.loads(MANIFEST.read_text())
+    prs = Presentation()
+    prs.slide_width, prs.slide_height = Inches(W), Inches(H)
+    blank = prs.slide_layouts[6]
+
+    def new_slide():
+        s = prs.slides.add_slide(blank)
+        s.background.fill.solid(); s.background.fill.fore_color.rgb = rgb(BG)
+        return s
+
+    render_title(new_slide(), deck)
+    render_storyline(new_slide(), deck)
+    records = []
+    for sl in deck.slides:
+        values, used = {}, set()
+        for e in manifest.get('slides', {}).get(str(sl.number), []):
+            if e['kind'] == 'values' and not (ROOT / e['source']).exists():
+                values.update({k: '…' for k in e['keys']})
+            elif e['kind'] == 'values':
+                used.add(e['source'])
+                for k, ks in e['keys'].items():
+                    values[k] = resolve_value(ROOT, e, ks)
+        render_content(new_slide(), sl, values, len(deck.slides), used)
+        records.append({'slide': sl.number, 'files': [{'source': u, 'sha256': sha256(ROOT / u)} for u in sorted(used)]})
+    prs.save(str(OUT))
+    manifest.setdefault('builds', []).append({'built': dt.datetime.now().isoformat(timespec='seconds'),
+                                              'renderer': 'reports/project-update/render_deck.py',
+                                              'output': str(OUT.relative_to(ROOT)), 'records': records})
+    MANIFEST.write_text(json.dumps(manifest, indent=2) + '\n')
+    print('rendered', len(deck.slides) + 2, 'slides')
+
+
+if __name__ == '__main__':
+    main()

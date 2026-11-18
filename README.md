@@ -6,8 +6,11 @@ images, studying illumination/glare, motion blur, and similar-colored background
 The repository includes a shared uv environment, provenance-aware development
 preparation, a common method runner, and pretrained YOLO11n diagnostic inference.
 Initial standard MSR, Wiener, Richardson–Lucy and luminance CLAHE implementations are available.
-Uformer, decorrelation, adaptations, reviewed labels, detector
-fine-tuning and accuracy evaluation remain planned work. Start with [team onboarding](docs/team-workspaces.md).
+The seven100-v1 labels are human-reviewed (`seven100-v1-review1`); scoring the four
+standard methods against them is in progress under a
+[fixed evaluation plan](results/seven100-v1-review1/EVALUATION_PLAN.md). Uformer,
+decorrelation, adaptations, parameter tuning, detector fine-tuning and a final test
+set remain planned work. Start with [team onboarding](docs/team-workspaces.md).
 
 ## Repository layout
 
@@ -114,9 +117,12 @@ all 117 uploaded files, including all 100 PNGs. Follow the
 [batch restoration guide](docs/huggingface/README.md) to download them; generated
 review pages remain local. `make data-restore` alone restores only raw recordings.
 
-All 100 labels are AI visual proposals pending human confirmation, including
-three partially visible balls. Unidentifiable candidates were excluded, never
-made negative labels. Training and accuracy scoring remain blocked until review.
+The 100 labels began as AI visual proposals (including three partially visible
+balls); unidentifiable candidates were excluded, never made negative labels.
+Chi-Han Chiu reviewed all 100 frames on 2026-11-17 and accepted every proposal unchanged; no second review has been performed. The reviewed revision `seven100-v1-review1` is built from the
+[review record](data/manifests/seven100-v1-review1.json) with
+`uv run --frozen python scripts/apply_seven100_review.py` and is the only label set
+used for scoring. The HF release still holds the v1 drafts.
 Validation has only ten selected frames from one session, and session, resolution
 and SDR/HLG input domain differ together; keep a separate final test set.
 

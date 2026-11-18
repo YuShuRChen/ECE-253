@@ -34,7 +34,7 @@ Use **seven100-v1: 100 native frames, first 90 training and final 10 validation*
 
 <!-- END_GENERATED inventory -->
 
-All labels are AI visual proposals pending human confirmation. Unidentifiable candidates are excluded, never treated as negatives. SDR inputs retain 3840×2160 geometry; the new HLG views use the fixed documented conversion at native 1920×1080. Session, resolution and input domain differ together, and validation contains only one session.
+Labels began as AI visual proposals; Chi-Han Chiu reviewed and accepted all 100 unchanged on 2026-11-17 (`seven100-v1-review1`, no second review). Unidentifiable candidates are excluded, never treated as negatives. SDR inputs retain 3840×2160 geometry; the new HLG views use the fixed documented conversion at native 1920×1080. Session, resolution and input domain differ together, and validation contains only one session.
 
 [Annotation protocol](../annotation-protocol.md) · [HLG policy](../annotation-hlg-policy.md).
 Local review: `output/annotations/seven100-v1/index.html`; generated inventory:

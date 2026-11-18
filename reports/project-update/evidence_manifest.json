@@ -1,229 +1,27 @@
 {
   "deck": "ece253-project-update",
   "slides": {
-    "1": [
-      {
-        "kind": "image",
-        "source": "reports/project-update/figures/failure-modes.png",
-        "sha256": "edd97aacdd820e5a49b7ef403101deb86f30ed70ee7e94e0fffd3348aa6e03e1"
-      }
-    ],
-    "2": [
-      {
-        "kind": "image",
-        "source": "reports/project-update/figures/paired-pipeline.png",
-        "sha256": "7de846370ff12bfd1b0c5219e0e1b829d0ed3fedd9258dbf1b114e8d18e362f0"
-      }
-    ],
     "3": [
       {
-        "kind": "image",
-        "source": "reports/project-update/figures/data-release.png",
-        "sha256": "e23b51213502efe0ab7c7a05a9de932e4d27e1d2df38c69fd80670e2f448537f"
-      }
-    ],
-    "4": [
-      {
-        "kind": "image",
-        "source": "reports/project-update/figures/method-map.png",
-        "sha256": "328bc9ffd58bf9f8f3decca28900d033c4b9b1b74339cedfc695590ff32612e2"
-      }
-    ],
-    "5": [
-      {
-        "kind": "image",
-        "source": "reports/project-update/figures/illumination-method.png",
-        "sha256": "2ba598d8b0361f3dd4f94198a0460280b42ebdc2432abbc32c3791ce43ea28b1"
-      }
-    ],
-    "7": [
-      {
-        "kind": "image",
-        "source": "reports/project-update/figures/blur-model.png",
-        "sha256": "c78358cb8b78cfb443ff7ce8f92ab5e1dcec9625a53f1e532b5988b0d827af0c"
-      },
-      {
-        "kind": "image",
-        "source": "reports/project-update/figures/wiener-gain-sketch.png",
-        "sha256": "16885890cdef4a599c3bdb3b1a17e320c1073e9df5af6cebc35d8e7d58063fed"
-      }
-    ],
-    "8": [
-      {
-        "kind": "table",
-        "source": "workspaces/deblurring/experiments/seven100-diag-v1/summary.csv",
-        "columns": [
-          "split",
-          "method",
-          "frames",
-          "frames_with_predictions",
-          "total_predicted_boxes",
-          "median_conf"
-        ],
-        "headers": {
-          "frames_with_predictions": "frames with predictions",
-          "total_predicted_boxes": "predicted boxes",
-          "median_conf": "median confidence"
-        },
-        "formats": {
-          "median_conf": ".3f"
-        },
-        "max_rows": 6,
-        "sha256": "a5f4d6c52ea9e39797bc7da6430946202ab0f8af58711d7d8669c6c47c3aeddf"
+        "kind": "values",
+        "source": "data/manifests/seven100-v1-review1.json",
+        "keys": {
+          "reviewer": "reviewer",
+          "review_date": "review_date",
+          "outcome": "outcome"
+        }
       },
       {
         "kind": "values",
-        "source": "workspaces/deblurring/experiments/seven100-diag-v1/summary.csv",
+        "source": "results/seven100-v1-review1/scoring-record.json",
         "keys": {
-          "n": {
-            "filter": {
-              "split": "all",
-              "method": "identity"
-            },
-            "column": "frames"
+          "thr": {
+            "path": "threshold.value",
+            "format": ".3f"
           },
-          "id": {
-            "filter": {
-              "split": "all",
-              "method": "identity"
-            },
-            "column": "total_predicted_boxes"
-          },
-          "w": {
-            "filter": {
-              "split": "all",
-              "method": "wiener"
-            },
-            "column": "total_predicted_boxes"
-          },
-          "rl": {
-            "filter": {
-              "split": "all",
-              "method": "rl"
-            },
-            "column": "total_predicted_boxes"
-          },
-          "cid": {
-            "filter": {
-              "split": "all",
-              "method": "identity"
-            },
-            "column": "median_conf",
-            "format": ".2f"
-          },
-          "cw": {
-            "filter": {
-              "split": "all",
-              "method": "wiener"
-            },
-            "column": "median_conf",
-            "format": ".2f"
-          },
-          "crl": {
-            "filter": {
-              "split": "all",
-              "method": "rl"
-            },
-            "column": "median_conf",
-            "format": ".2f"
-          }
-        },
-        "sha256": "a5f4d6c52ea9e39797bc7da6430946202ab0f8af58711d7d8669c6c47c3aeddf"
-      }
-    ],
-    "9": [
-      {
-        "kind": "image",
-        "source": "reports/project-update/figures/counts-not-accuracy.png",
-        "sha256": "9e2778e442653ccbe15bdc9fd401dd60cdccc199fdfa0bdfc5973c158d8b428e"
-      }
-    ],
-    "10": [
-      {
-        "kind": "image",
-        "source": "reports/project-update/figures/validation-limits.png",
-        "sha256": "cb5a02fbf27c9c565176a189a7242d2e46c2caa025cb911bd099db1cf5e04d6c"
-      }
-    ],
-    "11": [
-      {
-        "kind": "image",
-        "source": "reports/project-update/figures/contrast-method.png",
-        "sha256": "2bcdb41b7d30f91965a3c74480de112fe3ec89cfde94ca4188983b875b2bc642"
-      }
-    ],
-    "13": [
-      {
-        "kind": "image",
-        "source": "reports/project-update/figures/status-board.png",
-        "sha256": "60757344d6e12468081523c4706c4880658bba5e75ab218e087a7334a9151b12"
-      }
-    ],
-    "14": [
-      {
-        "kind": "image",
-        "source": "reports/project-update/figures/next-steps.png",
-        "sha256": "986f3f1de485ae125b73501f0f2544bda28fad89d6c55614f39714d1367113c3"
-      }
-    ],
-    "15": [
-      {
-        "kind": "table",
-        "source": "output/diagnostics/update-2026-11-17-v1/summary.csv",
-        "columns": [
-          "method",
-          "frames",
-          "frames_with_predictions",
-          "total_predicted_boxes",
-          "median_prediction_confidence"
-        ],
-        "formats": {
-          "median_prediction_confidence": ".3f"
-        },
-        "headers": {
-          "frames_with_predictions": "frames with predictions",
-          "total_predicted_boxes": "predicted boxes",
-          "median_prediction_confidence": "median confidence"
-        },
-        "max_rows": 4,
-        "sha256": "aea72839a0f4238a0e76d9660806f3f6c33cb27c12ed242697f75341fb1a2ca3"
-      },
-      {
-        "kind": "values",
-        "source": "output/diagnostics/update-2026-11-17-v1/summary.csv",
-        "keys": {
-          "n": {
-            "filter": {
-              "method": "identity"
-            },
-            "column": "frames"
-          },
-          "identity": {
-            "filter": {
-              "method": "identity"
-            },
-            "column": "total_predicted_boxes"
-          },
-          "msr": {
-            "filter": {
-              "method": "msr"
-            },
-            "column": "total_predicted_boxes"
-          },
-          "wiener": {
-            "filter": {
-              "method": "wiener"
-            },
-            "column": "total_predicted_boxes"
-          },
-          "clahe": {
-            "filter": {
-              "method": "clahe"
-            },
-            "column": "total_predicted_boxes"
-          }
-        },
-        "sha256": "aea72839a0f4238a0e76d9660806f3f6c33cb27c12ed242697f75341fb1a2ca3"
+          "imgsz": "detector.imgsz",
+          "conf": "detector.conf"
+        }
       }
     ]
   },
@@ -1810,6 +1608,202 @@
               "sha256": "aea72839a0f4238a0e76d9660806f3f6c33cb27c12ed242697f75341fb1a2ca3"
             }
           ]
+        }
+      ]
+    },
+    {
+      "built": "2026-11-17T17:31:57",
+      "renderer": "reports/project-update/render_deck.py",
+      "output": "reports/project-update/ece253-project-update.pptx",
+      "records": [
+        {
+          "slide": 1,
+          "files": [
+            {
+              "source": "reports/project-update/figures/failure-modes.png",
+              "sha256": "edd97aacdd820e5a49b7ef403101deb86f30ed70ee7e94e0fffd3348aa6e03e1"
+            }
+          ]
+        },
+        {
+          "slide": 2,
+          "files": [
+            {
+              "source": "reports/project-update/data/method-status.csv",
+              "sha256": "faec7c7025fdafb4e52b07ab7074869d91f97ea79d2e193e38d7813c4a9412da"
+            },
+            {
+              "source": "reports/project-update/figures/paired-pipeline.png",
+              "sha256": "7de846370ff12bfd1b0c5219e0e1b829d0ed3fedd9258dbf1b114e8d18e362f0"
+            }
+          ]
+        },
+        {
+          "slide": 3,
+          "files": [
+            {
+              "source": "data/manifests/seven100-v1-review1.json",
+              "sha256": "a617947f5a3db446284ac3c13e509cd6f893e77139b9b673790d2d3f6b775b3a"
+            },
+            {
+              "source": "reports/project-update/data/split-summary.csv",
+              "sha256": "1f20b80e92058b664fc00facc8b338b9a7535d1e0174c73b442cc3030d4dd7f4"
+            },
+            {
+              "source": "reports/project-update/figures/data-release.png",
+              "sha256": "e23b51213502efe0ab7c7a05a9de932e4d27e1d2df38c69fd80670e2f448537f"
+            }
+          ]
+        },
+        {
+          "slide": 4,
+          "files": [
+            {
+              "source": "reports/project-update/figures/illumination-method.png",
+              "sha256": "2ba598d8b0361f3dd4f94198a0460280b42ebdc2432abbc32c3791ce43ea28b1"
+            }
+          ]
+        },
+        {
+          "slide": 5,
+          "files": [
+            {
+              "source": "reports/project-update/figures/blur-model.png",
+              "sha256": "c78358cb8b78cfb443ff7ce8f92ab5e1dcec9625a53f1e532b5988b0d827af0c"
+            },
+            {
+              "source": "reports/project-update/figures/wiener-gain-sketch.png",
+              "sha256": "16885890cdef4a599c3bdb3b1a17e320c1073e9df5af6cebc35d8e7d58063fed"
+            }
+          ]
+        },
+        {
+          "slide": 6,
+          "files": []
+        },
+        {
+          "slide": 7,
+          "files": [
+            {
+              "source": "reports/project-update/figures/contrast-method.png",
+              "sha256": "2bcdb41b7d30f91965a3c74480de112fe3ec89cfde94ca4188983b875b2bc642"
+            }
+          ]
+        },
+        {
+          "slide": 8,
+          "files": []
+        },
+        {
+          "slide": 9,
+          "files": [
+            {
+              "source": "reports/project-update/figures/validation-limits.png",
+              "sha256": "cb5a02fbf27c9c565176a189a7242d2e46c2caa025cb911bd099db1cf5e04d6c"
+            }
+          ]
+        },
+        {
+          "slide": 10,
+          "files": []
+        }
+      ]
+    },
+    {
+      "built": "2026-11-17T17:32:33",
+      "renderer": "reports/project-update/render_deck.py",
+      "output": "reports/project-update/ece253-project-update.pptx",
+      "records": [
+        {
+          "slide": 1,
+          "files": [
+            {
+              "source": "reports/project-update/figures/failure-modes.png",
+              "sha256": "edd97aacdd820e5a49b7ef403101deb86f30ed70ee7e94e0fffd3348aa6e03e1"
+            }
+          ]
+        },
+        {
+          "slide": 2,
+          "files": [
+            {
+              "source": "reports/project-update/data/method-status.csv",
+              "sha256": "faec7c7025fdafb4e52b07ab7074869d91f97ea79d2e193e38d7813c4a9412da"
+            },
+            {
+              "source": "reports/project-update/figures/paired-pipeline.png",
+              "sha256": "7de846370ff12bfd1b0c5219e0e1b829d0ed3fedd9258dbf1b114e8d18e362f0"
+            }
+          ]
+        },
+        {
+          "slide": 3,
+          "files": [
+            {
+              "source": "data/manifests/seven100-v1-review1.json",
+              "sha256": "a617947f5a3db446284ac3c13e509cd6f893e77139b9b673790d2d3f6b775b3a"
+            },
+            {
+              "source": "reports/project-update/data/split-summary.csv",
+              "sha256": "1f20b80e92058b664fc00facc8b338b9a7535d1e0174c73b442cc3030d4dd7f4"
+            },
+            {
+              "source": "reports/project-update/figures/data-release.png",
+              "sha256": "e23b51213502efe0ab7c7a05a9de932e4d27e1d2df38c69fd80670e2f448537f"
+            }
+          ]
+        },
+        {
+          "slide": 4,
+          "files": [
+            {
+              "source": "reports/project-update/figures/illumination-method.png",
+              "sha256": "2ba598d8b0361f3dd4f94198a0460280b42ebdc2432abbc32c3791ce43ea28b1"
+            }
+          ]
+        },
+        {
+          "slide": 5,
+          "files": [
+            {
+              "source": "reports/project-update/figures/blur-model.png",
+              "sha256": "c78358cb8b78cfb443ff7ce8f92ab5e1dcec9625a53f1e532b5988b0d827af0c"
+            },
+            {
+              "source": "reports/project-update/figures/wiener-gain-sketch.png",
+              "sha256": "16885890cdef4a599c3bdb3b1a17e320c1073e9df5af6cebc35d8e7d58063fed"
+            }
+          ]
+        },
+        {
+          "slide": 6,
+          "files": []
+        },
+        {
+          "slide": 7,
+          "files": [
+            {
+              "source": "reports/project-update/figures/contrast-method.png",
+              "sha256": "2bcdb41b7d30f91965a3c74480de112fe3ec89cfde94ca4188983b875b2bc642"
+            }
+          ]
+        },
+        {
+          "slide": 8,
+          "files": []
+        },
+        {
+          "slide": 9,
+          "files": [
+            {
+              "source": "reports/project-update/figures/validation-limits.png",
+              "sha256": "cb5a02fbf27c9c565176a189a7242d2e46c2caa025cb911bd099db1cf5e04d6c"
+            }
+          ]
+        },
+        {
+          "slide": 10,
+          "files": []
         }
       ]
     }

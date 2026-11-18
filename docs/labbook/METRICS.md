@@ -5,7 +5,7 @@ lang: en
 
 [Lab book](LABBOOK.md) · [Classical parameter tuning](CLASSICAL_METHODS.md).
 
-No measured values for the current batch are recorded. Use the following definitions when running paired comparisons after human label review.
+Scoring of the current batch against the human-reviewed labels follows `results/seven100-v1-review1/EVALUATION_PLAN.md` and the definitions below; results will be written to that folder. FP/image is not reported there: frames are labelled positives only.
 
 | Metric | Definition / direction | Required control or limitation |
 |---|---|---|

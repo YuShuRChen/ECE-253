@@ -25,9 +25,10 @@ conversion in `docs/annotation-hlg-policy.md`. Lighting conditions are not recor
 
 All seven recordings and seven100-v1 (frames, AI-proposed labels, split JSON,
 metadata) are on the Hub at the revision pinned in `configs/storage.json`; see
-`docs/huggingface/README.md` for the download command. **All seven100-v1 labels are
-unreviewed AI proposals** and are not eligible for training or accuracy scoring
-until human review.
+`docs/huggingface/README.md` for the download command. The HF labels are the v1 AI
+drafts. Chi-Han Chiu reviewed all 100 frames on 2026-11-17 and accepted every proposal unchanged; no second review has been performed. Build the reviewed revision
+`data/annotations/seven100-v1-review1/` from `manifests/seven100-v1-review1.json` with
+`scripts/apply_seven100_review.py`; score only against that revision.
 
 Future layout:
 

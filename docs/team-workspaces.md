@@ -43,8 +43,13 @@ uv run --frozen --extra detector hf download CourtRef/ece-253 --repo-type datase
 uv run --frozen python scripts/build_annotation_seven.py
 ```
 
-The review builder verifies the 100 frame hashes, boxes and split. The labels are
-unreviewed AI proposals: do not train or score accuracy on them before human review.
+The review builder verifies the 100 frame hashes, boxes and split. These are the
+v1 AI drafts; build the human-reviewed revision and score against it:
+
+```sh
+uv run --frozen python scripts/apply_seven100_review.py
+uv run --frozen python scripts/score_seven100.py --batch <your-batch-id>
+```
 See [the HF guide](huggingface/README.md) when the pin in `configs/storage.json` changes.
 
 The token needs read access to `CourtRef/ece-253`; do not put it in the repo or chat.
@@ -79,7 +84,7 @@ For `seven100-v1`, the user confirmed separate old/new recording sessions: selec
 90 training frames from the old four and 10 validation frames from the new three.
 The new session is `new-three-session-01`; its exact capture date is not inferred.
 Keep all new-session derivatives in validation and apply the same conversion in
-every paired comparison. Human label review is still pending.
+every paired comparison. Labels are human-reviewed (`seven100-v1-review1`, single reviewer).
 
 `make frames` reuses an identical verified extraction. Changed recipes require a
 new version. Annotation setup preserves existing human edits. See

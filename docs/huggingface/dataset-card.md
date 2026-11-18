@@ -44,9 +44,10 @@ asserted; dates in `raw/incoming/` identify an upload batch.
 
 ## Annotation status
 
-**These are AI visual annotation proposals, not human-approved ground truth.**
-All 100 frames have `objects: null`, `annotation_status: unreviewed`, human review
-required, and training/scoring eligibility disabled. Proposed boxes are stored
+**The files in this release are the AI visual annotation proposals.**
+All 100 frames have `objects: null` and `annotation_status: unreviewed` here.
+Chi-Han Chiu reviewed all 100 frames on 2026-11-17 and accepted every proposal unchanged; no second review has been performed. That review (`seven100-v1-review1`) is recorded in the GitHub
+repository, which rebuilds the reviewed labels from these drafts. Proposed boxes are stored
 separately in `proposed_objects`; 97 objects are visible and three are partial.
 A proposed center is the visible-streak/footprint midpoint when available, not
 instantaneous physical ball position. PSF lengths are not inferred from boxes.
@@ -56,9 +57,9 @@ candidate assistance. YOLO predictions did not define reference boxes.
 Unidentifiable or severely obscured selection candidates were excluded; they are
 not negative labels.
 
-Human annotation review, second review and a new approved label version are
-required before training or accuracy scoring. No detector has been trained or
-evaluated as part of this release; no preprocessing improvement is claimed.
+Use the reviewed revision, not these drafts, for training or scoring. A second
+review has not been performed. No detector has been trained as part of this
+release; no preprocessing improvement is claimed here.
 
 ## Layout and restoration
 

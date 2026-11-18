@@ -5,7 +5,7 @@ lang: en
 
 # 1. Parameters and decision metrics
 
-**Status:** the values below are implementation defaults and proposed tuning trials, not measured winners. Use the current 90-training/10-validation batch after human label review. All lengths/scales are native pixels; method input/output remains full-size RGB uint8.
+**Status:** the values below are implementation defaults and proposed tuning trials, not measured winners. Use the current 90-training/10-validation batch with the human-reviewed labels (`seven100-v1-review1`). All lengths/scales are native pixels; method input/output remains full-size RGB uint8.
 
 | Method / parameter | Baseline → proposed trial | Hold fixed | Metrics to plot against parameter | Reject / investigate when |
 |---|---|---|---|---|
@@ -37,7 +37,7 @@ lang: en
 | Outside-box MAE | Mean absolute RGB processed−raw change outside ROI | Preservation proxy; not reconstruction quality |
 | Endpoint delta | Change in pixels with any channel exactly 0/255 | Net occupancy, not measured floating-point clipping events |
 | Center error / box IoU | Native-pixel and diagonal-normalized center distance; box intersection/union | Always report matched count and detection coverage; compact streaks complicate IoU |
-| Recall / FP-image / AP50 | Frozen detector, reviewed labels, one-to-one matching | Main selection criteria; current AI-box matches are not formal recall |
+| Recall / FP-image / AP50 | Frozen detector, reviewed labels, one-to-one matching | Main selection criteria; score only against reviewed labels |
 | CPU cost | Repeated p50/p95 preprocessing+YOLO and peak memory | Fix resolution, threads, warm-up and I/O policy |
 
 For evaluation, use the same reference ROI and 16-pixel ring across every candidate setting. Derivative computation needs a one-pixel halo outside that ring. These evaluation regions must never guide held-out preprocessing. Record the endpoint fractions **before and after**, not only their difference, when diagnosing clipping.

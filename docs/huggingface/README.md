@@ -14,9 +14,10 @@ annotation conversion at native geometry.
 
 The user confirmed two recording sessions. `new-three-session-01` groups the three
 new clips separately from the old four; it does not assert an exact capture date.
-Every human `objects` field remains null and all labels require human review before
-training or accuracy scoring. This upload does not claim approved ground truth or
-any measured preprocessing benefit. The validation set has only ten selected frames
+In this release every human `objects` field is null: it holds the AI drafts. Chi-Han Chiu reviewed all 100 frames on 2026-11-17 and accepted every proposal unchanged; no second review has been performed.
+The reviewed revision `seven100-v1-review1` is recorded in GitHub
+(`data/manifests/seven100-v1-review1.json`) and rebuilt locally from these drafts with
+`scripts/apply_seven100_review.py`; it has not been uploaded to HF. The validation set has only ten selected frames
 and its session/resolution/input domain differ together.
 
 The release was verified by re-downloading all 117 allowlisted files at the

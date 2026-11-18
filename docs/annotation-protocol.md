@@ -28,8 +28,12 @@ The new session ID `new-three-session-01` records that grouping, not a capture d
 - Review entry: `output/annotations/seven100-v1/index.html` (pages 1–9 train,
   page 10 validation).
 
-Every selected frame has an AI visually identified ball proposal. Human `objects`
-remain null; all frames are blocked from training/scoring pending human review.
+Every selected frame has an AI visually identified ball proposal; in the v1 drafts
+human `objects` remain null. Chi-Han Chiu reviewed all 100 frames on 2026-11-17 and accepted every proposal unchanged; no second review has been performed. The reviewed revision
+`seven100-v1-review1` (`data/manifests/seven100-v1-review1.json`, built by
+`scripts/apply_seven100_review.py`) copies each accepted proposal into `objects` and
+makes all 100 frames scoring-eligible. Issue tags remain unreviewed (`null`), and a
+second-member sample review is still owed.
 The current proposed objects are preserved during asset consolidation. Native coordinates are
 3840×2160 for SDR and 1920×1080 for the new HLG annotation views. Apply the fixed
 conversion in `docs/annotation-hlg-policy.md` identically in future paired arms.
@@ -86,4 +90,5 @@ The coordinates above are a format example, not an annotation of any supplied fr
 - Do not move closely related clips or derivatives across train/validation/test.
 - Annotation files belong with versioned data on HF when released, not bulk Git files.
 - Do not give labels, ball boxes, or label-derived crops to a test-time method.
-- Accuracy evaluation and a common fine-tuned detector remain subsequent work.
+- Accuracy is scored only against `seven100-v1-review1` under
+  `results/seven100-v1-review1/EVALUATION_PLAN.md`; a common fine-tuned detector remains subsequent work.
