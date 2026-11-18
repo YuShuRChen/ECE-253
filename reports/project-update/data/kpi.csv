@@ -1,4 +1,5 @@
 method,label,workspace,best_config,balls,original_found,default_found,best_found,gain,original_S,default_S,best_S,original_conf,default_conf,best_conf,original_iou,default_iou,best_iou,original_extra,default_extra,best_extra
 msr,MSR,illumination,"σ {10, 30, 90}, percentiles (0.5, 99.5)",90,43,34,37,3,0.122,0.081,0.099,0.3868,0.3195,0.3394,0.6815,0.6842,0.6738,3,38,31
+clahe,CLAHE,contrast,"clip 1, tiles 16×16",90,43,39,41,2,0.122,0.115,0.123,0.3868,0.3799,0.3813,0.6815,0.7054,0.6843,3,4,3
 wiener,Wiener,deblurring,kernel 11 px,90,43,32,40,8,0.122,0.108,0.13,0.3868,0.425,0.3975,0.6815,0.6901,0.6997,3,37,115
 rl,RL,deblurring,kernel 45°,90,43,35,43,8,0.122,0.116,0.122,0.3868,0.4056,0.369,0.6815,0.6958,0.6783,3,45,34

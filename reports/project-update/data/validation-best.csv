@@ -1,0 +1,5 @@
+method,best config,found,original,ΔS,95% CI,verdict
+MSR,"σ {10, 30, 90}, percentiles (0.5, 99.5)",5/10,5/10,-0.057,"[-0.11, -0.01]",worse
+CLAHE,"clip 1, tiles 16×16",5/10,5/10,+0.006,"[-0.01, +0.02]",no clear difference
+Wiener,kernel 11 px,2/10,5/10,-0.130,"[-0.24, -0.03]",worse
+RL,kernel 45°,5/10,5/10,-0.101,"[-0.19, -0.02]",worse

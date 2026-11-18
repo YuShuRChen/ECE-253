@@ -1,0 +1,4 @@
+method,arm,setting,S,detected_any_conf,mean_conf_detected,mean_iou_detected,matched,balls,recall,ap50,kept,precision_lb,median_center_error_px
+msr,identity,identity,0.1422,5,0.4474,0.6617,5,10,0.5,0.4333,12,0.4167,1.97
+msr,default,default,0.0793,4,0.3456,0.5975,4,10,0.4,0.3333,15,0.2667,2.94
+msr,selected,msr-sigmas10_30_90-percentiles0p5_99p5,0.0849,5,0.2865,0.6351,5,10,0.5,0.2718,21,0.2381,1.74

@@ -1,0 +1,13 @@
+method,arm,setting,S,detected_any_conf,mean_conf_detected,mean_iou_detected,matched,balls,recall,ap50,kept,precision_lb,median_center_error_px
+msr,identity,identity,0.1422,5,0.4474,0.6617,5,10,0.5,0.4333,12,0.4167,1.97
+msr,default,default,0.0793,4,0.3456,0.5975,4,10,0.4,0.3333,15,0.2667,2.94
+msr,selected,msr-sigmas10_30_90-percentiles0p5_99p5,0.0849,5,0.2865,0.6351,5,10,0.5,0.2718,21,0.2381,1.74
+clahe,identity,identity,0.1422,5,0.4474,0.6617,5,10,0.5,0.4333,12,0.4167,1.97
+clahe,default,default,0.1616,6,0.4191,0.6653,6,10,0.6,0.5,13,0.4615,2.28
+clahe,selected,clahe-clip1-tile16_16,0.1478,5,0.4621,0.6654,5,10,0.5,0.4225,10,0.5,1.91
+wiener,identity,identity,0.1422,5,0.4474,0.6617,5,10,0.5,0.4333,12,0.4167,1.97
+wiener,default,default,0.1175,5,0.3418,0.7038,5,10,0.5,0.2864,15,0.3333,1.87
+wiener,selected,wiener-length11,0.012,2,0.0913,0.6793,2,10,0.2,0.08,5,0.4,2.85
+rl,identity,identity,0.1422,5,0.4474,0.6617,5,10,0.5,0.4333,12,0.4167,1.97
+rl,default,default,0.0955,5,0.2642,0.7289,5,10,0.5,0.4042,10,0.5,2.71
+rl,selected,rl-angle45,0.0414,5,0.1372,0.6228,5,10,0.5,0.4833,6,0.8333,2.05

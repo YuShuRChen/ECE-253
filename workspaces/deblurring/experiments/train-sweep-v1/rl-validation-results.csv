@@ -1,0 +1,4 @@
+method,arm,setting,S,detected_any_conf,mean_conf_detected,mean_iou_detected,matched,balls,recall,ap50,kept,precision_lb,median_center_error_px
+rl,identity,identity,0.1422,5,0.4474,0.6617,5,10,0.5,0.4333,12,0.4167,1.97
+rl,default,default,0.0955,5,0.2642,0.7289,5,10,0.5,0.4042,10,0.5,2.71
+rl,selected,rl-angle45,0.0414,5,0.1372,0.6228,5,10,0.5,0.4833,6,0.8333,2.05

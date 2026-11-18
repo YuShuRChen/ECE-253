@@ -1,0 +1,4 @@
+config,found,conf,IoU,S,extra
+original frame,43/90,0.39,0.68,0.122,3
+CLAHE default,39/90,0.38,0.71,0.115,4
+CLAHE best ★,41/90,0.38,0.68,0.123,3

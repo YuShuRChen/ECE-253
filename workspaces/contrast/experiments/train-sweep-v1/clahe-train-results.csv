@@ -1,0 +1,9 @@
+setting,stage,S,detected_any_conf,mean_conf_detected,mean_iou_detected,matched,balls,recall,ap50,kept,precision_lb,median_center_error_px,changed,params
+identity,reference,0.1223,43,0.3868,0.6815,43,90,0.4778,0.4696,46,0.9348,1.87,,
+clahe-clip1-tile16_16,combo,0.1228,43,0.3813,0.6843,41,90,0.4556,0.4705,44,0.9318,1.96,2,"{""clip_limit"": 1.0, ""tile_grid"": [16, 16]}"
+clahe-clip1,grid,0.1187,41,0.3844,0.6884,41,90,0.4556,0.4472,45,0.9111,1.94,1,"{""clip_limit"": 1.0, ""tile_grid"": [8, 8]}"
+clahe-tile16_16,grid,0.1164,40,0.3808,0.6969,39,90,0.4333,0.4367,46,0.8478,2.1,1,"{""clip_limit"": 2.0, ""tile_grid"": [16, 16]}"
+clahe-default,grid,0.115,39,0.3799,0.7054,39,90,0.4333,0.4268,43,0.907,2.09,0,"{""clip_limit"": 2.0, ""tile_grid"": [8, 8]}"
+clahe-tile4_4,grid,0.1029,41,0.3246,0.7014,37,90,0.4111,0.4447,41,0.9024,2.1,1,"{""clip_limit"": 2.0, ""tile_grid"": [4, 4]}"
+clahe-clip4,grid,0.1024,37,0.3466,0.7184,35,90,0.3889,0.4064,36,0.9722,2.34,1,"{""clip_limit"": 4.0, ""tile_grid"": [8, 8]}"
+clahe-clip8,grid,0.0827,30,0.3447,0.7257,29,90,0.3222,0.3294,32,0.9062,1.94,1,"{""clip_limit"": 8.0, ""tile_grid"": [8, 8]}"

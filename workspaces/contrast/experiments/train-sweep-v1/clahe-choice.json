@@ -1,0 +1,51 @@
+{
+  "method": "clahe",
+  "selected": "clahe-clip1-tile16_16",
+  "params": {
+    "clip_limit": 1.0,
+    "tile_grid": [
+      16,
+      16
+    ]
+  },
+  "train_S": 0.1228,
+  "train_matched": 41,
+  "identity_train_S": 0.1223,
+  "identity_train_matched": 43,
+  "settings_scored": 7,
+  "rule": "max mean(conf x IoU) on train; ties: matched, fewer changes",
+  "train_metrics": {
+    "S": 0.1228,
+    "detected_any_conf": 43,
+    "mean_conf_detected": 0.3813,
+    "mean_iou_detected": 0.6843,
+    "matched": 41,
+    "balls": 90,
+    "recall": 0.4556,
+    "ap50": 0.4705,
+    "kept": 44,
+    "precision_lb": 0.9318
+  },
+  "identity_train_metrics": {
+    "S": 0.1223,
+    "detected_any_conf": 43,
+    "mean_conf_detected": 0.3868,
+    "mean_iou_detected": 0.6815,
+    "matched": 43,
+    "balls": 90,
+    "recall": 0.4778,
+    "ap50": 0.4696,
+    "kept": 46,
+    "precision_lb": 0.9348
+  },
+  "default_train_metrics": {
+    "S": 0.115,
+    "detected_any_conf": 39,
+    "mean_conf_detected": 0.3799,
+    "mean_iou_detected": 0.7054,
+    "matched": 39,
+    "kept": 43,
+    "precision_lb": 0.907
+  },
+  "combined_setting_pending": false
+}

@@ -1,0 +1,11 @@
+# best-settings-v1; see results/seven100-v1-review1/EVALUATION_PLAN_ADDENDUM_2.md
+method: clahe
+workspace: contrast
+variant: sweep-combo
+status: implemented
+entrypoint: workspaces.contrast.methods:clahe
+params:
+  clip_limit: 1.0
+  tile_grid:
+  - 16
+  - 16

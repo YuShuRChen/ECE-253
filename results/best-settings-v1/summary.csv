@@ -1,0 +1,5 @@
+method,selected,train_S,identity_train_S,train_matched,identity_train_matched,val_S,identity_val_S,val_dS,val_dS_ci,val_dS_verdict,val_matched,identity_val_matched,val_dRecall_ci,val_dRecall_verdict
+msr,msr-sigmas10_30_90-percentiles0p5_99p5,0.0994,0.1223,37,43,0.0849,0.1422,-0.0573,"[-0.114, -0.010]",worse,5,5,"[-0.30, 0.30]",no clear difference
+clahe,clahe-clip1-tile16_16,0.1228,0.1223,41,43,0.1478,0.1422,0.0056,"[-0.006, 0.018]",no clear difference,5,5,"[0.00, 0.00]",no clear difference
+wiener,wiener-length11,0.13,0.1223,40,43,0.012,0.1422,-0.1302,"[-0.242, -0.034]",worse,2,5,"[-0.60, 0.00]",no clear difference
+rl,rl-angle45,0.1225,0.1223,43,43,0.0414,0.1422,-0.1008,"[-0.193, -0.018]",worse,5,5,"[-0.30, 0.30]",no clear difference

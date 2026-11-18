@@ -39,9 +39,9 @@ For motion blur, we model the streak as the sharp ball convolved with a linear-m
 
 ## 6. Contrast: CLAHE and Decorrelation
 
-*Presenter: Yuan Lin Huang · 108 words · 60 s budget, ~46 s spoken*
+*Presenter: Yuan Lin Huang · 118 words · 60 s budget, ~51 s spoken*
 
-For look-alike backgrounds, the goal is a bigger gap between the ball and what's behind it. CLAHE equalises lightness tile by tile, with a clip limit so it doesn't boost noise. My second method, decorrelation stretch, rotates the colours onto their principal axes, stretches them and rotates back; it isn't built yet. CLAHE turns out to be the gentlest method. Its precision stays at 0.91, close to identity's 0.93, while every other method drops to 0.47 or lower. But it still finds fewer training balls, 39 against 43, gaining 1 and losing 5. On validation it finds 6 against 5, a one-ball difference we can't read much into.
+For look-alike backgrounds, the goal is a bigger gap between the ball and what's behind it. CLAHE equalises lightness tile by tile, with a clip limit so it doesn't boost noise; my second method, decorrelation stretch, isn't built yet. I tried six CLAHE configurations plus one combination on the training frames. The pattern is clear: the stronger the CLAHE, the more balls the detector misses, so the best configuration is the gentlest one, clip one with sixteen-by-sixteen tiles. It reaches the original frame's score, 0.123 against 0.122, with as few extra boxes, 3 against 3, and finds 41 of 90 balls against 43. It is also the only method whose best configuration holds up on the validation frames.
 
 ## 7. Cross-Method Comparison
 
@@ -55,8 +55,8 @@ Putting the four running methods side by side: at the frozen threshold, none of 
 
 A few limits apply to every number we showed. The labels have a single reviewer. Validation is only ten frames, and it changes the session, the resolution and the SDR-versus-HLG input all at once. Precision is a lower bound, and every parameter is still a default. Next, each owner runs a bounded parameter sweep on the training frames and freezes the choice before validation. Uformer and decorrelation get finished, then each method's adaptation. Finally, we add a second label review and a new held-out session as a real test set. Thank you, we're happy to take questions.
 
-## 9. Backup: Scoring Record
+## 9. Backup: Scoring Record and Validation
 
-*Presenter: backup · 41 words · not presented*
+*Presenter: backup · 66 words · not presented*
 
-Only if asked: the threshold 0.058 was chosen on the unprocessed training frames, where it gives an F1 of 0.63. All five runs share one code commit, model and detector settings, and an independent recount reproduced every count on the slide.
+Only if asked: the threshold 0.058 was chosen on the unprocessed training frames, where it gives an F1 of 0.63. Each best configuration was chosen on the training frames and then run once on the ten validation frames. There, CLAHE shows no clear difference from the original, while MSR, RL and Wiener score lower; the deblurring kernels were tuned in 4K pixels, and validation is 1080p.

@@ -110,16 +110,20 @@ LAYOUTS = {
          'formats': {'ap50': '.2f', 'median_matched_iou': '.2f', 'median_center_error_px': '.1f'}}],
     8: [{'kind': 'image', 'src': F + 'validation-limits.png', 'box': (0.55, 1.5, 6.6, 4.8)},
         {'kind': 'cards', 'box': (7.45, 1.55, 5.35, 4.7), 'items': [
-            ('Limits', 'Single reviewer; 10 validation frames from one other session; precision is a lower bound; method parameters are untuned.'),
-            ('Next 1 — tune on train', 'Bounded parameter sweeps per owner on the 90 training frames; freeze before validation.'),
+            ('Limits', 'Single reviewer; precision is a lower bound. Best configs were chosen on training frames: on the 10 validation frames '
+                       'only CLAHE holds up, as deblurring kernels tuned in 4K pixels are too long at 1080p (backup).'),
+            ('Next 1 — scale-aware tuning', 'Express kernel and filter sizes relative to resolution, then re-tune on training frames.'),
             ('Next 2 — finish methods', 'Uformer (Yu-Shu) and decorrelation (Yuan Lin), then each owner’s adaptation.'),
             ('Next 3 — test set', 'Second-member label review and a new held-out session for the final comparison.')]}],
-    9: [{'kind': 'kv', 'box': (0.55, 1.5, 5.6, 3.0), 'title': 'Threshold and run record', 'rows': [
+    9: [{'kind': 'kv', 'box': (0.55, 1.5, 4.3, 2.6), 'title': 'Threshold and run record', 'rows': [
             ('threshold', '{{thr}} (identity / train F1 {{f1}})'), ('code commit', '{{commit}}'),
-            ('label revision', '{{label_rev}}'), ('runs', 'five arms, paired checks passed')]},
-         {'kind': 'table', 'src': RES + 'summary.csv', 'box': (6.45, 1.5, 6.35, 4.85), 'title': 'Counts behind every rate',
-          'columns': ['method', 'split', 'references', 'predictions_at_thr', 'matched', 'center_coverage'],
-          'headers': {'references': 'balls', 'predictions_at_thr': 'kept', 'center_coverage': 'centers'}}],
+            ('label revision', '{{label_rev}}'), ('best configs', 'highest S on 90 training frames')]},
+         {'kind': 'table', 'src': 'reports/project-update/data/validation-best.csv', 'box': (5.1, 1.5, 7.7, 2.6),
+          'title': 'Best configs on the 10 validation frames (run once, after selection)',
+          'columns': ['method', 'best config', 'found', 'original', 'ΔS', '95% CI', 'verdict']},
+         {'kind': 'note', 'box': (5.1, 4.25, 7.7, 0.5),
+          'text': 'ΔS = mean change in conf × IoU vs the original frame; CI from 10,000 bootstrap resamples (seed 253). '
+                  'Validation is 1080p HLG from another session; training is 4K SDR.'}],
 }
 
 

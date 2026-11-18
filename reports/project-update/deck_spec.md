@@ -60,10 +60,10 @@
 
 ## 6. Only CLAHE keeps precision near identity, but it still finds fewer training balls.
 - purpose: Contrast — both methods (CLAHE, decorrelation) and identity vs CLAHE scores (~60 s).
-- evidence: comparison strips (original + three CLAHE clip limits (1, 2, 8) on the lowest ball/ring colour-distance training frame; decorrelation reserved), score table with a pending decorrelation row, gained/lost chart
-- source: results/seven100-v1-review1/summary.csv
+- evidence: comparison strips (original | default | best ★ | extreme) for CLAHE, decorrelation reserved; default-vs-best table and chart in balls found
+- source: reports/project-update/data/kpi.csv
 - status: filled
-- takeaway: Train: CLAHE finds {{c}} vs identity {{i}} of {{n}} (gains {{g}}, loses {{l}}) at precision ≥ {{cp}} vs {{ip}}; the others drop to {{omax}} or lower. Validation {{cv}} vs {{iv}} of {{nv}}. Decorrelation is not built yet.
+- takeaway: CLAHE's best config (clip 1, tiles 16×16) reaches the original frame's score S ({{s}} vs {{so}}) with as few extra boxes ({{x}} vs {{xo}}), finding {{b}} of {{n}} balls vs {{o}}. Decorrelation is not built yet.
 - presenter: Yuan Lin Huang
 - title: Contrast: CLAHE and Decorrelation
 - section: Contrast
@@ -91,13 +91,13 @@
 - section: Comparison and outlook
 - short: Limitations and next steps
 
-## 9. Backup: the scoring run is reproducible from recorded hashes and counts.
+## 9. Backup: best configs were scored once on validation, after selection on training frames.
 - purpose: Backup for questions — threshold, run record and the counts behind every rate (0 s).
 - evidence: run record and per-method counts table
-- source: results/seven100-v1-review1/scoring-record.json
+- source: results/best-settings-v1/summary.csv
 - status: filled
-- takeaway: Threshold {{thr}} chosen on identity training frames; five arms share one code snapshot, model and detector settings, and an independent recount matched every count.
+- takeaway: Best configs were chosen on training frames and run once on validation: CLAHE shows no clear difference from the original, while MSR, RL and Wiener score lower there.
 - presenter: backup
-- title: Backup: Scoring Record
+- title: Backup: Scoring Record and Validation
 - section: Backup
-- short: Scoring record
+- short: Scoring record and validation

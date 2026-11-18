@@ -112,6 +112,15 @@ def main():
         for r in rows:
             table += [row(f"{r['label']} default", 'default', r), row(f"{r['label']} best ★", 'best', r)]
         write(f'best-{ws}.csv', table)
+    vsum = ROOT / 'results/best-settings-v1/summary.csv'
+    if vsum.exists() and kpi:
+        pretty_of = {r['method']: r['best_config'] for r in kpi}
+        with open(vsum, newline='') as f:
+            vrows = list(csv.DictReader(f))
+        write('validation-best.csv', [{'method': label[r['method']], 'best config': pretty_of.get(r['method'], r['selected']),
+                                       'found': f"{r['val_matched']}/10", 'original': f"{r['identity_val_matched']}/10",
+                                       'ΔS': f"{float(r['val_dS']):+.3f}", '95% CI': '[' + ', '.join(f'{float(x):+.2f}' for x in r['val_dS_ci'].strip('[]').split(',')) + ']', 'verdict': r['val_dS_verdict']}
+                                      for r in vrows])
     print('wrote method-status.csv and split-summary.csv')
 
 
