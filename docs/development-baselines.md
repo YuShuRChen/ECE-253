@@ -8,8 +8,9 @@ These frames belong to one pilot session; no held-out generalization is claimed.
 The three new HLG HDR clips remain unassigned and outside this development run.
 
 The three method owners retain responsibility for reviewing/extending the seed
-implementations in their own directories. Uformer, RL and decorrelation remain
-pending. This experiment does not implement proposed adaptations or train a model.
+implementations in their own directories. Uformer and decorrelation remain
+pending. Standard Richardson–Lucy was implemented after this run (see
+`workspaces/deblurring/README.md`) and is not included in its results. This experiment does not implement proposed adaptations or train a model.
 
 ## Predeclared parameters
 

@@ -30,6 +30,23 @@ make test
 make check
 ```
 
+`make data-restore` restores only the seven raw recordings. To work with the
+current **seven100-v1** batch (100 native frames, AI-proposed labels, 90/10 split),
+also download it at the pinned revision into `data/`:
+
+```sh
+uv run --frozen --extra detector hf download CourtRef/ece-253 --repo-type dataset \
+  --revision 1c45e18a486fd40770e54011b4af55fa37709a94 --local-dir data \
+  --include "raw/**" --include "frames/seven100-v1/**" \
+  --include "annotations/seven100-v1/**" --include "manifests/**" \
+  --include "recipes/seven100-v1/**"
+uv run --frozen python scripts/build_annotation_seven.py
+```
+
+The review builder verifies the 100 frame hashes, boxes and split. The labels are
+unreviewed AI proposals: do not train or score accuracy on them before human review.
+See [the HF guide](huggingface/README.md) when the pin in `configs/storage.json` changes.
+
 The token needs read access to `CourtRef/ece-253`; do not put it in the repo or chat.
 `uv.lock` and `.python-version` pin the common environment (Python 3.12). The
 `detector` extra installs Ultralytics/PyTorch; use `uv run --frozen --extra detector`

@@ -9,15 +9,25 @@ report builds without a dataset download.
 The four original pilot files are in `raw/pilot/`. Their relative paths, file sizes,
 SHA-256 checksums, session ID, and role are in `manifests/pilot-videos.csv`.
 All belong to one nighttime pilot session and are reserved for proposal examples
-and pilot/development work, not a held-out test set. They currently have no
-dataset-wide ball annotations or formal train/validation/test splits.
+and pilot/development work, not a held-out test set. In the **seven100-v1**
+annotation draft they supply the 90 training frames (orders 001–090); they are
+never a final test set.
 
 Three additional original clips (`IMG_2041.MOV`, `IMG_2044.MOV`, `IMG_2045.MOV`)
 were uploaded on November 17, 2026 and are preserved locally and on the Hub under
 `raw/incoming/2026-11-17/`. Their sizes and SHA-256 checksums are recorded in
 `manifests/captures-2026-11-17.csv` and were verified by re-downloading each remote
-file at the pinned revision. The directory date denotes the upload batch; capture
-sessions, lighting conditions, and evaluation split roles have not been confirmed.
+file at the pinned revision. The directory date denotes the upload batch, not an
+asserted capture date. The team confirmed these three clips form one session
+(`new-three-session-01`), separate from the pilot session; in seven100-v1 they
+supply the 10 validation frames (orders 091–100) through the fixed HLG-to-SDR
+conversion in `docs/annotation-hlg-policy.md`. Lighting conditions are not recorded.
+
+All seven recordings and seven100-v1 (frames, AI-proposed labels, split JSON,
+metadata) are on the Hub at the revision pinned in `configs/storage.json`; see
+`docs/huggingface/README.md` for the download command. **All seven100-v1 labels are
+unreviewed AI proposals** and are not eligible for training or accuracy scoring
+until human review.
 
 Future layout:
 
@@ -42,8 +52,8 @@ These are proposed collection/evaluation rules, not completed annotations or
 implemented processing. A session is one continuous capture visit; file boundaries
 and brief recording pauses do not create independent sessions. Related clips and
 repeated shots stay in one split. The approximate 60/20/20 split targets whole
-sessions rather than exact frame counts. The four existing pilot clips remain
-development-only.
+sessions rather than exact frame counts. The four pilot clips are development/
+training data (seven100-v1 orders 001–090) and never enter the final test set.
 
 For each visible ball, annotate an axis-aligned box covering its visible extent,
 including the entire discernible streak when blurred. The localization target is
@@ -82,6 +92,7 @@ still require an explicit release manifest and plan; `external/` is excluded.
 
 Shared development setup is in `docs/team-workspaces.md`. `make data-inventory`
 records media metadata, `make frames` extracts only the configured SDR pilot clips,
-and `make annotations` creates an unreviewed template. The new clips are HLG HDR
-and remain unassigned; direct SDR extraction is rejected pending a common
-tone-mapping policy. No automatic annotations or accuracy metrics are produced.
+and `make annotations` creates an unreviewed template. The new clips are HLG HDR:
+generic `make frames` still rejects direct SDR extraction, and the only approved
+conversion is the annotation-only policy in `docs/annotation-hlg-policy.md`. No
+accuracy metrics are produced.
