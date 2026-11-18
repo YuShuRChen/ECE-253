@@ -38,7 +38,7 @@
 
 ## 4. MSR finds fewer training balls than identity and adds unmatched boxes; Uformer is pending.
 - purpose: Illumination — both methods (MSR, Uformer) and identity vs MSR scores (~60 s).
-- evidence: illumination method sketch and recall/AP50/precision/center-error table for identity and MSR with a pending Uformer row, and a gained/lost chart
+- evidence: comparison strips (original + three MSR sigma settings on the brightest-ring training frame; Uformer reserved), score table with a pending Uformer row, gained/lost chart
 - source: results/seven100-v1-review1/summary.csv
 - status: filled
 - takeaway: Train: MSR finds {{m}} of {{n}} balls vs identity {{i}}, gaining {{g}} and losing {{l}}, while keeping {{mk}} boxes vs {{ik}}; validation {{mv}} vs {{iv}} of {{nv}}. Uformer, the second method, is not built yet.
@@ -49,7 +49,7 @@
 
 ## 5. With the untuned default PSF, Wiener and RL find fewer training balls than identity.
 - purpose: Deblurring — both methods and identity vs Wiener vs RL scores (~60 s).
-- evidence: blur model and gain sketches, the score table for identity, Wiener and RL, and a gained/lost chart
+- evidence: comparison strips (original + three Wiener lambda settings and three RL PSF lengths on the most elongated-ball training frame), score table, gained/lost chart
 - source: results/seven100-v1-review1/summary.csv
 - status: filled
 - takeaway: Train: Wiener {{w}} and RL {{r}} vs identity {{i}} of {{n}} balls; they gain {{wg}} and {{rg}} but lose {{wl}} and {{rl}}. Validation {{wv}}, {{rv}} vs {{iv}} of {{nv}}. The PSF is untuned; a training sweep is running.
@@ -60,7 +60,7 @@
 
 ## 6. Only CLAHE keeps precision near identity, but it still finds fewer training balls.
 - purpose: Contrast — both methods (CLAHE, decorrelation) and identity vs CLAHE scores (~60 s).
-- evidence: contrast method sketch and recall/AP50/precision/center-error table for identity and CLAHE with a pending decorrelation row, and a gained/lost chart
+- evidence: comparison strips (original + three CLAHE clip limits on the lowest ball/ring colour-distance training frame; decorrelation reserved), score table with a pending decorrelation row, gained/lost chart
 - source: results/seven100-v1-review1/summary.csv
 - status: filled
 - takeaway: Train: CLAHE finds {{c}} vs identity {{i}} of {{n}} (gains {{g}}, loses {{l}}) at precision ≥ {{cp}} vs {{ip}}; the others drop to {{omax}} or lower. Validation {{cv}} vs {{iv}} of {{nv}}. Decorrelation is not built yet.

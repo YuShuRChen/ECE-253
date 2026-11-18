@@ -1,0 +1,63 @@
+{
+  "threshold": 0.058215562254190445,
+  "selection": {
+    "glare": "IMG_0417_f000007",
+    "blur": "IMG_0420_f000050",
+    "contrast": "IMG_0417_f000013"
+  },
+  "selection_score": {
+    "glare": 173.72,
+    "blur": 2.292,
+    "contrast": 4.583
+  },
+  "strips": {
+    "msr": {
+      "frame": "IMG_0417_f000007",
+      "crop_native_px": [
+        1132,
+        1247,
+        300
+      ],
+      "default_checks": {
+        "output_sha256_matches_run": true,
+        "detections_match_run": true
+      }
+    },
+    "clahe": {
+      "frame": "IMG_0417_f000013",
+      "crop_native_px": [
+        1452,
+        988,
+        356
+      ],
+      "default_checks": {
+        "output_sha256_matches_run": true,
+        "detections_match_run": true
+      }
+    },
+    "wiener": {
+      "frame": "IMG_0420_f000050",
+      "crop_native_px": [
+        2345,
+        852,
+        220
+      ],
+      "default_checks": {
+        "output_sha256_matches_run": true,
+        "detections_match_run": true
+      }
+    },
+    "rl": {
+      "frame": "IMG_0420_f000050",
+      "crop_native_px": [
+        2345,
+        852,
+        220
+      ],
+      "default_checks": {
+        "output_sha256_matches_run": true,
+        "detections_match_run": true
+      }
+    }
+  }
+}
