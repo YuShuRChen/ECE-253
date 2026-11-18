@@ -78,7 +78,7 @@ def paired_chart(methods, name):
 
 
 def best_chart(workspace, color):
-    """Default -> best config, in balls found, against the original frame (dashed line)."""
+    """Default -> best config on S, mean confidence and mean IoU, against the original frame (dashed)."""
     kpi_path = HERE.parent / 'data/kpi.csv'
     if not kpi_path.exists():
         return
@@ -86,29 +86,38 @@ def best_chart(workspace, color):
         rows = [r for r in csv.DictReader(f) if r['workspace'] == workspace]
     if not rows:
         return
-    fig, ax = plt.subplots(figsize=(8, 1.2 + 1.05 * len(rows)))
-    fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
-    orig, n = int(rows[0]['original_found']), int(rows[0]['balls'])
-    for i, r in enumerate(rows):
-        y = len(rows) - 1 - i
-        d, b = int(r['default_found']), int(r['best_found'])
-        ax.annotate('', xy=(b, y), xytext=(d, y), arrowprops=dict(arrowstyle='-|>', lw=3, color=color, mutation_scale=22))
-        ax.plot([d], [y], 'o', ms=13, color='#9CA3AF', mec=INK, mew=1.2, zorder=3)
-        ax.plot([b], [y], 'o', ms=15, color=color, mec=INK, mew=1.2, zorder=3)
-        ax.text(d, y - 0.32, f'default {d}', ha='center', va='top', fontsize=12, color=GRAY)
-        ax.text(b, y + 0.28, f"best {b}  (+{b - d})" if b >= d else f'best {b}', ha='center', va='bottom', fontsize=13,
-                color=INK, weight='bold')
-        ax.text(min(d, b) - 1.2, y, r['label'], ha='right', va='center', fontsize=15, color=INK)
-    ax.axvline(orig, ls='--', lw=2, color=INK)
-    ax.text(orig, len(rows) - 0.35, f'original frame {orig}', ha='center', va='bottom', fontsize=12, color=INK)
-    lo = min(int(r['default_found']) for r in rows)
-    ax.set_xlim(lo - 8, max(orig, max(int(r['best_found']) for r in rows)) + 3)
-    ax.set_ylim(-0.8, len(rows) - 0.1)
-    ax.set_yticks([])
-    for side in ('left', 'right', 'top'):
-        ax.spines[side].set_visible(False)
-    ax.xaxis.set_major_locator(MaxNLocator(integer=True))
-    ax.set_xlabel(f'balls found (of {n} training balls)', fontsize=12)
+    metrics = [('S', 'score S (conf × IoU)', 3), ('conf', 'mean confidence', 2), ('iou', 'mean IoU', 2)]
+    fig, axes = plt.subplots(1, 3, figsize=(10, 3.4 + 1.0 * (len(rows) - 1)), sharey=True)
+    fig.patch.set_facecolor(BG)
+    for ax, (key, title, nd) in zip(axes, metrics):
+        ax.set_facecolor(BG)
+        orig = float(rows[0][f'original_{key}'])
+        vals = [orig]
+        for i, r in enumerate(rows):
+            y = len(rows) - 1 - i
+            d, bst = float(r[f'default_{key}']), float(r[f'best_{key}'])
+            vals += [d, bst]
+            ax.annotate('', xy=(bst, y), xytext=(d, y),
+                        arrowprops=dict(arrowstyle='-|>', lw=2.5, color=color, mutation_scale=18, shrinkA=6, shrinkB=6))
+            ax.plot([d], [y], 'o', ms=11, color='#9CA3AF', mec=INK, mew=1, zorder=3)
+            ax.plot([bst], [y], 'o', ms=13, color=color, mec=INK, mew=1, zorder=3)
+            ax.text(bst, y + 0.22, f'{bst:.{nd}f}', ha='center', va='bottom', fontsize=12, color=INK, weight='bold')
+            ax.text(d, y - 0.24, f'{d:.{nd}f}', ha='center', va='top', fontsize=10, color=GRAY)
+        ax.axvline(orig, ls='--', lw=1.8, color=INK)
+        ax.text(orig, len(rows) - 0.45, f'original {orig:.{nd}f}', ha='center', va='bottom', fontsize=10, color=INK)
+        span = max(vals) - min(vals) or 0.01
+        ax.set_xlim(min(vals) - 0.35 * span, max(vals) + 0.35 * span)
+        ax.set_ylim(-0.75, len(rows) - 0.05)
+        ax.set_title(title, fontsize=13, color=INK, pad=18)
+        ax.set_yticks([])
+        ax.xaxis.set_major_locator(MaxNLocator(3))
+        for side in ('left', 'right', 'top'):
+            ax.spines[side].set_visible(False)
+    axes[0].set_yticks(range(len(rows)), [r['label'] for r in reversed(rows)], fontsize=13)
+    axes[0].tick_params(axis='y', length=0)
+    for ax in axes:
+        ax.tick_params(axis='y', length=0)
+    fig.text(0.5, -0.1, 'grey dot = default config  ->  coloured dot = best config', ha='center', fontsize=11, color=GRAY)
     save(fig, f'best-{workspace}.png')
 
 

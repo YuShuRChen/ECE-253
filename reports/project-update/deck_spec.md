@@ -38,10 +38,10 @@
 
 ## 4. MSR finds fewer training balls than identity and adds unmatched boxes; Uformer is pending.
 - purpose: Illumination — both methods (MSR, Uformer) and identity vs MSR scores (~60 s).
-- evidence: comparison strips (original | default | best ★ | extreme) for MSR, Uformer reserved; default-vs-best table and chart in balls found
+- evidence: comparison strips (original | default | best ★ | extreme) for MSR, Uformer reserved; default-vs-best table and S / confidence / IoU charts
 - source: reports/project-update/data/kpi.csv
 - status: filled
-- takeaway: MSR's best config (larger scales, wider output percentiles) recovers {{g}} balls ({{d}} → {{b}} of {{n}}) and cuts extra boxes from {{x0}} to {{x1}}, but still trails the original frame ({{o}}). Uformer is not built yet.
+- takeaway: MSR's best config (larger scales, wider percentiles) lifts S from {{sd}} to {{sb}} and confidence from {{cd}} to {{cb}} at similar IoU ({{ub}}), but stays below the original frame's S ({{so}}). Uformer is not built yet.
 - presenter: Yu-Shu Chen
 - title: Illumination: MSR and Uformer
 - section: Illumination
@@ -49,10 +49,10 @@
 
 ## 5. With the untuned default PSF, Wiener and RL find fewer training balls than identity.
 - purpose: Deblurring — both methods and identity vs Wiener vs RL scores (~60 s).
-- evidence: comparison strips (original | default | best ★ | extreme) for Wiener and RL; default-vs-best table and chart in balls found
+- evidence: comparison strips (original | default | best ★ | extreme) for Wiener and RL; default-vs-best table and S / confidence / IoU charts
 - source: reports/project-update/data/kpi.csv
 - status: filled
-- takeaway: Tuning the blur kernel recovers {{rg}} balls for RL ({{rd}} → {{rb}}, matching the original {{o}}) and {{wg}} for Wiener ({{wd}} → {{wb}}); RL's best also cuts extra boxes from {{rx0}} to {{rx1}}.
+- takeaway: Tuning the blur kernel lifts S for both methods, Wiener {{wsd}} → {{wsb}} and RL {{rsd}} → {{rsb}}, to the original frame's level ({{so}}) or above, while mean IoU stays at {{ru}}–{{wu}}.
 - presenter: Chi-Han Chiu
 - title: Deblurring: Wiener and Richardson–Lucy
 - section: Deblurring
@@ -60,10 +60,10 @@
 
 ## 6. Only CLAHE keeps precision near identity, but it still finds fewer training balls.
 - purpose: Contrast — both methods (CLAHE, decorrelation) and identity vs CLAHE scores (~60 s).
-- evidence: comparison strips (original | default | best ★ | extreme) for CLAHE, decorrelation reserved; default-vs-best table and chart in balls found
+- evidence: comparison strips (original | default | best ★ | extreme) for CLAHE, decorrelation reserved; default-vs-best table and S / confidence / IoU charts
 - source: reports/project-update/data/kpi.csv
 - status: filled
-- takeaway: CLAHE's best config (clip 1, tiles 16×16) reaches the original frame's score S ({{s}} vs {{so}}) with as few extra boxes ({{x}} vs {{xo}}), finding {{b}} of {{n}} balls vs {{o}}. Decorrelation is not built yet.
+- takeaway: CLAHE's best config (clip 1, tiles 16×16) lifts S from {{sd}} to {{sb}}, level with the original frame ({{so}}), at nearly the same confidence ({{cb}} vs {{co}}) and IoU ({{ub}} vs {{uo}}). Decorrelation is not built yet.
 - presenter: Yuan Lin Huang
 - title: Contrast: CLAHE and Decorrelation
 - section: Contrast
