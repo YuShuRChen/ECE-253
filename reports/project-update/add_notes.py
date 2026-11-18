@@ -1,0 +1,23 @@
+"""Add presenter/time/talking-point speaker notes from deck_spec.md (re-run after every build)."""
+import re, sys
+from pathlib import Path
+sys.path.insert(0, str(Path.home() / '.claude/skills/_shared/deck'))
+import spec as specmod
+from pptx import Presentation
+
+here = Path(__file__).resolve().parent
+deck = specmod.parse(here / 'deck_spec.md')
+pptx = here / 'ece253-project-update.pptx'
+prs = Presentation(str(pptx))
+slides = list(prs.slides)
+slides[0].notes_slide.notes_text_frame.text = ('Opening (Yu-Shu, ~10 s): name the team and the question. '
+    'Hand-offs: Yu-Shu slides 1-4, Chi-Han 5-7, Yuan Lin 8-11. Budget about 8 minutes total.')
+slides[1].notes_slide.notes_text_frame.text = 'Storyline slide: skip in the live talk or show for 5 s.'
+for sl, s in zip(deck.slides, slides[2:]):
+    t = re.search(r'~(\d+)\s*s', sl.purpose)
+    s.notes_slide.notes_text_frame.text = (
+        f"Presenter: {sl.extra.get('presenter', 'TBD')} | time: {t.group(1) + ' s' if t else 'TBD'} | status: {sl.status}\n"
+        f"Say: {sl.takeaway}\nWhy this slide: {sl.purpose}\nEvidence: {sl.evidence}")
+prs.save(str(pptx))
+total = sum(int(m.group(1)) for sl in deck.slides if (m := re.search(r'~(\d+)\s*s', sl.purpose)))
+print('notes added; planned content time', total, 's')

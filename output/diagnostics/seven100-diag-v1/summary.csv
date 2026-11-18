@@ -1,0 +1,10 @@
+split,method,frames,frames_with_predictions,total_predicted_boxes,median_conf,mean_preproc_s
+train,identity,90,45,47,0.3208,0.002
+train,wiener,90,47,82,0.0887,1.282
+train,rl,90,49,90,0.0935,1.042
+validation,identity,10,7,13,0.2022,0.001
+validation,wiener,10,9,16,0.1803,0.282
+validation,rl,10,7,10,0.135,0.324
+all,identity,100,52,60,0.268,0.002
+all,wiener,100,56,98,0.0995,1.182
+all,rl,100,56,100,0.0964,0.97
