@@ -10,8 +10,9 @@
 - status: filled
 - takeaway: A small, fast ball fails in three distinct ways, so each needs a different correction.
 - presenter: unassigned
+- title: Motivation: Three Failure Modes
 - section: Problem and setup
-- short: Three ways detection fails
+- short: Three failure modes
 
 ## 2. Each teammate owns one failure mode and two methods, against one frozen detector.
 - purpose: Design and division of work — paired comparison and which methods run today (~45 s).
@@ -20,8 +21,9 @@
 - status: filled
 - takeaway: Three owners, two methods each: Wiener and RL both run; MSR and CLAHE run while Uformer and decorrelation are pending.
 - presenter: unassigned
+- title: Study Design and Team
 - section: Problem and setup
-- short: Three owners, two methods each
+- short: Study design and team
 
 ## 3. Scores use human-reviewed labels, a session split and a threshold frozen on training.
 - purpose: Shared data and scoring rules every later number depends on (~50 s).
@@ -30,8 +32,9 @@
 - status: filled
 - takeaway: Training and validation come from different sessions; every arm is scored with the same matching rule and threshold, chosen on identity training frames only.
 - presenter: unassigned
+- title: Data, Labels and Scoring Protocol
 - section: Problem and setup
-- short: Data, review and scoring rules
+- short: Data, labels and scoring
 
 ## 4. MSR finds fewer training balls than identity and adds unmatched boxes; Uformer is pending.
 - purpose: Illumination — both methods (MSR, Uformer) and identity vs MSR scores (~60 s).
@@ -40,6 +43,7 @@
 - status: filled
 - takeaway: Train: MSR finds {{m}} of {{n}} balls vs identity {{i}}, gaining {{g}} and losing {{l}}, while keeping {{mk}} boxes vs {{ik}}; validation {{mv}} vs {{iv}} of {{nv}}. Uformer, the second method, is not built yet.
 - presenter: Yu-Shu Chen
+- title: Illumination: MSR and Uformer
 - section: Illumination
 - short: MSR and Uformer
 
@@ -50,6 +54,7 @@
 - status: filled
 - takeaway: Train: Wiener {{w}} and RL {{r}} vs identity {{i}} of {{n}} balls; they gain {{wg}} and {{rg}} but lose {{wl}} and {{rl}}. Validation {{wv}}, {{rv}} vs {{iv}} of {{nv}}. The PSF is untuned; a training sweep is running.
 - presenter: Chi-Han Chiu
+- title: Deblurring: Wiener and Richardson–Lucy
 - section: Deblurring
 - short: Wiener and Richardson–Lucy
 
@@ -60,6 +65,7 @@
 - status: filled
 - takeaway: Train: CLAHE finds {{c}} vs identity {{i}} of {{n}} (gains {{g}}, loses {{l}}) at precision ≥ {{cp}} vs {{ip}}; the others drop to {{omax}} or lower. Validation {{cv}} vs {{iv}} of {{nv}}. Decorrelation is not built yet.
 - presenter: Yuan Lin Huang
+- title: Contrast: CLAHE and Decorrelation
 - section: Contrast
 - short: CLAHE and decorrelation
 
@@ -70,8 +76,9 @@
 - status: filled
 - takeaway: Train recall: identity {{i}}, CLAHE {{c}}, RL {{r}}, MSR {{m}}, Wiener {{w}}. Validation spans {{vmin}} to {{vmax}} of {{nv}} balls, too few to rank methods; center errors stay near two pixels.
 - presenter: unassigned
+- title: Cross-Method Comparison
 - section: Comparison and outlook
-- short: Four running methods compared
+- short: Cross-method comparison
 
 ## 8. Small, domain-shifted validation means tuning stays on training and a test set comes next.
 - purpose: Limits that bound every score, and the ordered next steps (~40 s).
@@ -80,8 +87,9 @@
 - status: filled
 - takeaway: Validation mixes method effect with session and domain shift; tuning stays on training frames and a second review plus a new session come before final claims.
 - presenter: unassigned
+- title: Limitations and Next Steps
 - section: Comparison and outlook
-- short: Limits and next steps
+- short: Limitations and next steps
 
 ## 9. Backup: the scoring run is reproducible from recorded hashes and counts.
 - purpose: Backup for questions — threshold, run record and the counts behind every rate (0 s).
@@ -90,5 +98,6 @@
 - status: filled
 - takeaway: Threshold {{thr}} chosen on identity training frames; five arms share one code snapshot, model and detector settings, and an independent recount matched every count.
 - presenter: backup
+- title: Backup: Scoring Record
 - section: Backup
-- short: Scoring record and counts
+- short: Scoring record

@@ -187,11 +187,12 @@ def render_table(slide, p, col, used):
     shape = slide.shapes.add_table(n, len(cols), Inches(x), Inches(y), Inches(w), Inches(row_h * n))
     tbl = shape.table
     first = tbl.first_row
-    if cols[0] == 'method' and len(cols) > 2:   # give method names room; split the rest evenly
-        w0 = 1.3
-        tbl.columns[0].width = Inches(w0)
-        for j in range(1, len(cols)):
-            tbl.columns[j].width = Inches((w - w0) / (len(cols) - 1))
+    if cols[0] == 'method' and len(cols) > 2:   # give method/split names room; split the rest evenly
+        fixed = [1.3] + ([0.95] if cols[1] == 'split' else [])
+        for j, fw in enumerate(fixed):
+            tbl.columns[j].width = Inches(fw)
+        for j in range(len(fixed), len(cols)):
+            tbl.columns[j].width = Inches((w - sum(fixed)) / (len(cols) - len(fixed)))
     for i in range(n):
         tbl.rows[i].height = Inches(row_h)
         for j, c in enumerate(cols):
@@ -283,7 +284,8 @@ def chrome(slide, sl, n_total):
 
 def render_content(slide, sl, values, n_total, used):
     col = chrome(slide, sl, n_total)
-    claim = re.sub(r'\{\{(\w+)\}\}', lambda m: str(values.get(m.group(1), "…")), sl.claim)
+    # Slides show a formal section title; the claim sentence lives in the spec and speaker notes.
+    claim = sl.extra.get('title') or re.sub(r'\{\{(\w+)\}\}', lambda m: str(values.get(m.group(1), "…")), sl.claim)
     take = re.sub(r'\{\{(\w+)\}\}', lambda m: str(values.get(m.group(1), "…")), sl.takeaway)
     text(slide, 0.55, 0.45, W - 2.6, 0.95, claim, 24, bold=True, anchor=MSO_ANCHOR.MIDDLE)
     for p in LAYOUTS.get(sl.number, []):
@@ -373,7 +375,7 @@ def render_storyline(slide, deck):
             text(slide, cx['sec'], y, 2.45, rh, sec, 13, color=INK, anchor=mid)
         text(slide, cx['start'], y, 0.9, rh, f'{t // 60}:{t % 60:02d}', 12, color=GRAY, anchor=mid)
         text(slide, cx['num'], y, 0.45, rh, str(sl.number), 13, color=GRAY, anchor=mid)
-        text(slide, cx['slide'], y, 3.6, rh, sl.extra.get('short', sl.claim), 14, color=INK, anchor=mid)
+        text(slide, cx['slide'], y, 4.6, rh, sl.extra.get('short', sl.claim), 14, color=INK, anchor=mid)
         if sl.status == 'planned':
             text(slide, cx['slide'] + 3.6, y, cx['dur'] - cx['slide'] - 3.7, rh, 'scores pending', 11,
                  color=GRAY, anchor=mid, italic=True)
