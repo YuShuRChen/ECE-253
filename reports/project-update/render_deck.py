@@ -33,6 +33,8 @@ BG, PAPER, ALT, INK, GRAY, LINE = 'F6F1E7', 'FFFDF8', 'EFE8DA', '1F2A44', '6B728
 PRESENTER = {'Yu-Shu Chen': 'B7791F', 'Chi-Han Chiu': '0F7C80', 'Yuan Lin Huang': '2563EB', 'backup': '6B7280',
              'unassigned': '6B7280'}
 UNASSIGNED = 'To be assigned'
+OWNER_COLOR = {'MSR': 'B7791F', 'Uformer': 'B7791F', 'Wiener': '0F7C80', 'RL': '0F7C80', 'CLAHE': '2563EB',
+               'Decorrelation': '2563EB'}
 STATUS = {'planned': 'A8A29E', 'partial': 'B7791F', 'filled': '0F7C80'}
 F = 'reports/project-update/figures/'
 RES = 'results/seven100-v1-review1/'
@@ -102,12 +104,16 @@ LAYOUTS = {
          'text': 'found: balls detected at the frozen threshold · conf, IoU: mean over detected balls · '
                  'S = mean over all 90 training frames of conf × IoU (0 if missed) · extra: boxes on no ball · '
                  'best config = highest S'}],
-    7: [{'kind': 'image', 'src': F + 'recall-by-method.png', 'box': L},
-        {'kind': 'table', 'src': RES + 'summary.csv', 'box': R, 'title': 'All methods, same detector and threshold',
-         'columns': ['method', 'split', 'ap50', 'median_matched_iou', 'median_center_error_px', 'center_coverage'],
-         'headers': {'ap50': 'AP50', 'median_matched_iou': 'IoU', 'median_center_error_px': 'center err (px)',
-                     'center_coverage': 'centers'},
-         'formats': {'ap50': '.2f', 'median_matched_iou': '.2f', 'median_center_error_px': '.1f'}}],
+    7: [{'kind': 'image', 'src': F + 'decomposition.png', 'box': (0.55, 1.45, 6.95, 4.9)},
+        {'kind': 'table', 'src': 'reports/project-update/data/comparison.csv', 'box': (7.75, 1.5, 5.05, 2.75),
+         'title': 'Best config per method (original frame S = {{so}})',
+         'columns': ['method', 'best config', 'S train', 'validation'], 'colors': True,
+         'headers': {'S train': 'S', 'validation': 'validation'}},
+        {'kind': 'cards', 'box': (7.75, 4.6, 5.05, 1.75), 'items': [
+            ('Insight: the detector sets the ceiling',
+             'Best configs recover detections that preprocessing lost ({{dr}} of 90 vs the original\'s {{do}}), '
+             'but quality per detected ball stays at {{qr}}. Cleaner images alone do not push far past what YOLO already finds, '
+             'so next we fine-tune it on a small scale.')]}],
     8: [{'kind': 'cards', 'box': (0.55, 1.95, 5.95, 4.35), 'title': 'What we learned', 'items': [
             ('Preprocessing alone is not enough',
              'With every method tuned, the best configs roughly match the original frames on training, '
@@ -205,7 +211,7 @@ def panel_title(slide, x, y, w, title, col):
     return 0.38
 
 
-def render_table(slide, p, col, used):
+def render_table(slide, p, col, used, values=None):
     src = ROOT / p['src']; used.add(p['src'])
     with open(src, newline='') as f:
         rows = [r for r in csv.DictReader(f) if p.get('rows', lambda r: True)(r)]
@@ -213,7 +219,8 @@ def render_table(slide, p, col, used):
     rows = rows + [dict(e, _pending=True) for e in extra]
     x, y, w, h = p['box']
     if p.get('title'):
-        y += panel_title(slide, x, y, w, p['title'], col); h -= 0.38
+        title = re.sub(r'\{\{(\w+)\}\}', lambda m: str((values or {}).get(m.group(1), '…')), p['title'])
+        y += panel_title(slide, x, y, w, title, col); h -= 0.38
     cols, heads, fmts = p['columns'], p.get('headers', {}), p.get('formats', {})
     n = len(rows) + 1
     row_h = min(0.4, h / n)
@@ -226,6 +233,8 @@ def render_table(slide, p, col, used):
         fixed = [1.3] + ([0.95] if cols[1] == 'split' else ([1.45] if cols[1] == 'setting' else []))
     elif cols[0] == 'config':
         fixed = [1.85]
+    if p.get('colors'):
+        fixed = [1.25, 2.3, 0.6]
     if fixed:
         for j, fw in enumerate(fixed):
             tbl.columns[j].width = Inches(fw)
@@ -235,7 +244,7 @@ def render_table(slide, p, col, used):
         tbl.rows[i].height = Inches(row_h)
         for j, c in enumerate(cols):
             cell = tbl.cell(i, j)
-            pend = i > 0 and rows[i - 1].get('_pending')
+            pend = i > 0 and (rows[i - 1].get('_pending') or (p.get('colors') and rows[i - 1].get('best config') == 'to be added'))
             val = heads.get(c, c.replace('_', ' ')) if i == 0 else (
                 str(rows[i - 1].get(c, '')) if pend else str(fmt(rows[i - 1].get(c, ''), fmts.get(c))))
             cell.text = val
@@ -250,8 +259,14 @@ def render_table(slide, p, col, used):
                     r.font.size, r.font.name = Pt(size), 'Calibri'
                     r.font.bold = i == 0
                     r.font.italic = bool(pend)
-                    r.font.color.rgb = rgb('FFFFFF' if i == 0 else (GRAY if pend else INK))
-            if pend and j == 2:
+                    color = 'FFFFFF' if i == 0 else (GRAY if pend else INK)
+                    if p.get('colors') and i > 0 and not pend:
+                        if c == 'method':
+                            color = OWNER_COLOR.get(val, INK); r.font.bold = True
+                        elif c == 'validation':
+                            color = {'≈ original': '0F7C80', 'lower': 'B42318', 'higher': '0F7C80'}.get(val, INK); r.font.bold = True
+                    r.font.color.rgb = rgb(color)
+            if pend and j == 2 and not p.get('colors'):
                 cell.merge(tbl.cell(i, len(cols) - 1))
                 break
     del first
@@ -295,8 +310,9 @@ def render_kv(slide, p, col, values):
         yy += row_h
 
 
-def render_cards(slide, p, col):
+def render_cards(slide, p, col, values=None):
     x, y, w, h = p['box']
+    fill = lambda t: re.sub(r'\{\{(\w+)\}\}', lambda m: str((values or {}).get(m.group(1), '…')), t)
     if p.get('title'):
         text(slide, x, y - 0.42, w, 0.36, p['title'], 16, bold=True, color=INK)
     n = len(p['items']); gap = 0.14
@@ -305,8 +321,8 @@ def render_cards(slide, p, col):
         cy = y + i * (ch + gap)
         rect(slide, x, cy, w, ch, PAPER, line=LINE)
         rect(slide, x, cy, 0.07, ch, col, shape=MSO_SHAPE.RECTANGLE)
-        text(slide, x + 0.2, cy + 0.08, w - 0.3, 0.32, head, 13, bold=True, color=INK if col == GRAY else col)
-        text(slide, x + 0.2, cy + 0.4, w - 0.3, ch - 0.45, body, 12, color=INK)
+        text(slide, x + 0.2, cy + 0.08, w - 0.3, 0.32, fill(head), 13, bold=True, color=INK if col == GRAY else col)
+        text(slide, x + 0.2, cy + 0.4, w - 0.3, ch - 0.45, fill(body), 12, color=INK)
 
 
 def chrome(slide, sl, n_total):
@@ -334,11 +350,11 @@ def render_content(slide, sl, values, n_total, used):
         elif p['kind'] == 'image':
             used.add(p['src']); fit_image(slide, ROOT / p['src'], p['box'])
         elif p['kind'] == 'table':
-            render_table(slide, p, col, used)
+            render_table(slide, p, col, used, values)
         elif p['kind'] == 'kv':
             render_kv(slide, p, col, values)
         elif p['kind'] == 'cards':
-            render_cards(slide, p, col)
+            render_cards(slide, p, col, values)
         elif p['kind'] == 'note':
             x, y, w, h = p['box']
             text(slide, x, y, w, h, p['text'], 10, color=GRAY, italic=True)

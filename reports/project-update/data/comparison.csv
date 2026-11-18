@@ -1,0 +1,7 @@
+method,best config,S train,validation
+MSR,"σ {10, 30, 90}, percentiles (0.5, 99.5)",0.099,lower
+Uformer,to be added,—,to be added
+Wiener,kernel 11 px,0.130,lower
+RL,kernel 45°,0.122,lower
+CLAHE,"clip 1, tiles 16×16",0.123,≈ original
+Decorrelation,to be added,—,to be added

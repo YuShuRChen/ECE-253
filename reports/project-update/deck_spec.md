@@ -69,12 +69,12 @@
 - section: Contrast
 - short: CLAHE and decorrelation
 
-## 7. No running method finds more training balls than identity at the frozen threshold.
-- purpose: All running methods side by side on recall, AP50 and localisation (~55 s).
-- evidence: recall chart by method and split, AP50/IoU/center-error table for all methods
-- source: results/seven100-v1-review1/summary.csv
+## 7. Tuning recovers lost detections, but the detector, not the image, sets the ceiling.
+- purpose: Cross-method synthesis — where the best configs gain, and what limits them (~55 s).
+- evidence: S decomposition chart (detection rate × quality per detected ball, default → best per method), best-config table with validation outcome, two insight cards
+- source: reports/project-update/data/s-decomposition.csv
 - status: filled
-- takeaway: Train recall: identity {{i}}, CLAHE {{c}}, RL {{r}}, MSR {{m}}, Wiener {{w}}. Validation spans {{vmin}} to {{vmax}} of {{nv}} balls, too few to rank methods; center errors stay near two pixels.
+- takeaway: Best configs recover detections that preprocessing lost ({{dr}} of 90 vs the original's {{do}}) while quality per detected ball stays at {{qr}}; only CLAHE also holds up on validation.
 - presenter: unassigned
 - title: Cross-Method Comparison
 - section: Comparison and outlook

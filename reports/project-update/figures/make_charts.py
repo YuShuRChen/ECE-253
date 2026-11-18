@@ -121,6 +121,51 @@ def best_chart(workspace, color):
     save(fig, f'best-{workspace}.png')
 
 
+def decomposition_chart():
+    """S = detection rate x quality per detected ball; default (hollow) -> best (filled) per method."""
+    import numpy as np
+    path = HERE.parent / 'data/s-decomposition.csv'
+    if not path.exists():
+        return
+    with open(path, newline='') as f:
+        rows = [r for r in csv.DictReader(f) if r['method'] != 'all']
+    col = {'msr': '#B7791F', 'clahe': '#2563EB', 'wiener': '#0F7C80', 'rl': '#14B8A6'}
+    fig, ax = plt.subplots(figsize=(9, 6.2))
+    fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
+    xs = np.linspace(28, 50, 200)
+    for S in (0.08, 0.10, 0.12, 0.14):
+        ax.plot(xs, S / (xs / 90), color='#D9D0BE', lw=1.6, zorder=1)
+        x_top = S * 90 / 0.30          # where the curve leaves the top of the plot
+        if 29.5 < x_top < 49.5:
+            ax.text(x_top, 0.300, f'S = {S:.2f}', fontsize=11, color=GRAY, ha='center', va='bottom')
+        elif 0.198 < S / (49.6 / 90) < 0.30:
+            ax.text(49.6, S / (49.6 / 90) + 0.002, f'S = {S:.2f}', fontsize=11, color=GRAY, ha='right', va='bottom')
+    orig = next(r for r in rows if r['arm'] == 'original')
+    ox, oy = int(orig['detected']), float(orig['quality'])
+    ax.axvline(ox, color=INK, ls='--', lw=1.4, zorder=1)
+    ax.text(ox + 0.25, 0.236, f'original detector\nfinds {ox}', fontsize=11, color=INK, va='top')
+    ax.plot([ox], [oy], marker='*', ms=20, color='#F2C14E', mec=INK, mew=1.2, zorder=6)
+    ax.text(ox + 0.5, oy - 0.0005, 'original  ≈  CLAHE best', fontsize=12, color=INK, ha='left', va='center',
+            bbox=dict(fc=BG, ec='none', pad=1), zorder=6)
+    for m in ('msr', 'clahe', 'wiener', 'rl'):
+        d = next(r for r in rows if r['method'] == m and r['arm'] == 'default')
+        b = next(r for r in rows if r['method'] == m and r['arm'] == 'best')
+        dx, dy, bx, by = int(d['detected']), float(d['quality']), int(b['detected']), float(b['quality'])
+        ax.annotate('', xy=(bx, by), xytext=(dx, dy), arrowprops=dict(arrowstyle='-|>', lw=2.4, color=col[m],
+                                                                    mutation_scale=20, shrinkA=7, shrinkB=8), zorder=3)
+        ax.plot([dx], [dy], 'o', ms=12, mfc=BG, mec=col[m], mew=2.2, zorder=4)
+        ax.plot([bx], [by], 'o', ms=14, color=col[m], mec=INK, mew=1, zorder=4)
+        ax.text(dx - 0.45, dy, d['label'], fontsize=13, color=col[m], ha='right', va='center', weight='bold')
+    ax.set_xlim(29, 50); ax.set_ylim(0.195, 0.31)
+    ax.set_xlabel('balls detected (of 90 training balls)', fontsize=13)
+    ax.set_ylabel('quality per detected ball (mean conf × IoU)', fontsize=13)
+    ax.xaxis.set_major_locator(MaxNLocator(integer=True))
+    for side in ('right', 'top'):
+        ax.spines[side].set_visible(False)
+    ax.text(29.4, 0.2, 'hollow = default config   filled = best config', fontsize=11, color=GRAY)
+    save(fig, 'decomposition.png')
+
+
 if __name__ == '__main__':
     plt.xkcd(scale=1.0, length=120, randomness=2)
     plt.rcParams['font.family'] = ['Comic Sans MS']
@@ -131,3 +176,4 @@ if __name__ == '__main__':
     best_chart('illumination', '#B7791F')
     best_chart('deblurring', '#0F7C80')
     best_chart('contrast', '#2563EB')
+    decomposition_chart()

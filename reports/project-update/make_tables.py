@@ -112,6 +112,41 @@ def main():
         for r in rows:
             table += [row(f"{r['label']} default", 'default', r), row(f"{r['label']} best ★", 'best', r)]
         write(f'best-{ws}.csv', table)
+    # S = (detected / 90) x mean(conf x IoU | detected): where each method's S comes from.
+    dec = []
+    for m, ws in ws_of.items():
+        cp = ROOT / 'workspaces' / ws / 'experiments/train-sweep-v1' / f'{m}-choice.json'
+        if not cp.exists():
+            continue
+        ch = json.loads(cp.read_text())
+        for arm, r in (('original', ch['identity_train_metrics']), ('default', ch['default_train_metrics']),
+                       ('best', ch['train_metrics'])):
+            det = r['detected_any_conf']
+            dec.append({'method': m, 'label': label[m], 'arm': arm, 'detected': det, 'balls': 90,
+                        'quality': round(r['S'] / (det / 90), 4) if det else 0.0, 'S': r['S']})
+    if dec:
+        best = [r for r in dec if r['arm'] == 'best']
+        orig = next(r for r in dec if r['arm'] == 'original')
+        dec.append({'method': 'all', 'label': 'summary', 'arm': 'best-range', 'detected': f"{min(r['detected'] for r in best)}–{max(r['detected'] for r in best)}",
+                    'balls': 90, 'quality': f"{min(r['quality'] for r in best):.2f}–{max(r['quality'] for r in best):.2f}", 'S': ''})
+        dec.append({'method': 'all', 'label': 'summary', 'arm': 'original', 'detected': orig['detected'], 'balls': 90,
+                    'quality': f"{orig['quality']:.2f}", 'S': orig['S']})
+        write('s-decomposition.csv', dec)
+    vsum0 = ROOT / 'results/best-settings-v1/summary.csv'
+    if vsum0.exists() and kpi:
+        with open(vsum0, newline='') as f:
+            verdict = {r['method']: r['val_dS_verdict'] for r in csv.DictReader(f)}
+        word = {'no clear difference': '≈ original', 'worse': 'lower', 'better': 'higher'}
+        by = {r['method']: r for r in kpi}
+        comp = []
+        for m, lab, owner in (('msr', 'MSR', 'Yu-Shu'), ('uformer', 'Uformer', 'Yu-Shu'), ('wiener', 'Wiener', 'Chi-Han'),
+                              ('rl', 'RL', 'Chi-Han'), ('clahe', 'CLAHE', 'Yuan Lin'), ('decorrelation', 'Decorrelation', 'Yuan Lin')):
+            if m in by:
+                comp.append({'method': lab, 'best config': by[m]['best_config'], 'S train': f"{float(by[m]['best_S']):.3f}",
+                             'validation': word.get(verdict.get(m, ''), verdict.get(m, ''))})
+            else:
+                comp.append({'method': lab, 'best config': 'to be added', 'S train': '—', 'validation': 'to be added'})
+        write('comparison.csv', comp)
     vsum = ROOT / 'results/best-settings-v1/summary.csv'
     if vsum.exists() and kpi:
         pretty_of = {r['method']: r['best_config'] for r in kpi}

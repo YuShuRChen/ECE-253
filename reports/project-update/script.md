@@ -45,9 +45,9 @@ For look-alike backgrounds, the goal is a bigger gap between the ball and what's
 
 ## 7. Cross-Method Comparison
 
-*Presenter: to be assigned · 98 words · 55 s budget, ~42 s spoken*
+*Presenter: to be assigned · 116 words · 55 s budget, ~50 s spoken*
 
-Putting the four running methods side by side: at the frozen threshold, none of them finds more training balls than the unprocessed frames. Identity's training recall is 0.48, followed by CLAHE at 0.43, RL at 0.39, MSR at 0.38 and Wiener at 0.36. When a method does find the ball, localisation is very good: the center error stays around two pixels. On validation the counts only range from 4 to 6 out of 10 balls, which is too few to rank methods. So the honest summary is that, with default settings, preprocessing has not helped this detector yet.
+Putting all four running methods together tells one story. This chart splits our score into two parts: how many balls the detector finds, on the horizontal axis, and how good each detection is, on the vertical axis; the grey curves are equal scores. Each arrow goes from a method's default to its best configuration. Every arrow points right: tuning mainly recovers detections that preprocessing had lost, ending at 40–45 of 90 balls, close to the original detector's 43. Meanwhile, quality per detected ball barely moves, staying at 0.22–0.27. CLAHE's best lands almost exactly on the original frame. So the detector, not the image, sets the ceiling, and only CLAHE also holds up on the validation frames.
 
 ## 8. Limitations and Next Steps
 

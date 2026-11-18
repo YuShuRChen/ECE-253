@@ -1,0 +1,15 @@
+method,label,arm,detected,balls,quality,S
+msr,MSR,original,43,90,0.256,0.1223
+msr,MSR,default,34,90,0.2139,0.0808
+msr,MSR,best,40,90,0.2237,0.0994
+clahe,CLAHE,original,43,90,0.256,0.1223
+clahe,CLAHE,default,39,90,0.2654,0.115
+clahe,CLAHE,best,43,90,0.257,0.1228
+wiener,Wiener,original,43,90,0.256,0.1223
+wiener,Wiener,default,34,90,0.2872,0.1085
+wiener,Wiener,best,43,90,0.2721,0.13
+rl,RL,original,43,90,0.256,0.1223
+rl,RL,default,38,90,0.2743,0.1158
+rl,RL,best,45,90,0.245,0.1225
+all,summary,best-range,40–45,90,0.22–0.27,
+all,summary,original,43,90,0.26,0.1223
