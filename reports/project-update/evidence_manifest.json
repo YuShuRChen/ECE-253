@@ -1,0 +1,1005 @@
+{
+  "deck": "ece253-project-update",
+  "slides": {
+    "1": [
+      {
+        "kind": "image",
+        "source": "reports/project-update/figures/01-failure-modes.png",
+        "sha256": "0cd8e89f43a71a1321e23d2ebcc05299ee6d9ed1abc70101587d74c2abd46ab4"
+      }
+    ],
+    "2": [
+      {
+        "kind": "image",
+        "source": "reports/project-update/figures/02-paired-pipeline.png",
+        "sha256": "585456add6f19167a271c1060ca1284baa929146ebd2dfff7d3c32857708c17f"
+      }
+    ],
+    "3": [
+      {
+        "kind": "image",
+        "source": "reports/project-update/figures/03-method-map.png",
+        "sha256": "17569c34e8680946ae5551d2fa39a41d8a9dbf56834cbdd42e32260ec8552eb3"
+      }
+    ],
+    "4": [
+      {
+        "kind": "image",
+        "source": "reports/project-update/figures/04-data-release.png",
+        "sha256": "4031ffe7e76022b7c36bfdcdcbf2bc39f087e3b8e420fbc2c16885570383bcec"
+      }
+    ],
+    "5": [
+      {
+        "kind": "image",
+        "source": "reports/project-update/figures/05-blur-model.png",
+        "sha256": "731864e7f051783f17063066b46661a35a61892d8a4152aea805826fbd159642"
+      },
+      {
+        "kind": "image",
+        "source": "docs/labbook/figures/wiener-gain.png",
+        "sha256": "dff02ef2d363aa5f1f3a5faaf38e4c7a66049e28f610380a411a1a7e5eddeeda"
+      }
+    ],
+    "7": [
+      {
+        "kind": "image",
+        "source": "reports/project-update/figures/07-counts-not-accuracy.png",
+        "sha256": "031d72d2559d246e03394311bf6a0f905fa20031bc563a6078d39624cd447eee"
+      }
+    ],
+    "8": [
+      {
+        "kind": "image",
+        "source": "reports/project-update/figures/08-status-board.png",
+        "sha256": "7c48efce86fb003ad09aa8d4f73ea7f168500d8256285001f40354a6aa2990d2"
+      }
+    ],
+    "10": [
+      {
+        "kind": "image",
+        "source": "reports/project-update/figures/10-validation-limits.png",
+        "sha256": "bbec1b0b686287ff8b5503c7e247e698e01a630ce655f2434d48520713574b64"
+      }
+    ],
+    "11": [
+      {
+        "kind": "image",
+        "source": "reports/project-update/figures/11-next-steps.png",
+        "sha256": "38271f76abcc2eb53c537a9703dba467a1c1c89b02241667851adc4767d68538"
+      }
+    ],
+    "9": [
+      {
+        "kind": "table",
+        "source": "output/diagnostics/update-2026-11-17-v1/summary.csv",
+        "columns": [
+          "method",
+          "frames",
+          "frames_with_predictions",
+          "total_predicted_boxes",
+          "median_prediction_confidence"
+        ],
+        "formats": {
+          "median_prediction_confidence": ".3f"
+        },
+        "headers": {
+          "frames_with_predictions": "frames with predictions",
+          "total_predicted_boxes": "predicted boxes",
+          "median_prediction_confidence": "median confidence"
+        },
+        "max_rows": 4,
+        "sha256": "aea72839a0f4238a0e76d9660806f3f6c33cb27c12ed242697f75341fb1a2ca3"
+      },
+      {
+        "kind": "values",
+        "source": "output/diagnostics/update-2026-11-17-v1/summary.csv",
+        "keys": {
+          "n": {
+            "filter": {
+              "method": "identity"
+            },
+            "column": "frames"
+          },
+          "identity": {
+            "filter": {
+              "method": "identity"
+            },
+            "column": "total_predicted_boxes"
+          },
+          "msr": {
+            "filter": {
+              "method": "msr"
+            },
+            "column": "total_predicted_boxes"
+          },
+          "wiener": {
+            "filter": {
+              "method": "wiener"
+            },
+            "column": "total_predicted_boxes"
+          },
+          "clahe": {
+            "filter": {
+              "method": "clahe"
+            },
+            "column": "total_predicted_boxes"
+          }
+        },
+        "sha256": "aea72839a0f4238a0e76d9660806f3f6c33cb27c12ed242697f75341fb1a2ca3"
+      }
+    ],
+    "6": [
+      {
+        "kind": "table",
+        "source": "workspaces/deblurring/experiments/seven100-diag-v1/summary.csv",
+        "columns": [
+          "split",
+          "method",
+          "frames",
+          "frames_with_predictions",
+          "total_predicted_boxes",
+          "median_conf"
+        ],
+        "headers": {
+          "frames_with_predictions": "frames with predictions",
+          "total_predicted_boxes": "predicted boxes",
+          "median_conf": "median confidence"
+        },
+        "formats": {
+          "median_conf": ".3f"
+        },
+        "max_rows": 6,
+        "sha256": "a5f4d6c52ea9e39797bc7da6430946202ab0f8af58711d7d8669c6c47c3aeddf"
+      },
+      {
+        "kind": "values",
+        "source": "workspaces/deblurring/experiments/seven100-diag-v1/summary.csv",
+        "keys": {
+          "n": {
+            "filter": {
+              "split": "all",
+              "method": "identity"
+            },
+            "column": "frames"
+          },
+          "id": {
+            "filter": {
+              "split": "all",
+              "method": "identity"
+            },
+            "column": "total_predicted_boxes"
+          },
+          "w": {
+            "filter": {
+              "split": "all",
+              "method": "wiener"
+            },
+            "column": "total_predicted_boxes"
+          },
+          "rl": {
+            "filter": {
+              "split": "all",
+              "method": "rl"
+            },
+            "column": "total_predicted_boxes"
+          },
+          "cid": {
+            "filter": {
+              "split": "all",
+              "method": "identity"
+            },
+            "column": "median_conf",
+            "format": ".2f"
+          },
+          "cw": {
+            "filter": {
+              "split": "all",
+              "method": "wiener"
+            },
+            "column": "median_conf",
+            "format": ".2f"
+          },
+          "crl": {
+            "filter": {
+              "split": "all",
+              "method": "rl"
+            },
+            "column": "median_conf",
+            "format": ".2f"
+          }
+        },
+        "sha256": "a5f4d6c52ea9e39797bc7da6430946202ab0f8af58711d7d8669c6c47c3aeddf"
+      }
+    ]
+  },
+  "builds": [
+    {
+      "built": "2026-11-17T16:43:39",
+      "spec": "reports/project-update/deck_spec.md",
+      "output": "reports/project-update/ece253-project-update.pptx",
+      "records": [
+        {
+          "slide": 1,
+          "files": [
+            {
+              "source": "reports/project-update/figures/01-failure-modes.png",
+              "sha256": "0cd8e89f43a71a1321e23d2ebcc05299ee6d9ed1abc70101587d74c2abd46ab4"
+            }
+          ]
+        },
+        {
+          "slide": 2,
+          "files": [
+            {
+              "source": "reports/project-update/figures/02-paired-pipeline.png",
+              "sha256": "585456add6f19167a271c1060ca1284baa929146ebd2dfff7d3c32857708c17f"
+            }
+          ]
+        },
+        {
+          "slide": 3,
+          "files": [
+            {
+              "source": "reports/project-update/figures/03-method-map.png",
+              "sha256": "17569c34e8680946ae5551d2fa39a41d8a9dbf56834cbdd42e32260ec8552eb3"
+            }
+          ]
+        },
+        {
+          "slide": 4,
+          "files": [
+            {
+              "source": "reports/project-update/figures/04-data-release.png",
+              "sha256": "538c82cfd9968650fda0f66a4f78a5459bb24869f1630266732df7eb7fd0b264"
+            }
+          ]
+        },
+        {
+          "slide": 5,
+          "files": [
+            {
+              "source": "reports/project-update/figures/05-blur-model.png",
+              "sha256": "731864e7f051783f17063066b46661a35a61892d8a4152aea805826fbd159642"
+            },
+            {
+              "source": "docs/labbook/figures/wiener-gain.png",
+              "sha256": "dff02ef2d363aa5f1f3a5faaf38e4c7a66049e28f610380a411a1a7e5eddeeda"
+            }
+          ]
+        },
+        {
+          "slide": 7,
+          "files": [
+            {
+              "source": "reports/project-update/figures/07-counts-not-accuracy.png",
+              "sha256": "031d72d2559d246e03394311bf6a0f905fa20031bc563a6078d39624cd447eee"
+            }
+          ]
+        },
+        {
+          "slide": 8,
+          "files": [
+            {
+              "source": "reports/project-update/figures/08-status-board.png",
+              "sha256": "7c48efce86fb003ad09aa8d4f73ea7f168500d8256285001f40354a6aa2990d2"
+            }
+          ]
+        },
+        {
+          "slide": 10,
+          "files": [
+            {
+              "source": "reports/project-update/figures/10-validation-limits.png",
+              "sha256": "bbec1b0b686287ff8b5503c7e247e698e01a630ce655f2434d48520713574b64"
+            }
+          ]
+        },
+        {
+          "slide": 11,
+          "files": [
+            {
+              "source": "reports/project-update/figures/11-next-steps.png",
+              "sha256": "38271f76abcc2eb53c537a9703dba467a1c1c89b02241667851adc4767d68538"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "built": "2026-11-17T16:45:33",
+      "spec": "reports/project-update/deck_spec.md",
+      "output": "reports/project-update/ece253-project-update.pptx",
+      "records": [
+        {
+          "slide": 1,
+          "files": [
+            {
+              "source": "reports/project-update/figures/01-failure-modes.png",
+              "sha256": "0cd8e89f43a71a1321e23d2ebcc05299ee6d9ed1abc70101587d74c2abd46ab4"
+            }
+          ]
+        },
+        {
+          "slide": 2,
+          "files": [
+            {
+              "source": "reports/project-update/figures/02-paired-pipeline.png",
+              "sha256": "585456add6f19167a271c1060ca1284baa929146ebd2dfff7d3c32857708c17f"
+            }
+          ]
+        },
+        {
+          "slide": 3,
+          "files": [
+            {
+              "source": "reports/project-update/figures/03-method-map.png",
+              "sha256": "17569c34e8680946ae5551d2fa39a41d8a9dbf56834cbdd42e32260ec8552eb3"
+            }
+          ]
+        },
+        {
+          "slide": 4,
+          "files": [
+            {
+              "source": "reports/project-update/figures/04-data-release.png",
+              "sha256": "538c82cfd9968650fda0f66a4f78a5459bb24869f1630266732df7eb7fd0b264"
+            }
+          ]
+        },
+        {
+          "slide": 5,
+          "files": [
+            {
+              "source": "reports/project-update/figures/05-blur-model.png",
+              "sha256": "731864e7f051783f17063066b46661a35a61892d8a4152aea805826fbd159642"
+            },
+            {
+              "source": "docs/labbook/figures/wiener-gain.png",
+              "sha256": "dff02ef2d363aa5f1f3a5faaf38e4c7a66049e28f610380a411a1a7e5eddeeda"
+            }
+          ]
+        },
+        {
+          "slide": 7,
+          "files": [
+            {
+              "source": "reports/project-update/figures/07-counts-not-accuracy.png",
+              "sha256": "031d72d2559d246e03394311bf6a0f905fa20031bc563a6078d39624cd447eee"
+            }
+          ]
+        },
+        {
+          "slide": 8,
+          "files": [
+            {
+              "source": "reports/project-update/figures/08-status-board.png",
+              "sha256": "7c48efce86fb003ad09aa8d4f73ea7f168500d8256285001f40354a6aa2990d2"
+            }
+          ]
+        },
+        {
+          "slide": 9,
+          "files": [
+            {
+              "source": "output/diagnostics/update-2026-11-17-v1/summary.csv",
+              "sha256": "aea72839a0f4238a0e76d9660806f3f6c33cb27c12ed242697f75341fb1a2ca3"
+            },
+            {
+              "source": "output/diagnostics/update-2026-11-17-v1/summary.csv",
+              "sha256": "aea72839a0f4238a0e76d9660806f3f6c33cb27c12ed242697f75341fb1a2ca3"
+            }
+          ]
+        },
+        {
+          "slide": 10,
+          "files": [
+            {
+              "source": "reports/project-update/figures/10-validation-limits.png",
+              "sha256": "bbec1b0b686287ff8b5503c7e247e698e01a630ce655f2434d48520713574b64"
+            }
+          ]
+        },
+        {
+          "slide": 11,
+          "files": [
+            {
+              "source": "reports/project-update/figures/11-next-steps.png",
+              "sha256": "38271f76abcc2eb53c537a9703dba467a1c1c89b02241667851adc4767d68538"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "built": "2026-11-17T16:47:55",
+      "spec": "reports/project-update/deck_spec.md",
+      "output": "reports/project-update/ece253-project-update.pptx",
+      "records": [
+        {
+          "slide": 1,
+          "files": [
+            {
+              "source": "reports/project-update/figures/01-failure-modes.png",
+              "sha256": "0cd8e89f43a71a1321e23d2ebcc05299ee6d9ed1abc70101587d74c2abd46ab4"
+            }
+          ]
+        },
+        {
+          "slide": 2,
+          "files": [
+            {
+              "source": "reports/project-update/figures/02-paired-pipeline.png",
+              "sha256": "585456add6f19167a271c1060ca1284baa929146ebd2dfff7d3c32857708c17f"
+            }
+          ]
+        },
+        {
+          "slide": 3,
+          "files": [
+            {
+              "source": "reports/project-update/figures/03-method-map.png",
+              "sha256": "17569c34e8680946ae5551d2fa39a41d8a9dbf56834cbdd42e32260ec8552eb3"
+            }
+          ]
+        },
+        {
+          "slide": 4,
+          "files": [
+            {
+              "source": "reports/project-update/figures/04-data-release.png",
+              "sha256": "538c82cfd9968650fda0f66a4f78a5459bb24869f1630266732df7eb7fd0b264"
+            }
+          ]
+        },
+        {
+          "slide": 5,
+          "files": [
+            {
+              "source": "reports/project-update/figures/05-blur-model.png",
+              "sha256": "731864e7f051783f17063066b46661a35a61892d8a4152aea805826fbd159642"
+            },
+            {
+              "source": "docs/labbook/figures/wiener-gain.png",
+              "sha256": "dff02ef2d363aa5f1f3a5faaf38e4c7a66049e28f610380a411a1a7e5eddeeda"
+            }
+          ]
+        },
+        {
+          "slide": 6,
+          "files": [
+            {
+              "source": "output/diagnostics/seven100-diag-v1/summary.csv",
+              "sha256": "876bf377dd7de6d5689509a61a8483643411d97b02bfd3a0f908a00b221ce5cd"
+            },
+            {
+              "source": "output/diagnostics/seven100-diag-v1/summary.csv",
+              "sha256": "876bf377dd7de6d5689509a61a8483643411d97b02bfd3a0f908a00b221ce5cd"
+            }
+          ]
+        },
+        {
+          "slide": 7,
+          "files": [
+            {
+              "source": "reports/project-update/figures/07-counts-not-accuracy.png",
+              "sha256": "031d72d2559d246e03394311bf6a0f905fa20031bc563a6078d39624cd447eee"
+            }
+          ]
+        },
+        {
+          "slide": 8,
+          "files": [
+            {
+              "source": "reports/project-update/figures/08-status-board.png",
+              "sha256": "7c48efce86fb003ad09aa8d4f73ea7f168500d8256285001f40354a6aa2990d2"
+            }
+          ]
+        },
+        {
+          "slide": 9,
+          "files": [
+            {
+              "source": "output/diagnostics/update-2026-11-17-v1/summary.csv",
+              "sha256": "aea72839a0f4238a0e76d9660806f3f6c33cb27c12ed242697f75341fb1a2ca3"
+            },
+            {
+              "source": "output/diagnostics/update-2026-11-17-v1/summary.csv",
+              "sha256": "aea72839a0f4238a0e76d9660806f3f6c33cb27c12ed242697f75341fb1a2ca3"
+            }
+          ]
+        },
+        {
+          "slide": 10,
+          "files": [
+            {
+              "source": "reports/project-update/figures/10-validation-limits.png",
+              "sha256": "bbec1b0b686287ff8b5503c7e247e698e01a630ce655f2434d48520713574b64"
+            }
+          ]
+        },
+        {
+          "slide": 11,
+          "files": [
+            {
+              "source": "reports/project-update/figures/11-next-steps.png",
+              "sha256": "38271f76abcc2eb53c537a9703dba467a1c1c89b02241667851adc4767d68538"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "built": "2026-11-17T16:50:05",
+      "spec": "reports/project-update/deck_spec.md",
+      "output": "reports/project-update/ece253-project-update.pptx",
+      "records": [
+        {
+          "slide": 1,
+          "files": [
+            {
+              "source": "reports/project-update/figures/01-failure-modes.png",
+              "sha256": "0cd8e89f43a71a1321e23d2ebcc05299ee6d9ed1abc70101587d74c2abd46ab4"
+            }
+          ]
+        },
+        {
+          "slide": 2,
+          "files": [
+            {
+              "source": "reports/project-update/figures/02-paired-pipeline.png",
+              "sha256": "585456add6f19167a271c1060ca1284baa929146ebd2dfff7d3c32857708c17f"
+            }
+          ]
+        },
+        {
+          "slide": 3,
+          "files": [
+            {
+              "source": "reports/project-update/figures/03-method-map.png",
+              "sha256": "17569c34e8680946ae5551d2fa39a41d8a9dbf56834cbdd42e32260ec8552eb3"
+            }
+          ]
+        },
+        {
+          "slide": 4,
+          "files": [
+            {
+              "source": "reports/project-update/figures/04-data-release.png",
+              "sha256": "538c82cfd9968650fda0f66a4f78a5459bb24869f1630266732df7eb7fd0b264"
+            }
+          ]
+        },
+        {
+          "slide": 5,
+          "files": [
+            {
+              "source": "reports/project-update/figures/05-blur-model.png",
+              "sha256": "731864e7f051783f17063066b46661a35a61892d8a4152aea805826fbd159642"
+            },
+            {
+              "source": "docs/labbook/figures/wiener-gain.png",
+              "sha256": "dff02ef2d363aa5f1f3a5faaf38e4c7a66049e28f610380a411a1a7e5eddeeda"
+            }
+          ]
+        },
+        {
+          "slide": 6,
+          "files": [
+            {
+              "source": "output/diagnostics/seven100-diag-v1/summary.csv",
+              "sha256": "876bf377dd7de6d5689509a61a8483643411d97b02bfd3a0f908a00b221ce5cd"
+            },
+            {
+              "source": "output/diagnostics/seven100-diag-v1/summary.csv",
+              "sha256": "876bf377dd7de6d5689509a61a8483643411d97b02bfd3a0f908a00b221ce5cd"
+            }
+          ]
+        },
+        {
+          "slide": 7,
+          "files": [
+            {
+              "source": "reports/project-update/figures/07-counts-not-accuracy.png",
+              "sha256": "031d72d2559d246e03394311bf6a0f905fa20031bc563a6078d39624cd447eee"
+            }
+          ]
+        },
+        {
+          "slide": 8,
+          "files": [
+            {
+              "source": "reports/project-update/figures/08-status-board.png",
+              "sha256": "7c48efce86fb003ad09aa8d4f73ea7f168500d8256285001f40354a6aa2990d2"
+            }
+          ]
+        },
+        {
+          "slide": 9,
+          "files": [
+            {
+              "source": "output/diagnostics/update-2026-11-17-v1/summary.csv",
+              "sha256": "aea72839a0f4238a0e76d9660806f3f6c33cb27c12ed242697f75341fb1a2ca3"
+            },
+            {
+              "source": "output/diagnostics/update-2026-11-17-v1/summary.csv",
+              "sha256": "aea72839a0f4238a0e76d9660806f3f6c33cb27c12ed242697f75341fb1a2ca3"
+            }
+          ]
+        },
+        {
+          "slide": 10,
+          "files": [
+            {
+              "source": "reports/project-update/figures/10-validation-limits.png",
+              "sha256": "bbec1b0b686287ff8b5503c7e247e698e01a630ce655f2434d48520713574b64"
+            }
+          ]
+        },
+        {
+          "slide": 11,
+          "files": [
+            {
+              "source": "reports/project-update/figures/11-next-steps.png",
+              "sha256": "38271f76abcc2eb53c537a9703dba467a1c1c89b02241667851adc4767d68538"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "built": "2026-11-17T16:51:19",
+      "spec": "reports/project-update/deck_spec.md",
+      "output": "reports/project-update/ece253-project-update.pptx",
+      "records": [
+        {
+          "slide": 1,
+          "files": [
+            {
+              "source": "reports/project-update/figures/01-failure-modes.png",
+              "sha256": "0cd8e89f43a71a1321e23d2ebcc05299ee6d9ed1abc70101587d74c2abd46ab4"
+            }
+          ]
+        },
+        {
+          "slide": 2,
+          "files": [
+            {
+              "source": "reports/project-update/figures/02-paired-pipeline.png",
+              "sha256": "585456add6f19167a271c1060ca1284baa929146ebd2dfff7d3c32857708c17f"
+            }
+          ]
+        },
+        {
+          "slide": 3,
+          "files": [
+            {
+              "source": "reports/project-update/figures/03-method-map.png",
+              "sha256": "17569c34e8680946ae5551d2fa39a41d8a9dbf56834cbdd42e32260ec8552eb3"
+            }
+          ]
+        },
+        {
+          "slide": 4,
+          "files": [
+            {
+              "source": "reports/project-update/figures/04-data-release.png",
+              "sha256": "538c82cfd9968650fda0f66a4f78a5459bb24869f1630266732df7eb7fd0b264"
+            }
+          ]
+        },
+        {
+          "slide": 5,
+          "files": [
+            {
+              "source": "reports/project-update/figures/05-blur-model.png",
+              "sha256": "731864e7f051783f17063066b46661a35a61892d8a4152aea805826fbd159642"
+            },
+            {
+              "source": "docs/labbook/figures/wiener-gain.png",
+              "sha256": "dff02ef2d363aa5f1f3a5faaf38e4c7a66049e28f610380a411a1a7e5eddeeda"
+            }
+          ]
+        },
+        {
+          "slide": 6,
+          "files": [
+            {
+              "source": "output/diagnostics/seven100-diag-v1/summary.csv",
+              "sha256": "a5f4d6c52ea9e39797bc7da6430946202ab0f8af58711d7d8669c6c47c3aeddf"
+            },
+            {
+              "source": "output/diagnostics/seven100-diag-v1/summary.csv",
+              "sha256": "a5f4d6c52ea9e39797bc7da6430946202ab0f8af58711d7d8669c6c47c3aeddf"
+            }
+          ]
+        },
+        {
+          "slide": 7,
+          "files": [
+            {
+              "source": "reports/project-update/figures/07-counts-not-accuracy.png",
+              "sha256": "031d72d2559d246e03394311bf6a0f905fa20031bc563a6078d39624cd447eee"
+            }
+          ]
+        },
+        {
+          "slide": 8,
+          "files": [
+            {
+              "source": "reports/project-update/figures/08-status-board.png",
+              "sha256": "7c48efce86fb003ad09aa8d4f73ea7f168500d8256285001f40354a6aa2990d2"
+            }
+          ]
+        },
+        {
+          "slide": 9,
+          "files": [
+            {
+              "source": "output/diagnostics/update-2026-11-17-v1/summary.csv",
+              "sha256": "aea72839a0f4238a0e76d9660806f3f6c33cb27c12ed242697f75341fb1a2ca3"
+            },
+            {
+              "source": "output/diagnostics/update-2026-11-17-v1/summary.csv",
+              "sha256": "aea72839a0f4238a0e76d9660806f3f6c33cb27c12ed242697f75341fb1a2ca3"
+            }
+          ]
+        },
+        {
+          "slide": 10,
+          "files": [
+            {
+              "source": "reports/project-update/figures/10-validation-limits.png",
+              "sha256": "bbec1b0b686287ff8b5503c7e247e698e01a630ce655f2434d48520713574b64"
+            }
+          ]
+        },
+        {
+          "slide": 11,
+          "files": [
+            {
+              "source": "reports/project-update/figures/11-next-steps.png",
+              "sha256": "38271f76abcc2eb53c537a9703dba467a1c1c89b02241667851adc4767d68538"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "built": "2026-11-17T16:53:26",
+      "spec": "reports/project-update/deck_spec.md",
+      "output": "reports/project-update/ece253-project-update.pptx",
+      "records": [
+        {
+          "slide": 1,
+          "files": [
+            {
+              "source": "reports/project-update/figures/01-failure-modes.png",
+              "sha256": "0cd8e89f43a71a1321e23d2ebcc05299ee6d9ed1abc70101587d74c2abd46ab4"
+            }
+          ]
+        },
+        {
+          "slide": 2,
+          "files": [
+            {
+              "source": "reports/project-update/figures/02-paired-pipeline.png",
+              "sha256": "585456add6f19167a271c1060ca1284baa929146ebd2dfff7d3c32857708c17f"
+            }
+          ]
+        },
+        {
+          "slide": 3,
+          "files": [
+            {
+              "source": "reports/project-update/figures/03-method-map.png",
+              "sha256": "17569c34e8680946ae5551d2fa39a41d8a9dbf56834cbdd42e32260ec8552eb3"
+            }
+          ]
+        },
+        {
+          "slide": 4,
+          "files": [
+            {
+              "source": "reports/project-update/figures/04-data-release.png",
+              "sha256": "538c82cfd9968650fda0f66a4f78a5459bb24869f1630266732df7eb7fd0b264"
+            }
+          ]
+        },
+        {
+          "slide": 5,
+          "files": [
+            {
+              "source": "reports/project-update/figures/05-blur-model.png",
+              "sha256": "731864e7f051783f17063066b46661a35a61892d8a4152aea805826fbd159642"
+            },
+            {
+              "source": "docs/labbook/figures/wiener-gain.png",
+              "sha256": "dff02ef2d363aa5f1f3a5faaf38e4c7a66049e28f610380a411a1a7e5eddeeda"
+            }
+          ]
+        },
+        {
+          "slide": 6,
+          "files": [
+            {
+              "source": "workspaces/deblurring/experiments/seven100-diag-v1/summary.csv",
+              "sha256": "a5f4d6c52ea9e39797bc7da6430946202ab0f8af58711d7d8669c6c47c3aeddf"
+            },
+            {
+              "source": "workspaces/deblurring/experiments/seven100-diag-v1/summary.csv",
+              "sha256": "a5f4d6c52ea9e39797bc7da6430946202ab0f8af58711d7d8669c6c47c3aeddf"
+            }
+          ]
+        },
+        {
+          "slide": 7,
+          "files": [
+            {
+              "source": "reports/project-update/figures/07-counts-not-accuracy.png",
+              "sha256": "031d72d2559d246e03394311bf6a0f905fa20031bc563a6078d39624cd447eee"
+            }
+          ]
+        },
+        {
+          "slide": 8,
+          "files": [
+            {
+              "source": "reports/project-update/figures/08-status-board.png",
+              "sha256": "7c48efce86fb003ad09aa8d4f73ea7f168500d8256285001f40354a6aa2990d2"
+            }
+          ]
+        },
+        {
+          "slide": 9,
+          "files": [
+            {
+              "source": "output/diagnostics/update-2026-11-17-v1/summary.csv",
+              "sha256": "aea72839a0f4238a0e76d9660806f3f6c33cb27c12ed242697f75341fb1a2ca3"
+            },
+            {
+              "source": "output/diagnostics/update-2026-11-17-v1/summary.csv",
+              "sha256": "aea72839a0f4238a0e76d9660806f3f6c33cb27c12ed242697f75341fb1a2ca3"
+            }
+          ]
+        },
+        {
+          "slide": 10,
+          "files": [
+            {
+              "source": "reports/project-update/figures/10-validation-limits.png",
+              "sha256": "bbec1b0b686287ff8b5503c7e247e698e01a630ce655f2434d48520713574b64"
+            }
+          ]
+        },
+        {
+          "slide": 11,
+          "files": [
+            {
+              "source": "reports/project-update/figures/11-next-steps.png",
+              "sha256": "38271f76abcc2eb53c537a9703dba467a1c1c89b02241667851adc4767d68538"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "built": "2026-11-17T17:05:57",
+      "spec": "reports/project-update/deck_spec.md",
+      "output": "reports/project-update/ece253-project-update.pptx",
+      "records": [
+        {
+          "slide": 1,
+          "files": [
+            {
+              "source": "reports/project-update/figures/01-failure-modes.png",
+              "sha256": "0cd8e89f43a71a1321e23d2ebcc05299ee6d9ed1abc70101587d74c2abd46ab4"
+            }
+          ]
+        },
+        {
+          "slide": 2,
+          "files": [
+            {
+              "source": "reports/project-update/figures/02-paired-pipeline.png",
+              "sha256": "585456add6f19167a271c1060ca1284baa929146ebd2dfff7d3c32857708c17f"
+            }
+          ]
+        },
+        {
+          "slide": 3,
+          "files": [
+            {
+              "source": "reports/project-update/figures/03-method-map.png",
+              "sha256": "17569c34e8680946ae5551d2fa39a41d8a9dbf56834cbdd42e32260ec8552eb3"
+            }
+          ]
+        },
+        {
+          "slide": 4,
+          "files": [
+            {
+              "source": "reports/project-update/figures/04-data-release.png",
+              "sha256": "4031ffe7e76022b7c36bfdcdcbf2bc39f087e3b8e420fbc2c16885570383bcec"
+            }
+          ]
+        },
+        {
+          "slide": 5,
+          "files": [
+            {
+              "source": "reports/project-update/figures/05-blur-model.png",
+              "sha256": "731864e7f051783f17063066b46661a35a61892d8a4152aea805826fbd159642"
+            },
+            {
+              "source": "docs/labbook/figures/wiener-gain.png",
+              "sha256": "dff02ef2d363aa5f1f3a5faaf38e4c7a66049e28f610380a411a1a7e5eddeeda"
+            }
+          ]
+        },
+        {
+          "slide": 6,
+          "files": [
+            {
+              "source": "workspaces/deblurring/experiments/seven100-diag-v1/summary.csv",
+              "sha256": "a5f4d6c52ea9e39797bc7da6430946202ab0f8af58711d7d8669c6c47c3aeddf"
+            },
+            {
+              "source": "workspaces/deblurring/experiments/seven100-diag-v1/summary.csv",
+              "sha256": "a5f4d6c52ea9e39797bc7da6430946202ab0f8af58711d7d8669c6c47c3aeddf"
+            }
+          ]
+        },
+        {
+          "slide": 7,
+          "files": [
+            {
+              "source": "reports/project-update/figures/07-counts-not-accuracy.png",
+              "sha256": "031d72d2559d246e03394311bf6a0f905fa20031bc563a6078d39624cd447eee"
+            }
+          ]
+        },
+        {
+          "slide": 8,
+          "files": [
+            {
+              "source": "reports/project-update/figures/08-status-board.png",
+              "sha256": "7c48efce86fb003ad09aa8d4f73ea7f168500d8256285001f40354a6aa2990d2"
+            }
+          ]
+        },
+        {
+          "slide": 9,
+          "files": [
+            {
+              "source": "output/diagnostics/update-2026-11-17-v1/summary.csv",
+              "sha256": "aea72839a0f4238a0e76d9660806f3f6c33cb27c12ed242697f75341fb1a2ca3"
+            },
+            {
+              "source": "output/diagnostics/update-2026-11-17-v1/summary.csv",
+              "sha256": "aea72839a0f4238a0e76d9660806f3f6c33cb27c12ed242697f75341fb1a2ca3"
+            }
+          ]
+        },
+        {
+          "slide": 10,
+          "files": [
+            {
+              "source": "reports/project-update/figures/10-validation-limits.png",
+              "sha256": "bbec1b0b686287ff8b5503c7e247e698e01a630ce655f2434d48520713574b64"
+            }
+          ]
+        },
+        {
+          "slide": 11,
+          "files": [
+            {
+              "source": "reports/project-update/figures/11-next-steps.png",
+              "sha256": "38271f76abcc2eb53c537a9703dba467a1c1c89b02241667851adc4767d68538"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": "seven100-v1",
+  "hf_dataset_repo": "CourtRef/ece-253",
+  "hf_dataset_revision": "77e5428dc5d56f31ffffe05d846b4fbf50225c12",
+  "commit_url": "https://huggingface.co/datasets/CourtRef/ece-253/commit/77e5428dc5d56f31ffffe05d846b4fbf50225c12",
+  "raw_source_revision": "4fa17a48233b7ef3f92518e7a9f1c3e6f20d006d",
+  "verified_on": "2026-11-17",
+  "verification": "Previously verified release objects compared by remote blob identity; changed files re-downloaded and byte-verified; rejected record removed.",
+  "verified_files": 116,
+  "verified_frame_pngs": 100,
+  "verified_bytes": 679086298,
+  "split_counts": {
+    "train": 90,
+    "validation": 10
+  },
+  "human_reviewed_frames": 0,
+  "annotation_status": "AI visual proposals; objects remain null; human review required before training/scoring",
+  "annotation_reference_sha256": "072d713e47622c45d793c0b05392ea79dee1f7d134b0111cfa00c9bffb61d312",
+  "payload_ledger": {
+    "path": "manifests/seven100-v1.sha256.json",
+    "sha256": "952f603935189d95ef6a4efeb54a7d6e120ed8a7b164419034df470f13168baf"
+  },
+  "raw_video_tree_unchanged": true,
+  "private": true
+}

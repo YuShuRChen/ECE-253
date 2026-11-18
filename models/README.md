@@ -2,8 +2,10 @@
 
 Keep model documentation and source references in GitHub. Downloaded weights go
 in `pretrained/`; trained/fine-tuned outputs go in `checkpoints/`. Both directories
-and common checkpoint extensions are ignored by Git. There is no model checkpoint
-in this project yet.
+and common checkpoint extensions are ignored by Git. There is no task-trained model checkpoint in this project yet.
+`make model-prepare` downloads official COCO-pretrained YOLO11n into the ignored
+weights directory and records its source, size and SHA-256 in `yolo11n.json`.
+That file is provenance, not evidence of pickleball accuracy.
 
 The planned detector fallback is YOLO11n; the lighting comparison uses a pretrained
 Flare7K++ Uformer. Recover and identify the earlier YOLO demo checkpoint if

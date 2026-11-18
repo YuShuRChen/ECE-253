@@ -1,0 +1,89 @@
+{
+  "experiment": "seven100-diag-v1",
+  "owner_workspace": "deblurring",
+  "evidence_status": "unlabeled diagnostic; no accuracy metrics; labels not used",
+  "frame_manifest": {
+    "path": "data/frames/seven100-v1/frames.json",
+    "sha256": "2af5350d753010b1313b5ec5d48518dd8cbcbd21cb3665b653643f50ded0ee86"
+  },
+  "arms": {
+    "identity": {
+      "run_dir": "runs/shared/seven100-diag-v1",
+      "config": "configs/identity.yaml",
+      "params": {},
+      "config_sha256": "7a64e6173f517a91de11a30cce5364133fc872366cecc5f9b644acf63f3d882c",
+      "code_commit": "ab59b41564601d6ea456551da0da57c72b11f007",
+      "working_tree_dirty": true,
+      "runtime_versions": {
+        "numpy": "2.5.5",
+        "Pillow": "12.3.0",
+        "opencv-python": "4.14.0.94",
+        "python": "3.12.13"
+      },
+      "run_json_sha256": "a206b6a49b48b693e8eaa3d50d8b40a24109f064a9fae8012b63a9606d8ba349",
+      "predictions_sha256": "9a717b6e36e065feb82c8bb4f5fefc9e8e8616be3155baad9591a6bbaf13b32d",
+      "frames": 100
+    },
+    "wiener": {
+      "run_dir": "runs/deblurring/seven100-diag-v1-wiener",
+      "config": "workspaces/deblurring/configs/wiener.yaml",
+      "params": {
+        "length_px": 7,
+        "angle_deg": 0,
+        "regularization": 0.01,
+        "pad": 16
+      },
+      "config_sha256": "23846ddc273870c79a0d6774354796ae5fbad869bd4e2820016571f8eaac2a87",
+      "code_commit": "ab59b41564601d6ea456551da0da57c72b11f007",
+      "working_tree_dirty": true,
+      "runtime_versions": {
+        "numpy": "2.5.5",
+        "Pillow": "12.3.0",
+        "opencv-python": "4.14.0.94",
+        "python": "3.12.13"
+      },
+      "run_json_sha256": "734ecbea854946f00688f0d5234697b5a49889f86643d216db2660e7128e1392",
+      "predictions_sha256": "1cb9457522f47a17f01f8b9be16edbe9a149e9276f3010e55a36ca8191ad1549",
+      "frames": 100
+    },
+    "rl": {
+      "run_dir": "runs/deblurring/seven100-diag-v1-rl",
+      "config": "workspaces/deblurring/configs/richardson_lucy.yaml",
+      "params": {
+        "length_px": 7,
+        "angle_deg": 0,
+        "iterations": 20,
+        "epsilon": 1e-06,
+        "pad": 16
+      },
+      "config_sha256": "932ab103796d7f2065cc914cdcd5ec3a61b4b1994c45d7bdef9601b01f195316",
+      "code_commit": "ab59b41564601d6ea456551da0da57c72b11f007",
+      "working_tree_dirty": true,
+      "runtime_versions": {
+        "numpy": "2.5.5",
+        "Pillow": "12.3.0",
+        "opencv-python": "4.14.0.94",
+        "python": "3.12.13"
+      },
+      "run_json_sha256": "5f72d9f14196f479775e7665a3872081e7b2e5f2483a416bebd58e6038cd5fe8",
+      "predictions_sha256": "d1cd1f48faf7114e7546272ba86de3c157529f5eab591f4cb52c87ce36f549c3",
+      "frames": 100
+    }
+  },
+  "detector": {
+    "config": {
+      "checkpoint": "models/pretrained/yolo11n.pt",
+      "checkpoint_manifest": "models/yolo11n.json",
+      "classes": [
+        32
+      ],
+      "expected_class": "sports ball",
+      "imgsz": 1280,
+      "conf": 0.05,
+      "iou": 0.7,
+      "max_det": 100,
+      "device": "cpu"
+    },
+    "model_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1"
+  }
+}

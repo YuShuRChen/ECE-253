@@ -1,0 +1,4 @@
+version: pilot-v1
+video_ids: [IMG_0416, IMG_0417, IMG_0419, IMG_0420]
+interval_seconds: 0.25
+max_frames_per_video: 24

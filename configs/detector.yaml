@@ -1,0 +1,10 @@
+# Development diagnostics only; thresholds are not selected/validated yet.
+checkpoint: models/pretrained/yolo11n.pt
+checkpoint_manifest: models/yolo11n.json
+classes: [32]
+expected_class: sports ball
+imgsz: 1280
+conf: 0.05
+iou: 0.7
+max_det: 100
+device: cpu

@@ -1,0 +1,65 @@
+{
+  "selection": "middle sampled frame per source video; independent of predictions",
+  "frames": [
+    {
+      "frame_id": "IMG_0416_f000045",
+      "video_id": "IMG_0416",
+      "frame_index": 45,
+      "timestamp_seconds": 1.5,
+      "width": 3840,
+      "height": 2160,
+      "sha256": "c36f57eeaaef2feadd9551f76809b5a6fca5779f0d551f75acf56a8132646dc1",
+      "path": "data/frames/pilot-v1/IMG_0416_f000045.png",
+      "source_path": "raw/pilot/IMG_0416.MOV",
+      "source_sha256": "9755a9d12669d50812ee072f50907f5978432cb6125a69e7d0dbd1a9d6b82eb8",
+      "session_id": "2026-11-03-night-pilot",
+      "split": "development",
+      "source_split": "pilot"
+    },
+    {
+      "frame_id": "IMG_0417_f000053",
+      "video_id": "IMG_0417",
+      "frame_index": 53,
+      "timestamp_seconds": 1.7666666666666666,
+      "width": 3840,
+      "height": 2160,
+      "sha256": "25ac2075202531e5c09d4b2c15d1fc010deb8d685dbc99b2b99293e76f44fa2d",
+      "path": "data/frames/pilot-v1/IMG_0417_f000053.png",
+      "source_path": "raw/pilot/IMG_0417.MOV",
+      "source_sha256": "7e38c4b233c5b23bf8eb73704c9999e6fb03adaed51801f28388adaedf531f2d",
+      "session_id": "2026-11-03-night-pilot",
+      "split": "development",
+      "source_split": "pilot"
+    },
+    {
+      "frame_id": "IMG_0419_f000038",
+      "video_id": "IMG_0419",
+      "frame_index": 38,
+      "timestamp_seconds": 1.2666666666666666,
+      "width": 3840,
+      "height": 2160,
+      "sha256": "1f007e4fefc237785479a71c1bd1639411b433cdaba8cf7f01d73c25e0a5a667",
+      "path": "data/frames/pilot-v1/IMG_0419_f000038.png",
+      "source_path": "raw/pilot/IMG_0419.MOV",
+      "source_sha256": "a2a7fc2acdc3a06890208815912bb49e46c0af690fe4e21415d07feb7181766b",
+      "session_id": "2026-11-03-night-pilot",
+      "split": "development",
+      "source_split": "pilot"
+    },
+    {
+      "frame_id": "IMG_0420_f000068",
+      "video_id": "IMG_0420",
+      "frame_index": 68,
+      "timestamp_seconds": 2.2666666666666666,
+      "width": 3840,
+      "height": 2160,
+      "sha256": "e10cc887879b32134f7b0d89f52d6bf86ba7546c0093ac431444afbec86a39d1",
+      "path": "data/frames/pilot-v1/IMG_0420_f000068.png",
+      "source_path": "raw/pilot/IMG_0420.MOV",
+      "source_sha256": "fd68b45d03e92f8075f6cb450d7dc8d971affa4c3cfb53b1d1911b8c609f85a1",
+      "session_id": "2026-11-03-night-pilot",
+      "split": "development",
+      "source_split": "pilot"
+    }
+  ]
+}

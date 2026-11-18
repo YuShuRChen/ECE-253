@@ -1,0 +1,11 @@
+# Fixed development diagnostics; not validation-selected final parameters.
+method: clahe
+workspace: contrast
+variant: standard
+status: implemented
+entrypoint: workspaces.contrast.methods:clahe
+params:
+  clip_limit: 2.0
+  tile_grid:
+  - 8
+  - 8

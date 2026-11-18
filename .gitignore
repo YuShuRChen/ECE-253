@@ -4,6 +4,10 @@
 /data/raw/
 /data/frames/
 /data/annotations/
+/output/annotations/
+/output/labbook/
+/output/html/
+/docs/labbook/generated/
 /data/processed/
 /data/external/
 
@@ -27,6 +31,9 @@
 # Local runs, caches, credentials, and platform files.
 /runs/
 /.venv/
+**/.venv/
+*.egg-info/
+/dist/
 __pycache__/
 *.py[cod]
 .pytest_cache/

@@ -1,0 +1,15 @@
+# Fixed development diagnostics; not validation-selected final parameters.
+method: msr
+workspace: illumination
+variant: standard
+status: implemented
+entrypoint: workspaces.illumination.methods:msr
+params:
+  sigmas:
+  - 5
+  - 15
+  - 45
+  epsilon: 1.0
+  percentiles:
+  - 1
+  - 99
