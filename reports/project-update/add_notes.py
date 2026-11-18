@@ -11,7 +11,7 @@ pptx = here / 'ece253-project-update.pptx'
 prs = Presentation(str(pptx))
 slides = list(prs.slides)
 slides[0].notes_slide.notes_text_frame.text = ('Opening (Yu-Shu, ~10 s): name the team and the question. '
-    'Hand-offs: Yu-Shu slides 1-4, Chi-Han 5-7, Yuan Lin 8-11. Budget about 8 minutes total.')
+    'Hand-offs: Yu-Shu slides 1-6, Chi-Han 7-10, Yuan Lin 11-14; slide 15 is backup only. Budget about 8 minutes.')
 slides[1].notes_slide.notes_text_frame.text = 'Storyline slide: skip in the live talk or show for 5 s.'
 for sl, s in zip(deck.slides, slides[2:]):
     t = re.search(r'~(\d+)\s*s', sl.purpose)
