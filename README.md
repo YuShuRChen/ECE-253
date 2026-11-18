@@ -29,7 +29,7 @@ tmp/                      Build intermediates and prepared upload bundles [local
 
 The local data/model directories are ignored by Git. Cloning GitHub does not
 download the recordings. See [the data inventory](data/manifests/pilot-videos.csv)
-and [storage instructions](docs/huggingface/README.md) to restore them later.
+and [HF download instructions below](#hf-resources-and-download) to restore them later.
 
 ## GitHub and Hugging Face
 
@@ -40,13 +40,75 @@ and [storage instructions](docs/huggingface/README.md) to restore them later.
 | Selected report figures and small metrics tables | Our trained model weights and large experiment outputs |
 | Data manifests, checksums, source attribution | Dataset card; model card when a trained model exists |
 
-The four pilot recordings are stored in the private **dataset** repository
+All seven original recordings and the 100-frame annotation draft are stored in the private **dataset** repository
 [`CourtRef/ece-253`](https://huggingface.co/datasets/CourtRef/ece-253), with the
 verified revision pinned in `configs/storage.json`. Create a separate **model**
 repository when we have a checkpoint to preserve. Third-party datasets and
 pretrained models are downloaded from their original sources, with their own
 attribution and terms; they are not part of the pilot upload bundle. No
 project-wide or dataset license has been selected.
+
+## HF resources and download
+
+The current published batch is **seven100-v1**, pinned at
+`1c45e18a486fd40770e54011b4af55fa37709a94`. The links below point to that immutable release;
+access requires a Hugging Face account with permission to the private dataset.
+
+| Resource | HF location | Contents |
+| --- | --- | --- |
+| Raw recordings | [raw/](https://huggingface.co/datasets/CourtRef/ece-253/tree/1c45e18a486fd40770e54011b4af55fa37709a94/raw) | Seven unchanged MOV files |
+| Native frames | [frames/seven100-v1/](https://huggingface.co/datasets/CourtRef/ece-253/tree/1c45e18a486fd40770e54011b4af55fa37709a94/frames/seven100-v1) | 100 PNGs and frame/source manifest |
+| Draft labels and splits | [annotations/seven100-v1/](https://huggingface.co/datasets/CourtRef/ece-253/tree/1c45e18a486fd40770e54011b4af55fa37709a94/annotations/seven100-v1) | Proposed objects, 90/10 split JSON and exclusions |
+| Source/split metadata | [manifests/](https://huggingface.co/datasets/CourtRef/ece-253/tree/1c45e18a486fd40770e54011b4af55fa37709a94/manifests) | Capture inventory, selection index and SHA-256 ledger |
+| Recipe snapshots | [recipes/seven100-v1/](https://huggingface.co/datasets/CourtRef/ece-253/tree/1c45e18a486fd40770e54011b4af55fa37709a94/recipes/seven100-v1) | HLG policy, code snapshots and locked environment |
+
+The 100 native frames are grouped by recording session: orders 001–090 are
+training from IMG_0416/0417/0419/0420 (29/21/30/10 frames), while orders 091–100
+are validation from IMG_2041/2044/2045 (3/3/4 frames), a separate session. The
+new clips use a fixed native-geometry HLG-to-SDR conversion documented in the
+published recipe snapshots.
+
+**Labels are AI visual proposals awaiting human confirmation.** Human `objects`
+remain null; split names do not authorize training or accuracy scoring. Only ten
+selected validation frames are available, and session, resolution and SDR/HLG
+input domain differ together. No preprocessing improvement is claimed.
+
+From the repository root, use [uv](https://docs.astral.sh/uv/getting-started/installation/)
+to run the pinned HF CLI in an isolated environment. This works on `main` without
+the development branch's project environment:
+
+```sh
+uvx --from huggingface-hub==1.33.0 hf auth login
+uvx --from huggingface-hub==1.33.0 hf download CourtRef/ece-253 --repo-type dataset \
+  --revision 1c45e18a486fd40770e54011b4af55fa37709a94 --local-dir data \
+  --include "raw/**" --include "frames/seven100-v1/**" \
+  --include "annotations/seven100-v1/**" --include "manifests/**" \
+  --include "recipes/seven100-v1/**"
+```
+
+This restores seven MOVs, 100 PNGs, proposal/split JSON, source metadata and recipe
+snapshots under `data/`. Keep that layout because frame/label records use
+project-relative `data/...` paths. The SHA-256 ledger is downloaded as
+`data/manifests/seven100-v1.sha256.json`. The published release was verified by
+re-downloading all 117 released files and matching their byte sizes and hashes;
+the existing seven raw recordings and private visibility were unchanged.
+
+Useful local paths after download:
+
+```text
+data/raw/pilot/                         Original four recordings
+data/raw/incoming/2026-11-17/           Additional three recordings
+data/frames/seven100-v1/                Native PNGs and frame/source manifest
+data/annotations/seven100-v1/           proposals/train/validation/rejected JSON
+data/manifests/                        Source/split metadata and checksum ledger
+data/recipes/seven100-v1/               Conversion policy and source snapshots
+```
+
+The HTML review/lab-book builders and shared uv project environment currently live
+on [stage/update-baselines](https://github.com/YuShuRChen/ECE-253/tree/stage/update-baselines).
+Use that branch's README for generating `output/html/index.html` and the annotation
+review; the download command above does not require changing branches. Generated
+HTML is local and is not part of the HF payload.
 
 ## Common commands
 
