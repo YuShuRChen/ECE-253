@@ -38,10 +38,10 @@
 
 ## 4. MSR finds fewer training balls than identity and adds unmatched boxes; Uformer is pending.
 - purpose: Illumination — both methods (MSR, Uformer) and identity vs MSR scores (~60 s).
-- evidence: comparison strips (original + three MSR sigma settings on the brightest-ring training frame; Uformer reserved), score table with a pending Uformer row, gained/lost chart
-- source: results/seven100-v1-review1/summary.csv
+- evidence: comparison strips (original | default | best ★ | extreme) for MSR, Uformer reserved; default-vs-best table and chart in balls found
+- source: reports/project-update/data/kpi.csv
 - status: filled
-- takeaway: Train: MSR finds {{m}} of {{n}} balls vs identity {{i}}, gaining {{g}} and losing {{l}}, while keeping {{mk}} boxes vs {{ik}}; validation {{mv}} vs {{iv}} of {{nv}}. Uformer, the second method, is not built yet.
+- takeaway: Larger MSR scales recover {{g}} balls ({{d}} → {{b}} of {{n}}) and cut extra boxes from {{x0}} to {{x1}}, but MSR still trails the original frame ({{o}}). Uformer is not built yet.
 - presenter: Yu-Shu Chen
 - title: Illumination: MSR and Uformer
 - section: Illumination
@@ -49,10 +49,10 @@
 
 ## 5. With the untuned default PSF, Wiener and RL find fewer training balls than identity.
 - purpose: Deblurring — both methods and identity vs Wiener vs RL scores (~60 s).
-- evidence: comparison strips (original | default | ★ selected on train | one extreme) for Wiener and RL, best-setting table on training frames, validation pending
-- source: workspaces/deblurring/experiments/train-sweep-v1/rl-choice.json
+- evidence: comparison strips (original | default | best ★ | extreme) for Wiener and RL; default-vs-best table and chart in balls found
+- source: reports/project-update/data/kpi.csv
 - status: filled
-- takeaway: On training frames the best settings close the gap: RL at 45° finds {{rm}} of {{n}} balls, like identity's {{im}}; Wiener at 11 px lifts S to {{ws}} vs {{is}} but keeps {{wk}} boxes vs {{ik}}. Validation pending.
+- takeaway: Tuning the blur kernel recovers {{rg}} balls for RL ({{rd}} → {{rb}}, matching the original {{o}}) and {{wg}} for Wiener ({{wd}} → {{wb}}); RL's best also cuts extra boxes from {{rx0}} to {{rx1}}.
 - presenter: Chi-Han Chiu
 - title: Deblurring: Wiener and Richardson–Lucy
 - section: Deblurring

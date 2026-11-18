@@ -27,83 +27,49 @@
     "4": [
       {
         "kind": "values",
-        "source": "results/seven100-v1-review1/summary.csv",
-        "keys": {
-          "m": {
-            "filter": {
-              "method": "msr",
-              "split": "train"
-            },
-            "column": "matched"
-          },
-          "n": {
-            "filter": {
-              "method": "identity",
-              "split": "train"
-            },
-            "column": "references"
-          },
-          "i": {
-            "filter": {
-              "method": "identity",
-              "split": "train"
-            },
-            "column": "matched"
-          },
-          "mk": {
-            "filter": {
-              "method": "msr",
-              "split": "train"
-            },
-            "column": "predictions_at_thr"
-          },
-          "ik": {
-            "filter": {
-              "method": "identity",
-              "split": "train"
-            },
-            "column": "predictions_at_thr"
-          },
-          "mv": {
-            "filter": {
-              "method": "msr",
-              "split": "validation"
-            },
-            "column": "matched"
-          },
-          "iv": {
-            "filter": {
-              "method": "identity",
-              "split": "validation"
-            },
-            "column": "matched"
-          },
-          "nv": {
-            "filter": {
-              "method": "identity",
-              "split": "validation"
-            },
-            "column": "references"
-          }
-        }
-      },
-      {
-        "kind": "values",
-        "source": "reports/project-update/data/paired-outcomes.csv",
+        "source": "reports/project-update/data/kpi.csv",
         "keys": {
           "g": {
             "filter": {
-              "method": "msr",
-              "split": "train"
+              "method": "msr"
             },
-            "column": "gained"
+            "column": "gain"
           },
-          "l": {
+          "d": {
             "filter": {
-              "method": "msr",
-              "split": "train"
+              "method": "msr"
             },
-            "column": "lost"
+            "column": "default_found"
+          },
+          "b": {
+            "filter": {
+              "method": "msr"
+            },
+            "column": "best_found"
+          },
+          "n": {
+            "filter": {
+              "method": "msr"
+            },
+            "column": "balls"
+          },
+          "x0": {
+            "filter": {
+              "method": "msr"
+            },
+            "column": "default_extra"
+          },
+          "x1": {
+            "filter": {
+              "method": "msr"
+            },
+            "column": "best_extra"
+          },
+          "o": {
+            "filter": {
+              "method": "msr"
+            },
+            "column": "original_found"
           }
         }
       }
@@ -111,27 +77,62 @@
     "5": [
       {
         "kind": "values",
-        "source": "workspaces/deblurring/experiments/train-sweep-v1/rl-choice.json",
+        "source": "reports/project-update/data/kpi.csv",
         "keys": {
-          "rm": "train_metrics.matched",
-          "n": "train_metrics.balls",
-          "im": "identity_train_metrics.matched"
-        }
-      },
-      {
-        "kind": "values",
-        "source": "workspaces/deblurring/experiments/train-sweep-v1/wiener-choice.json",
-        "keys": {
-          "ws": {
-            "path": "train_metrics.S",
-            "format": ".3f"
+          "rg": {
+            "filter": {
+              "method": "rl"
+            },
+            "column": "gain"
           },
-          "is": {
-            "path": "identity_train_metrics.S",
-            "format": ".3f"
+          "rd": {
+            "filter": {
+              "method": "rl"
+            },
+            "column": "default_found"
           },
-          "wk": "train_metrics.kept",
-          "ik": "identity_train_metrics.kept"
+          "rb": {
+            "filter": {
+              "method": "rl"
+            },
+            "column": "best_found"
+          },
+          "o": {
+            "filter": {
+              "method": "rl"
+            },
+            "column": "original_found"
+          },
+          "wg": {
+            "filter": {
+              "method": "wiener"
+            },
+            "column": "gain"
+          },
+          "wd": {
+            "filter": {
+              "method": "wiener"
+            },
+            "column": "default_found"
+          },
+          "wb": {
+            "filter": {
+              "method": "wiener"
+            },
+            "column": "best_found"
+          },
+          "rx0": {
+            "filter": {
+              "method": "rl"
+            },
+            "column": "default_extra"
+          },
+          "rx1": {
+            "filter": {
+              "method": "rl"
+            },
+            "column": "best_extra"
+          }
         }
       }
     ],
@@ -4286,6 +4287,162 @@
             {
               "source": "reports/project-update/figures/paired-contrast.png",
               "sha256": "d217b040099bb1885e5b6efd85be1da42d4aea5644ce636e17037e832f1c1366"
+            },
+            {
+              "source": "results/seven100-v1-review1/summary.csv",
+              "sha256": "9c0594156932490866970dcfc2d7d892f48efea0b75cf7ef8c603eb414b5e9c0"
+            }
+          ]
+        },
+        {
+          "slide": 7,
+          "files": [
+            {
+              "source": "reports/project-update/figures/recall-by-method.png",
+              "sha256": "8387ffb7100f86e1e375d5b0a82d825d7766cb5aa78e171e5e6159e0bf52cf65"
+            },
+            {
+              "source": "results/seven100-v1-review1/summary.csv",
+              "sha256": "9c0594156932490866970dcfc2d7d892f48efea0b75cf7ef8c603eb414b5e9c0"
+            }
+          ]
+        },
+        {
+          "slide": 8,
+          "files": [
+            {
+              "source": "reports/project-update/figures/validation-limits.png",
+              "sha256": "cb5a02fbf27c9c565176a189a7242d2e46c2caa025cb911bd099db1cf5e04d6c"
+            }
+          ]
+        },
+        {
+          "slide": 9,
+          "files": [
+            {
+              "source": "results/seven100-v1-review1/scoring-record.json",
+              "sha256": "09bf722400ff2385cd8837e85a2338fa3827161612d0723beffad722def537ef"
+            },
+            {
+              "source": "results/seven100-v1-review1/summary.csv",
+              "sha256": "9c0594156932490866970dcfc2d7d892f48efea0b75cf7ef8c603eb414b5e9c0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "built": "2026-11-18T01:12:11",
+      "renderer": "reports/project-update/render_deck.py",
+      "output": "reports/project-update/ece253-project-update.pptx",
+      "records": [
+        {
+          "slide": 1,
+          "files": [
+            {
+              "source": "reports/project-update/figures/failure-modes.png",
+              "sha256": "edd97aacdd820e5a49b7ef403101deb86f30ed70ee7e94e0fffd3348aa6e03e1"
+            }
+          ]
+        },
+        {
+          "slide": 2,
+          "files": [
+            {
+              "source": "reports/project-update/data/method-status.csv",
+              "sha256": "1dab94dd4bb655917b96ebda938ad7aa616c1dc66f6cbefc324a5e4011aaf9d7"
+            },
+            {
+              "source": "reports/project-update/figures/paired-pipeline.png",
+              "sha256": "7de846370ff12bfd1b0c5219e0e1b829d0ed3fedd9258dbf1b114e8d18e362f0"
+            }
+          ]
+        },
+        {
+          "slide": 3,
+          "files": [
+            {
+              "source": "data/manifests/seven100-v1-review1.json",
+              "sha256": "a617947f5a3db446284ac3c13e509cd6f893e77139b9b673790d2d3f6b775b3a"
+            },
+            {
+              "source": "reports/project-update/data/split-summary.csv",
+              "sha256": "1f20b80e92058b664fc00facc8b338b9a7535d1e0174c73b442cc3030d4dd7f4"
+            },
+            {
+              "source": "reports/project-update/figures/data-release.png",
+              "sha256": "e23b51213502efe0ab7c7a05a9de932e4d27e1d2df38c69fd80670e2f448537f"
+            },
+            {
+              "source": "results/seven100-v1-review1/scoring-record.json",
+              "sha256": "09bf722400ff2385cd8837e85a2338fa3827161612d0723beffad722def537ef"
+            }
+          ]
+        },
+        {
+          "slide": 4,
+          "files": [
+            {
+              "source": "reports/project-update/data/best-illumination.csv",
+              "sha256": "bb4be43e3d141de77e3480f4bda3612b2cdf21c46d3dfe6ac866d33c91c5dc22"
+            },
+            {
+              "source": "reports/project-update/data/kpi.csv",
+              "sha256": "465d32e049a926653c49832f6c028f18d0db56655b8cae5d25a085a955e64552"
+            },
+            {
+              "source": "reports/project-update/figures/best-illumination.png",
+              "sha256": "974ca84d751ea30b90002e1eccec845e17ff2f6ec3576373dff5ddd6b01a732e"
+            },
+            {
+              "source": "reports/project-update/figures/compare-msr.png",
+              "sha256": "f3c14798bc8d9ffb83d2287c333cb584f34b84c7863be1a799e35ea94b78976c"
+            },
+            {
+              "source": "reports/project-update/figures/compare-uformer.png",
+              "sha256": "50d442538d0f94d542729d9c8543df66f231418519f57700c670952b5bec3300"
+            }
+          ]
+        },
+        {
+          "slide": 5,
+          "files": [
+            {
+              "source": "reports/project-update/data/best-deblurring.csv",
+              "sha256": "a63c444cbe29e9abdec1e4f1f32ab19c9c46fe171c05bcc0813aba42e387aa0c"
+            },
+            {
+              "source": "reports/project-update/data/kpi.csv",
+              "sha256": "465d32e049a926653c49832f6c028f18d0db56655b8cae5d25a085a955e64552"
+            },
+            {
+              "source": "reports/project-update/figures/best-deblurring.png",
+              "sha256": "16e3d6e945ee8812a68fca71a6131c05dfc9796951ce25b0f84691358223282c"
+            },
+            {
+              "source": "reports/project-update/figures/compare-rl.png",
+              "sha256": "b89d9b7e182e15e75d200b95524ba7de5f3d588cad4cc81f14354e8c87ed31c3"
+            },
+            {
+              "source": "reports/project-update/figures/compare-wiener.png",
+              "sha256": "0219dd9f0a3befa0d8cac6247a4bb9c00797b5ac6e7db6539ccf0a78751b5a02"
+            }
+          ]
+        },
+        {
+          "slide": 6,
+          "files": [
+            {
+              "source": "reports/project-update/data/paired-outcomes.csv",
+              "sha256": "38300875e301b80a31bcaddaf1910e05c0db8658ac47c7e91c16fe4e171bf7e3"
+            },
+            {
+              "source": "reports/project-update/figures/compare-clahe.png",
+              "sha256": "5c66d9182a06fd787bf2e9a04f856fb3781f82512a618d65714162aa15102836"
+            },
+            {
+              "source": "reports/project-update/figures/compare-decorrelation.png",
+              "sha256": "ef8f9bf2e057514db8a4142164cf7983f7a5a7e11208e82cdb7466a3f87dfe30"
             },
             {
               "source": "results/seven100-v1-review1/summary.csv",

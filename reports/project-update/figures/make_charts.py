@@ -77,6 +77,41 @@ def paired_chart(methods, name):
     save(fig, name)
 
 
+def best_chart(workspace, color):
+    """Default -> best config, in balls found, against the original frame (dashed line)."""
+    kpi_path = HERE.parent / 'data/kpi.csv'
+    if not kpi_path.exists():
+        return
+    with open(kpi_path, newline='') as f:
+        rows = [r for r in csv.DictReader(f) if r['workspace'] == workspace]
+    if not rows:
+        return
+    fig, ax = plt.subplots(figsize=(8, 1.2 + 1.05 * len(rows)))
+    fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
+    orig, n = int(rows[0]['original_found']), int(rows[0]['balls'])
+    for i, r in enumerate(rows):
+        y = len(rows) - 1 - i
+        d, b = int(r['default_found']), int(r['best_found'])
+        ax.annotate('', xy=(b, y), xytext=(d, y), arrowprops=dict(arrowstyle='-|>', lw=3, color=color, mutation_scale=22))
+        ax.plot([d], [y], 'o', ms=13, color='#9CA3AF', mec=INK, mew=1.2, zorder=3)
+        ax.plot([b], [y], 'o', ms=15, color=color, mec=INK, mew=1.2, zorder=3)
+        ax.text(d, y - 0.32, f'default {d}', ha='center', va='top', fontsize=12, color=GRAY)
+        ax.text(b, y + 0.28, f"best {b}  (+{b - d})" if b >= d else f'best {b}', ha='center', va='bottom', fontsize=13,
+                color=INK, weight='bold')
+        ax.text(min(d, b) - 1.2, y, r['label'], ha='right', va='center', fontsize=15, color=INK)
+    ax.axvline(orig, ls='--', lw=2, color=INK)
+    ax.text(orig, len(rows) - 0.35, f'original frame {orig}', ha='center', va='bottom', fontsize=12, color=INK)
+    lo = min(int(r['default_found']) for r in rows)
+    ax.set_xlim(lo - 8, max(orig, max(int(r['best_found']) for r in rows)) + 3)
+    ax.set_ylim(-0.8, len(rows) - 0.1)
+    ax.set_yticks([])
+    for side in ('left', 'right', 'top'):
+        ax.spines[side].set_visible(False)
+    ax.xaxis.set_major_locator(MaxNLocator(integer=True))
+    ax.set_xlabel(f'balls found (of {n} training balls)', fontsize=12)
+    save(fig, f'best-{workspace}.png')
+
+
 if __name__ == '__main__':
     plt.xkcd(scale=1.0, length=120, randomness=2)
     plt.rcParams['font.family'] = ['Comic Sans MS']
@@ -84,3 +119,6 @@ if __name__ == '__main__':
     paired_chart(['msr'], 'paired-illumination.png')
     paired_chart(['wiener', 'rl'], 'paired-deblurring.png')
     paired_chart(['clahe'], 'paired-contrast.png')
+    best_chart('illumination', '#B7791F')
+    best_chart('deblurring', '#0F7C80')
+    best_chart('contrast', '#2563EB')

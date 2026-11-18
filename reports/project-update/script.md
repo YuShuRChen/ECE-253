@@ -27,15 +27,15 @@ Our dataset, seven100-v1, has one hundred frames from seven videos. The ninety t
 
 ## 4. Illumination: MSR and Uformer
 
-*Presenter: Yu-Shu Chen · 109 words · 60 s budget, ~47 s spoken*
+*Presenter: Yu-Shu Chen · 114 words · 60 s budget, ~49 s spoken*
 
-For glare I have two methods. MSR, multi-scale Retinex, treats the image as illumination times reflectance and removes the smooth, bright illumination at three fixed scales. My second method, Uformer, is a pretrained flare-removal network; it isn't implemented yet, so it has no scores. On the 90 training balls, MSR finds 34, against 43 for the unprocessed frames. The chart shows why: it recovers 3 balls that identity missed, but loses 12. It also keeps 72 boxes instead of 46, so many of its extra boxes match no ball. On validation it finds 4 of 10. These are untuned default settings, so tuning on the training frames comes next.
+For glare I have two methods. MSR, multi-scale Retinex, removes the smooth, bright illumination at three fixed scales; Uformer, a pretrained flare-removal network, is not implemented yet. The strips show the original, the default, the best configuration with a star, and one extreme. I tried five MSR configurations on the training frames and picked the one with the highest confidence times IoU. Larger Gaussian scales work best: they recover 4 balls, from 34 to 38 out of 90, and cut the extra boxes from 38 to 21. MSR still finds fewer balls than the original frame's 43, so for glare the next step is Uformer and an adaptation that only touches the bright region.
 
 ## 5. Deblurring: Wiener and Richardson–Lucy
 
-*Presenter: Chi-Han Chiu · 152 words · 60 s budget, ~65 s spoken*
+*Presenter: Chi-Han Chiu · 128 words · 60 s budget, ~55 s spoken*
 
-For motion blur, we model the streak as the sharp ball convolved with a linear-motion blur kernel, and we try to undo it: Wiener in one step, Richardson–Lucy iteratively. Our first default guessed a seven-pixel horizontal kernel, and both methods lost balls. So I ran a bounded sweep over kernel length, angle, lambda and iterations, on the training frames only, and picked the setting with the highest confidence times IoU, a rule we fixed before scoring. The strips show the original, the default, the selected setting with a star, and one extreme. With the best settings the gap closes on training frames: RL at forty-five degrees finds 43 of 90 balls, the same as identity's 43. Wiener's best, an eleven-pixel kernel, raises the score to 0.130 against 0.122, but it keeps 155 boxes instead of 46, so it also adds false alarms. Each selected setting now runs once on the validation frames.
+For motion blur, we model the streak as the sharp ball convolved with a linear-motion blur kernel, and undo it: Wiener in one step, Richardson–Lucy iteratively. Our first default guessed a seven-pixel horizontal kernel, and both methods lost balls. So I swept kernel length, angle, lambda and iterations on the training frames and picked the configuration with the highest confidence times IoU. The strips show the original, the default, the best with a star, and one extreme. Tuning the kernel recovers 8 balls for RL, from 35 to 43, matching the original frame's 43, and 8 balls for Wiener, from 32 to 40. RL's best also cuts the extra boxes from 45 to 34. The next step is choosing the kernel per ball instead of one global guess.
 
 ## 6. Contrast: CLAHE and Decorrelation
 

@@ -77,20 +77,25 @@ LAYOUTS = {
             ('not reported', 'FP/image (positives-only frames)')]}],
     4: [{'kind': 'image', 'src': F + 'compare-msr.png', 'box': (0.55, 1.5, 6.95, 2.35)},
         {'kind': 'image', 'src': F + 'compare-uformer.png', 'box': (0.55, 3.95, 6.95, 2.35)},
-        metric_table({'identity', 'msr'}, (7.75, 1.5, 5.05, 2.4), 'Identity vs MSR vs Uformer (reviewed labels)', ['Uformer']),
-        {'kind': 'image', 'src': F + 'paired-illumination.png', 'box': (7.75, 4.05, 5.05, 2.3)}],
+        {'kind': 'table', 'src': 'reports/project-update/data/best-illumination.csv', 'box': (7.75, 1.5, 5.05, 1.55),
+         'title': 'Default vs best config', 'columns': ['config', 'balls found', 'score S', 'extra boxes']},
+        {'kind': 'image', 'src': F + 'best-illumination.png', 'box': (7.75, 3.2, 5.05, 2.75)},
+        {'kind': 'note', 'box': (7.75, 6.08, 5.05, 0.32),
+         'text': 'Best config: highest mean confidence × IoU on the 90 training frames'}],
     5: [{'kind': 'image', 'src': F + 'compare-wiener.png', 'box': (0.55, 1.5, 6.95, 2.35)},
         {'kind': 'image', 'src': F + 'compare-rl.png', 'box': (0.55, 3.95, 6.95, 2.35)},
-        {'kind': 'table', 'src': 'reports/project-update/data/best-deblurring.csv', 'box': (7.75, 1.5, 5.05, 2.9),
-         'title': 'Best setting per method — training frames', 'columns': ['method', 'setting', 'S', 'balls found',
-                                                                          'boxes kept', 'precision ≥']},
-        {'kind': 'cards', 'box': (7.75, 4.6, 5.05, 1.75), 'items': [
-            ('How ★ was chosen', 'Highest mean confidence × IoU on the 90 training frames, among 19 settings + 2 combined (rule fixed before scoring).'),
-            ('Validation: pending', 'Each ★ runs once on the 10 validation frames; nothing changes after that.')]}],
+        {'kind': 'table', 'src': 'reports/project-update/data/best-deblurring.csv', 'box': (7.75, 1.5, 5.05, 2.25),
+         'title': 'Default vs best config', 'columns': ['config', 'balls found', 'score S', 'extra boxes']},
+        {'kind': 'image', 'src': F + 'best-deblurring.png', 'box': (7.75, 3.85, 5.05, 2.15)},
+        {'kind': 'note', 'box': (7.75, 6.08, 5.05, 0.32),
+         'text': 'Best config: highest mean confidence × IoU on the 90 training frames'}],
     6: [{'kind': 'image', 'src': F + 'compare-clahe.png', 'box': (0.55, 1.5, 6.95, 2.35)},
         {'kind': 'image', 'src': F + 'compare-decorrelation.png', 'box': (0.55, 3.95, 6.95, 2.35)},
-        metric_table({'identity', 'clahe'}, (7.75, 1.5, 5.05, 2.4), 'Identity vs CLAHE vs decorrelation (reviewed labels)', ['decorrelation']),
-        {'kind': 'image', 'src': F + 'paired-contrast.png', 'box': (7.75, 4.05, 5.05, 2.3)}],
+        {'kind': 'table', 'src': 'reports/project-update/data/best-contrast.csv', 'box': (7.75, 1.5, 5.05, 1.55),
+         'title': 'Default vs best config', 'columns': ['config', 'balls found', 'score S', 'extra boxes']},
+        {'kind': 'image', 'src': F + 'best-contrast.png', 'box': (7.75, 3.2, 5.05, 2.75)},
+        {'kind': 'note', 'box': (7.75, 6.08, 5.05, 0.32),
+         'text': 'Best config: highest mean confidence × IoU on the 90 training frames'}],
     7: [{'kind': 'image', 'src': F + 'recall-by-method.png', 'box': L},
         {'kind': 'table', 'src': RES + 'summary.csv', 'box': R, 'title': 'All methods, same detector and threshold',
          'columns': ['method', 'split', 'ap50', 'median_matched_iou', 'median_center_error_px', 'center_coverage'],
@@ -193,8 +198,12 @@ def render_table(slide, p, col, used):
     shape = slide.shapes.add_table(n, len(cols), Inches(x), Inches(y), Inches(w), Inches(row_h * n))
     tbl = shape.table
     first = tbl.first_row
-    if cols[0] == 'method' and len(cols) > 2:   # give method/split names room; split the rest evenly
+    fixed = []   # give label columns room; split the rest evenly
+    if cols[0] == 'method' and len(cols) > 2:
         fixed = [1.3] + ([0.95] if cols[1] == 'split' else ([1.45] if cols[1] == 'setting' else []))
+    elif cols[0] == 'config':
+        fixed = [1.85]
+    if fixed:
         for j, fw in enumerate(fixed):
             tbl.columns[j].width = Inches(fw)
         for j in range(len(fixed), len(cols)):
@@ -305,6 +314,9 @@ def render_content(slide, sl, values, n_total, used):
             render_kv(slide, p, col, values)
         elif p['kind'] == 'cards':
             render_cards(slide, p, col)
+        elif p['kind'] == 'note':
+            x, y, w, h = p['box']
+            text(slide, x, y, w, h, p['text'], 10, color=GRAY, italic=True)
         elif p['kind'] == 'pairs':
             render_pairs(slide, p, col, used)
     if sl.status == 'planned' and not LAYOUTS.get(sl.number):

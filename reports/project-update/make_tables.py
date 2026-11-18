@@ -22,6 +22,17 @@ NAMES = {'msr': 'MSR', 'uformer': 'Uformer', 'wiener': 'Wiener', 'richardson_luc
          'clahe': 'CLAHE', 'decorrelation': 'Decorrelation'}
 
 
+def pretty(base, params):
+    """Human-readable difference between a config and the default."""
+    names = {'length_px': lambda v: f'kernel {v} px', 'angle_deg': lambda v: f'kernel {v}°',
+             'regularization': lambda v: f'λ {v:g}', 'iterations': lambda v: f'{v} iterations',
+             'sigmas': lambda v: 'σ {' + ', '.join(f'{x:g}' for x in v) + '}',
+             'percentiles': lambda v: f'percentiles ({v[0]:g}, {v[1]:g})',
+             'clip_limit': lambda v: f'clip {v:g}', 'tile_grid': lambda v: f'tiles {v[0]}×{v[1]}'}
+    diff = [names.get(k, lambda v: f'{k} {v}')(params[k]) for k in params if params[k] != base.get(k)]
+    return ', '.join(diff) or 'default'
+
+
 def write(name, rows):
     OUT.mkdir(exist_ok=True)
     with open(OUT / name, 'w', newline='') as f:
@@ -68,28 +79,38 @@ def main():
                                'lost': sum(x < 0 for x in d), 'same': sum(x == 0 for x in d)})
         write('paired-outcomes.csv', paired)
 
-    # Best setting per method (selected on train by EVALUATION_PLAN_ADDENDUM_2), one table per workspace.
+    # Default vs best config per method (best chosen on training frames, EVALUATION_PLAN_ADDENDUM_2).
     ws_of = {'msr': 'illumination', 'clahe': 'contrast', 'wiener': 'deblurring', 'rl': 'deblurring'}
     label = {'msr': 'MSR', 'clahe': 'CLAHE', 'wiener': 'Wiener', 'rl': 'RL'}
+    kpi = []
+    for m, ws in ws_of.items():
+        base = yaml.safe_load((ROOT / 'workspaces' / ws / 'configs' / {'rl': 'richardson_lucy.yaml'}.get(m, f'{m}.yaml')).read_text())['params']
+        cp = ROOT / 'workspaces' / ws / 'experiments/train-sweep-v1' / f'{m}-choice.json'
+        if not cp.exists():
+            continue
+        ch = json.loads(cp.read_text())
+        d, t, o = ch['default_train_metrics'], ch['train_metrics'], ch['identity_train_metrics']
+        kpi.append({'method': m, 'label': label[m], 'workspace': ws, 'best_config': pretty(base, ch['params']),
+                    'balls': t['balls'], 'original_found': o['matched'], 'default_found': d['matched'],
+                    'best_found': t['matched'], 'gain': t['matched'] - d['matched'],
+                    'original_S': round(o['S'], 3), 'default_S': round(d['S'], 3), 'best_S': round(t['S'], 3),
+                    'original_extra': o['kept'] - o['matched'], 'default_extra': d['kept'] - d['matched'],
+                    'best_extra': t['kept'] - t['matched']})
+    if kpi:
+        write('kpi.csv', kpi)
     for ws in ('illumination', 'contrast', 'deblurring'):
-        rows, ident = [], None
-        for m in [m for m, w in ws_of.items() if w == ws]:
-            cp = ROOT / 'workspaces' / ws / 'experiments/train-sweep-v1' / f'{m}-choice.json'
-            if not cp.exists():
-                continue
-            ch = json.loads(cp.read_text())
-            ident = ident or ch['identity_train_metrics']
-            d, t = ch['default_train_metrics'], ch['train_metrics']
-            rows.append({'method': label[m], 'setting': 'default', 'S': f"{d['S']:.3f}", 'balls found': f"{d['matched']}/{t['balls']}",
-                         'boxes kept': d['kept'], 'prec. ≥': f"{d['precision_lb']:.2f}"})
-            rows.append({'method': label[m], 'setting': '★ ' + ch['selected'].split('-', 1)[1].replace('_', ' '),
-                         'S': f"{t['S']:.3f}", 'balls found': f"{t['matched']}/{t['balls']}", 'boxes kept': t['kept'],
-                         'prec. ≥': f"{t['precision_lb']:.2f}"})
-        if rows:
-            rows.insert(0, {'method': 'identity', 'setting': '—', 'S': f"{ident['S']:.3f}",
-                            'balls found': f"{ident['matched']}/{ident['balls']}", 'boxes kept': ident['kept'],
-                            'prec. ≥': f"{ident['precision_lb']:.2f}"})
-            write(f'best-{ws}.csv', rows)
+        rows = [r for r in kpi if r['workspace'] == ws]
+        if not rows:
+            continue
+        o = rows[0]
+        table = [{'config': 'original frame', 'balls found': f"{o['original_found']}/{o['balls']}",
+                  'score S': f"{o['original_S']:.3f}", 'extra boxes': o['original_extra']}]
+        for r in rows:
+            table.append({'config': f"{r['label']} default", 'balls found': f"{r['default_found']}/{r['balls']}",
+                          'score S': f"{r['default_S']:.3f}", 'extra boxes': r['default_extra']})
+            table.append({'config': f"{r['label']} best ★", 'balls found': f"{r['best_found']}/{r['balls']}",
+                          'score S': f"{r['best_S']:.3f}", 'extra boxes': r['best_extra']})
+        write(f'best-{ws}.csv', table)
     print('wrote method-status.csv and split-summary.csv')
 
 

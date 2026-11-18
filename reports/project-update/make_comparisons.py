@@ -38,6 +38,9 @@ from workspaces.deblurring.methods import richardson_lucy, wiener  # noqa: E402
 from workspaces.illumination.methods import msr  # noqa: E402
 
 FIG = HERE / 'figures'
+import importlib.util as _ilu
+_spec = _ilu.spec_from_file_location('make_tables', HERE / 'make_tables.py'); _mt = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_mt)
+PRETTY = _mt.pretty
 WS = {'msr': 'illumination', 'clahe': 'contrast', 'wiener': 'deblurring', 'rl': 'deblurring'}
 TMP = ROOT / 'tmp/comparisons'
 LABELS = ROOT / 'data/annotations/seven100-v1-review1/labels.json'
@@ -182,7 +185,7 @@ def main():
             params = copy.deepcopy(config['params'])
             if param == '*':
                 params = copy.deepcopy(value)
-                label = '★ ' + star['selected'].split('-', 1)[1].replace('_', ' ') + ' (selected on train)'
+                label = '★ best: ' + PRETTY(config['params'], star['params'])
             elif value is not None:
                 params[param] = value
             out = fn(original, params)

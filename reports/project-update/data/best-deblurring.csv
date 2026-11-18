@@ -1,6 +1,6 @@
-method,setting,S,balls found,boxes kept,prec. ≥
-identity,—,0.122,43/90,46,0.93
-Wiener,default,0.108,32/90,69,0.46
-Wiener,★ length11,0.130,40/90,155,0.26
-RL,default,0.116,35/90,80,0.44
-RL,★ angle45,0.122,43/90,77,0.56
+config,balls found,score S,extra boxes
+original frame,43/90,0.122,3
+Wiener default,32/90,0.108,37
+Wiener best ★,40/90,0.130,115
+RL default,35/90,0.116,45
+RL best ★,43/90,0.122,34
