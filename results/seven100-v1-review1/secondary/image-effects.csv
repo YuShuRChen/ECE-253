@@ -1,0 +1,9 @@
+method,split,median_delta_cnr,frames_cnr_up,median_delta_lab,frames_lab_up,median_roi_gradient_gain,median_outside_mae,median_roi_endpoint_delta
+msr,train,-0.2131,4/90,0.5719,54/90,3.173,67.1197,0.0804
+msr,validation,-0.1727,0/10,-8.9985,0/10,0.852,74.558,0.1014
+clahe,train,0.0409,70/90,2.7056,87/90,2.3484,17.2264,0.0
+clahe,validation,0.0385,9/10,1.8819,10/10,1.4906,17.5904,0.0212
+wiener,train,-0.03,0/90,-0.1969,9/90,1.6531,4.2907,0.0
+wiener,validation,-0.1322,0/10,-0.3781,1/10,2.6692,9.2188,0.0744
+rl,train,-0.0205,0/90,0.0042,47/90,1.3672,2.3828,0.0
+rl,validation,-0.0962,0/10,-0.0761,3/10,1.5577,5.2247,0.0404

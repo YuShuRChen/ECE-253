@@ -1,0 +1,9 @@
+method,split,frames,delta_true_ball_conf,conf_ci_low,conf_ci_high,conf_permutation_p,recall_delta,recall_ci_low,recall_ci_high,gained,lost,mcnemar_p,conf_permutation_p_holm,mcnemar_p_holm
+msr,train,90,-0.0641,-0.0984,-0.0334,0.0001,-0.1,-0.1778,-0.0222,3,12,0.0352,0.0004,0.0704
+clahe,train,90,-0.0202,-0.0348,-0.0057,0.0061,-0.0444,-0.1,0.0111,1,5,0.2188,0.0183,0.2188
+wiener,train,90,-0.0243,-0.0538,0.0004,0.0925,-0.1222,-0.2,-0.0556,0,11,0.001,0.185,0.004
+rl,train,90,-0.0136,-0.0404,0.008,0.2975,-0.0889,-0.1556,-0.0333,0,8,0.0078,0.2975,0.0234
+msr,validation,10,-0.0855,-0.1748,-0.0093,0.1292,-0.1,-0.4,0.2,1,2,1.0,descriptive only,descriptive only
+clahe,validation,10,0.0277,-0.0161,0.0897,0.4883,0.1,0.0,0.3,1,0,1.0,descriptive only,descriptive only
+wiener,validation,10,-0.0528,-0.2033,0.0789,0.5708,0,-0.4,0.4,2,2,1.0,descriptive only,descriptive only
+rl,validation,10,-0.0916,-0.2093,0.0061,0.1864,0,-0.3,0.3,1,1,1.0,descriptive only,descriptive only

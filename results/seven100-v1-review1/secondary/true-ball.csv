@@ -1,0 +1,11 @@
+method,split,frames,mean_true_ball_conf,median_true_ball_conf,frames_ball_detected_any_conf
+identity,train,90,0.1848,0.0,43
+msr,train,90,0.1207,0.0,34
+clahe,train,90,0.1646,0.0,39
+wiener,train,90,0.1606,0.0,34
+rl,train,90,0.1713,0.0,38
+identity,validation,10,0.2237,0.1012,5
+msr,validation,10,0.1382,0.0,4
+clahe,validation,10,0.2514,0.1966,6
+wiener,validation,10,0.1709,0.0699,5
+rl,validation,10,0.1321,0.0431,5

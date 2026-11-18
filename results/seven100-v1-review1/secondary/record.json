@@ -1,0 +1,14 @@
+{
+  "plan": "results/seven100-v1-review1/EVALUATION_PLAN_ADDENDUM_1.md",
+  "seed": 253,
+  "resamples": 10000,
+  "threshold": 0.058215562254190445,
+  "labels_sha256": "44a5480105dc489a1b557daa294caeab4da89ae4d3622cc935219b6fa79d0999",
+  "predictions_sha256": {
+    "identity": "c889ff340df6e29dd13ad6d9cbafd37c678c557a6a7728d9cc297c488cca938a",
+    "msr": "b8d604854cfbfeef6e31288bea442d7fabba0fd61919d0f73e176d91eda6aae7",
+    "clahe": "6ff3706d70db5a04859705e125a8613ddffbccdc3e7c2806dfcba99485f1ab35",
+    "wiener": "1acb62457776a5d448e3bafaedd02243293316cc99bfbfea8cd1f799b5ed944b",
+    "rl": "d9b72436766d3819204ab1a17647f892daab92e44be45132108faf432ab295b9"
+  }
+}
