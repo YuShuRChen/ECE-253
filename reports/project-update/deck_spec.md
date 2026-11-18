@@ -34,46 +34,36 @@
 - short: Data, review and scoring rules
 
 ## 4. MSR finds fewer training balls than identity and adds unmatched boxes; Uformer is pending.
-- purpose: Illumination — both methods (MSR, Uformer) and identity vs MSR scores (~55 s).
-- evidence: illumination method sketch and recall/AP50/precision/center-error table for identity and MSR, with a pending Uformer row
+- purpose: Illumination — both methods (MSR, Uformer) and identity vs MSR scores (~60 s).
+- evidence: illumination method sketch and recall/AP50/precision/center-error table for identity and MSR with a pending Uformer row, and a gained/lost chart
 - source: results/seven100-v1-review1/summary.csv
 - status: filled
-- takeaway: Train: MSR finds {{m}} of {{n}} balls vs identity {{i}}, keeping {{mk}} boxes vs {{ik}}; validation {{mv}} vs {{iv}} of {{nv}}. Settings are untuned; Uformer is not implemented yet.
+- takeaway: Train: MSR finds {{m}} of {{n}} balls vs identity {{i}}, gaining {{g}} and losing {{l}}, while keeping {{mk}} boxes vs {{ik}}; validation {{mv}} vs {{iv}} of {{nv}}. Uformer, the second method, is not built yet.
 - presenter: Yu-Shu Chen
 - section: Illumination
 - short: MSR and Uformer
 
 ## 5. With the untuned default PSF, Wiener and RL find fewer training balls than identity.
-- purpose: Deblurring — both methods and identity vs Wiener vs RL scores (~55 s).
-- evidence: blur model and gain sketches with the recall/AP50/precision/center-error table for identity, Wiener and RL
+- purpose: Deblurring — both methods and identity vs Wiener vs RL scores (~60 s).
+- evidence: blur model and gain sketches, the score table for identity, Wiener and RL, and a gained/lost chart
 - source: results/seven100-v1-review1/summary.csv
 - status: filled
-- takeaway: Train: Wiener {{w}} and RL {{r}} vs identity {{i}} of {{n}} balls; validation {{wv}}, {{rv}} vs {{iv}} of {{nv}}. The 7 px horizontal PSF is a guess; a bounded training-set sweep is running.
+- takeaway: Train: Wiener {{w}} and RL {{r}} vs identity {{i}} of {{n}} balls; they gain {{wg}} and {{rg}} but lose {{wl}} and {{rl}}. Validation {{wv}}, {{rv}} vs {{iv}} of {{nv}}. The PSF is untuned; a training sweep is running.
 - presenter: Chi-Han Chiu
 - section: Deblurring
 - short: Wiener and Richardson–Lucy
 
-## 6. Deblurring never recovers a training ball that identity misses, but loses several.
-- purpose: Where deblurring gains and loses balls relative to identity, and where extra boxes go (~45 s).
-- evidence: paired gained/lost-frame chart and kept-boxes vs matched table
-- source: reports/project-update/data/paired-outcomes.csv
-- status: filled
-- takeaway: On training frames Wiener gains {{wg}} and loses {{wl}} balls, RL gains {{rg}} and loses {{rl}}; extra kept boxes do not turn into matches, so precision falls.
-- presenter: Chi-Han Chiu
-- section: Deblurring
-- short: Balls gained and lost
-
-## 7. CLAHE comes closest to identity on training balls; decorrelation is pending.
-- purpose: Contrast — both methods (CLAHE, decorrelation) and identity vs CLAHE scores (~50 s).
-- evidence: contrast method sketch and recall/AP50/precision/center-error table for identity and CLAHE, with a pending decorrelation row
+## 6. Only CLAHE keeps precision near identity, but it still finds fewer training balls.
+- purpose: Contrast — both methods (CLAHE, decorrelation) and identity vs CLAHE scores (~60 s).
+- evidence: contrast method sketch and recall/AP50/precision/center-error table for identity and CLAHE with a pending decorrelation row, and a gained/lost chart
 - source: results/seven100-v1-review1/summary.csv
 - status: filled
-- takeaway: Train: CLAHE {{c}} vs identity {{i}} of {{n}} balls with similar kept boxes ({{ck}} vs {{ik}}); validation {{cv}} vs {{iv}} of {{nv}} is a one-ball difference. Decorrelation is not implemented yet.
+- takeaway: Train: CLAHE finds {{c}} vs identity {{i}} of {{n}} (gains {{g}}, loses {{l}}) at precision ≥ {{cp}} vs {{ip}}; the others drop to {{omax}} or lower. Validation {{cv}} vs {{iv}} of {{nv}}. Decorrelation is not built yet.
 - presenter: Yuan Lin Huang
 - section: Contrast
 - short: CLAHE and decorrelation
 
-## 8. No running method finds more training balls than identity at the frozen threshold.
+## 7. No running method finds more training balls than identity at the frozen threshold.
 - purpose: All running methods side by side on recall, AP50 and localisation (~55 s).
 - evidence: recall chart by method and split, AP50/IoU/center-error table for all methods
 - source: results/seven100-v1-review1/summary.csv
@@ -83,7 +73,7 @@
 - section: Comparison and outlook
 - short: Four running methods compared
 
-## 9. Small, domain-shifted validation means tuning stays on training and a test set comes next.
+## 8. Small, domain-shifted validation means tuning stays on training and a test set comes next.
 - purpose: Limits that bound every score, and the ordered next steps (~40 s).
 - evidence: validation-limits sketch and limits/next-step cards
 - source: reports/project-update/figures/validation-limits.png
@@ -93,7 +83,7 @@
 - section: Comparison and outlook
 - short: Limits and next steps
 
-## 10. Backup: the scoring run is reproducible from recorded hashes and counts.
+## 9. Backup: the scoring run is reproducible from recorded hashes and counts.
 - purpose: Backup for questions — threshold, run record and the counts behind every rate (0 s).
 - evidence: run record and per-method counts table
 - source: results/seven100-v1-review1/scoring-record.json

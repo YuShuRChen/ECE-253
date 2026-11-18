@@ -48,36 +48,39 @@ def recall_chart():
     save(fig, 'recall-by-method.png')
 
 
-def paired_chart():
+def paired_chart(methods, name):
+    """Per member: balls found only after processing vs lost, relative to identity, per split."""
     pf = {}
     for r in rows('per-frame.csv'):
         pf.setdefault(r['method'], {})[r['frame_id']] = r
-    methods = ['wiener', 'rl']
-    fig, axes = plt.subplots(1, 2, figsize=(10, 5.6), sharey=False)
+    fig, axes = plt.subplots(1, 2, figsize=(8, 3.3))
     fig.patch.set_facecolor(BG)
     for ax, split in zip(axes, ('train', 'validation')):
         ax.set_facecolor(BG)
         ids = [k for k, r in pf['identity'].items() if r['split'] == split]
         gained = [sum(int(pf[m][k]['matched']) > int(pf['identity'][k]['matched']) for k in ids) for m in methods]
         lost = [sum(int(pf[m][k]['matched']) < int(pf['identity'][k]['matched']) for k in ids) for m in methods]
-        x = range(len(methods))
-        ax.bar([i - 0.18 for i in x], gained, width=0.34, color='#0F7C80', edgecolor=INK, lw=1.5, label='ball found only after deblurring')
-        ax.bar([i + 0.18 for i in x], lost, width=0.34, color='#B42318', edgecolor=INK, lw=1.5, label='ball lost after deblurring')
+        x = list(range(len(methods)))
+        ax.bar([i - 0.18 for i in x], gained, width=0.34, color='#0F7C80', edgecolor=INK, lw=1.3, label='found only after processing')
+        ax.bar([i + 0.18 for i in x], lost, width=0.34, color='#B42318', edgecolor=INK, lw=1.3, label='lost after processing')
         for i in x:
-            ax.text(i - 0.18, gained[i] + 0.15, str(gained[i]), ha='center', fontsize=13)
-            ax.text(i + 0.18, lost[i] + 0.15, str(lost[i]), ha='center', fontsize=13)
-        ax.set_xticks(list(x), [LABEL[m] for m in methods], fontsize=13)
-        ax.set_title(f'{split} ({len(ids)} frames)', fontsize=15, color=INK)
-        ax.set_ylim(0, max(gained + lost + [1]) + 1.5)
+            ax.text(i - 0.18, gained[i] + 0.2, str(gained[i]), ha='center', fontsize=12)
+            ax.text(i + 0.18, lost[i] + 0.2, str(lost[i]), ha='center', fontsize=12)
+        ax.set_xticks(x, [LABEL[m] for m in methods], fontsize=12)
+        ax.set_xlim(-0.7, len(methods) - 0.3)
+        ax.set_title(f'{split} ({len(ids)} frames)', fontsize=13, color=INK)
+        ax.set_ylim(0, max(gained + lost + [1]) * 1.3 + 0.5)
         ax.yaxis.set_major_locator(MaxNLocator(integer=True))
-    axes[0].set_ylabel('frames vs identity', fontsize=13)
+    axes[0].set_ylabel('balls vs identity', fontsize=12)
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, fontsize=12, frameon=False, loc='upper center', ncol=2, bbox_to_anchor=(0.5, 1.06))
-    save(fig, 'paired-outcomes.png')
+    fig.legend(handles, labels, fontsize=11, frameon=False, loc='upper center', ncol=2, bbox_to_anchor=(0.5, 1.1))
+    save(fig, name)
 
 
 if __name__ == '__main__':
     plt.xkcd(scale=1.0, length=120, randomness=2)
     plt.rcParams['font.family'] = ['Comic Sans MS']
     recall_chart()
-    paired_chart()
+    paired_chart(['msr'], 'paired-illumination.png')
+    paired_chart(['wiener', 'rl'], 'paired-deblurring.png')
+    paired_chart(['clahe'], 'paired-contrast.png')

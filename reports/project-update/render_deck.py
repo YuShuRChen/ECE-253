@@ -76,30 +76,28 @@ LAYOUTS = {
             ('detector', 'YOLO11n, imgsz {{imgsz}}, conf {{conf}}'),
             ('not reported', 'FP/image (positives-only frames)')]}],
     4: [{'kind': 'image', 'src': F + 'illumination-method.png', 'box': L},
-        metric_table({'identity', 'msr'}, R, 'Identity vs MSR vs Uformer (reviewed labels)', ['Uformer'])],
+        metric_table({'identity', 'msr'}, (7.75, 1.5, 5.05, 2.4), 'Identity vs MSR vs Uformer (reviewed labels)', ['Uformer']),
+        {'kind': 'image', 'src': F + 'paired-illumination.png', 'box': (7.75, 4.05, 5.05, 2.3)}],
     5: [{'kind': 'image', 'src': F + 'blur-model.png', 'box': (0.55, 1.5, 6.95, 2.55)},
         {'kind': 'image', 'src': F + 'wiener-gain-sketch.png', 'box': (0.55, 4.1, 6.95, 2.3)},
-        metric_table({'identity', 'wiener', 'rl'}, R, 'Identity vs Wiener vs RL (reviewed labels)')],
-    6: [{'kind': 'image', 'src': F + 'paired-outcomes.png', 'box': L},
-        {'kind': 'table', 'src': RES + 'summary.csv', 'box': R, 'title': 'Kept predictions vs matched balls',
-         'rows': lambda r: r['method'] in {'identity', 'wiener', 'rl'},
-         'columns': ['method', 'split', 'references', 'predictions_at_thr', 'matched'],
-         'headers': {'predictions_at_thr': 'kept boxes', 'references': 'balls'}}],
-    7: [{'kind': 'image', 'src': F + 'contrast-method.png', 'box': L},
-        metric_table({'identity', 'clahe'}, R, 'Identity vs CLAHE vs decorrelation (reviewed labels)', ['decorrelation'])],
-    8: [{'kind': 'image', 'src': F + 'recall-by-method.png', 'box': L},
+        metric_table({'identity', 'wiener', 'rl'}, (7.75, 1.5, 5.05, 2.75), 'Identity vs Wiener vs RL (reviewed labels)'),
+        {'kind': 'image', 'src': F + 'paired-deblurring.png', 'box': (7.75, 4.35, 5.05, 2.0)}],
+    6: [{'kind': 'image', 'src': F + 'contrast-method.png', 'box': L},
+        metric_table({'identity', 'clahe'}, (7.75, 1.5, 5.05, 2.4), 'Identity vs CLAHE vs decorrelation (reviewed labels)', ['decorrelation']),
+        {'kind': 'image', 'src': F + 'paired-contrast.png', 'box': (7.75, 4.05, 5.05, 2.3)}],
+    7: [{'kind': 'image', 'src': F + 'recall-by-method.png', 'box': L},
         {'kind': 'table', 'src': RES + 'summary.csv', 'box': R, 'title': 'All methods, same detector and threshold',
          'columns': ['method', 'split', 'ap50', 'median_matched_iou', 'median_center_error_px', 'center_coverage'],
          'headers': {'ap50': 'AP50', 'median_matched_iou': 'IoU', 'median_center_error_px': 'center err (px)',
                      'center_coverage': 'centers'},
          'formats': {'ap50': '.2f', 'median_matched_iou': '.2f', 'median_center_error_px': '.1f'}}],
-    9: [{'kind': 'image', 'src': F + 'validation-limits.png', 'box': (0.55, 1.5, 6.6, 4.8)},
+    8: [{'kind': 'image', 'src': F + 'validation-limits.png', 'box': (0.55, 1.5, 6.6, 4.8)},
         {'kind': 'cards', 'box': (7.45, 1.55, 5.35, 4.7), 'items': [
             ('Limits', 'Single reviewer; 10 validation frames from one other session; precision is a lower bound; method parameters are untuned.'),
             ('Next 1 — tune on train', 'Bounded parameter sweeps per owner on the 90 training frames; freeze before validation.'),
             ('Next 2 — finish methods', 'Uformer (Yu-Shu) and decorrelation (Yuan Lin), then each owner’s adaptation.'),
             ('Next 3 — test set', 'Second-member label review and a new held-out session for the final comparison.')]}],
-    10: [{'kind': 'kv', 'box': (0.55, 1.5, 5.6, 3.0), 'title': 'Threshold and run record', 'rows': [
+    9: [{'kind': 'kv', 'box': (0.55, 1.5, 5.6, 3.0), 'title': 'Threshold and run record', 'rows': [
             ('threshold', '{{thr}} (identity / train F1 {{f1}})'), ('code commit', '{{commit}}'),
             ('label revision', '{{label_rev}}'), ('runs', 'five arms, paired checks passed')]},
          {'kind': 'table', 'src': RES + 'summary.csv', 'box': (6.45, 1.5, 6.35, 4.85), 'title': 'Counts behind every rate',
@@ -189,6 +187,11 @@ def render_table(slide, p, col, used):
     shape = slide.shapes.add_table(n, len(cols), Inches(x), Inches(y), Inches(w), Inches(row_h * n))
     tbl = shape.table
     first = tbl.first_row
+    if cols[0] == 'method' and len(cols) > 2:   # give method names room; split the rest evenly
+        w0 = 1.3
+        tbl.columns[0].width = Inches(w0)
+        for j in range(1, len(cols)):
+            tbl.columns[j].width = Inches((w - w0) / (len(cols) - 1))
     for i in range(n):
         tbl.rows[i].height = Inches(row_h)
         for j, c in enumerate(cols):
