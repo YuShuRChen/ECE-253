@@ -36,7 +36,7 @@
 - section: Problem and setup
 - short: Data, labels and scoring
 
-## 4. MSR finds fewer training balls than identity and adds unmatched boxes; Uformer is pending.
+## 4. MSR's best config lifts score S but stays below the original frame.
 - purpose: Illumination — both methods (MSR, Uformer) and identity vs MSR scores (~60 s).
 - evidence: comparison strips (original | default | best ★ | extreme) for MSR, Uformer reserved; default-vs-best table and S / confidence / IoU charts
 - source: reports/project-update/data/kpi.csv
@@ -47,7 +47,7 @@
 - section: Illumination
 - short: MSR and Uformer
 
-## 5. With the untuned default PSF, Wiener and RL find fewer training balls than identity.
+## 5. Tuning the blur kernel lifts S to the original frame's level or above.
 - purpose: Deblurring — both methods and identity vs Wiener vs RL scores (~60 s).
 - evidence: comparison strips (original | default | best ★ | extreme) for Wiener and RL; default-vs-best table and S / confidence / IoU charts
 - source: reports/project-update/data/kpi.csv
@@ -58,7 +58,7 @@
 - section: Deblurring
 - short: Wiener and Richardson–Lucy
 
-## 6. Only CLAHE keeps precision near identity, but it still finds fewer training balls.
+## 6. CLAHE's best config matches the original frame's S with as few extra boxes.
 - purpose: Contrast — both methods (CLAHE, decorrelation) and identity vs CLAHE scores (~60 s).
 - evidence: comparison strips (original | default | best ★ | extreme) for CLAHE, decorrelation reserved; default-vs-best table and S / confidence / IoU charts
 - source: reports/project-update/data/kpi.csv

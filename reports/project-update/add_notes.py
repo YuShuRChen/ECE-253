@@ -43,23 +43,20 @@ for block in (here / 'script_template.md').read_text().split('\n## ')[1:]:
     SCRIPT[int(num)] = (title.strip(), body.strip())
 spoken = []
 
-slides[0].notes_slide.notes_text_frame.text = (
-    'Opening (~10 s): name the team (CourtRef) and the question. Method owners: Yu-Shu slide 4, '
-    'Chi-Han 5, Yuan Lin 6. Slides 1-3 and 7-8 are not assigned yet; slide 9 is backup only. Budget about 8 minutes.')
-slides[1].notes_slide.notes_text_frame.text = 'Storyline slide: skip in the live talk or show for 5 s.'
+slides[0].notes_slide.notes_text_frame.text = 'Opening · 10 s'
+slides[1].notes_slide.notes_text_frame.text = 'Storyline · skip, or show for about 5 s.'
 for sl, s in zip(deck.slides, slides[2:]):
     v = values_for(sl.number)
     t = re.search(r'~(\d+)\s*s', sl.purpose)
     who = 'to be assigned' if sl.extra.get('presenter') == 'unassigned' else sl.extra.get('presenter', 'TBD')
+    # Presenter notes: who and how long, then the spoken script only.
     s.notes_slide.notes_text_frame.text = (
-        f"Presenter: {who} | time: {t.group(1) + ' s' if t else 'TBD'} | status: {sl.status}\n"
-        f"Key message: {fill(sl.claim, v)}\nSay: {fill(sl.takeaway, v)}\n"
-        f"Why this slide: {sl.purpose}\nEvidence: {sl.evidence}"
-        + (f"\n\nSCRIPT\n{fill(SCRIPT[sl.number][1], v)}" if sl.number in SCRIPT else ''))
+        (f"{who} · {t.group(1)} s\n\n" if t else 'Backup · not presented\n\n')
+        + (fill(SCRIPT[sl.number][1], v) if sl.number in SCRIPT else fill(sl.takeaway, v)))
     if sl.number in SCRIPT:
         spoken.append((sl.number, SCRIPT[sl.number][0], who, t.group(1) if t else '', fill(SCRIPT[sl.number][1], v)))
 if 0 in SCRIPT:
-    slides[0].notes_slide.notes_text_frame.text += '\n\nSCRIPT\n' + SCRIPT[0][1]
+    slides[0].notes_slide.notes_text_frame.text += '\n\n' + SCRIPT[0][1]
 prs.save(str(pptx))
 
 # Readable script with word counts against each slide's time budget (~140 spoken words per minute).
