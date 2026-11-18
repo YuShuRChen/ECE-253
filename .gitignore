@@ -4,6 +4,10 @@
 /data/raw/
 /data/frames/
 /data/annotations/
+/output/annotations/
+/output/labbook/
+/output/html/
+/docs/labbook/generated/
 /data/processed/
 /data/external/
 

@@ -56,9 +56,13 @@ Generated assets:
 - `data/annotations/pilot-v1/annotations.json`: unreviewed annotation template.
 
 The three new clips are 10-bit HLG HDR (transfer characteristic 18), while the
-pilot clips are SDR (transfer 1). HDR extraction is deliberately rejected until a
-shared tone-mapping policy is selected. The new clips also remain unassigned;
-these checks prevent accidentally consuming possible held-out data.
+pilot clips are SDR (transfer 1). Default HDR extraction remains rejected. The
+explicit annotation-only conversion is documented in `docs/annotation-hlg-policy.md`.
+For `seven100-v1`, the user confirmed separate old/new recording sessions: select
+90 training frames from the old four and 10 validation frames from the new three.
+The new session is `new-three-session-01`; its exact capture date is not inferred.
+Keep all new-session derivatives in validation and apply the same conversion in
+every paired comparison. Human label review is still pending.
 
 `make frames` reuses an identical verified extraction. Changed recipes require a
 new version. Annotation setup preserves existing human edits. See
@@ -85,7 +89,8 @@ uv run --frozen --extra detector ece253 process \
 
 Each config selects its output namespace: `runs/<workspace>/<run-id>/`. Existing
 run IDs are never overwritten. Pending methods raise `NotImplementedError`. The initial standard MSR, Wiener
-and CLAHE functions now work; Uformer, RL and decorrelation remain pending. The runner records input/output
+and CLAHE functions now work; standard RL is also implemented and numerically
+tested. Uformer and decorrelation remain pending. The runner records input/output
 checksums, method config, data recipe and code revision. Dirty-tree runs are marked.
 
 ## Shared detector diagnostics
@@ -103,7 +108,7 @@ thresholds are diagnostic settings, not validation-selected final thresholds.
 
 Predictions and library timings are diagnostics, not AP/recall evidence or a
 repeated end-to-end benchmark. No reviewed annotations or evaluation metrics are
-created automatically. Detector adaptation, formal evaluation, the remaining three methods and
+created automatically. Detector adaptation, formal evaluation, the remaining two methods and
 standard/adapted comparisons remain next-stage work.
 
 ## Personal branch workflow

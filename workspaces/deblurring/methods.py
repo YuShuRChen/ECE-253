@@ -56,4 +56,41 @@ def wiener(image, params):
 
 
 def richardson_lucy(image, params):
-    raise NotImplementedError('Richardson–Lucy deconvolution is pending implementation')
+    """Early-stopped RL on a reflected, periodically convolved padded domain.
+
+    OpenCV filter2D is correlation: flip the PSF for the forward convolution,
+    and use the unflipped real PSF for its adjoint. Wrap padding makes these
+    exact adjoints on the finite periodic domain. No labels select the PSF.
+    """
+    validate_rgb(image)
+    iterations = params.get('iterations', 20)
+    pad = params.get('pad', 16)
+    epsilon = float(params.get('epsilon', 1e-6))
+    if isinstance(iterations, bool) or not isinstance(iterations, (int, np.integer)) or iterations < 1:
+        raise ValueError('iterations must be a positive integer')
+    if isinstance(pad, bool) or not isinstance(pad, (int, np.integer)) or pad < 0:
+        raise ValueError('pad must be a nonnegative integer')
+    if not np.isfinite(epsilon) or not 0 < epsilon < 1:
+        raise ValueError('epsilon must be finite and between zero and one')
+    kernel = linear_motion_psf(params.get('length_px', 7), params.get('angle_deg', 0)).astype(np.float32)
+    radius = kernel.shape[0] // 2
+
+    def periodic_filter(array, weights):
+        if radius == 0:
+            return array.copy()
+        wrapped = cv2.copyMakeBorder(array, radius, radius, radius, radius, cv2.BORDER_WRAP)
+        filtered = cv2.filter2D(wrapped, -1, weights, borderType=cv2.BORDER_CONSTANT)
+        return filtered[radius:-radius, radius:-radius]
+
+    height, width = image.shape[:2]
+    observed = image.astype(np.float32) / np.float32(255)
+    if pad:
+        observed = np.pad(observed, ((pad, pad), (pad, pad), (0, 0)), mode='reflect')
+    estimate = np.maximum(observed, epsilon)
+    forward_kernel = kernel[::-1, ::-1]
+    for _ in range(iterations):
+        prediction = periodic_filter(estimate, forward_kernel)
+        ratio = observed / np.maximum(prediction, epsilon)
+        estimate *= periodic_filter(ratio, kernel)
+    cropped = estimate[pad:pad + height, pad:pad + width]
+    return np.clip(np.rint(cropped * 255), 0, 255).astype(np.uint8)

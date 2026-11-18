@@ -1,77 +1,87 @@
-# Hugging Face storage setup
+# Hugging Face storage and restoration
 
-The dataset destination is the existing **dataset** repository
-[`CourtRef/ece-253`](https://huggingface.co/datasets/CourtRef/ece-253).
-It is private for course/team work and contains seven original recordings,
-checksum manifests, and a dataset card. Four are the original pilot clips; three
-were added in the November 17, 2026 upload batch under `raw/incoming/2026-11-17/`.
-The new files were re-downloaded at the pinned revision and their byte sizes and
-SHA-256 checksums matched the supplied originals. Their session IDs and split
-roles remain unassigned; the upload date is not an asserted capture date. `configs/storage.json` pins the verified dataset revision
-`4fa17a48233b7ef3f92518e7a9f1c3e6f20d006d`. A separate model repo can wait until
-there is a trained checkpoint.
+The private dataset is [CourtRef/ece-253](https://huggingface.co/datasets/CourtRef/ece-253).
+`configs/storage.json` pins the verified release **1c45e18a486fd40770e54011b4af55fa37709a94**. Its small release
+receipt is `data/manifests/seven100-v1-release.json`.
 
-## Authenticate and prepare
+## Current published batch
 
-Sign in through your own terminal; do not put a token in this repository or in
-chat. A fine-grained token must include repository read/write permissions for
-`CourtRef/ece-253` or the `CourtRef` organization. Personal `yctree` repository
-permissions alone do not grant access to the organization's private dataset.
+The repository contains seven unmodified source recordings and **seven100-v1**:
+100 native PNGs, AI-only proposed labels, separate split JSON and source/checksum
+metadata. Frames 001–090 are training from the original four SDR clips; frames
+091–100 are validation from the new three HLG clips, using one fixed HLG-to-SDR
+annotation conversion at native geometry.
 
-```sh
-hf auth login --force
-hf auth whoami
-make data-check
-make hf-prepare
-```
+The user confirmed two recording sessions. `new-three-session-01` groups the three
+new clips separately from the old four; it does not assert an exact capture date.
+Every human `objects` field remains null and all labels require human review before
+training or accuracy scoring. This upload does not claim approved ground truth or
+any measured preprocessing benefit. The validation set has only ten selected frames
+and its session/resolution/input domain differ together.
 
-`make hf-prepare` prints a new `tmp/hf-dataset-...` directory each time. It copies
-the dataset card, all registered capture manifests, and their seven checksum-verified recordings.
-It never creates a remote repo or uploads anything. It excludes third-party data,
-model weights, local environment files, and the rest of the working directory.
+The release was verified by re-downloading all 117 allowlisted files at the
+immutable commit and comparing byte sizes/SHA-256. All seven pre-existing raw
+video tree entries and the repository's private visibility were unchanged.
 
-## Upload a later pilot revision
+## Authenticate
 
-Use the exact prepared directory printed above, not the project root:
+Authenticate in your own terminal; never put a token in source or chat. Use a
+fine-grained token with access to the existing CourtRef organization dataset.
 
 ```sh
-hf upload CourtRef/ece-253 tmp/hf-dataset-REPLACE_WITH_ACTUAL_SUFFIX . \
-  --repo-type dataset --private \
-  --commit-message "Add ECE 253 pilot captures and manifest"
+uv run --frozen hf auth login
+uv run --frozen hf auth whoami
 ```
-
-This command can create a private dataset repository if it does not exist.
-`--private` does not change the visibility of an existing repository; check the
-chosen destination's settings before using an existing repo. After each upload, record
-the repo ID and full commit SHA in `configs/storage.json` as `hf_dataset_repo`
-and `hf_dataset_revision`, update the restore command below, and commit the small
-config/docs changes to GitHub. Keep the dataset private until the team selects
-a sharing policy and dataset license.
 
 ## Restore on another computer
 
-After cloning GitHub and authenticating for private data, download the recorded
-dataset revision into `data/`. Include only the payload paths so the Hub card
-does not replace the GitHub data-layout guide:
+Clone the GitHub code and run `make bootstrap`. Then restore the pinned data into
+`data/` so project-relative `data/...` references in the frame/label JSON resolve:
 
 ```sh
-hf download CourtRef/ece-253 --repo-type dataset \
-  --revision 4fa17a48233b7ef3f92518e7a9f1c3e6f20d006d --local-dir data \
-  --include "raw/pilot/*" --include "raw/incoming/*" --include "manifests/*.csv"
+uv run --frozen hf download CourtRef/ece-253 --repo-type dataset \
+  --revision 1c45e18a486fd40770e54011b4af55fa37709a94 --local-dir data \
+  --include "raw/**" --include "frames/seven100-v1/**" \
+  --include "annotations/seven100-v1/**" --include "manifests/**" \
+  --include "recipes/seven100-v1/**"
 make data-check
+uv run --frozen python scripts/build_annotation_seven.py
+uv run --frozen python scripts/build_labbook.py --record-date 2026-11-17
+make html-index
 ```
 
-The Hub's `raw/pilot/`, `raw/incoming/`, and `manifests/` paths match this local
-layout. `make data-check` now verifies both manifests and all seven recordings,
-including `data/manifests/captures-2026-11-17.csv`.
+Pandoc is required for the lab-book HTML. Local entries are
+`output/html/index.html` (all reports),
+`output/annotations/seven100-v1/index.html` and `output/labbook/index.html`.
+`make data-check` verifies raw recordings; the annotation review builder verifies
+100 native image hashes, dimensions, boxes and the session/video-separated split.
+It does not launch model training or inference.
 
-## Storage roles
+`make data-restore` currently restores only registered raw recordings. `make frames`
+and `make annotations` create the generic SDR development template, not the curated
+100-frame label batch. Use the explicit download above for that batch.
 
-Raw/derived images, labels, splits, and large per-image outputs are dataset assets.
-Our trained weights belong in a model repo with a model card. Upstream third-party
-datasets/weights stay attributed to their original source and are not automatically
-mirrored. Small capture manifests, processing configs, metrics, report figures,
-and PDFs remain in GitHub.
+## Checksums and provenance
 
-References: [HF CLI](https://huggingface.co/docs/huggingface_hub/guides/cli),
-[dataset cards](https://huggingface.co/docs/hub/datasets-cards).
+`manifests/seven100-v1.sha256.json` on HF records hashes and byte sizes for the
+released batch, small metadata, recipe snapshots and dataset card; the ledger
+excludes itself to avoid a circular checksum. Raw checksums are in the capture
+manifests. Recipe files are source snapshots; execute the project scripts from
+the GitHub checkout rather than running a downloaded recipe in place.
+
+Older revision IDs inside extraction provenance refer to the original raw input
+revision; the release pin above identifies the later commit publishing the derived
+frames/labels. These are different provenance boundaries, not conflicting pins.
+
+## Later uploads and storage roles
+
+Raw/derived images, labels and frozen splits belong in the dataset repository.
+Trained weights belong in a separate model repository. Code, small manifests,
+method configs, research documents and selected report assets belong in GitHub.
+Keep the existing dataset private; no public license has been selected.
+
+`make hf-prepare` prepares only a raw-capture bundle under `tmp/` and never uploads.
+For a later annotation version, explicitly select its payload, preserve raw files,
+record label-review status, upload with a parent-revision guard, verify the returned
+immutable revision, then update the storage pin and release receipt. Do not upload
+the workspace root, exploratory candidates, local runs, weights or credentials.

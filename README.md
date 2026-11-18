@@ -5,8 +5,8 @@ We will compare YOLO detections on original and processed versions of identical
 images, studying illumination/glare, motion blur, and similar-colored backgrounds.
 The repository includes a shared uv environment, provenance-aware development
 preparation, a common method runner, and pretrained YOLO11n diagnostic inference.
-Initial standard MSR, Wiener and luminance CLAHE implementations are available.
-Uformer, Richardson–Lucy, decorrelation, adaptations, reviewed labels, detector
+Initial standard MSR, Wiener, Richardson–Lucy and luminance CLAHE implementations are available.
+Uformer, decorrelation, adaptations, reviewed labels, detector
 fine-tuning and accuracy evaluation remain planned work. Start with [team onboarding](docs/team-workspaces.md).
 
 ## Repository layout
@@ -22,6 +22,7 @@ configs/                  Pinned storage and shared development/detector setting
 scripts/                  Repository checks and local upload-bundle preparation
 data/manifests/           Small capture inventory with SHA-256 checksums
 data/raw/pilot/           Four original MOV recordings [local / Hugging Face]
+data/raw/incoming/        Three additional HLG recordings [local / Hugging Face]
 data/frames/              Extracted dataset images [local / Hugging Face]
 data/annotations/         Bulk labels and split assignments [local / Hugging Face]
 data/processed/           Processed dataset variants [local / Hugging Face]
@@ -30,12 +31,17 @@ models/pretrained/        Upstream model downloads [local]
 models/checkpoints/       Our trained checkpoints [local / HF model repo]
 results/                  Curated small metrics tables and publication figures
 docs/huggingface/         Dataset card and Hub setup instructions
+docs/labbook/             English research plan, parameter trials and metric definitions
+output/annotations/       Generated annotation review pages and images [local]
+output/labbook/           Generated lab-book HTML and inventory [local]
+output/html/              Generated HTML navigation index [local]
 tmp/                      Build intermediates and prepared upload bundles [local]
 ```
 
 The local data/model directories are ignored by Git. Cloning GitHub does not
-download the recordings. See [the data inventory](data/manifests/pilot-videos.csv)
-and [storage instructions](docs/huggingface/README.md) to restore them later.
+download the recordings. See the [original capture inventory](data/manifests/pilot-videos.csv),
+[additional capture inventory](data/manifests/captures-2026-11-17.csv) and
+[storage instructions](docs/huggingface/README.md) to restore them later.
 
 ## GitHub and Hugging Face
 
@@ -54,6 +60,81 @@ pretrained models are downloaded from their original sources, with their own
 attribution and terms; they are not part of the pilot upload bundle. No
 project-wide or dataset license has been selected.
 
+### Published HF resources and download
+
+Pinned release: **`1c45e18a486fd40770e54011b4af55fa37709a94`**.
+These private links require dataset access:
+
+| Resource | HF location | Contents |
+| --- | --- | --- |
+| Raw recordings | [raw/](https://huggingface.co/datasets/CourtRef/ece-253/tree/1c45e18a486fd40770e54011b4af55fa37709a94/raw) | Seven unchanged MOV files |
+| Native frames | [frames/seven100-v1/](https://huggingface.co/datasets/CourtRef/ece-253/tree/1c45e18a486fd40770e54011b4af55fa37709a94/frames/seven100-v1) | 100 PNGs and frame/source manifest |
+| Draft labels and splits | [annotations/seven100-v1/](https://huggingface.co/datasets/CourtRef/ece-253/tree/1c45e18a486fd40770e54011b4af55fa37709a94/annotations/seven100-v1) | Proposed objects, 90/10 split JSON and exclusions |
+| Source/split metadata | [manifests/](https://huggingface.co/datasets/CourtRef/ece-253/tree/1c45e18a486fd40770e54011b4af55fa37709a94/manifests) | Capture inventory, selection index and SHA-256 ledger |
+| Recipe snapshots | [recipes/seven100-v1/](https://huggingface.co/datasets/CourtRef/ece-253/tree/1c45e18a486fd40770e54011b4af55fa37709a94/recipes/seven100-v1) | HLG policy, code snapshots and locked environment |
+
+From the repository root, authenticate and restore the pinned payload into
+`data/`. Use the project environment's HF CLI; no separate global install is needed:
+
+```sh
+make bootstrap
+uv run --frozen hf auth login
+uv run --frozen hf download CourtRef/ece-253 --repo-type dataset \
+  --revision 1c45e18a486fd40770e54011b4af55fa37709a94 --local-dir data \
+  --include "raw/**" --include "frames/seven100-v1/**" \
+  --include "annotations/seven100-v1/**" --include "manifests/**" \
+  --include "recipes/seven100-v1/**"
+make data-check
+```
+
+The frame/label JSON uses project-relative `data/...` paths, so retain this layout.
+Then rebuild local reports using the commands below. See the
+[detailed restore guide](docs/huggingface/README.md) for checksum/provenance rules.
+
+## Current annotation batch
+
+**seven100-v1 contains 100 native frames: orders 001–090 training and 091–100
+validation.** The recording sessions stay in separate splits.
+
+| Split | Recording | Frames | Input |
+| --- | --- | ---: | --- |
+| Training | IMG_0416 | 29 | SDR, 3840×2160 |
+| Training | IMG_0417 | 21 | SDR, 3840×2160 |
+| Training | IMG_0419 | 30 | SDR, 3840×2160 |
+| Training | IMG_0420 | 10 | SDR, 3840×2160 |
+| Validation | IMG_2041 | 3 | HLG converted to SDR, 1920×1080 |
+| Validation | IMG_2044 | 3 | HLG converted to SDR, 1920×1080 |
+| Validation | IMG_2045 | 4 | HLG converted to SDR, 1920×1080 |
+
+The [selection/split index](data/manifests/annotation-seven100-v1.csv) is tracked
+in Git. Native PNGs, proposed labels and split JSON are published in the private
+HF dataset at the verified revision pinned in `configs/storage.json`. The
+[release receipt](data/manifests/seven100-v1-release.json) records verification of
+all 117 uploaded files, including all 100 PNGs. Follow the
+[batch restoration guide](docs/huggingface/README.md) to download them; generated
+review pages remain local. `make data-restore` alone restores only raw recordings.
+
+All 100 labels are AI visual proposals pending human confirmation, including
+three partially visible balls. Unidentifiable candidates were excluded, never
+made negative labels. Training and accuracy scoring remain blocked until review.
+Validation has only ten selected frames from one session, and session, resolution
+and SDR/HLG input domain differ together; keep a separate final test set.
+
+Current assets and local entry points:
+
+- Native frames/manifest: `data/frames/seven100-v1/`.
+- Proposed labels and split JSON: `data/annotations/seven100-v1/`.
+- Annotation review: `output/annotations/seven100-v1/index.html`.
+- All local HTML reports: `output/html/index.html` (build with `make html-index`).
+- Lab book: [research plan](docs/labbook/LABBOOK.md),
+  [classical parameter tuning](docs/labbook/CLASSICAL_METHODS.md) and
+  [metric definitions](docs/labbook/METRICS.md).
+
+Follow the [annotation protocol](docs/annotation-protocol.md) and
+[fixed HLG conversion policy](docs/annotation-hlg-policy.md). The superseded
+small-pilot experimental results were removed; current documents contain no
+preprocessing/detector results for this batch.
+
 ## Common commands
 
 Use uv and Python 3.12; `uv.lock` fixes the resolved dependencies. Each member
@@ -69,11 +150,48 @@ make data-inventory   # Record source formats; no session inference
 make frames           # Extract SDR pilot development frames with provenance
 make annotations      # Create an unreviewed template; preserve existing edits
 make model-prepare    # Official YOLO11n asset + checksum metadata
-make workspace-check # Validate ownership and the six pending method entries
+make workspace-check # Validate ownership and the six method entries/statuses
 make test             # Shared and workspace tests
 make check            # Reject bulk data, weights and oversized Git files
 make hf-prepare       # Stage a local dataset bundle; no upload
+make html-index       # Build a local navigation page; leave report assets in place
 ```
+
+`make frames` and `make annotations` prepare the generic SDR development template,
+not the curated seven100-v1 batch. Once its native frames and proposal JSON are
+available locally, rebuild the review and lab-book HTML with:
+
+```sh
+uv run --frozen python scripts/build_annotation_seven.py
+uv run --frozen python scripts/build_labbook.py --record-date 2026-11-17
+make html-index
+```
+
+The lab-book renderer also requires Pandoc. `scripts/prepare_annotation_seven.py`
+prepares HLG candidate views for inspection; it does not create the final manual
+selection or approved labels. None of these commands launches model training.
+
+## Local HTML report area
+
+Open **`output/html/index.html`** as the single entry point for annotation review,
+the lab book, parameter/metric pages and available development diagnostics.
+`make html-index` refreshes the navigation and marks reports that are not built yet.
+
+Keep each report package intact:
+
+```text
+output/
+  html/index.html                    Shared navigation entry
+  annotations/seven100-v1/            Review HTML + crop/context images
+  labbook/                           Lab-book HTML + generated inventory
+  diagnostics/<run-id>/               Run-specific HTML + supporting assets
+```
+
+The HTML area is a local report collection, not an upload destination or a place
+to copy isolated HTML files. Existing report folders stay in place because their
+relative links reference images, JSON and native data. Generated navigation,
+annotation review and lab-book outputs are ignored by Git; their builders and
+source documents are committed. There is no public hosting configured here.
 
 The proposal builds from its committed figure assets without raw video access.
 Their provenance is recorded in [sources.csv](proposal/figures/sources.csv), using

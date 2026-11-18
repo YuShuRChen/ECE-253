@@ -12,7 +12,7 @@ Personal branch: `member/chi-han-deblurring`.
 ## Shared prerequisites
 
 Follow [team onboarding](../../docs/team-workspaces.md). Use the same
-`data/frames/pilot-v1/frames.json`, annotation protocol and shared detector.
+`data/frames/seven100-v1/frames.json`, annotation protocol and shared detector.
 Write outputs under `runs/deblurring/<unique-run-id>/` through the common runner.
 Never copy/relabel the raw dataset here or change another owner's files.
 
@@ -37,6 +37,12 @@ held-out labels or present illustrative images as measured gains.
 ## Current seed implementation
 
 Standard Wiener is implemented and covered by shared/owner tests.
-RL remains pending. Diagnostic settings are fixed examples, not tuned
-parameters or evidence of detection gains. See
-[the baseline experiment](../../docs/development-baselines.md).
+Standard RL is implemented with a 7-pixel horizontal PSF, 20 iterations,
+epsilon 1e-6 on RGB/255, and positive-floor observed-image initialization.
+Both methods reflect-pad by 16 pixels, convolve periodically on the padded
+domain and crop to the original geometry. RL uses spatial wrap filtering with
+the PSF adjoint; Wiener uses the equivalent centered frequency-domain model.
+Synthetic update/restoration and boundary/constant-input tests cover RL.
+Diagnostic settings are fixed examples, not tuned
+parameters or evidence of detection gains. See the
+[classical tuning sheet](../../docs/labbook/CLASSICAL_METHODS.md).

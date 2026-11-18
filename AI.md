@@ -18,10 +18,15 @@ for labels. The proposal remains the research specification.
 - Bulk data, local runs, annotations and model weights stay ignored by Git.
 - Unknown sessions and splits remain unknown/unassigned until confirmed.
 - HDR PQ/HLG sources require an explicit shared tone-mapping policy; do not silently
-  extract them as equivalent to SDR inputs. Use the configured SDR pilot for now.
+  extract them as equivalent to SDR inputs. Default extraction uses the SDR pilot;
+  the explicit annotation-only HLG policy is `docs/annotation-hlg-policy.md`.
+- For `seven100-v1`, orders 1–90 are training from the original four clips;
+  91–100 are validation from the new three. The user confirmed distinct old/new
+  sessions. Never move a clip or its derivatives across this split. All AI label
+  drafts require human review before training or accuracy scoring.
 - Methods accept RGB uint8 and return RGB uint8 of exactly the same shape.
 - Never use held-out labels/boxes to guide processing or tune parameters.
-- Identity and initial standard MSR/Wiener/CLAHE are implemented. Pending methods
+- Identity and initial standard MSR/Wiener/RL/CLAHE are implemented. Pending methods
   raise NotImplementedError;
   do not substitute identity or report placeholder outputs as algorithm results.
 - Use one shared detector/checkpoint/configuration for paired comparisons.

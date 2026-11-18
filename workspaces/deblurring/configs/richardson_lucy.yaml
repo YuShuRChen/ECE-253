@@ -1,7 +1,12 @@
-# Owner supplies documented parameters and implements the corresponding function.
+# Fixed full-frame development diagnostic; not validation-selected parameters.
 method: richardson_lucy
 workspace: deblurring
 variant: standard
-status: pending
+status: implemented
 entrypoint: workspaces.deblurring.methods:richardson_lucy
-params: {}
+params:
+  length_px: 7
+  angle_deg: 0
+  iterations: 20
+  epsilon: 0.000001
+  pad: 16

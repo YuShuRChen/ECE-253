@@ -1,6 +1,6 @@
 UV ?= uv
 
-.PHONY: bootstrap doctor proposal check test data-check data-restore data-inventory hf-prepare frames annotations workspace-check model-prepare
+.PHONY: bootstrap doctor proposal check test data-check data-restore data-inventory hf-prepare frames annotations workspace-check model-prepare html-index
 
 bootstrap:
 	$(UV) sync --frozen --extra detector
@@ -40,3 +40,6 @@ workspace-check:
 
 model-prepare:
 	$(UV) run --frozen --extra detector ece253 model-prepare
+
+html-index:
+	$(UV) run --frozen python scripts/build_html_index.py

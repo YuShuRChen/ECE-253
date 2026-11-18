@@ -2,14 +2,49 @@
 
 ## Source of truth
 
-`data/frames/pilot-v1/frames.json` records immutable extracted frame IDs, stored-raster
-coordinates, source video SHA-256, decoded timestamps, session IDs, development role,
-and extraction recipe. Do not annotate a separately resized screenshot.
+`data/frames/seven100-v1/frames.json` records the current 100 immutable native frame
+IDs, coordinates, source hashes, timestamps and session-grouped train/validation
+assignments. All selected PNGs live in that same directory. Do not annotate a
+separately resized screenshot.
 
-`make annotations` creates `data/annotations/pilot-v1/annotations.json` from that
-manifest. It is a starting template, not completed ground truth. Unreviewed frames
+`make annotations` uses the generic `data/frames/pilot-v1/frames.json` to create
+`data/annotations/pilot-v1/annotations.json`; it does not create or replace the
+curated batch above. It is a starting template, not completed ground truth. Unreviewed frames
 have `objects: null`; only a human-confirmed ball-absent frame has `objects: []`.
 The command preserves an existing annotation file instead of overwriting edits.
+
+### Current seven-video batch: seven100-v1
+
+The user selected **100 total: orders 001–090 train, 091–100 validation**. The
+original four clips supply 29/21/30/10 training frames; IMG_2041/2044/2045 supply
+3/3/4 validation frames. The user confirmed that the new three clips share a
+session distinct from the old four; no clip or recording session crosses the split.
+The new session ID `new-three-session-01` records that grouping, not a capture date.
+
+- Frame/source manifest: `data/frames/seven100-v1/frames.json`.
+- Tracked selection and split index: `data/manifests/annotation-seven100-v1.csv`.
+- Proposed labels: `data/annotations/seven100-v1/proposals.json`, with separate
+  `train.json` and `validation.json` views of the same drafts.
+- Review entry: `output/annotations/seven100-v1/index.html` (pages 1–9 train,
+  page 10 validation).
+- Exclusions: `data/annotations/seven100-v1/rejected.json`. Seven unresolved and
+  three severe player-overlap old candidates were removed, never made negatives.
+
+Every selected frame has an AI visually identified ball proposal. Human `objects`
+remain null; all frames are blocked from training/scoring pending human review.
+The current proposed objects are preserved during asset consolidation. Native coordinates are
+3840×2160 for SDR and 1920×1080 for the new HLG annotation views. Apply the fixed
+conversion in `docs/annotation-hlg-policy.md` identically in future paired arms.
+No boxes guide that conversion. Build review artifacts with
+`uv run --frozen python scripts/build_annotation_seven.py` from the current labels
+and native frame files; the script refuses to overwrite human
+annotations. Bulk data remain ignored by Git. The current batch is published in
+private HF storage; `data/manifests/seven100-v1-release.json` records the verified
+revision. Follow `docs/huggingface/README.md` to restore it.
+
+Only two sessions and ten selected validation frames are available. Resolution
+and SDR/HLG domain also differ with the split. This is a small validation set,
+not a final independent test set or a basis for a generalization claim.
 
 ## Object labels
 
@@ -48,8 +83,8 @@ The coordinates above are a format example, not an annotation of any supplied fr
 ## Leakage and provenance
 
 - The original four clips are development-only and share one session.
-- The new three clips retain unassigned sessions/splits. Upload batch dates do not
-  establish capture dates or independent sessions.
+- The new three clips are grouped as `new-three-session-01` and reserved for
+  validation based on explicit user confirmation, not upload/container dates.
 - Do not move closely related clips or derivatives across train/validation/test.
 - Annotation files belong with versioned data on HF when released, not bulk Git files.
 - Do not give labels, ball boxes, or label-derived crops to a test-time method.
