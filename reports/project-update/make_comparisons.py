@@ -6,7 +6,7 @@ never by how a result looks or scores:
   Wiener, RL (blur)  most elongated reviewed ball box (long/short side)
   CLAHE (contrast)   smallest ball-vs-ring Lab colour distance
 Settings vary one knob around the committed default (middle panel):
-  MSR sigmas x0.5 / default / x2;  CLAHE clip 1 / 2 / 4;
+  MSR sigmas x0.5 / default / x2;  CLAHE clip 1 / 2 / 8;
   Wiener lambda 0.001 / 0.01 / 0.1;  RL PSF length 3 / 7 / 15 px.
 Each full frame is processed, saved as PNG and passed to the shared YOLO11n exactly like the
 pipeline (same checkpoint and settings), then cropped. Checks: the default setting must
@@ -53,7 +53,7 @@ METHODS = {
     'msr': (msr, cfg('workspaces/illumination/configs/msr.yaml'), 'runs/illumination/seven100-diag-v2-msr',
             'MSR', [('sigmas', 'σ ×0.5', [2.5, 7.5, 22.5]), ('sigmas', 'σ {5, 15, 45}', None), ('sigmas', 'σ ×2', [10, 30, 90])]),
     'clahe': (clahe, cfg('workspaces/contrast/configs/clahe.yaml'), 'runs/contrast/seven100-diag-v2-clahe',
-              'CLAHE', [('clip_limit', 'clip 1', 1.0), ('clip_limit', 'clip 2', None), ('clip_limit', 'clip 4', 4.0)]),
+              'CLAHE', [('clip_limit', 'clip 1', 1.0), ('clip_limit', 'clip 2', None), ('clip_limit', 'clip 8', 8.0)]),
     'wiener': (wiener, cfg('workspaces/deblurring/configs/wiener.yaml'), 'runs/deblurring/seven100-diag-v2-wiener',
                'Wiener', [('regularization', 'λ 0.001', 0.001), ('regularization', 'λ 0.01', None), ('regularization', 'λ 0.1', 0.1)]),
     'rl': (richardson_lucy, cfg('workspaces/deblurring/configs/richardson_lucy.yaml'), 'runs/deblurring/seven100-diag-v2-rl',

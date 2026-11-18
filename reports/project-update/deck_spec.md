@@ -60,7 +60,7 @@
 
 ## 6. Only CLAHE keeps precision near identity, but it still finds fewer training balls.
 - purpose: Contrast — both methods (CLAHE, decorrelation) and identity vs CLAHE scores (~60 s).
-- evidence: comparison strips (original + three CLAHE clip limits on the lowest ball/ring colour-distance training frame; decorrelation reserved), score table with a pending decorrelation row, gained/lost chart
+- evidence: comparison strips (original + three CLAHE clip limits (1, 2, 8) on the lowest ball/ring colour-distance training frame; decorrelation reserved), score table with a pending decorrelation row, gained/lost chart
 - source: results/seven100-v1-review1/summary.csv
 - status: filled
 - takeaway: Train: CLAHE finds {{c}} vs identity {{i}} of {{n}} (gains {{g}}, loses {{l}}) at precision ≥ {{cp}} vs {{ip}}; the others drop to {{omax}} or lower. Validation {{cv}} vs {{iv}} of {{nv}}. Decorrelation is not built yet.
