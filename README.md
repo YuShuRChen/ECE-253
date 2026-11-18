@@ -5,14 +5,23 @@ We will compare YOLO detections on original and processed versions of identical
 images, studying illumination/glare, motion blur, and similar-colored backgrounds.
 The repository includes a shared uv environment, provenance-aware development
 preparation, a common method runner, and pretrained YOLO11n diagnostic inference.
-Initial standard MSR, Wiener, Richardson–Lucy and luminance CLAHE implementations are available.
-The seven100-v1 labels are human-reviewed (`seven100-v1-review1`); the four
-standard methods are scored against them under a
-[fixed evaluation plan](results/seven100-v1-review1/EVALUATION_PLAN.md); with untuned
-settings none finds more training balls than the unprocessed frames
-([results](results/seven100-v1-review1/README.md)). Uformer,
-decorrelation, adaptations, parameter tuning, detector fine-tuning and a final test
-set remain planned work. Start with [team onboarding](docs/team-workspaces.md).
+Standard MSR, Wiener, Richardson–Lucy and luminance CLAHE are implemented; Uformer and
+decorrelation are not yet.
+
+**Current results** (labels `seven100-v1-review1`, single human reviewer; zero-shot COCO YOLO11n):
+
+- **Default settings** — no method finds more of the 90 training balls than the original frames
+  ([scores](results/seven100-v1-review1/README.md), [secondary metrics](results/seven100-v1-review1/secondary/README.md)).
+- **Best config per method**, chosen on the training frames by mean confidence × IoU (S) under a
+  [rule fixed before scoring](results/seven100-v1-review1/EVALUATION_PLAN_ADDENDUM_2.md):
+  Wiener, RL and CLAHE reach the original frames' S on training; MSR improves but stays below.
+- **Validation** (10 frames, run once after selection): only CLAHE shows no clear difference from the
+  original; MSR, RL and Wiener score lower, likely because kernel sizes were tuned in 4K pixels and
+  validation is 1080p ([best-settings results](results/best-settings-v1/README.md)).
+
+Planned: scale-aware tuning, Uformer, decorrelation, per-method adaptations, detector fine-tuning,
+a second label review and a new held-out test session. Start with [team onboarding](docs/team-workspaces.md).
+The project-update deck, script and PDF are in [`reports/project-update/`](reports/project-update/script.md).
 
 ## Repository layout
 
@@ -20,11 +29,13 @@ set remain planned work. Start with [team onboarding](docs/team-workspaces.md).
 proposal/                 Proposal LaTeX, bibliography, selected figures, audit
 output/pdf/               Small, shareable report PDFs
 templates/icassp2027/      Original supplied ICASSP template and examples
-workspaces/               Three human-owned method/config/test directories
+workspaces/               Three human-owned method/config/test directories; experiments/ per owner
 src/ece253/               Shared data, frame, preprocessing and detector tools
 tests/                    Shared integrity and interface checks
 configs/                  Pinned storage and shared development/detector settings
-scripts/                  Repository checks and local upload-bundle preparation
+scripts/                  Repository checks, review/scoring scripts, upload-bundle preparation
+analysis/                 Secondary metrics and best-config selection (outside the run snapshot)
+reports/project-update/   Project-update deck: spec, figures, renderer, PPTX/PDF and script
 data/manifests/           Small capture inventory with SHA-256 checksums
 data/raw/pilot/           Four original MOV recordings [local / Hugging Face]
 data/raw/incoming/        Three additional HLG recordings [local / Hugging Face]
@@ -34,10 +45,10 @@ data/processed/           Processed dataset variants [local / Hugging Face]
 data/external/            Downloads of third-party datasets [local]
 models/pretrained/        Upstream model downloads [local]
 models/checkpoints/       Our trained checkpoints [local / HF model repo]
-results/                  Curated small metrics tables and publication figures
+results/                  Evaluation plans, scored tables and best-config summaries
 docs/huggingface/         Dataset card and Hub setup instructions
 docs/labbook/             English research plan, parameter trials and metric definitions
-output/annotations/       Generated annotation review pages and images [local]
+output/annotations/       Annotation review pages; seven100-v1 is tracked (text predates the review)
 output/labbook/           Generated lab-book HTML and inventory [local]
 output/html/              Generated HTML navigation index [local]
 tmp/                      Build intermediates and prepared upload bundles [local]
@@ -132,7 +143,9 @@ Current assets and local entry points:
 
 - Native frames/manifest: `data/frames/seven100-v1/`.
 - Proposed labels and split JSON: `data/annotations/seven100-v1/`.
-- Annotation review: `output/annotations/seven100-v1/index.html`.
+- Annotation review: `output/annotations/seven100-v1/index.html` (tracked; its text still calls the
+  labels drafts awaiting review — rebuild with `scripts/build_annotation_seven.py` to refresh).
+- Scores and best configs: [`results/`](results/), per-owner runs in `workspaces/*/experiments/`.
 - All local HTML reports: `output/html/index.html` (build with `make html-index`).
 - Lab book: [research plan](docs/labbook/LABBOOK.md),
   [classical parameter tuning](docs/labbook/CLASSICAL_METHODS.md) and
@@ -140,8 +153,8 @@ Current assets and local entry points:
 
 Follow the [annotation protocol](docs/annotation-protocol.md) and
 [fixed HLG conversion policy](docs/annotation-hlg-policy.md). The superseded
-small-pilot experimental results were removed; current documents contain no
-preprocessing/detector results for this batch.
+small-pilot experimental results were removed. Results for this batch are in
+[`results/`](results/) and summarised at the top of this README.
 
 ## Common commands
 
