@@ -4,7 +4,8 @@
 /data/raw/
 /data/frames/
 /data/annotations/
-/output/annotations/
+/output/annotations/*
+!/output/annotations/seven100-v1/
 /output/labbook/
 /output/html/
 /docs/labbook/generated/

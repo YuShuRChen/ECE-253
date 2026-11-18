@@ -1,0 +1,28 @@
+{
+  "frames": 100,
+  "train": 90,
+  "validation": 10,
+  "counts_by_video": {
+    "IMG_0416": 29,
+    "IMG_0417": 21,
+    "IMG_0419": 30,
+    "IMG_0420": 10,
+    "IMG_2041": 3,
+    "IMG_2044": 3,
+    "IMG_2045": 4
+  },
+  "visible_ball_proposal_frames": 100,
+  "unresolved_in_selected_batch": 0,
+  "visibility_counts": {
+    "visible": 97,
+    "partial": 3
+  },
+  "human_reviewed_frames": 0,
+  "no_video_overlap": true,
+  "no_session_overlap": true,
+  "unique_native_frame_hashes": 100,
+  "source_video_hashes_verified": 7,
+  "annotation_reference_unchanged": true,
+  "all_html_links_resolve": true,
+  "input_domain_confounded_with_split": true
+}
