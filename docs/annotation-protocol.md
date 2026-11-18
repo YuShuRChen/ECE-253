@@ -27,8 +27,6 @@ The new session ID `new-three-session-01` records that grouping, not a capture d
   `train.json` and `validation.json` views of the same drafts.
 - Review entry: `output/annotations/seven100-v1/index.html` (pages 1–9 train,
   page 10 validation).
-- Exclusions: `data/annotations/seven100-v1/rejected.json`. Seven unresolved and
-  three severe player-overlap old candidates were removed, never made negatives.
 
 Every selected frame has an AI visually identified ball proposal. Human `objects`
 remain null; all frames are blocked from training/scoring pending human review.

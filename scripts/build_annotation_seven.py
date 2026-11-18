@@ -68,7 +68,7 @@ def main():
     body+='<p class="warning">100 AI visual annotation drafts; human confirmation remains pending for all labels. No detector was trained or evaluated by this preparation step.</p>'
     body+='<p>Frames 001–090: training, original four SDR recordings. Frames 091–100: validation, three new HLG recordings. The user confirmed these are two distinct recording sessions. No video or session crosses the split.</p><table><tr><th>Video</th><th>Frames</th><th>Split</th></tr>'+rows+'</table>'
     body+='<p>All retained frames have an identifiable ball proposal. Unresolved and severe player-overlap candidates are excluded from the selection, never converted into negative labels.</p><p>The validation set has only 10 selected frames from one session. Capture session, resolution and SDR/HLG domain differ together; report that limitation and keep a future final test set separate.</p>'
-    for name in ('proposals.json','train.json','validation.json','rejected.json'):
+    for name in ('proposals.json','train.json','validation.json'):
         body+=f'<p><a href="{os.path.relpath(ANNOTATIONS/name,OUT)}">{name}</a></p>'
     body+=f'<p><a href="{os.path.relpath(ROOT/"docs/annotation-hlg-policy.md",OUT)}">Fixed HLG conversion policy</a> · <a href="validation.json">Package validation checks</a></p>'
     (OUT/'index.html').write_text(page(VERSION+' annotation review',body))

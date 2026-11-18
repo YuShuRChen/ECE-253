@@ -43,7 +43,7 @@ def main():
     resources = [
         ('Original recordings', 'raw', 'Seven immutable MOV files.'),
         ('Native frames', f'frames/{version}', '100 PNGs and their frame/source manifest.'),
-        ('Annotation drafts', f'annotations/{version}', 'Proposals, train/validation views and exclusions; not approved labels.'),
+        ('Annotation drafts', f'annotations/{version}', 'Proposals and train/validation views; not approved labels.'),
         ('Manifests and hashes', 'manifests', 'Source/split metadata and the release checksum ledger.'),
         ('Recipe snapshots', f'recipes/{version}', 'Conversion policy, source snapshots and locked environment.'),
     ]

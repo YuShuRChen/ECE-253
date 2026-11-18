@@ -36,7 +36,7 @@ also download it at the pinned revision into `data/`:
 
 ```sh
 uv run --frozen --extra detector hf download CourtRef/ece-253 --repo-type dataset \
-  --revision 1c45e18a486fd40770e54011b4af55fa37709a94 --local-dir data \
+  --revision 77e5428dc5d56f31ffffe05d846b4fbf50225c12 --local-dir data \
   --include "raw/**" --include "frames/seven100-v1/**" \
   --include "annotations/seven100-v1/**" --include "manifests/**" \
   --include "recipes/seven100-v1/**"

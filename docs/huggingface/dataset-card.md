@@ -53,8 +53,8 @@ instantaneous physical ball position. PSF lengths are not inferred from boxes.
 
 Source context and native crops were visually inspected by AI with source-color
 candidate assistance. YOLO predictions did not define reference boxes.
-Unidentifiable or severely obscured selection candidates were excluded and are
-recorded in `rejected.json`; exclusions are never negative labels.
+Unidentifiable or severely obscured selection candidates were excluded; they are
+not negative labels.
 
 Human annotation review, second review and a new approved label version are
 required before training or accuracy scoring. No detector has been trained or
@@ -71,7 +71,6 @@ frames/seven100-v1/frames.json
 annotations/seven100-v1/proposals.json
 annotations/seven100-v1/train.json
 annotations/seven100-v1/validation.json
-annotations/seven100-v1/rejected.json
 manifests/pilot-videos.csv
 manifests/captures-2026-11-17.csv
 manifests/video-metadata.json

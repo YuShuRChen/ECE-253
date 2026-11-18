@@ -62,16 +62,16 @@ project-wide or dataset license has been selected.
 
 ### Published HF resources and download
 
-Pinned release: **`1c45e18a486fd40770e54011b4af55fa37709a94`**.
+Pinned release: **`77e5428dc5d56f31ffffe05d846b4fbf50225c12`**.
 These private links require dataset access:
 
 | Resource | HF location | Contents |
 | --- | --- | --- |
-| Raw recordings | [raw/](https://huggingface.co/datasets/CourtRef/ece-253/tree/1c45e18a486fd40770e54011b4af55fa37709a94/raw) | Seven unchanged MOV files |
-| Native frames | [frames/seven100-v1/](https://huggingface.co/datasets/CourtRef/ece-253/tree/1c45e18a486fd40770e54011b4af55fa37709a94/frames/seven100-v1) | 100 PNGs and frame/source manifest |
-| Draft labels and splits | [annotations/seven100-v1/](https://huggingface.co/datasets/CourtRef/ece-253/tree/1c45e18a486fd40770e54011b4af55fa37709a94/annotations/seven100-v1) | Proposed objects, 90/10 split JSON and exclusions |
-| Source/split metadata | [manifests/](https://huggingface.co/datasets/CourtRef/ece-253/tree/1c45e18a486fd40770e54011b4af55fa37709a94/manifests) | Capture inventory, selection index and SHA-256 ledger |
-| Recipe snapshots | [recipes/seven100-v1/](https://huggingface.co/datasets/CourtRef/ece-253/tree/1c45e18a486fd40770e54011b4af55fa37709a94/recipes/seven100-v1) | HLG policy, code snapshots and locked environment |
+| Raw recordings | [raw/](https://huggingface.co/datasets/CourtRef/ece-253/tree/77e5428dc5d56f31ffffe05d846b4fbf50225c12/raw) | Seven unchanged MOV files |
+| Native frames | [frames/seven100-v1/](https://huggingface.co/datasets/CourtRef/ece-253/tree/77e5428dc5d56f31ffffe05d846b4fbf50225c12/frames/seven100-v1) | 100 PNGs and frame/source manifest |
+| Draft labels and splits | [annotations/seven100-v1/](https://huggingface.co/datasets/CourtRef/ece-253/tree/77e5428dc5d56f31ffffe05d846b4fbf50225c12/annotations/seven100-v1) | Proposed objects and 90/10 split JSON |
+| Source/split metadata | [manifests/](https://huggingface.co/datasets/CourtRef/ece-253/tree/77e5428dc5d56f31ffffe05d846b4fbf50225c12/manifests) | Capture inventory, selection index and SHA-256 ledger |
+| Recipe snapshots | [recipes/seven100-v1/](https://huggingface.co/datasets/CourtRef/ece-253/tree/77e5428dc5d56f31ffffe05d846b4fbf50225c12/recipes/seven100-v1) | HLG policy, code snapshots and locked environment |
 
 From the repository root, authenticate and restore the pinned payload into
 `data/`. Use the project environment's HF CLI; no separate global install is needed:
@@ -80,7 +80,7 @@ From the repository root, authenticate and restore the pinned payload into
 make bootstrap
 uv run --frozen hf auth login
 uv run --frozen hf download CourtRef/ece-253 --repo-type dataset \
-  --revision 1c45e18a486fd40770e54011b4af55fa37709a94 --local-dir data \
+  --revision 77e5428dc5d56f31ffffe05d846b4fbf50225c12 --local-dir data \
   --include "raw/**" --include "frames/seven100-v1/**" \
   --include "annotations/seven100-v1/**" --include "manifests/**" \
   --include "recipes/seven100-v1/**"
