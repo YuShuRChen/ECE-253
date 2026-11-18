@@ -106,7 +106,7 @@ def fig04():
     arrow(ax, 57, 62, 66, 73, rad=-0.15); arrow(ax, 57, 56, 66, 43, rad=0.15)
     ax.text(91, 58, "split by\nsession,\nnever by\nframe", ha="center", fontsize=13, color=RED)
     box(ax, 4, 4, 40, 14, "GitHub: code, configs,\nmanifests + checksums, docs", "blue", size=13)
-    box(ax, 54, 4, 42, 14, "Hugging Face (private): videos, frames,\nlabels, splits - pinned revision 1c45e18", "amber", size=12)
+    box(ax, 54, 4, 42, 14, "Hugging Face (private): videos, frames,\nlabels, splits - pinned revision 77e5428", "amber", size=12)
     save(fig, "04-data-release.png")
 
 
