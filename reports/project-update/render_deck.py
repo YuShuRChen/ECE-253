@@ -30,7 +30,9 @@ OUT = HERE / 'ece253-project-update.pptx'
 MANIFEST = HERE / 'evidence_manifest.json'
 W, H = 13.333, 7.5
 BG, PAPER, ALT, INK, GRAY, LINE = 'F6F1E7', 'FFFDF8', 'EFE8DA', '1F2A44', '6B7280', 'D9D0BE'
-PRESENTER = {'Yu-Shu Chen': 'B7791F', 'Chi-Han Chiu': '0F7C80', 'Yuan Lin Huang': '2563EB', 'backup': '6B7280'}
+PRESENTER = {'Yu-Shu Chen': 'B7791F', 'Chi-Han Chiu': '0F7C80', 'Yuan Lin Huang': '2563EB', 'backup': '6B7280',
+             'unassigned': '6B7280'}
+UNASSIGNED = 'To be assigned'
 STATUS = {'planned': 'A8A29E', 'partial': 'B7791F', 'filled': '0F7C80'}
 F = 'reports/project-update/figures/'
 RES = 'results/seven100-v1-review1/'
@@ -267,7 +269,7 @@ def chrome(slide, sl, n_total):
     who = sl.extra.get('presenter', '')
     col = PRESENTER.get(who, GRAY)
     rect(slide, 0, 0, 0.16, H, col, shape=MSO_SHAPE.RECTANGLE)
-    tag = sl.extra.get('section', '') if who == 'backup' else f"{sl.extra.get('section', '')}  ·  {who}"
+    tag = sl.extra.get('section', '') if who in ('backup', 'unassigned') else f"{sl.extra.get('section', '')}  ·  {who}"
     text(slide, 0.55, 0.14, 9, 0.3, tag.upper(), 10.5, bold=True, color=col)
     chip = rect(slide, W - 1.75, 0.18, 1.2, 0.3, STATUS[sl.status], radius=0.5)
     text(slide, W - 1.75, 0.18, 1.2, 0.3, sl.status.upper(), 9.5, bold=True, color='FFFFFF',
@@ -332,7 +334,7 @@ def render_storyline(slide, deck):
     backup = [s for s in deck.slides if s.extra.get('section') == 'Backup']
     total = sum(seconds(s) for s in talk)
     text(slide, 0.6, 0.4, 7, 0.6, 'Storyline', 30, bold=True)
-    text(slide, 6.5, 0.55, W - 7.1, 0.4, f'{len(talk)} slides  ·  {total // 60}:{total % 60:02d} min  ·  3 presenters',
+    text(slide, 6.5, 0.55, W - 7.1, 0.4, f'{len(talk)} slides  ·  {total // 60}:{total % 60:02d} min',
          14, color=GRAY, align=PP_ALIGN.RIGHT)
     # column grid (inches): start, presenter, section, #, slide, duration
     cx = {'start': 0.6, 'bar': 1.55, 'who': 1.72, 'sec': 3.85, 'num': 6.35, 'slide': 6.85, 'dur': 11.7}
@@ -355,7 +357,10 @@ def render_storyline(slide, deck):
         who = talk[a].extra.get('presenter', '')
         col = PRESENTER.get(who, GRAY)
         rect(slide, cx['bar'], y_first + a * rh + 0.08, 0.07, (b - a) * rh - 0.16, col, shape=MSO_SHAPE.RECTANGLE)
-        text(slide, cx['who'], y_first + a * rh, 2.1, rh, who, 13, bold=True, color=col, anchor=mid)
+        if who == 'unassigned':
+            text(slide, cx['who'], y_first + a * rh, 2.1, rh, UNASSIGNED, 13, color=GRAY, anchor=mid, italic=True)
+        else:
+            text(slide, cx['who'], y_first + a * rh, 2.1, rh, who, 13, bold=True, color=col, anchor=mid)
     y, t, prev = y_first, 0, None
     for i, sl in enumerate(talk):
         sec = sl.extra.get('section', '')

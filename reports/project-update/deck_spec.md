@@ -9,7 +9,7 @@
 - source: reports/project-update/figures/failure-modes.png
 - status: filled
 - takeaway: A small, fast ball fails in three distinct ways, so each needs a different correction.
-- presenter: Yu-Shu Chen
+- presenter: unassigned
 - section: Problem and setup
 - short: Three ways detection fails
 
@@ -19,7 +19,7 @@
 - source: reports/project-update/data/method-status.csv
 - status: filled
 - takeaway: Three owners, two methods each: Wiener and RL both run; MSR and CLAHE run while Uformer and decorrelation are pending.
-- presenter: Yu-Shu Chen
+- presenter: unassigned
 - section: Problem and setup
 - short: Three owners, two methods each
 
@@ -29,7 +29,7 @@
 - source: data/manifests/seven100-v1-review1.json
 - status: filled
 - takeaway: Training and validation come from different sessions; every arm is scored with the same matching rule and threshold, chosen on identity training frames only.
-- presenter: Yu-Shu Chen
+- presenter: unassigned
 - section: Problem and setup
 - short: Data, review and scoring rules
 
@@ -70,7 +70,7 @@
 - status: filled
 - takeaway: Train: CLAHE {{c}} vs identity {{i}} of {{n}} balls with similar kept boxes ({{ck}} vs {{ik}}); validation {{cv}} vs {{iv}} of {{nv}} is a one-ball difference. Decorrelation is not implemented yet.
 - presenter: Yuan Lin Huang
-- section: Contrast and outlook
+- section: Contrast
 - short: CLAHE and decorrelation
 
 ## 8. No running method finds more training balls than identity at the frozen threshold.
@@ -79,8 +79,8 @@
 - source: results/seven100-v1-review1/summary.csv
 - status: filled
 - takeaway: Train recall: identity {{i}}, CLAHE {{c}}, RL {{r}}, MSR {{m}}, Wiener {{w}}. Validation spans {{vmin}} to {{vmax}} of {{nv}} balls, too few to rank methods; center errors stay near two pixels.
-- presenter: Yuan Lin Huang
-- section: Contrast and outlook
+- presenter: unassigned
+- section: Comparison and outlook
 - short: Four running methods compared
 
 ## 9. Small, domain-shifted validation means tuning stays on training and a test set comes next.
@@ -89,8 +89,8 @@
 - source: reports/project-update/figures/validation-limits.png
 - status: filled
 - takeaway: Validation mixes method effect with session and domain shift; tuning stays on training frames and a second review plus a new session come before final claims.
-- presenter: Yuan Lin Huang
-- section: Contrast and outlook
+- presenter: unassigned
+- section: Comparison and outlook
 - short: Limits and next steps
 
 ## 10. Backup: the scoring run is reproducible from recorded hashes and counts.

@@ -11,12 +11,12 @@ pptx = here / 'ece253-project-update.pptx'
 prs = Presentation(str(pptx))
 slides = list(prs.slides)
 slides[0].notes_slide.notes_text_frame.text = ('Opening (Yu-Shu, ~10 s): name the team and the question. '
-    'Hand-offs: Yu-Shu slides 1-4, Chi-Han 5-6, Yuan Lin 7-9; slide 10 is backup only. Budget about 8 minutes.')
+    'Method owners: Yu-Shu slide 4, Chi-Han 5-6, Yuan Lin 7. Slides 1-3 and 8-9 are not assigned yet; slide 10 is backup only. Budget about 8 minutes.')
 slides[1].notes_slide.notes_text_frame.text = 'Storyline slide: skip in the live talk or show for 5 s.'
 for sl, s in zip(deck.slides, slides[2:]):
     t = re.search(r'~(\d+)\s*s', sl.purpose)
     s.notes_slide.notes_text_frame.text = (
-        f"Presenter: {sl.extra.get('presenter', 'TBD')} | time: {t.group(1) + ' s' if t else 'TBD'} | status: {sl.status}\n"
+        f"Presenter: {'to be assigned' if sl.extra.get('presenter') == 'unassigned' else sl.extra.get('presenter', 'TBD')} | time: {t.group(1) + ' s' if t else 'TBD'} | status: {sl.status}\n"
         f"Say: {sl.takeaway}\nWhy this slide: {sl.purpose}\nEvidence: {sl.evidence}")
 prs.save(str(pptx))
 total = sum(int(m.group(1)) for sl in deck.slides if (m := re.search(r'~(\d+)\s*s', sl.purpose)))
