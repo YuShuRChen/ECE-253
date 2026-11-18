@@ -48,7 +48,7 @@
 ## 6. Deblurring adds predicted boxes but lowers median confidence on seven100-v1.
 - purpose: Evidence — paired diagnostic of identity vs Wiener vs RL on the current release (Presenter B, ~60 s).
 - evidence: table of frames with predictions, total boxes and median confidence per method, split by train/validation; paired more/fewer/same counts
-- source: output/diagnostics/seven100-diag-v1/summary.csv
+- source: workspaces/deblurring/experiments/seven100-diag-v1/summary.csv
 - status: filled
 - takeaway: Across {{n}} frames, Wiener ({{w}}) and RL ({{rl}}) raise predicted boxes over identity ({{id}}), while median confidence falls from {{cid}} to {{cw}} and {{crl}}; inputs, code and detector matched in all arms.
 - presenter: Chi-Han Chiu

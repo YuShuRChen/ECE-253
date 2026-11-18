@@ -46,3 +46,9 @@ Synthetic update/restoration and boundary/constant-input tests cover RL.
 Diagnostic settings are fixed examples, not tuned
 parameters or evidence of detection gains. See the
 [classical tuning sheet](../../docs/labbook/CLASSICAL_METHODS.md).
+
+## Experiments
+
+- [seven100-diag-v1](experiments/seven100-diag-v1/README.md): identity vs fixed
+  Wiener/RL on all 100 seven100-v1 frames with the shared YOLO11n. Unlabeled
+  diagnostic only — prediction counts and confidence, no accuracy metrics.
