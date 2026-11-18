@@ -1,0 +1,8 @@
+setting,stage,S,detected_any_conf,mean_conf_detected,mean_iou_detected,matched,balls,recall,ap50,kept,precision_lb,median_center_error_px,changed,params
+identity,reference,0.1223,43,0.3868,0.6815,43,90,0.4778,0.4696,46,0.9348,1.87,,
+msr-sigmas10_30_90-percentiles0p5_99p5,combo,0.0994,40,0.3394,0.6738,37,90,0.4111,0.3827,68,0.5441,2.08,2,"{""sigmas"": [10, 30, 90], ""epsilon"": 1.0, ""percentiles"": [0.5, 99.5]}"
+msr-sigmas10_30_90,grid,0.0929,40,0.3166,0.672,38,90,0.4222,0.4029,59,0.6441,2.05,1,"{""sigmas"": [10, 30, 90], ""epsilon"": 1.0, ""percentiles"": [1, 99]}"
+msr-percentiles0p5_99p5,grid,0.0891,35,0.341,0.6856,34,90,0.3778,0.3025,87,0.3908,2.09,1,"{""sigmas"": [5, 15, 45], ""epsilon"": 1.0, ""percentiles"": [0.5, 99.5]}"
+msr-default,grid,0.0808,34,0.3195,0.6842,34,90,0.3778,0.3151,72,0.4722,1.83,0,"{""sigmas"": [5, 15, 45], ""epsilon"": 1.0, ""percentiles"": [1, 99]}"
+msr-sigmas2p5_7p5_22p5,grid,0.0706,33,0.2833,0.6992,30,90,0.3333,0.2826,70,0.4286,2.27,1,"{""sigmas"": [2.5, 7.5, 22.5], ""epsilon"": 1.0, ""percentiles"": [1, 99]}"
+msr-percentiles2_98,grid,0.0676,32,0.282,0.6977,28,90,0.3111,0.2904,58,0.4828,2.33,1,"{""sigmas"": [5, 15, 45], ""epsilon"": 1.0, ""percentiles"": [2, 98]}"

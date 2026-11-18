@@ -41,7 +41,7 @@
 - evidence: comparison strips (original | default | best ★ | extreme) for MSR, Uformer reserved; default-vs-best table and chart in balls found
 - source: reports/project-update/data/kpi.csv
 - status: filled
-- takeaway: Larger MSR scales recover {{g}} balls ({{d}} → {{b}} of {{n}}) and cut extra boxes from {{x0}} to {{x1}}, but MSR still trails the original frame ({{o}}). Uformer is not built yet.
+- takeaway: MSR's best config (larger scales, wider output percentiles) recovers {{g}} balls ({{d}} → {{b}} of {{n}}) and cuts extra boxes from {{x0}} to {{x1}}, but still trails the original frame ({{o}}). Uformer is not built yet.
 - presenter: Yu-Shu Chen
 - title: Illumination: MSR and Uformer
 - section: Illumination

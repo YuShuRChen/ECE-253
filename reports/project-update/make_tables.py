@@ -94,6 +94,8 @@ def main():
                     'balls': t['balls'], 'original_found': o['matched'], 'default_found': d['matched'],
                     'best_found': t['matched'], 'gain': t['matched'] - d['matched'],
                     'original_S': round(o['S'], 3), 'default_S': round(d['S'], 3), 'best_S': round(t['S'], 3),
+                    'original_conf': o['mean_conf_detected'], 'default_conf': d['mean_conf_detected'], 'best_conf': t['mean_conf_detected'],
+                    'original_iou': o['mean_iou_detected'], 'default_iou': d['mean_iou_detected'], 'best_iou': t['mean_iou_detected'],
                     'original_extra': o['kept'] - o['matched'], 'default_extra': d['kept'] - d['matched'],
                     'best_extra': t['kept'] - t['matched']})
     if kpi:
@@ -103,13 +105,12 @@ def main():
         if not rows:
             continue
         o = rows[0]
-        table = [{'config': 'original frame', 'balls found': f"{o['original_found']}/{o['balls']}",
-                  'score S': f"{o['original_S']:.3f}", 'extra boxes': o['original_extra']}]
+        def row(name, pre, r):
+            return {'config': name, 'found': f"{r[pre + '_found']}/{r['balls']}", 'conf': f"{r[pre + '_conf']:.2f}",
+                    'IoU': f"{r[pre + '_iou']:.2f}", 'S': f"{r[pre + '_S']:.3f}", 'extra': r[pre + '_extra']}
+        table = [row('original frame', 'original', o)]
         for r in rows:
-            table.append({'config': f"{r['label']} default", 'balls found': f"{r['default_found']}/{r['balls']}",
-                          'score S': f"{r['default_S']:.3f}", 'extra boxes': r['default_extra']})
-            table.append({'config': f"{r['label']} best ★", 'balls found': f"{r['best_found']}/{r['balls']}",
-                          'score S': f"{r['best_S']:.3f}", 'extra boxes': r['best_extra']})
+            table += [row(f"{r['label']} default", 'default', r), row(f"{r['label']} best ★", 'best', r)]
         write(f'best-{ws}.csv', table)
     print('wrote method-status.csv and split-summary.csv')
 

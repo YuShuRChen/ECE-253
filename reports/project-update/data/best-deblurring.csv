@@ -1,6 +1,6 @@
-config,balls found,score S,extra boxes
-original frame,43/90,0.122,3
-Wiener default,32/90,0.108,37
-Wiener best ★,40/90,0.130,115
-RL default,35/90,0.116,45
-RL best ★,43/90,0.122,34
+config,found,conf,IoU,S,extra
+original frame,43/90,0.39,0.68,0.122,3
+Wiener default,32/90,0.42,0.69,0.108,37
+Wiener best ★,40/90,0.40,0.70,0.130,115
+RL default,35/90,0.41,0.70,0.116,45
+RL best ★,43/90,0.37,0.68,0.122,34

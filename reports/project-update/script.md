@@ -27,9 +27,9 @@ Our dataset, seven100-v1, has one hundred frames from seven videos. The ninety t
 
 ## 4. Illumination: MSR and Uformer
 
-*Presenter: Yu-Shu Chen · 114 words · 60 s budget, ~49 s spoken*
+*Presenter: Yu-Shu Chen · 122 words · 60 s budget, ~52 s spoken*
 
-For glare I have two methods. MSR, multi-scale Retinex, removes the smooth, bright illumination at three fixed scales; Uformer, a pretrained flare-removal network, is not implemented yet. The strips show the original, the default, the best configuration with a star, and one extreme. I tried five MSR configurations on the training frames and picked the one with the highest confidence times IoU. Larger Gaussian scales work best: they recover 4 balls, from 34 to 38 out of 90, and cut the extra boxes from 38 to 21. MSR still finds fewer balls than the original frame's 43, so for glare the next step is Uformer and an adaptation that only touches the bright region.
+For glare I have two methods. MSR, multi-scale Retinex, removes the smooth, bright illumination at three fixed scales; Uformer, a pretrained flare-removal network, is not implemented yet. The strips show the original, the default, the best configuration with a star, and one extreme. I tried five MSR configurations plus one combination on the training frames and picked the one with the highest confidence times IoU. The best combines larger Gaussian scales with wider output percentiles: it recovers 3 balls, from 34 to 37 out of 90, and cut the extra boxes from 38 to 31. MSR still finds fewer balls than the original frame's 43, so for glare the next step is Uformer and an adaptation that only touches the bright region.
 
 ## 5. Deblurring: Wiener and Richardson–Lucy
 

@@ -1,4 +1,4 @@
-config,balls found,score S,extra boxes
-original frame,43/90,0.122,3
-MSR default,34/90,0.081,38
-MSR best ★,38/90,0.093,21
+config,found,conf,IoU,S,extra
+original frame,43/90,0.39,0.68,0.122,3
+MSR default,34/90,0.32,0.68,0.081,38
+MSR best ★,37/90,0.34,0.67,0.099,31

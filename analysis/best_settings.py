@@ -131,7 +131,7 @@ def load(run_dir, ids, reference=None):
     return preds, inv
 
 
-def frame_scores(lab, preds, ids, thr):
+def frame_scores(lab, preds, ids, thr, parts=None):
     s, hit = [], []
     for k in ids:
         ref = lab[k]['objects'][0]['bbox_xyxy']
@@ -139,12 +139,15 @@ def frame_scores(lab, preds, ids, thr):
         good = [p for p in pairs if p[1] >= 0.5]
         best = max(good) if good else (0.0, 0.0)
         s.append(best[0] * best[1])
+        if parts is not None and good:
+            parts.append(best)
         hit.append(len(match_frame(preds[k]['boxes_xyxy'], preds[k]['confidence'], [ref], min_confidence=thr)[1]))
     return s, hit
 
 
 def metrics(lab, preds, ids, thr):
-    s, hit = frame_scores(lab, preds, ids, thr)
+    parts = []
+    s, hit = frame_scores(lab, preds, ids, thr, parts)
     pooled, kept, cerr = [], 0, []
     for k in ids:
         ref = lab[k]['objects'][0]
@@ -155,7 +158,11 @@ def metrics(lab, preds, ids, thr):
             if ref['center_xy'] is not None:
                 cerr.append(center_error(preds[k]['boxes_xyxy'][i], ref['center_xy'], lab[k]['width'], lab[k]['height'])[0])
     n = len(ids)
-    return {'S': round(statistics.mean(s), 4), 'matched': sum(hit), 'balls': n, 'recall': round(sum(hit) / n, 4),
+    return {'S': round(statistics.mean(s), 4),
+            'detected_any_conf': len(parts),
+            'mean_conf_detected': round(statistics.mean(c for c, _ in parts), 4) if parts else 0.0,
+            'mean_iou_detected': round(statistics.mean(u for _, u in parts), 4) if parts else 0.0,
+            'matched': sum(hit), 'balls': n, 'recall': round(sum(hit) / n, 4),
             'ap50': round(average_precision(pooled, n), 4), 'kept': kept,
             'precision_lb': round(sum(hit) / kept, 4) if kept else '',
             'median_center_error_px': round(statistics.median(cerr), 2) if cerr else ''}, s, hit
@@ -201,9 +208,9 @@ def select(arg):
         choice = {'method': m, 'selected': top['setting'], 'params': top['params'], 'train_S': top['S'],
                   'train_matched': top['matched'], 'identity_train_S': base['S'], 'identity_train_matched': base['matched'],
                   'settings_scored': len(rows), 'rule': 'max mean(conf x IoU) on train; ties: matched, fewer changes',
-                  'train_metrics': {k: top[k] for k in ('S', 'matched', 'balls', 'recall', 'ap50', 'kept', 'precision_lb')},
-                  'identity_train_metrics': {k: base[k] for k in ('S', 'matched', 'balls', 'recall', 'ap50', 'kept', 'precision_lb')},
-                  'default_train_metrics': next(({k: r[k] for k in ('S', 'matched', 'kept', 'precision_lb')}
+                  'train_metrics': {k: top[k] for k in ('S', 'detected_any_conf', 'mean_conf_detected', 'mean_iou_detected', 'matched', 'balls', 'recall', 'ap50', 'kept', 'precision_lb')},
+                  'identity_train_metrics': {k: base[k] for k in ('S', 'detected_any_conf', 'mean_conf_detected', 'mean_iou_detected', 'matched', 'balls', 'recall', 'ap50', 'kept', 'precision_lb')},
+                  'default_train_metrics': next(({k: r[k] for k in ('S', 'detected_any_conf', 'mean_conf_detected', 'mean_iou_detected', 'matched', 'kept', 'precision_lb')}
                                                  for r in rows if r['setting'].endswith('-default')), None),
                   'combined_setting_pending': any(not (ROOT / f"runs/{SPECS[m]['ws']}/sweep-v1-{c.stem}/predictions.json").exists()
                                                   for c in (cfg_dir(m, 'combo').glob(f"{SPECS[m]['short']}-*.yaml")

@@ -1,0 +1,15 @@
+# best-settings-v1; see results/seven100-v1-review1/EVALUATION_PLAN_ADDENDUM_2.md
+method: msr
+workspace: illumination
+variant: sweep-combo
+status: implemented
+entrypoint: workspaces.illumination.methods:msr
+params:
+  sigmas:
+  - 10
+  - 30
+  - 90
+  epsilon: 1.0
+  percentiles:
+  - 0.5
+  - 99.5

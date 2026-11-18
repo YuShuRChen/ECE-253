@@ -15,6 +15,9 @@
   "rule": "max mean(conf x IoU) on train; ties: matched, fewer changes",
   "train_metrics": {
     "S": 0.13,
+    "detected_any_conf": 43,
+    "mean_conf_detected": 0.3975,
+    "mean_iou_detected": 0.6997,
     "matched": 40,
     "balls": 90,
     "recall": 0.4444,
@@ -24,6 +27,9 @@
   },
   "identity_train_metrics": {
     "S": 0.1223,
+    "detected_any_conf": 43,
+    "mean_conf_detected": 0.3868,
+    "mean_iou_detected": 0.6815,
     "matched": 43,
     "balls": 90,
     "recall": 0.4778,
@@ -33,6 +39,9 @@
   },
   "default_train_metrics": {
     "S": 0.1085,
+    "detected_any_conf": 34,
+    "mean_conf_detected": 0.425,
+    "mean_iou_detected": 0.6901,
     "matched": 32,
     "kept": 69,
     "precision_lb": 0.4638
