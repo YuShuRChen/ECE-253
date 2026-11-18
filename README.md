@@ -51,16 +51,16 @@ project-wide or dataset license has been selected.
 ## HF resources and download
 
 The current published batch is **seven100-v1**, pinned at
-`1c45e18a486fd40770e54011b4af55fa37709a94`. The links below point to that immutable release;
+`77e5428dc5d56f31ffffe05d846b4fbf50225c12`. The links below point to that immutable release;
 access requires a Hugging Face account with permission to the private dataset.
 
 | Resource | HF location | Contents |
 | --- | --- | --- |
-| Raw recordings | [raw/](https://huggingface.co/datasets/CourtRef/ece-253/tree/1c45e18a486fd40770e54011b4af55fa37709a94/raw) | Seven unchanged MOV files |
-| Native frames | [frames/seven100-v1/](https://huggingface.co/datasets/CourtRef/ece-253/tree/1c45e18a486fd40770e54011b4af55fa37709a94/frames/seven100-v1) | 100 PNGs and frame/source manifest |
-| Draft labels and splits | [annotations/seven100-v1/](https://huggingface.co/datasets/CourtRef/ece-253/tree/1c45e18a486fd40770e54011b4af55fa37709a94/annotations/seven100-v1) | Proposed objects and 90/10 split JSON |
-| Source/split metadata | [manifests/](https://huggingface.co/datasets/CourtRef/ece-253/tree/1c45e18a486fd40770e54011b4af55fa37709a94/manifests) | Capture inventory, selection index and SHA-256 ledger |
-| Recipe snapshots | [recipes/seven100-v1/](https://huggingface.co/datasets/CourtRef/ece-253/tree/1c45e18a486fd40770e54011b4af55fa37709a94/recipes/seven100-v1) | HLG policy, code snapshots and locked environment |
+| Raw recordings | [raw/](https://huggingface.co/datasets/CourtRef/ece-253/tree/77e5428dc5d56f31ffffe05d846b4fbf50225c12/raw) | Seven unchanged MOV files |
+| Native frames | [frames/seven100-v1/](https://huggingface.co/datasets/CourtRef/ece-253/tree/77e5428dc5d56f31ffffe05d846b4fbf50225c12/frames/seven100-v1) | 100 PNGs and frame/source manifest |
+| Draft labels and splits | [annotations/seven100-v1/](https://huggingface.co/datasets/CourtRef/ece-253/tree/77e5428dc5d56f31ffffe05d846b4fbf50225c12/annotations/seven100-v1) | Proposed objects and 90/10 split JSON |
+| Source/split metadata | [manifests/](https://huggingface.co/datasets/CourtRef/ece-253/tree/77e5428dc5d56f31ffffe05d846b4fbf50225c12/manifests) | Capture inventory, selection index and SHA-256 ledger |
+| Recipe snapshots | [recipes/seven100-v1/](https://huggingface.co/datasets/CourtRef/ece-253/tree/77e5428dc5d56f31ffffe05d846b4fbf50225c12/recipes/seven100-v1) | HLG policy, code snapshots and locked environment |
 
 The 100 native frames are grouped by recording session: orders 001–090 are
 training from IMG_0416/0417/0419/0420 (29/21/30/10 frames), while orders 091–100
@@ -80,7 +80,7 @@ the development branch's project environment:
 ```sh
 uvx --from huggingface-hub==1.33.0 hf auth login
 uvx --from huggingface-hub==1.33.0 hf download CourtRef/ece-253 --repo-type dataset \
-  --revision 1c45e18a486fd40770e54011b4af55fa37709a94 --local-dir data \
+  --revision 77e5428dc5d56f31ffffe05d846b4fbf50225c12 --local-dir data \
   --include "raw/**" --include "frames/seven100-v1/**" \
   --include "annotations/seven100-v1/**" --include "manifests/**" \
   --include "recipes/seven100-v1/**"
@@ -89,9 +89,9 @@ uvx --from huggingface-hub==1.33.0 hf download CourtRef/ece-253 --repo-type data
 This restores seven MOVs, 100 PNGs, proposal/split JSON, source metadata and recipe
 snapshots under `data/`. Keep that layout because frame/label records use
 project-relative `data/...` paths. The SHA-256 ledger is downloaded as
-`data/manifests/seven100-v1.sha256.json`. The published release was verified by
-re-downloading all 117 released files and matching their byte sizes and hashes;
-the existing seven raw recordings and private visibility were unchanged.
+`data/manifests/seven100-v1.sha256.json`. The release (116 files) was verified at the pinned
+revision: unchanged objects by remote blob identity, changed files by re-download and
+SHA-256; the seven raw recordings and private visibility were unchanged.
 
 Useful local paths after download:
 

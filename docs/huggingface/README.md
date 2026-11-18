@@ -3,7 +3,7 @@
 The dataset destination is the existing **dataset** repository
 [`CourtRef/ece-253`](https://huggingface.co/datasets/CourtRef/ece-253).
 It is private for course/team work. `configs/storage.json` pins the verified
-release **`1c45e18a486fd40770e54011b4af55fa37709a94`** (seven100-v1), which contains:
+release **`77e5428dc5d56f31ffffe05d846b4fbf50225c12`** (seven100-v1), which contains:
 
 - seven unmodified recordings: the four original pilot clips under `raw/pilot/`
   and three clips from the November 17, 2026 upload batch under
@@ -16,8 +16,9 @@ release **`1c45e18a486fd40770e54011b4af55fa37709a94`** (seven100-v1), which cont
 Orders 001–090 are training from the original four clips; 091–100 are validation
 from the new three, which form a separate confirmed session. **All labels are
 unreviewed AI proposals**; human review is required before training or accuracy
-scoring. The release was verified by re-downloading all 117 released files and
-matching byte sizes and SHA-256. A separate model repo can wait until there is a
+scoring. The 116-file release was verified at the pinned revision
+(unchanged objects by remote blob identity, changed files by re-download and SHA-256);
+the earlier `rejected.json` selection record was removed. A separate model repo can wait until there is a
 trained checkpoint.
 
 ## Authenticate and prepare
@@ -72,7 +73,7 @@ does not replace the GitHub data-layout guide:
 
 ```sh
 uvx --from huggingface-hub==1.33.0 hf download CourtRef/ece-253 --repo-type dataset \
-  --revision 1c45e18a486fd40770e54011b4af55fa37709a94 --local-dir data \
+  --revision 77e5428dc5d56f31ffffe05d846b4fbf50225c12 --local-dir data \
   --include "raw/**" --include "frames/seven100-v1/**" \
   --include "annotations/seven100-v1/**" --include "manifests/**" \
   --include "recipes/seven100-v1/**"
