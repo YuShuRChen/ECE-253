@@ -39,7 +39,7 @@
 ## 5. Wiener and Richardson–Lucy invert an assumed linear-motion blur with bounded gain.
 - purpose: Method — deblurring model and why regularization matters (Presenter B, ~50 s).
 - evidence: hand-drawn blur model (sharp ball * PSF = streak) plus the analytical Wiener gain curve
-- source: docs/labbook/figures/wiener-gain.png
+- source: reports/project-update/figures/wiener-gain.png
 - status: filled
 - takeaway: A smaller regularization restores more detail but also amplifies noise and ringing, so the setting is a trade-off, not a free gain.
 - presenter: Chi-Han Chiu
