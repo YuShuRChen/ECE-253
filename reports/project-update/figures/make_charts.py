@@ -8,6 +8,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.ticker import MaxNLocator  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 RES = HERE.parents[2] / 'results/seven100-v1-review1'
@@ -68,8 +69,10 @@ def paired_chart():
         ax.set_xticks(list(x), [LABEL[m] for m in methods], fontsize=13)
         ax.set_title(f'{split} ({len(ids)} frames)', fontsize=15, color=INK)
         ax.set_ylim(0, max(gained + lost + [1]) + 1.5)
+        ax.yaxis.set_major_locator(MaxNLocator(integer=True))
     axes[0].set_ylabel('frames vs identity', fontsize=13)
-    axes[0].legend(fontsize=11, frameon=False, loc='upper left')
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, fontsize=12, frameon=False, loc='upper center', ncol=2, bbox_to_anchor=(0.5, 1.06))
     save(fig, 'paired-outcomes.png')
 
 

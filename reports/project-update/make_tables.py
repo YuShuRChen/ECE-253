@@ -32,10 +32,15 @@ def write(name, rows):
 def main():
     rows = []
     for ws, (problem, owner) in OWNERS.items():
-        for cfg in sorted((ROOT / 'workspaces' / ws / 'configs').glob('*.yaml')):
-            c = yaml.safe_load(cfg.read_text())
-            rows.append({'problem': problem, 'owner': owner, 'method': NAMES.get(c['method'], c['method']),
-                         'status': 'runs' if c['status'] == 'implemented' else c['status']})
+        cfgs = [yaml.safe_load(c.read_text()) for c in sorted((ROOT / 'workspaces' / ws / 'configs').glob('*.yaml'))]
+        # canonical order: MSR, Uformer | Wiener, RL | CLAHE, decorrelation
+        cfgs.sort(key=lambda c: list(NAMES).index(c['method']))
+        if len(cfgs) != 2:
+            raise ValueError(f'{ws}: expected exactly two methods')
+        st = lambda c: 'runs' if c['status'] == 'implemented' else c['status']
+        rows.append({'owner': owner, 'failure mode': problem,
+                     'method 1': NAMES[cfgs[0]['method']], 'status 1': st(cfgs[0]),
+                     'method 2': NAMES[cfgs[1]['method']], 'status 2': st(cfgs[1])})
     write('method-status.csv', rows)
 
     frames = json.loads((ROOT / 'data/frames/seven100-v1/frames.json').read_text())['frames']
@@ -47,6 +52,21 @@ def main():
                     'native size': ', '.join(sorted({f"{f['width']}x{f['height']}" for f in fs})),
                     'input': ', '.join(sorted({f['source_domain'] for f in fs}))})
     write('split-summary.csv', out)
+
+    per_frame = ROOT / 'results/seven100-v1-review1/per-frame.csv'
+    if per_frame.exists():
+        with open(per_frame, newline='') as f:
+            pf = {}
+            for r in csv.DictReader(f):
+                pf.setdefault(r['method'], {})[r['frame_id']] = r
+        paired = []
+        for m in [k for k in pf if k != 'identity']:
+            for split in ('train', 'validation'):
+                ids = [k for k, r in pf['identity'].items() if r['split'] == split]
+                d = [int(pf[m][k]['matched']) - int(pf['identity'][k]['matched']) for k in ids]
+                paired.append({'method': m, 'split': split, 'frames': len(ids), 'gained': sum(x > 0 for x in d),
+                               'lost': sum(x < 0 for x in d), 'same': sum(x == 0 for x in d)})
+        write('paired-outcomes.csv', paired)
     print('wrote method-status.csv and split-summary.csv')
 
 

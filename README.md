@@ -6,9 +6,11 @@ images, studying illumination/glare, motion blur, and similar-colored background
 The repository includes a shared uv environment, provenance-aware development
 preparation, a common method runner, and pretrained YOLO11n diagnostic inference.
 Initial standard MSR, Wiener, Richardson–Lucy and luminance CLAHE implementations are available.
-The seven100-v1 labels are human-reviewed (`seven100-v1-review1`); scoring the four
-standard methods against them is in progress under a
-[fixed evaluation plan](results/seven100-v1-review1/EVALUATION_PLAN.md). Uformer,
+The seven100-v1 labels are human-reviewed (`seven100-v1-review1`); the four
+standard methods are scored against them under a
+[fixed evaluation plan](results/seven100-v1-review1/EVALUATION_PLAN.md); with untuned
+settings none finds more training balls than the unprocessed frames
+([results](results/seven100-v1-review1/README.md)). Uformer,
 decorrelation, adaptations, parameter tuning, detector fine-tuning and a final test
 set remain planned work. Start with [team onboarding](docs/team-workspaces.md).
 

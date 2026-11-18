@@ -52,3 +52,9 @@ parameters or evidence of detection gains. See the
 - [seven100-diag-v1](experiments/seven100-diag-v1/README.md): identity vs fixed
   Wiener/RL on all 100 seven100-v1 frames with the shared YOLO11n. Unlabeled
   diagnostic only — prediction counts and confidence, no accuracy metrics.
+  Superseded for accuracy by seven100-eval-v1.
+- [seven100-eval-v1](experiments/seven100-eval-v1/README.md): identity vs Wiener/RL
+  scored against the human-reviewed labels; neither beats identity on training balls
+  with the default PSF.
+- [train-sweep-v1](experiments/train-sweep-v1/PLAN.md): bounded PSF/λ/iteration sweep
+  on training frames under a plan fixed before running.

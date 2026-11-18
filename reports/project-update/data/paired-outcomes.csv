@@ -1,0 +1,9 @@
+method,split,frames,gained,lost,same
+msr,train,90,3,12,75
+msr,validation,10,1,2,7
+clahe,train,90,1,5,84
+clahe,validation,10,1,0,9
+wiener,train,90,0,11,79
+wiener,validation,10,2,2,6
+rl,train,90,0,8,82
+rl,validation,10,1,1,8

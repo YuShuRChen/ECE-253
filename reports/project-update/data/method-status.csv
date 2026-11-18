@@ -1,7 +1,4 @@
-problem,owner,method,status
-Glare,Yu-Shu,MSR,runs
-Glare,Yu-Shu,Uformer,pending
-Motion blur,Chi-Han,Richardson–Lucy,runs
-Motion blur,Chi-Han,Wiener,runs
-Look-alike bg,Yuan Lin,CLAHE,runs
-Look-alike bg,Yuan Lin,Decorrelation,pending
+owner,failure mode,method 1,status 1,method 2,status 2
+Yu-Shu,Glare,MSR,runs,Uformer,pending
+Chi-Han,Motion blur,Wiener,runs,Richardson–Lucy,runs
+Yuan Lin,Look-alike bg,CLAHE,runs,Decorrelation,pending

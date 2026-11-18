@@ -42,8 +42,9 @@ METRIC_HEAD = {'recall_at_thr': 'recall', 'ap50': 'AP50', 'precision_at_thr_lowe
                'median_center_error_px': 'center err (px)'}
 
 
-def metric_table(methods, box, title):
+def metric_table(methods, box, title, pending_methods=()):
     return {'kind': 'table', 'src': RES + 'summary.csv', 'box': box, 'title': title,
+            'extra': [{'method': m, 'split': 'train + val', 'recall_at_thr': 'not implemented yet'} for m in pending_methods],
             'rows': lambda r: r['method'] in methods, 'columns': METRIC_COLS, 'headers': METRIC_HEAD,
             'formats': {'recall_at_thr': '.2f', 'ap50': '.2f', 'precision_at_thr_lower_bound': '.2f',
                         'median_center_error_px': '.1f'}}
@@ -56,8 +57,11 @@ LAYOUTS = {
             ('Motion blur', 'A fast ball smears into a streak that no longer looks round.'),
             ('Look-alike background', 'Ball colour sits close to court, fence and clothing.')]}],
     2: [{'kind': 'image', 'src': F + 'paired-pipeline.png', 'box': (0.55, 1.55, 6.95, 4.0)},
-        {'kind': 'table', 'src': 'reports/project-update/data/method-status.csv', 'box': R,
-         'title': 'Who owns what, and what runs today', 'columns': ['problem', 'owner', 'method', 'status']}],
+        {'kind': 'pairs', 'src': 'reports/project-update/data/method-status.csv', 'box': (7.75, 1.5, 5.05, 2.25),
+         'title': 'Two methods per teammate'},
+        {'kind': 'cards', 'box': (7.75, 3.95, 5.05, 2.35), 'items': [
+            ('Same contract for all six', 'RGB uint8 in, same-shape RGB uint8 out; pending methods raise an error, never copy the input.'),
+            ('Then one adaptation each', 'Every method gets a data-specific adapted version, compared with its standard version.')]}],
     3: [{'kind': 'image', 'src': F + 'data-release.png', 'box': (0.55, 1.5, 6.95, 3.6)},
         {'kind': 'table', 'src': 'reports/project-update/data/split-summary.csv', 'box': (0.55, 5.2, 6.95, 1.15),
          'columns': ['split', 'frames', 'videos', 'session', 'native size', 'input']},
@@ -70,7 +74,7 @@ LAYOUTS = {
             ('detector', 'YOLO11n, imgsz {{imgsz}}, conf {{conf}}'),
             ('not reported', 'FP/image (positives-only frames)')]}],
     4: [{'kind': 'image', 'src': F + 'illumination-method.png', 'box': L},
-        metric_table({'identity', 'msr'}, R, 'Identity vs MSR (reviewed labels)')],
+        metric_table({'identity', 'msr'}, R, 'Identity vs MSR vs Uformer (reviewed labels)', ['Uformer'])],
     5: [{'kind': 'image', 'src': F + 'blur-model.png', 'box': (0.55, 1.5, 6.95, 2.55)},
         {'kind': 'image', 'src': F + 'wiener-gain-sketch.png', 'box': (0.55, 4.1, 6.95, 2.3)},
         metric_table({'identity', 'wiener', 'rl'}, R, 'Identity vs Wiener vs RL (reviewed labels)')],
@@ -80,7 +84,7 @@ LAYOUTS = {
          'columns': ['method', 'split', 'references', 'predictions_at_thr', 'matched'],
          'headers': {'predictions_at_thr': 'kept boxes', 'references': 'balls'}}],
     7: [{'kind': 'image', 'src': F + 'contrast-method.png', 'box': L},
-        metric_table({'identity', 'clahe'}, R, 'Identity vs CLAHE (reviewed labels)')],
+        metric_table({'identity', 'clahe'}, R, 'Identity vs CLAHE vs decorrelation (reviewed labels)', ['decorrelation'])],
     8: [{'kind': 'image', 'src': F + 'recall-by-method.png', 'box': L},
         {'kind': 'table', 'src': RES + 'summary.csv', 'box': R, 'title': 'All methods, same detector and threshold',
          'columns': ['method', 'split', 'ap50', 'median_matched_iou', 'median_center_error_px', 'center_coverage'],
@@ -171,6 +175,8 @@ def render_table(slide, p, col, used):
     src = ROOT / p['src']; used.add(p['src'])
     with open(src, newline='') as f:
         rows = [r for r in csv.DictReader(f) if p.get('rows', lambda r: True)(r)]
+    extra = p.get('extra', [])
+    rows = rows + [dict(e, _pending=True) for e in extra]
     x, y, w, h = p['box']
     if p.get('title'):
         y += panel_title(slide, x, y, w, p['title'], col); h -= 0.38
@@ -185,7 +191,9 @@ def render_table(slide, p, col, used):
         tbl.rows[i].height = Inches(row_h)
         for j, c in enumerate(cols):
             cell = tbl.cell(i, j)
-            val = heads.get(c, c.replace('_', ' ')) if i == 0 else str(fmt(rows[i - 1].get(c, ''), fmts.get(c)))
+            pend = i > 0 and rows[i - 1].get('_pending')
+            val = heads.get(c, c.replace('_', ' ')) if i == 0 else (
+                str(rows[i - 1].get(c, '')) if pend else str(fmt(rows[i - 1].get(c, ''), fmts.get(c))))
             cell.text = val
             cell.margin_left = cell.margin_right = Inches(0.05)
             cell.margin_top = cell.margin_bottom = Inches(0.01)
@@ -197,8 +205,38 @@ def render_table(slide, p, col, used):
                 for r in para.runs:
                     r.font.size, r.font.name = Pt(size), 'Calibri'
                     r.font.bold = i == 0
-                    r.font.color.rgb = rgb('FFFFFF' if i == 0 else INK)
+                    r.font.italic = bool(pend)
+                    r.font.color.rgb = rgb('FFFFFF' if i == 0 else (GRAY if pend else INK))
+            if pend and j == 2:
+                cell.merge(tbl.cell(i, len(cols) - 1))
+                break
     del first
+
+
+def render_pairs(slide, p, col, used):
+    """One row per owner: name, then a chip per method (filled = runs, dashed = pending)."""
+    used.add(p['src'])
+    with open(ROOT / p['src'], newline='') as f:
+        rows = list(csv.DictReader(f))
+    x, y, w, h = p['box']
+    y += panel_title(slide, x, y, w, p['title'], col)
+    full = {'Yu-Shu': 'Yu-Shu Chen', 'Chi-Han': 'Chi-Han Chiu', 'Yuan Lin': 'Yuan Lin Huang'}
+    rh = (h - 0.4) / len(rows)
+    chip_w = (w - 1.35 - 0.15) / 2
+    for i, r in enumerate(rows):
+        ry = y + i * rh
+        c = PRESENTER.get(full.get(r['owner'], ''), GRAY)
+        text(slide, x, ry, 1.3, rh - 0.1, f"{r['owner']}\n{r['failure mode']}", 12, bold=False, color=INK,
+             anchor=MSO_ANCHOR.MIDDLE)
+        for j in (1, 2):
+            cx = x + 1.35 + (j - 1) * (chip_w + 0.15)
+            runs = r[f'status {j}'] == 'runs'
+            chip = rect(slide, cx, ry + 0.06, chip_w, rh - 0.18, c if runs else PAPER, line=None if runs else c,
+                        radius=0.25, width=1.5)
+            if not runs:
+                chip.line.dash_style = 4
+            text(slide, cx, ry + 0.06, chip_w, rh - 0.18, f"{r[f'method {j}']}\n{'runs' if runs else 'pending'}", 12,
+                 bold=runs, color='FFFFFF' if runs else c, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 
 
 def render_kv(slide, p, col, values):
@@ -254,6 +292,8 @@ def render_content(slide, sl, values, n_total, used):
             render_kv(slide, p, col, values)
         elif p['kind'] == 'cards':
             render_cards(slide, p, col)
+        elif p['kind'] == 'pairs':
+            render_pairs(slide, p, col, used)
     if sl.status == 'planned' and not LAYOUTS.get(sl.number):
         rect(slide, 0.55, 1.5, W - 1.1, 4.8, PAPER, line=col)
         text(slide, 0.8, 1.7, W - 1.6, 2, f'RESERVED · {sl.evidence}\nsource: {sl.source}', 14, color=GRAY)

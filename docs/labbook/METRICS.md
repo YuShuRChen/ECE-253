@@ -5,7 +5,7 @@ lang: en
 
 [Lab book](LABBOOK.md) · [Classical parameter tuning](CLASSICAL_METHODS.md).
 
-Scoring of the current batch against the human-reviewed labels follows `results/seven100-v1-review1/EVALUATION_PLAN.md` and the definitions below; results will be written to that folder. FP/image is not reported there: frames are labelled positives only.
+Scores for the current batch against the human-reviewed labels are in `results/seven100-v1-review1/`, produced under its fixed evaluation plan with the definitions below. FP/image is not reported there: frames are labelled positives only.
 
 | Metric | Definition / direction | Required control or limitation |
 |---|---|---|

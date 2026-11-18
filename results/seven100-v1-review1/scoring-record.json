@@ -1,0 +1,48 @@
+{
+  "plan": "results/seven100-v1-review1/EVALUATION_PLAN.md",
+  "batch": "seven100-diag-v2",
+  "label_revision": "seven100-v1-review1",
+  "labels_sha256": "44a5480105dc489a1b557daa294caeab4da89ae4d3622cc935219b6fa79d0999",
+  "threshold": {
+    "value": 0.058215562254190445,
+    "selected_on": "identity / train",
+    "train_f1": 0.6324
+  },
+  "detector": {
+    "checkpoint": "models/pretrained/yolo11n.pt",
+    "checkpoint_manifest": "models/yolo11n.json",
+    "classes": [
+      32
+    ],
+    "expected_class": "sports ball",
+    "imgsz": 1280,
+    "conf": 0.05,
+    "iou": 0.7,
+    "max_det": 100,
+    "device": "cpu"
+  },
+  "model_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+  "code_commit": "b95dd64e0f4b40856b07869a2a7d78caed2aeb67",
+  "working_tree_dirty": true,
+  "runs": {
+    "identity": "runs/shared/seven100-diag-v2",
+    "msr": "runs/illumination/seven100-diag-v2-msr",
+    "clahe": "runs/contrast/seven100-diag-v2-clahe",
+    "wiener": "runs/deblurring/seven100-diag-v2-wiener",
+    "rl": "runs/deblurring/seven100-diag-v2-rl"
+  },
+  "run_json_sha256": {
+    "identity": "55ecef11436131ae3e6da9f879b9d3bd2ef9f3941f0517cde658727052478d7c",
+    "msr": "b57aa7dd07629b0ee8ee76522108095fc61f1db9676421f4901763e67454e15b",
+    "clahe": "2758dc3c345aceea3fc965506b798cfd1f5fc109ba1d522817f1fc8bb5b7045e",
+    "wiener": "32e71cf77e68b50a361dc19ad59779ea12e490a38d506c1af21a2815cb7663de",
+    "rl": "27b9d47d3730805e0edcb5019e4e1d5b5c9a1939ffc02447aedbd985b986f54d"
+  },
+  "predictions_sha256": {
+    "identity": "c889ff340df6e29dd13ad6d9cbafd37c678c557a6a7728d9cc297c488cca938a",
+    "msr": "b8d604854cfbfeef6e31288bea442d7fabba0fd61919d0f73e176d91eda6aae7",
+    "clahe": "6ff3706d70db5a04859705e125a8613ddffbccdc3e7c2806dfcba99485f1ab35",
+    "wiener": "1acb62457776a5d448e3bafaedd02243293316cc99bfbfea8cd1f799b5ed944b",
+    "rl": "d9b72436766d3819204ab1a17647f892daab92e44be45132108faf432ab295b9"
+  }
+}

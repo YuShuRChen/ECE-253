@@ -1,0 +1,5 @@
+method,split,references,predictions_at_thr,matched,recall_at_thr,precision_at_thr_lower_bound,ap50,median_matched_iou,center_coverage,median_center_error_px,median_center_error_diag
+identity,train,90,46,43,0.4778,0.9348,0.4696,0.6946,34/90,1.8739,0.0004
+identity,validation,10,12,5,0.5,0.4167,0.4333,0.64,5/10,1.9678,0.0009
+clahe,train,90,43,39,0.4333,0.907,0.4268,0.7205,33/90,2.0946,0.0005
+clahe,validation,10,13,6,0.6,0.4615,0.5,0.6413,6/10,2.2751,0.001
