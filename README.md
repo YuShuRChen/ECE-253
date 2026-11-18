@@ -58,7 +58,7 @@ access requires a Hugging Face account with permission to the private dataset.
 | --- | --- | --- |
 | Raw recordings | [raw/](https://huggingface.co/datasets/CourtRef/ece-253/tree/1c45e18a486fd40770e54011b4af55fa37709a94/raw) | Seven unchanged MOV files |
 | Native frames | [frames/seven100-v1/](https://huggingface.co/datasets/CourtRef/ece-253/tree/1c45e18a486fd40770e54011b4af55fa37709a94/frames/seven100-v1) | 100 PNGs and frame/source manifest |
-| Draft labels and splits | [annotations/seven100-v1/](https://huggingface.co/datasets/CourtRef/ece-253/tree/1c45e18a486fd40770e54011b4af55fa37709a94/annotations/seven100-v1) | Proposed objects, 90/10 split JSON and exclusions |
+| Draft labels and splits | [annotations/seven100-v1/](https://huggingface.co/datasets/CourtRef/ece-253/tree/1c45e18a486fd40770e54011b4af55fa37709a94/annotations/seven100-v1) | Proposed objects and 90/10 split JSON |
 | Source/split metadata | [manifests/](https://huggingface.co/datasets/CourtRef/ece-253/tree/1c45e18a486fd40770e54011b4af55fa37709a94/manifests) | Capture inventory, selection index and SHA-256 ledger |
 | Recipe snapshots | [recipes/seven100-v1/](https://huggingface.co/datasets/CourtRef/ece-253/tree/1c45e18a486fd40770e54011b4af55fa37709a94/recipes/seven100-v1) | HLG policy, code snapshots and locked environment |
 
@@ -99,7 +99,7 @@ Useful local paths after download:
 data/raw/pilot/                         Original four recordings
 data/raw/incoming/2026-11-17/           Additional three recordings
 data/frames/seven100-v1/                Native PNGs and frame/source manifest
-data/annotations/seven100-v1/           proposals/train/validation/rejected JSON
+data/annotations/seven100-v1/           proposals/train/validation JSON
 data/manifests/                        Source/split metadata and checksum ledger
 data/recipes/seven100-v1/               Conversion policy and source snapshots
 ```
