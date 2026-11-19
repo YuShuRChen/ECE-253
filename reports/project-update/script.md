@@ -51,9 +51,9 @@ Putting all four running methods together tells one story. This chart splits our
 
 ## 8. Limitations and Next Steps
 
-*Presenter: to be assigned · 121 words · 55 s budget, ~52 s spoken*
+*Presenter: to be assigned · 128 words · 55 s budget, ~55 s spoken*
 
-To wrap up: with each method tuned, preprocessing alone does not reliably beat the original frames. The best configurations roughly match the original on the training frames, and most fall behind on validation. We also know our data has room to improve: our labels were made in-house without a rigorous protocol, and one hundred frames from two sessions is a small dataset. So our next steps are three. First, a small-scale fine-tune of YOLO, to see whether preprocessing helps a detector that actually knows what a pickleball looks like. Second, learning-based methods for each of the three problems. Third, more data: more sessions, including daytime, labelled more carefully, with a new held-out test session. Thank you, we're happy to take questions.
+To wrap up: with the four implemented methods tuned, preprocessing alone does not reliably beat the original frames. The best configurations roughly match the original on the training frames, and most fall behind on validation. Our data also has room to improve: our labels were made in-house without a rigorous protocol, and one hundred frames from two sessions is a small dataset. So our next steps are three. First, a small-scale fine-tune of YOLO, to see whether preprocessing helps a detector that knows what a pickleball looks like. Second, finishing the two methods in progress, Uformer and colour decorrelation, and then trying further learning-based methods. Third, more data: more sessions, including daytime, labelled more carefully, with a new held-out test session. Thank you, we're happy to take questions.
 
 ## 9. Backup: Scoring Record and Validation
 

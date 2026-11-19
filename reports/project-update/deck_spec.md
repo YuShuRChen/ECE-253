@@ -85,7 +85,7 @@
 - evidence: 'What we learned' and 'Next steps' cards
 - source: results/best-settings-v1/README.md
 - status: filled
-- takeaway: With each method tuned, preprocessing alone does not reliably beat the original frames; next we fine-tune YOLO on a small scale, try learning-based methods and grow a more carefully labelled dataset.
+- takeaway: With the four implemented methods tuned, preprocessing alone does not reliably beat the original frames; next we finish the two in-progress methods, fine-tune YOLO and grow a more carefully labelled dataset.
 - presenter: unassigned
 - title: Limitations and Next Steps
 - section: Comparison and outlook

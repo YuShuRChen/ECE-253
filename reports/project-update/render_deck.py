@@ -35,6 +35,8 @@ PRESENTER = {'Yu-Shu Chen': 'B7791F', 'Chi-Han Chiu': '0F7C80', 'Yuan Lin Huang'
 UNASSIGNED = 'To be assigned'
 OWNER_COLOR = {'MSR': 'B7791F', 'Uformer': 'B7791F', 'Wiener': '0F7C80', 'RL': '0F7C80', 'CLAHE': '2563EB',
                'Decorrelation': '2563EB'}
+PRESENT = False          # --present: hide status chips (Keynote-style slides)
+PAGE_LABEL = {}          # --page-label N=TEXT: override a slide's page number
 STATUS = {'planned': 'A8A29E', 'partial': 'B7791F', 'filled': '0F7C80'}
 F = 'reports/project-update/figures/'
 RES = 'results/seven100-v1-review1/'
@@ -115,9 +117,9 @@ LAYOUTS = {
              'but quality per detected ball stays at {{qr}}. Cleaner images alone do not push far past what YOLO already finds, '
              'so next we fine-tune it on a small scale.')]}],
     8: [{'kind': 'cards', 'box': (0.55, 1.95, 5.95, 4.35), 'title': 'What we learned', 'items': [
-            ('Preprocessing alone is not enough',
-             'With each method tuned, the best configs roughly match the original frames on training, '
-             'and most fall behind on validation. The zero-shot detector does not reward cleaner images.'),
+            ('Current preprocessing has not shown a consistent improvement',
+             'With the four implemented methods tuned, the best configs roughly match the original frames on '
+             'training, and most fall behind on validation. The zero-shot detector does not appear to reward cleaner images.'),
             ('Our labels and dataset can improve',
              'Labels were made in-house (AI-assisted, checked by our team) without a rigorous protocol, '
              'and 100 frames from two sessions is a small dataset.'),
@@ -128,9 +130,9 @@ LAYOUTS = {
             ('Small-scale YOLO fine-tune',
              'Adapt the detector to pickleballs, then rerun the same paired comparison to see whether '
              'preprocessing helps a detector that knows the target.'),
-            ('Learning-based methods for the three problems',
-             'Try learned enhancement for glare, learned deblurring for motion blur and learned colour/contrast '
-             'enhancement for look-alike backgrounds.'),
+            ('Finish the in-progress methods, then learning-based ones',
+             'Complete Uformer (learned flare removal) and colour decorrelation, then try further learned '
+             'enhancement, deblurring and colour methods for the three problems.'),
             ('More and better data',
              'Collect more sessions, including daytime play, label them more carefully, and keep a new held-out '
              'session as the final test set.')]}],
@@ -332,10 +334,10 @@ def chrome(slide, sl, n_total):
     rect(slide, 0, 0, 0.16, H, col, shape=MSO_SHAPE.RECTANGLE)
     tag = sl.extra.get('section', '') if who in ('backup', 'unassigned') else f"{sl.extra.get('section', '')}  ·  {who}"
     text(slide, 0.55, 0.14, 9, 0.3, tag.upper(), 10.5, bold=True, color=col)
-    chip = rect(slide, W - 1.75, 0.18, 1.2, 0.3, STATUS[sl.status], radius=0.5)
-    text(slide, W - 1.75, 0.18, 1.2, 0.3, sl.status.upper(), 9.5, bold=True, color='FFFFFF',
-         align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-    del chip
+    if not PRESENT:
+        rect(slide, W - 1.75, 0.18, 1.2, 0.3, STATUS[sl.status], radius=0.5)
+        text(slide, W - 1.75, 0.18, 1.2, 0.3, sl.status.upper(), 9.5, bold=True, color='FFFFFF',
+             align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
     return col
 
 
@@ -344,7 +346,10 @@ def render_content(slide, sl, values, n_total, used):
     # Slides show a formal section title; the claim sentence lives in the spec and speaker notes.
     claim = sl.extra.get('title') or re.sub(r'\{\{(\w+)\}\}', lambda m: str(values.get(m.group(1), "…")), sl.claim)
     take = re.sub(r'\{\{(\w+)\}\}', lambda m: str(values.get(m.group(1), "…")), sl.takeaway)
-    text(slide, 0.55, 0.45, W - 2.6, 0.95, claim, 24, bold=True, anchor=MSO_ANCHOR.MIDDLE)
+    if PRESENT:   # Keynote-style title: larger and higher
+        text(slide, 0.55, 0.3, W - 1.1, 0.8, claim, 30, bold=True, anchor=MSO_ANCHOR.MIDDLE)
+    else:
+        text(slide, 0.55, 0.45, W - 2.6, 0.95, claim, 24, bold=True, anchor=MSO_ANCHOR.MIDDLE)
     for p in LAYOUTS.get(sl.number, []):
         if 'src' in p and not (ROOT / p['src']).exists():
             pending(slide, p['box'], col, p['src'])
@@ -367,7 +372,8 @@ def render_content(slide, sl, values, n_total, used):
     rect(slide, 0.55, 6.5, W - 1.1, 0.68, PAPER, line=LINE)
     rect(slide, 0.55, 6.5, 0.07, 0.68, col, shape=MSO_SHAPE.RECTANGLE)
     text(slide, 0.75, 6.5, W - 1.5, 0.68, take, 13.5, bold=True, color=INK, anchor=MSO_ANCHOR.MIDDLE)
-    text(slide, W - 1.6, 7.2, 1.1, 0.25, f'{sl.number} / {n_total}', 9, color=GRAY, align=PP_ALIGN.RIGHT)
+    text(slide, W - 1.6, 7.2, 1.1, 0.25, PAGE_LABEL.get(sl.number, f'{sl.number} / {n_total}'), 9, color=GRAY,
+         align=PP_ALIGN.RIGHT)
 
 
 def seconds(sl):
@@ -452,6 +458,18 @@ def render_storyline(slide, deck):
 
 
 def main():
+    global PRESENT, OUT
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--present', action='store_true')
+    ap.add_argument('--page-label', action='append', default=[])
+    ap.add_argument('--out')
+    a = ap.parse_args()
+    PRESENT = a.present
+    PAGE_LABEL.update({int(k): v for k, v in (x.split('=', 1) for x in a.page_label)})
+    alternate = a.out is not None
+    if alternate:
+        OUT = Path(a.out).resolve()
     deck = specmod.parse(HERE / 'deck_spec.md')
     manifest = json.loads(MANIFEST.read_text())
     prs = Presentation()
@@ -478,6 +496,9 @@ def main():
         render_content(new_slide(), sl, values, len(deck.slides), used)
         records.append({'slide': sl.number, 'files': [{'source': u, 'sha256': sha256(ROOT / u)} for u in sorted(used)]})
     prs.save(str(OUT))
+    if alternate:          # presentation-only render: leave the evidence manifest untouched
+        print('rendered', len(deck.slides) + 2, 'slides to', OUT)
+        return
     manifest.setdefault('builds', []).append({'built': dt.datetime.now().isoformat(timespec='seconds'),
                                               'renderer': 'reports/project-update/render_deck.py',
                                               'output': str(OUT.relative_to(ROOT)), 'records': records})

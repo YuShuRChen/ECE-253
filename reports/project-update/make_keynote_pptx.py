@@ -30,6 +30,28 @@ sys.path.insert(0, str(HERE))
 from fix_pptx_notes_master import register_notes_master  # noqa: E402
 
 WPM = 140
+# Keynote pages replaced by a re-render from our deck (spec slide -> Keynote page). Slide 10 is the
+# limitations slide, updated after the Keynote export (Uformer / decorrelation now "in progress").
+OVERRIDES = {10: 8}
+
+
+def render_overrides(tmp):
+    """Render the overridden spec slides Keynote-style (no status chip, Keynote page numbers)."""
+    if not OVERRIDES:
+        return {}
+    alt = Path(tmp) / 'alt.pptx'
+    labels = [f'--page-label={spec}={page} / 10' for page, spec in OVERRIDES.items()]
+    subprocess.run(['uv', 'run', '--with', 'python-pptx', '--with', 'pillow', 'python', str(HERE / 'render_deck.py'),
+                    '--present', '--out', str(alt), *labels], check=True, cwd=ROOT, capture_output=True)
+    subprocess.run(['soffice', '--headless', '--convert-to', 'pdf', '--outdir', tmp, str(alt)], check=True,
+                   capture_output=True)
+    out = {}
+    for page, spec in OVERRIDES.items():
+        rendered_page = spec + 2              # cover + storyline precede spec slide 1
+        subprocess.run(['pdftoppm', '-r', '200', '-jpeg', '-jpegopt', 'quality=90', '-f', str(rendered_page),
+                        '-l', str(rendered_page), str(Path(tmp) / 'alt.pdf'), f'{tmp}/ov{page}'], check=True)
+        out[page] = next(Path(tmp).glob(f'ov{page}-*.jpg'))
+    return out
 
 
 def values():
@@ -67,6 +89,8 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run(['pdftoppm', '-r', '200', '-jpeg', '-jpegopt', 'quality=90', str(PDF), f'{tmp}/p'], check=True)
         pages = sorted(Path(tmp).glob('p-*.jpg'))
+        for page, image in render_overrides(tmp).items():
+            pages[page - 1] = image
         if len(pages) != len(sc):
             raise ValueError(f'{len(pages)} PDF pages but {len(sc)} script sections')
         w_px, h_px = Image.open(pages[0]).size
