@@ -1,4 +1,4 @@
-"""Turn Yu-Shu's Keynote export (project_update.pdf) into project_update.pptx with speaker notes.
+"""Turn Yu-Shu's Keynote export (ece253-project-update.pdf) into project_update.pptx with speaker notes.
 
 Each PDF page becomes a full-slide image, so the PPTX looks exactly like the Keynote deck
 (Keynote is not installed here and LibreOffice's .key import distorts it). Text is not
@@ -22,7 +22,7 @@ from pptx.util import Emu
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-PDF = HERE / 'project_update.pdf'
+PDF = HERE / 'ece253-project-update.pdf'
 OUT = HERE / 'project_update.pptx'
 TEMPLATE = HERE / 'keynote_script_template.md'
 SCRIPT_OUT = HERE / 'project_update_script.md'

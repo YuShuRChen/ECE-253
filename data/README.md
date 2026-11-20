@@ -3,7 +3,7 @@
 GitHub stores `manifests/` and small source/configuration records. Raw videos,
 extracted dataset frames, bulk annotations, third-party downloads, and processed
 datasets are ignored by Git and stored locally or in the appropriate HF dataset.
-The selected images in `proposal/figures/` are deliberately kept in GitHub so the
+The selected images in `reports/proposal/figures/` are deliberately kept in GitHub so the
 report builds without a dataset download.
 
 The four original pilot files are in `raw/pilot/`. Their relative paths, file sizes,

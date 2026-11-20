@@ -9,7 +9,7 @@ doctor:
 	$(UV) run --frozen --extra detector ece253 doctor
 
 proposal:
-	$(MAKE) -C proposal
+	$(MAKE) -C reports/proposal
 
 check:
 	$(UV) run --frozen --extra detector python scripts/check_repository.py

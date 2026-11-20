@@ -385,7 +385,7 @@ def render_title(slide, deck):
     # full-bleed photo strip on the right: the three failure modes from our own footage
     strip_w = 2.5
     for i, name in enumerate(('case_glare.png', 'case_blur.png', 'case_background.png')):
-        slide.shapes.add_picture(str(ROOT / 'proposal/figures' / name), Inches(W - strip_w), Inches(i * H / 3),
+        slide.shapes.add_picture(str(ROOT / 'reports/proposal/figures' / name), Inches(W - strip_w), Inches(i * H / 3),
                                  Inches(strip_w), Inches(H / 3))
     for i in (1, 2):
         rect(slide, W - strip_w, i * H / 3 - 0.02, strip_w, 0.04, BG, shape=MSO_SHAPE.RECTANGLE)

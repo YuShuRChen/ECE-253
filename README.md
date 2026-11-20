@@ -26,7 +26,7 @@ The project-update deck, script and PDF are in [`reports/project-update/`](repor
 ## Repository layout
 
 ```text
-proposal/                 Proposal LaTeX, bibliography, selected figures, audit
+reports/proposal/         Proposal LaTeX, bibliography, selected figures, audit
 output/pdf/               Small, shareable report PDFs
 templates/icassp2027/      Original supplied ICASSP template and examples
 workspaces/               Three human-owned method/config/test directories; experiments/ per owner
@@ -215,8 +215,8 @@ annotation review and lab-book outputs are ignored by Git; their builders and
 source documents are committed. There is no public hosting configured here.
 
 The proposal builds from its committed figure assets without raw video access.
-Their provenance is recorded in [sources.csv](proposal/figures/sources.csv), using
-paths relative to the repository root. The [requirements audit](proposal/requirements-audit.csv)
+Their provenance is recorded in [sources.csv](reports/proposal/figures/sources.csv), using
+paths relative to the repository root. The [requirements audit](reports/proposal/requirements-audit.csv)
 maps the proposal to Handout 3.
 The repository check rejects bulk data, model payloads, local environment files,
 and files larger than this project's 10 MiB per-file Git budget.

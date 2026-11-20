@@ -53,7 +53,7 @@ def fig01():
              ("case_blur.png", "Motion blur", "ball smears into\na streak"),
              ("case_background.png", "Look-alike background", "ball colour ~\ncourt / fence")]
     for ax, (f, title, note) in zip(axes, notes):
-        ax.imshow(plt.imread(ROOT / "proposal/figures" / f))
+        ax.imshow(plt.imread(ROOT / "reports/proposal/figures" / f))
         ax.set_xticks([]); ax.set_yticks([])
         for s in ax.spines.values():
             s.set_linewidth(2.5); s.set_color(INK)
