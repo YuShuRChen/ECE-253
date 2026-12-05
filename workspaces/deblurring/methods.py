@@ -1,7 +1,75 @@
 """Chi-Han Chiu's deblurring workspace; test labels never select a PSF."""
+import os
+from pathlib import Path
+
 import cv2
 import numpy as np
 from ece253.processing import validate_rgb
+
+ROOT = Path(__file__).resolve().parents[2]
+ROI_CONF = 0.01        # proposal confidence for region-limited restoration (train-sweep-v2 PLAN.md)
+ROI_MAX_BOXES = 20
+_PROPOSER = {}
+
+
+def _check_finish_params(params):
+    strength = params.get('strength', 1.0)
+    roi = params.get('roi', False)
+    if isinstance(strength, bool) or not isinstance(strength, (int, float, np.integer, np.floating)) \
+            or not np.isfinite(strength) or not 0 < strength <= 1:
+        raise ValueError('strength must be in (0, 1]')
+    if not isinstance(roi, bool):
+        raise ValueError('roi must be true or false')
+    return float(strength), roi
+
+
+def candidate_boxes(image):
+    """Ball proposals from the shared detector on the input frame only (never labels)."""
+    if 'model' not in _PROPOSER:
+        import yaml
+        from ece253.detector import validate_checkpoint
+        config = yaml.safe_load((ROOT / 'configs/detector.yaml').read_text())
+        checkpoint, _ = validate_checkpoint(ROOT, config)
+        os.environ.setdefault('YOLO_CONFIG_DIR', str(ROOT / 'tmp/ultralytics'))
+        os.environ.setdefault('MPLCONFIGDIR', str(ROOT / 'tmp/matplotlib'))
+        from ultralytics import YOLO
+        _PROPOSER['model'], _PROPOSER['config'] = YOLO(str(checkpoint)), config
+    model, config = _PROPOSER['model'], _PROPOSER['config']
+    bgr = np.ascontiguousarray(image[:, :, ::-1])          # Ultralytics treats arrays as BGR, like cv2.imread
+    result = model.predict(bgr, verbose=False, save=False, imgsz=config['imgsz'], conf=ROI_CONF, iou=config['iou'],
+                           classes=config['classes'], max_det=ROI_MAX_BOXES, device=config['device'])[0]
+    return result.boxes.xyxy.cpu().tolist()
+
+
+def roi_mask(shape, boxes, length_px):
+    """Feathered union of squares around the proposals; None when there is no proposal."""
+    height, width = shape
+    if not boxes:
+        return None
+    mask = np.zeros((height, width), dtype=np.float32)
+    for x0, y0, x1, y1 in boxes:
+        longer = max(x1 - x0, y1 - y0)
+        half = max(3 * longer, longer + 8 * length_px) / 2
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        top, bottom = max(0, int(np.floor(cy - half))), min(height, int(np.ceil(cy + half)))
+        left, right = max(0, int(np.floor(cx - half))), min(width, int(np.ceil(cx + half)))
+        mask[top:bottom, left:right] = 1
+    sigma = 8 * width / 3840
+    return cv2.GaussianBlur(mask, (0, 0), sigma, borderType=cv2.BORDER_REPLICATE)
+
+
+def _finish(image, restored, strength, roi, length_px):
+    """Round restored (float, 0..255 scale) to uint8; blend with the input when strength < 1 or roi is on."""
+    if strength == 1 and not roi:                       # exact v1 path
+        return np.clip(np.rint(restored), 0, 255).astype(np.uint8)
+    weight = strength
+    if roi:
+        mask = roi_mask(image.shape[:2], candidate_boxes(image), length_px)
+        if mask is None:
+            return image.copy()                         # identity fallback
+        weight = strength * mask[:, :, None]
+    source = image.astype(np.float64)
+    return np.clip(np.rint(source + weight * (restored.astype(np.float64) - source)), 0, 255).astype(np.uint8)
 
 
 def linear_motion_psf(length_px, angle_deg):
@@ -41,18 +109,19 @@ def wiener(image, params):
         raise ValueError('regularization must be positive and finite')
     if isinstance(pad, bool) or not isinstance(pad, (int, np.integer)) or pad < 0:
         raise ValueError('pad must be a nonnegative integer')
-    kernel = linear_motion_psf(params.get('length_px', 7), params.get('angle_deg', 0))
+    blend, roi = _check_finish_params(params)
+    length_px = params.get('length_px', 7)
+    kernel = linear_motion_psf(length_px, params.get('angle_deg', 0))
     height, width = image.shape[:2]
     shape = (height + 2 * pad, width + 2 * pad)
     transfer = psf_to_otf(kernel, shape)
     inverse = transfer.conj() / (np.abs(transfer)**2 + strength)
-    output = np.empty_like(image)
+    restored_all = np.empty(image.shape, dtype=np.float64)
     for channel in range(3):
         source = np.pad(image[:, :, channel].astype(np.float64), pad, mode='reflect') if pad else image[:, :, channel].astype(np.float64)
         restored = np.fft.irfft2(np.fft.rfft2(source) * inverse, s=shape)
-        restored = restored[pad:pad + height, pad:pad + width]
-        output[:, :, channel] = np.clip(np.rint(restored), 0, 255).astype(np.uint8)
-    return output
+        restored_all[:, :, channel] = restored[pad:pad + height, pad:pad + width]
+    return _finish(image, restored_all, blend, roi, length_px)
 
 
 def richardson_lucy(image, params):
@@ -72,7 +141,9 @@ def richardson_lucy(image, params):
         raise ValueError('pad must be a nonnegative integer')
     if not np.isfinite(epsilon) or not 0 < epsilon < 1:
         raise ValueError('epsilon must be finite and between zero and one')
-    kernel = linear_motion_psf(params.get('length_px', 7), params.get('angle_deg', 0)).astype(np.float32)
+    blend, roi = _check_finish_params(params)
+    length_px = params.get('length_px', 7)
+    kernel = linear_motion_psf(length_px, params.get('angle_deg', 0)).astype(np.float32)
     radius = kernel.shape[0] // 2
 
     def periodic_filter(array, weights):
@@ -93,4 +164,4 @@ def richardson_lucy(image, params):
         ratio = observed / np.maximum(prediction, epsilon)
         estimate *= periodic_filter(ratio, kernel)
     cropped = estimate[pad:pad + height, pad:pad + width]
-    return np.clip(np.rint(cropped * 255), 0, 255).astype(np.uint8)
+    return _finish(image, cropped * 255, blend, roi, length_px)
