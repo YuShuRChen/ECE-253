@@ -38,4 +38,3 @@ def convert(frame):
     cr=cv2.resize((planes[2]-512)/896,(frame.width,frame.height),interpolation=cv2.INTER_LINEAR)
     r=y+1.4746*cr;b=y+1.8814*cb;g=(y-.2627*r-.0593*b)/.6780
     return hlg_rgb_to_srgb(np.stack([r,g,b],axis=-1))
-
