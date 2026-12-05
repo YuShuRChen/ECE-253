@@ -1,0 +1,720 @@
+{
+  "release_id": "sessions-v1",
+  "parent_revision": "77e5428dc5d56f31ffffe05d846b4fbf50225c12",
+  "coverage": "All files at the session-layout release commit except this ledger itself; excludes no other payload.",
+  "raw_videos": 22,
+  "sessions": 4,
+  "annotation_batch": "seven100-v1 unchanged; 90 train and 10 validation; no new labels",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 3934,
+      "sha256": "aae503144e222355080f4c74b8944ca5a660d5dcb45007734796465cfe62f863"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7141,
+      "sha256": "587738a1a84c622e34078c9790fd4c885c7e1f4eace0803ea050437bb2ef9e16"
+    },
+    {
+      "path": "annotations/seven100-v1/proposals.json",
+      "bytes": 255479,
+      "sha256": "072d713e47622c45d793c0b05392ea79dee1f7d134b0111cfa00c9bffb61d312"
+    },
+    {
+      "path": "annotations/seven100-v1/train.json",
+      "bytes": 230079,
+      "sha256": "4ba68c88869f9a081ec30bf7c1fe9666fde9fbbf1f63475fb1ec08f342d68cf4"
+    },
+    {
+      "path": "annotations/seven100-v1/validation.json",
+      "bytes": 26823,
+      "sha256": "9e242cb615a5c46170b630f8eb8e818f4ae7b3de129e47b7be79a427c75ba060"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0416_f000011.png",
+      "bytes": 7507323,
+      "sha256": "b99c3ff6e60fe3f66c0fd2962dfd819c306c3804312e9a98b6ead93acf62159e"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0416_f000012.png",
+      "bytes": 7149281,
+      "sha256": "79bdb570e23a25ad485261031e53f071e241be13c7b1b9c44f829d311a0309db"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0416_f000013.png",
+      "bytes": 7447152,
+      "sha256": "9b77d8a958d6924f175701e7062789248a971167eeb9ed8f1fd7e922ccdbcf35"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0416_f000014.png",
+      "bytes": 7365408,
+      "sha256": "62a4600e7dd76fe72e2b55dba02c7c9585685517166844a972da0e18050eb8a4"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0416_f000015.png",
+      "bytes": 7539361,
+      "sha256": "2ccfc90bfe6b54362352578175b72ace6b162bf420a833535d8b32491a673fb8"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0416_f000016.png",
+      "bytes": 7315106,
+      "sha256": "ef04018dd424217348018eba94fcfa025063e1a35477ef5995c3cb81a63330f7"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0416_f000017.png",
+      "bytes": 7418765,
+      "sha256": "53196a4be7bd72b777766850db390241655ffd8d9dda1f194323e83006150457"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0416_f000018.png",
+      "bytes": 7342879,
+      "sha256": "d617f738c126948fad29e2b9a671453ac6787af531bd832f78512247cc5c9cf8"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0416_f000019.png",
+      "bytes": 7494246,
+      "sha256": "ee21b84de731f95133175f24d995c3513de95093661b04554f1403ce3c68abfd"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0416_f000057.png",
+      "bytes": 7141613,
+      "sha256": "f368b41a2d36b93fb158007d57474c9bce74f29bfd6f3ff695090c8d88008821"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0416_f000058.png",
+      "bytes": 7164367,
+      "sha256": "c171cf6d40da655b916860f1ce0eeede399b27c0460bff80295d20756d36e40e"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0416_f000059.png",
+      "bytes": 7225963,
+      "sha256": "781ef5efe1454e399e4eb820f61bd11b45d75e38cc7f6d33d718a3a5acb2cf1d"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0416_f000060.png",
+      "bytes": 7017571,
+      "sha256": "34b2bac48001774c4778d9e97402215e388d599597858172871fbdd662df5858"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0416_f000061.png",
+      "bytes": 7240352,
+      "sha256": "22abe9ce535f900b97649ce951bbdb4def89b7430756d5bba93d281e89d98cf2"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0416_f000062.png",
+      "bytes": 7243715,
+      "sha256": "30f2122f7c9c5a24bf839c43ed9e0ebc88c47f21fa11a4f2a19af137941ea1fc"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0416_f000063.png",
+      "bytes": 7389983,
+      "sha256": "2179a8370d25a8330c1fea17d56804b03cf4efdff15284011964168d410c553d"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0416_f000064.png",
+      "bytes": 7078934,
+      "sha256": "4a22b90c5a0d67d38d818a08a6a262b6f7bcaed3b06d6012a46a1daf9257d6e0"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0416_f000065.png",
+      "bytes": 7310828,
+      "sha256": "6b281d62297588db2bfcc8d8eac1db6c40a81860935d66f071178b425e69ae6d"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0416_f000066.png",
+      "bytes": 7270223,
+      "sha256": "289d9653cb0d8ea43505c7716ac503b7087e24eeea9264af5e5bfba795c12589"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0416_f000067.png",
+      "bytes": 7450274,
+      "sha256": "5446d3525a529a7d59be70c32a43565a716b090cc1eeec908d2b8711df5b1de5"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0416_f000068.png",
+      "bytes": 7312293,
+      "sha256": "a20c76404cf185b4b6f305adf83b677ade6d2c7f19ff555e0150dc911664150f"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0416_f000069.png",
+      "bytes": 7353753,
+      "sha256": "1eceb8216c6e05cd5030c30bac9035a342217add7a2c6f673fc4efcc87ac26ca"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0416_f000070.png",
+      "bytes": 7361938,
+      "sha256": "ef6db5a4193366b96185fc07fd7142958b32fdec26575f35653d2cf551faf684"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0416_f000071.png",
+      "bytes": 7443935,
+      "sha256": "101ff0727fd7f1bc6e34a6903599f6271b03c08ec6cb3b8258b841326d52dc32"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0416_f000072.png",
+      "bytes": 7287800,
+      "sha256": "e6cd962fa7cfb61b42462debdcb639da05c19bcb6e698472fd0f550812cebccc"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0416_f000073.png",
+      "bytes": 7437277,
+      "sha256": "e87d55cdde95aeb3078da36b0f3c3e7fb1986016dd9750853031453aa4eefd43"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0416_f000074.png",
+      "bytes": 7379501,
+      "sha256": "5136cbe9c7d25b78d270f1d91422abd48db2820f01519496776bb84447929df0"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0416_f000075.png",
+      "bytes": 7453752,
+      "sha256": "31f4b2e679164cc7d3a2fd9aadef50aa762a600da97c1f990f9a77a0f608f293"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0416_f000076.png",
+      "bytes": 7390252,
+      "sha256": "b8b4c8ee2da0cf7687681e47526fef877bf7da8b1be8a2e359cb9f18f84af3f3"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0417_f000004.png",
+      "bytes": 7202556,
+      "sha256": "5e2372b03b5c0e0571e1cfd7848d0ac6bb4344b01ff537f633273f7e30117a7b"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0417_f000005.png",
+      "bytes": 7223692,
+      "sha256": "74b04030701e5611f26859bca28d264b64bb7c51c3eb6d2db0bee3552098d459"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0417_f000006.png",
+      "bytes": 7331351,
+      "sha256": "8df957f5ca3261472e22700f22ad837affc18785712aef616fb68bc13e07e7f1"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0417_f000007.png",
+      "bytes": 7196542,
+      "sha256": "7a4cc82ecaeed668d1e0e34e300679d20589e2220ab3c9a64795085fce4d4756"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0417_f000008.png",
+      "bytes": 7035301,
+      "sha256": "b3909f2384169b589d372d1bddbfcbbae4b8d94645b1f02e9d347d6d02818d28"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0417_f000009.png",
+      "bytes": 7334413,
+      "sha256": "6d716ec2b3f8e390924c755d017fafde6e26d326f3c45442c93ae710b0e09faa"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0417_f000011.png",
+      "bytes": 7333714,
+      "sha256": "dbfbcc9af1b666cd0ece8f1d28cececf2ec4529d3f7261c0867b4a9366cdc37d"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0417_f000012.png",
+      "bytes": 7007616,
+      "sha256": "723277335f2c3e900f023361309002488c06fe2c27dd28b55632b98f5e7447d1"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0417_f000013.png",
+      "bytes": 7449010,
+      "sha256": "97c009e9a0469534078c27d8aa891372763de4ae32e1417dcda76b6d124e401a"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0417_f000014.png",
+      "bytes": 7280023,
+      "sha256": "c44255d9b78afcb332d71b1eb79d7f12c4e5aa1446fc9d17051f75f0508ef9cf"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0417_f000015.png",
+      "bytes": 7413155,
+      "sha256": "eaf0e24c4b110bebfdfabff58c1fd3f3a8eda316ff088980a060d0abc0d25585"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0417_f000016.png",
+      "bytes": 7143593,
+      "sha256": "a7606fd5a18bad558d1032ca8f3da99a71a81fee2a6a5b3c9e9f3551200d946c"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0417_f000017.png",
+      "bytes": 7370782,
+      "sha256": "e8400799730a90e593c6acfe13abd71a52bc616b056bca028d646cfd5ef2692f"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0417_f000018.png",
+      "bytes": 7482474,
+      "sha256": "678ea799bb43ef07789a879965d374d2983798e6508ae47206dd70a69684795e"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0417_f000019.png",
+      "bytes": 7563314,
+      "sha256": "586097f313d39c5c9a07746ae229827e10028fc7a2e6b418bbcb89ad5accec9b"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0417_f000020.png",
+      "bytes": 7387887,
+      "sha256": "3319b52500f470dc9fab02bbd0a364927134e5a5bf5bce852165319e7abe74f8"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0417_f000021.png",
+      "bytes": 7474452,
+      "sha256": "8f210711e829d6ed71fc2a231d2e5b80db5ec4917bcc388808659809c7ef7c56"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0417_f000022.png",
+      "bytes": 7384678,
+      "sha256": "d61339a898eb1f03fe27622e260d9d8b2d78d36949e3e1def182b9d6b56fd2ea"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0417_f000023.png",
+      "bytes": 7460069,
+      "sha256": "6be6ffde3101c5e508767e3947dc359bb95a7f391fbb0a4c1c02903447dcfef4"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0417_f000024.png",
+      "bytes": 7215340,
+      "sha256": "69a24dcc489ef077ee98a9b43cb7acdd216232c1d3741b5d68e6add3ab825164"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0417_f000025.png",
+      "bytes": 7500983,
+      "sha256": "31c7b6ff2d346d02a0e4fdaf7253b76dbe060294ee141d870d0f4dc1faf279c1"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0419_f000004.png",
+      "bytes": 7105591,
+      "sha256": "c5658f2355fac19ce9ee78f4a03c0ac527d58e10291c245d702197277594c99c"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0419_f000005.png",
+      "bytes": 7219328,
+      "sha256": "3353da3660d1b99a4cde79f8abebf53a91b08489e0d9507cf049c6809de7829c"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0419_f000006.png",
+      "bytes": 7153742,
+      "sha256": "1468d554689d564f114d2749e3b170cd3427be7993d8bddcf0f94cff70693554"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0419_f000007.png",
+      "bytes": 7155116,
+      "sha256": "e786481faf440a068c015c2d5e6cbe9996ea4832c02efae93f646080f0849f28"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0419_f000008.png",
+      "bytes": 6773913,
+      "sha256": "9a87e7dcc842a58cf5a8b4431d25d655d1ae8b48e34ea94345975bdfb15179f5"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0419_f000009.png",
+      "bytes": 7222581,
+      "sha256": "11315a04a215c7f9a938a14d34260536092dba197cee2296bae7fee5e14b6faf"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0419_f000010.png",
+      "bytes": 7167266,
+      "sha256": "46de596fe4572a27e02ab3b0cc1a5fb23b8f28605aebc7cb6eea523f895d6eb3"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0419_f000011.png",
+      "bytes": 7238738,
+      "sha256": "d2949a947319d0b194cb25e3eeacca9b6727ba9da14e6c97a2e5b8de31c7c25b"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0419_f000012.png",
+      "bytes": 6820081,
+      "sha256": "e742d0060000d2bd652ad42140ea47159cadf5265790fd6918694915a375079f"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0419_f000013.png",
+      "bytes": 7273442,
+      "sha256": "213335ba03b903adf1950f71b36a70ef3bacccdb1173998dea7dc86ba358a038"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0419_f000014.png",
+      "bytes": 7309483,
+      "sha256": "a7c3beda9f9fea32638352958dc24bcf351f19e9453306bbce3a5f408c5c6282"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0419_f000015.png",
+      "bytes": 7305130,
+      "sha256": "514b067c99a8e503db67dd1d0e6b5f9c7ac5daaab06ab7875e4c373224fee796"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0419_f000016.png",
+      "bytes": 7022757,
+      "sha256": "6efd9bdf4c738ce8e987f37511bf7a26f9bfa07b7dcd25b3ab6201b53960bc9a"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0419_f000017.png",
+      "bytes": 7364530,
+      "sha256": "9b1251e71d96959fa15f6976dd065c2f6232443afd79e6f495840441ae502670"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0419_f000018.png",
+      "bytes": 7348236,
+      "sha256": "f3796936c397c835d09d17d5b1945f8bb482c16a0d3cb12c85f2fb868d911c16"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0419_f000019.png",
+      "bytes": 7431503,
+      "sha256": "cd65f8f8581aeb529afffdfae595e328327fec5db56e80d4abe70a6815a47f7d"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0419_f000020.png",
+      "bytes": 7220380,
+      "sha256": "46bd7ae45af634b7e14c0b728828d5960596b9de49594bbd64575db77787cf72"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0419_f000021.png",
+      "bytes": 7477461,
+      "sha256": "101267c4b0e182668ccc68f9cd8737d5b5c64aa3a8d118a3e5f66d3331ae5a73"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0419_f000022.png",
+      "bytes": 7467981,
+      "sha256": "eb5b468af56896835a1629771e2c69cfb00be4d8012de409c13aa6c4ec83bb40"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0419_f000023.png",
+      "bytes": 7486823,
+      "sha256": "a55189782e7eb6d6a5c55e83c2c95fb5e26eba1514a88b438d3f37368fd71de9"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0419_f000024.png",
+      "bytes": 7263703,
+      "sha256": "687f6388c3e10395d94e58d5e0a23ff2dd0ac61f6f8727a566bddbe13f6475cb"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0419_f000027.png",
+      "bytes": 7457295,
+      "sha256": "9f619072f08b67b038a99f1fabd063d6b84b9eaab80569730a19770d6626d1b6"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0419_f000053.png",
+      "bytes": 7458417,
+      "sha256": "7994b310c599e7ae4ef205387c9a2272738b1bb76eecdb0d3adaf2711e7a1a02"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0419_f000054.png",
+      "bytes": 7233357,
+      "sha256": "facf7e19e63ef0608714e8b2aab6ba048e14250d661bcb3541c42f933ac70a21"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0419_f000055.png",
+      "bytes": 7257913,
+      "sha256": "4a019893f59c59843358e1f9420869df8251b66209683584625c61e9e1fc8a8d"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0419_f000056.png",
+      "bytes": 6391627,
+      "sha256": "4bbd61113491e2dd86398dac9815b4c3eaee931750b278501016f469afd89552"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0419_f000057.png",
+      "bytes": 7040569,
+      "sha256": "03fdfab38afffae6196423218b4c0c27b02d45335e094a17efb7a37fd1551a57"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0419_f000058.png",
+      "bytes": 7047186,
+      "sha256": "93e26d66311fe0c5b0123d97b7c00fe5dff25c83fd8feb2b7e2d156d120fbef3"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0419_f000059.png",
+      "bytes": 7163660,
+      "sha256": "53457964d7cf468ee2a074819bf32942eefdddf1da5ca9b4ef8b876994bfd883"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0419_f000060.png",
+      "bytes": 6850079,
+      "sha256": "63819db14c9c89de38c4086c475b2a1a1000a801e51a159bdb0f202083c41bbf"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0420_f000041.png",
+      "bytes": 7295190,
+      "sha256": "0e221d6192df999443f9df456e36571431b246a4448cac20784bc7231791a303"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0420_f000042.png",
+      "bytes": 7335496,
+      "sha256": "b342c73c40a8f5e57b33fda3ffedf977716202db128a3555e31f9b0cdf183ae4"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0420_f000043.png",
+      "bytes": 7523042,
+      "sha256": "35eb02ed92c4762e3d21b22efa2db6fd3bfb00b6b1e2c83e148ee87c799fd4fe"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0420_f000044.png",
+      "bytes": 7309929,
+      "sha256": "f0a1b71e2649c6e843bb862144619d925ac60bab9de8ae9f8ada5afc1bad5396"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0420_f000045.png",
+      "bytes": 7437453,
+      "sha256": "6ead0c1cadbda0752e5fb79c9de7cb695318767ab9baaff5911ab28c3a007654"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0420_f000046.png",
+      "bytes": 7544925,
+      "sha256": "f4e04ea932409a296718de41edf532c653f0907f341aca67ca82dc13b4405e08"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0420_f000047.png",
+      "bytes": 7547029,
+      "sha256": "85e338c98671b0f731d525991871a62484928aad27705508638e4d0b84e9fabf"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0420_f000048.png",
+      "bytes": 7317305,
+      "sha256": "5359fb7440a7b9d1cf65657267aafa759716e165dab3c66b0108c380b35e20f9"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0420_f000049.png",
+      "bytes": 7417765,
+      "sha256": "647a24c5c97aa9c3ebc7ca67ad6c2884c0786196d973c26545730878af8eddb7"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_0420_f000050.png",
+      "bytes": 7463637,
+      "sha256": "5d3cbfdfde80dd6918b3a00aed5172c60be988b019e12e762cac14ed6a247141"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_2041_f000000.png",
+      "bytes": 1764867,
+      "sha256": "8e85be3179448191cec1dc36d3c027a68b248b330ee8851399df730b7dff768d"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_2041_f000078.png",
+      "bytes": 2109347,
+      "sha256": "0de8d771310ee34e1bdb32e4ee7857f200e1ef18a228fad8c7191274d75be310"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_2041_f000096.png",
+      "bytes": 2107456,
+      "sha256": "929a3d9a9a77a759d3c58209f37cf2506152aee8b6ddd3a7a8a0f6c661bbddbf"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_2044_f000084.png",
+      "bytes": 2351666,
+      "sha256": "39b5d8a37c8d221617c0b6b367569f11717dd9b4e9b91cca3010d515786760f7"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_2044_f000096.png",
+      "bytes": 2154208,
+      "sha256": "9bcf954216dd747fdc6d4a66705598fe0a11ad35b81534e97c3c4c05a74e4661"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_2044_f000144.png",
+      "bytes": 2359203,
+      "sha256": "53ff9e27ad49c5a63c22959337e91751f4c6d8ee10c1c0f41046407f7d0267df"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_2045_f000024.png",
+      "bytes": 2308204,
+      "sha256": "bc4e2fd2c76e334d5d010c69c1c48555473b13f63d9f49816074b63139f6e711"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_2045_f000036.png",
+      "bytes": 2272712,
+      "sha256": "6a6bf03c5b69b8028fb57d6d5228de01542e2d81de487b55af8654128b8138f7"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_2045_f000144.png",
+      "bytes": 2342493,
+      "sha256": "5274fc567bc7d8b96f69564d203171ee405e6b274f79d9fccb556ed0342fd3f0"
+    },
+    {
+      "path": "frames/seven100-v1/IMG_2045_f000150.png",
+      "bytes": 2297882,
+      "sha256": "bfbd980758c51a77eec56d52f9158078579dea3971f9c57f62be5aabe063f287"
+    },
+    {
+      "path": "frames/seven100-v1/frames.json",
+      "bytes": 65496,
+      "sha256": "2af5350d753010b1313b5ec5d48518dd8cbcbd21cb3665b653643f50ded0ee86"
+    },
+    {
+      "path": "manifests/annotation-seven100-v1.csv",
+      "bytes": 32222,
+      "sha256": "3c7a9af088a32799184aedbe83952e10345cd072d388e997d7b7ea484b352b70"
+    },
+    {
+      "path": "manifests/captures-2026-11-17.csv",
+      "bytes": 839,
+      "sha256": "ff8fa79c0cdce1103fb61c9f2a3170d6206729a0ae1906ff021198d2b9fb38b6"
+    },
+    {
+      "path": "manifests/captures-2026-12-05.csv",
+      "bytes": 3381,
+      "sha256": "73b73c037c04b52d3830f5933db4fc999e6b5c573b0b0e1fe52b142c28ff4f0d"
+    },
+    {
+      "path": "manifests/captures-2026-12-05.metadata.json",
+      "bytes": 12085,
+      "sha256": "098b09ca301f839db646c1c923d913c5ffc691264281119073626ad0a8fed3ff"
+    },
+    {
+      "path": "manifests/pilot-videos.csv",
+      "bytes": 736,
+      "sha256": "6cd3bc34fc8f79d009067f15f59c7867ced5545b92c7d93a25430764d834baca"
+    },
+    {
+      "path": "manifests/sessions.json",
+      "bytes": 4261,
+      "sha256": "a5cbb677e70c16c083a7213c9888ea7058c4074590ba417ef8a1a87af4457f3e"
+    },
+    {
+      "path": "manifests/seven100-v1.sha256.json",
+      "bytes": 19192,
+      "sha256": "952f603935189d95ef6a4efeb54a7d6e120ed8a7b164419034df470f13168baf"
+    },
+    {
+      "path": "manifests/video-metadata.json",
+      "bytes": 19012,
+      "sha256": "edc6277fce4c6ac325bff4deba7ee2a3f3aa9147a7bdeeedb624cc77abab498a"
+    },
+    {
+      "path": "raw/session-001/IMG_0416.MOV",
+      "bytes": 15568153,
+      "sha256": "9755a9d12669d50812ee072f50907f5978432cb6125a69e7d0dbd1a9d6b82eb8"
+    },
+    {
+      "path": "raw/session-001/IMG_0417.MOV",
+      "bytes": 18280711,
+      "sha256": "7e38c4b233c5b23bf8eb73704c9999e6fb03adaed51801f28388adaedf531f2d"
+    },
+    {
+      "path": "raw/session-001/IMG_0419.MOV",
+      "bytes": 14712827,
+      "sha256": "a2a7fc2acdc3a06890208815912bb49e46c0af690fe4e21415d07feb7181766b"
+    },
+    {
+      "path": "raw/session-001/IMG_0420.MOV",
+      "bytes": 22751031,
+      "sha256": "fd68b45d03e92f8075f6cb450d7dc8d971affa4c3cfb53b1d1911b8c609f85a1"
+    },
+    {
+      "path": "raw/session-002/IMG_2041.MOV",
+      "bytes": 7816551,
+      "sha256": "6a72e8fbbb4473bd78ec84c7b9a8a9a591d1e06b7f47779dc7cace34cd8fff95"
+    },
+    {
+      "path": "raw/session-002/IMG_2044.MOV",
+      "bytes": 9532940,
+      "sha256": "b4431bcf8f3c2f2bdb5c2850ce8945f563b5bc5cc172242db53ae6555ab45824"
+    },
+    {
+      "path": "raw/session-002/IMG_2045.MOV",
+      "bytes": 14161133,
+      "sha256": "72c2de68525c74778bfa8f15cb919f3bdeaf32f35e9f991f84d186e33bd127e8"
+    },
+    {
+      "path": "raw/session-003/IMG_0526.MOV",
+      "bytes": 9649635,
+      "sha256": "33e66f9c977d5ccfb9dbb4230e318933723469c5d331b09b22222dcc77c9bcf1"
+    },
+    {
+      "path": "raw/session-003/IMG_0527.MOV",
+      "bytes": 26925778,
+      "sha256": "1bbe79a2810851a06ee25fe48f37436f7231159da80f8a3fb3c724a4fa03e204"
+    },
+    {
+      "path": "raw/session-003/IMG_0528.MOV",
+      "bytes": 71444373,
+      "sha256": "5779c1cdadbf580d83fe27ed2432b7368546b9174d534326e4433c9f4b90a3d8"
+    },
+    {
+      "path": "raw/session-003/IMG_0529.MOV",
+      "bytes": 76043483,
+      "sha256": "f6ad462a953a3e54902949836e686e56e3504319a627ddeda07954f450c2e7ba"
+    },
+    {
+      "path": "raw/session-003/IMG_0530.MOV",
+      "bytes": 17065926,
+      "sha256": "82adebfd22b7a1f7c96530a34f4540d63aa6954f089c4115705241f784d72f89"
+    },
+    {
+      "path": "raw/session-003/IMG_0531.MOV",
+      "bytes": 17589935,
+      "sha256": "ca9ee83cf1b8fcc842d09dde94c22fab4a741cadece8ff40d6fe4fc8647344bd"
+    },
+    {
+      "path": "raw/session-003/IMG_0532.MOV",
+      "bytes": 26469914,
+      "sha256": "6841d46f1bd9a38180cd22e3916b95dbcb88323177543ba8155d522cca636d83"
+    },
+    {
+      "path": "raw/session-004/IMG_7807.MOV",
+      "bytes": 11253334,
+      "sha256": "436b194046c31a17b30445b9547f6c81476cd3d428ef1210b0f43d32a86bb2c9"
+    },
+    {
+      "path": "raw/session-004/IMG_7808.MOV",
+      "bytes": 24343725,
+      "sha256": "d7753f2b7b86d77044b7574c43c6a520db463e0536a584b91414cab4d90974f3"
+    },
+    {
+      "path": "raw/session-004/IMG_7809.MOV",
+      "bytes": 12770713,
+      "sha256": "1809ae8074ad03287e107574f81ab79250b59f23e1f39dc67eb4f16137af4a19"
+    },
+    {
+      "path": "raw/session-004/IMG_7810.MOV",
+      "bytes": 13751234,
+      "sha256": "bc1fba1355f938ac0af741d3f04b65097574685aa223c8385ed23cad66a53a5d"
+    },
+    {
+      "path": "raw/session-004/IMG_7811.MOV",
+      "bytes": 19015547,
+      "sha256": "039f4d18a21806fe08f5b6ebb61906490346cf6dd0ba2f02a179410ef43be5c1"
+    },
+    {
+      "path": "raw/session-004/IMG_7812.MOV",
+      "bytes": 16664282,
+      "sha256": "66284677ef5841f6e6569cf139ffb23c7a7b54d549e6e6e4c510c2e05757e6f1"
+    },
+    {
+      "path": "raw/session-004/IMG_7813.MOV",
+      "bytes": 14755613,
+      "sha256": "aff88b809ad93394cc6fc9adc2867e71f24839f4bf3a2f90915b454a8ac2236f"
+    },
+    {
+      "path": "raw/session-004/IMG_7814.MOV",
+      "bytes": 14630816,
+      "sha256": "cbaf407378cc104bdd5c64a05921afd1e51355f1af765745c38cbc206d07fd5a"
+    },
+    {
+      "path": "recipes/seven100-v1/annotation-hlg-policy.md",
+      "bytes": 2782,
+      "sha256": "a461e068243800dcc2db65bcde5113d38131eeeae9746ec89280962aa012dcea"
+    },
+    {
+      "path": "recipes/seven100-v1/annotation-protocol.md",
+      "bytes": 4594,
+      "sha256": "6b8cfc67d42b813abbd02dc9fcc345a6536a652700ddc315a8c59d58b225f081"
+    },
+    {
+      "path": "recipes/seven100-v1/build_annotation_seven.py",
+      "bytes": 9738,
+      "sha256": "57c4196c44ca33b8e56036c075aeb4242d65ceee2fd84b73408b31f9ff3536b8"
+    },
+    {
+      "path": "recipes/seven100-v1/prepare_annotation_seven.py",
+      "bytes": 4973,
+      "sha256": "51bb396733fa305537af8efd806e073354a5555f0736b17b9dfc758e2de16dc6"
+    },
+    {
+      "path": "recipes/seven100-v1/pyproject.toml",
+      "bytes": 743,
+      "sha256": "22a19fc4816fa7d1775d007eaa2ac0ff0cad9a17ffbfb155620357b31a42fb92"
+    },
+    {
+      "path": "recipes/seven100-v1/uv.lock",
+      "bytes": 105828,
+      "sha256": "ab390a9f4ebdb6d13f0a78b964d06146bbaec17d0c5d684d24134bc2bffc34e5"
+    }
+  ]
+}

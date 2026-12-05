@@ -1,0 +1,35 @@
+{
+  "repo": "CourtRef/ece-253",
+  "parent_revision": "77e5428dc5d56f31ffffe05d846b4fbf50225c12",
+  "revision": "a10259f6b472d47f4dfac5ab29bf1a3703e1c6d7",
+  "url": "https://huggingface.co/datasets/CourtRef/ece-253/commit/a10259f6b472d47f4dfac5ab29bf1a3703e1c6d7",
+  "initial_upload_revision": "5417fd47bbdb5e4eb4db53730b60d0c473b6804e",
+  "private": true,
+  "verified_files": 143,
+  "redownloaded_and_sha256_verified": 31,
+  "unchanged_blobs_verified": 112,
+  "raw_videos": 22,
+  "raw_bytes": 475197654,
+  "preserved_frame_and_annotation_files": 104,
+  "old_raw_paths_absent": true,
+  "release_id": "sessions-v1",
+  "verified_on": "2026-12-05",
+  "verified_bytes": 1154344579,
+  "verification": "Re-downloaded all 22 raw recordings and every changed file at the immutable release commit; verified byte sizes and SHA-256. Remaining files matched pre-upload blob identities and previously verified payload hashes.",
+  "session_counts": {
+    "session-001": 4,
+    "session-002": 3,
+    "session-003": 7,
+    "session-004": 8
+  },
+  "split_counts": {
+    "train": 90,
+    "validation": 10
+  },
+  "new_sessions_split": "unassigned",
+  "payload_ledger": {
+    "path": "manifests/sessions-v1.sha256.json",
+    "sha256": "8f846f0a5e6b2423de5f5ee0f1164960e2ab5e5ec9807e2c244d16c0a007fcb7"
+  },
+  "annotation_reference_sha256": "072d713e47622c45d793c0b05392ea79dee1f7d134b0111cfa00c9bffb61d312"
+}

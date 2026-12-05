@@ -6,7 +6,9 @@ identically to every selected frame of IMG_2041, IMG_2044 and IMG_2045. Do not t
 using labels or detector outputs. Preserve raw MOV files and native 1920×1080 stored
 coordinates; no resizing, rotation, geometric correction or local enhancement.
 
-Implementation: `scripts/prepare_annotation_seven.py`. The source metadata report
+Canonical implementation: `src/ece253/color.py`, shared by
+`scripts/prepare_annotation_seven.py` and the explicit all-frame archive command.
+The conversion was moved without changing its numeric operations. The source metadata report
 HLG transfer 18, BT.2020 primaries/matrix 9 and limited-range yuv420p10le. Reject
 unsupported decoded pixel format/range/matrix rather than silently changing recipe.
 
@@ -31,6 +33,18 @@ domain. Any future detector/restoration comparison must use these identical
 converted inputs in every paired arm and report results by input domain. The
 default SDR extraction guard remains active; this explicit batch recipe does not
 silently enable HDR throughout the repository.
+
+## All-frame archive extension
+
+`configs/all-frames-v1.yaml` explicitly applies the same fixed conversion to every
+decoded HLG frame in sessions 002 and 004. The owner requested preserving every
+frame before selecting any annotation/artifact subsets. Each source is checked
+for transfer 18, BT.2020 primaries/matrix 9, limited-range `yuv420p10le`; unsupported
+formats are rejected. SDR sessions 001 and 003 retain RGB24 decoding. All output
+views retain source dimensions and timestamps. Lossless WebP preserves the RGB
+uint8 view exactly; original 10-bit HLG precision remains in the source MOV files.
+This extension creates unreviewed inputs and assigns no artifact labels. The
+default sampled SDR command continues to reject HDR input.
 
 For the final `seven100-v1` batch, the user confirmed the three new recordings
 share one session distinct from the original four. They are grouped as

@@ -1,0 +1,36 @@
+{
+  "version": "all-frames-v1",
+  "status": "complete_local",
+  "verified_on": "2026-12-05",
+  "source_hf_dataset_revision": "a10259f6b472d47f4dfac5ab29bf1a3703e1c6d7",
+  "archive_path": "data/frames/all-frames-v1",
+  "frames": 4352,
+  "videos": 22,
+  "counts_by_session": {
+    "session-001": 403,
+    "session-002": 504,
+    "session-003": 1436,
+    "session-004": 2009
+  },
+  "counts_by_split": {
+    "train": 403,
+    "validation": 504,
+    "unassigned": 3445
+  },
+  "image_bytes": 12133799972,
+  "file_checksum_verification": "Every saved WebP re-read and SHA-256 verified after extraction",
+  "pixel_verification": "Every encoded frame losslessly decoded and compared pixel-for-pixel during extraction",
+  "curated_frame_pixel_matches": 100,
+  "original_frame_and_draft_files_unchanged": 104,
+  "original_reviewed_labels_unchanged": true,
+  "frame_indices_and_pts": "All decoded indices contiguous; per-clip counts match source metadata; original PTS/time base and timestamps retained",
+  "annotation_status": "Unreviewed; no ball labels or artifact flags assigned",
+  "image_format": "Lossless WebP RGB uint8; native geometry",
+  "hlg_policy": "hlg1000-reinhard100-srgb-v1",
+  "original_MOVs_unchanged": true,
+  "manifest_sha256": "0e4462e8bec99827a7d906fef16e715d3abbf01a8c8274ac75ceba406594da1d",
+  "recipe_sha256": "7989fa3a2f8005bfde928337d68c84eabd69af99f2df0103730a0b13a4d4664b",
+  "source_snapshot_manifest_sha256": "2bf7aad93de61745c8a52a2988934572a6233e1925a404058c81d74112fbefbb",
+  "browser_sha256": "f67ec372ce016c91a8b441161a47c889e9bb462dff7757ce8ca273e51a4e9264",
+  "uploaded_to_huggingface": false
+}

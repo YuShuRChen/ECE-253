@@ -43,6 +43,7 @@ def main():
     for name in ('doctor', 'data-check', 'data-restore', 'data-inventory', 'hf-prepare', 'workspace-check', 'model-prepare', 'annotation-template'):
         commands.add_parser(name)
     frames = commands.add_parser('frames'); frames.add_argument('--config', default='configs/development.yaml')
+    archive = commands.add_parser('archive-frames'); archive.add_argument('--config', default='configs/all-frames-v1.yaml')
     process = commands.add_parser('process'); process.add_argument('--config', required=True)
     process.add_argument('--frames', default='data/frames/pilot-v1/frames.json'); process.add_argument('--run-id', required=True)
     detect = commands.add_parser('detect'); detect.add_argument('--run', required=True)
@@ -76,6 +77,12 @@ def main():
             from .video import prepare_development_frames
             result = prepare_development_frames(ROOT, load_yaml(path(args.config)))
             result = {'frames': len(result['frames']), 'version': result['recipe']['config']['version'], 'split': 'development', 'labeled': False}
+        elif args.command == 'archive-frames':
+            from .frame_archive import prepare_all_frames
+            archive = prepare_all_frames(ROOT, load_yaml(path(args.config)),
+                                         progress=lambda row: print(json.dumps(row), flush=True))
+            result = {'frames': len(archive['frames']), 'sessions': archive['counts_by_session'],
+                      'version': archive['recipe']['config']['version'], 'status': archive['status'], 'labeled': False}
         elif args.command == 'annotation-template':
             from .annotations import create_template
             result = create_template(ROOT / 'data/frames/pilot-v1/frames.json', ROOT / 'data/annotations/pilot-v1/annotations.json')

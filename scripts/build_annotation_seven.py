@@ -6,10 +6,12 @@ uv run --frozen python scripts/build_annotation_seven.py
 from pathlib import Path
 from collections import Counter
 from html.parser import HTMLParser
-import csv,hashlib,html,json,os
+import csv,hashlib,html,json,os,sys
 from PIL import Image,ImageDraw
 
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'src'))
+from ece253.data import capture_path,load_captures
 VERSION='seven100-v1'
 OUT=ROOT/'output/annotations'/VERSION
 ANNOTATIONS=ROOT/'data/annotations'/VERSION
@@ -17,6 +19,14 @@ FRAMES=ROOT/'data/frames'/VERSION
 
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def save(path,data):path.write_text(json.dumps(data,indent=2)+'\n')
+
+def validate_source_videos(frames):
+    # Released labels retain their historical paths; current manifests locate the same bytes.
+    captures={row['video_id']:row for row in load_captures(ROOT)}
+    for frame in {f['video_id']:f for f in frames}.values():
+        source=captures[frame['video_id']]
+        assert source['sha256']==frame['source_sha256']
+        assert digest(capture_path(ROOT,source['path']))==frame['source_sha256']
 
 def main():
     for folder in (OUT,ANNOTATIONS,FRAMES):folder.mkdir(parents=True,exist_ok=True)
@@ -91,7 +101,7 @@ def main():
         for obj in f['proposed_objects']:
             l,t,r,b=obj['bbox_xyxy'];assert 0<=l<r<=f['width'] and 0<=t<b<=f['height']
             if obj['center_xy']:x,y=obj['center_xy'];assert l<=x<=r and t<=y<=b
-    for f in {f['video_id']:f for f in frames}.values():assert digest(ROOT/'data'/f['source_path'])==f['source_sha256']
+    validate_source_videos(frames)
     class Links(HTMLParser):
         def handle_starttag(self,tag,attrs):
             for key,value in attrs:

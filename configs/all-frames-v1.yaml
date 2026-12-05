@@ -1,0 +1,8 @@
+version: all-frames-v1
+session_ids: [session-001, session-002, session-003, session-004]
+sampling: every_decoded_frame
+format: lossless-webp
+webp_method: 4
+hlg_policy: hlg1000-reinhard100-srgb-v1
+workers: 6
+min_free_bytes: 1342177280

@@ -23,9 +23,25 @@ Code and report: [GitHub repository](https://github.com/YuShuRChen/ECE-253).
 
 ## Current contents
 
-Seven original MOV recordings (102,823,346 bytes) and the **seven100-v1**
-annotation draft: 100 native PNGs with proposed ball objects, source hashes and
-recording-session split assignments.
+The dataset contains 22 original MOV recordings (475,197,654 bytes) from four
+confirmed recording visits, organized as `raw/session-NNN/*.MOV`. Original video
+filenames and bytes are preserved. Session IDs are stable sequential identifiers;
+capture dates and input formats are separate metadata.
+
+| Session | Recordings | Clips | Source format | Current role |
+|---|---|---:|---|---|
+| session-001 | IMG_0416, IMG_0417, IMG_0419, IMG_0420 | 4 | 3840×2160 SDR | Pilot/development; seven100-v1 training sources |
+| session-002 | IMG_2041, IMG_2044, IMG_2045 | 3 | 1920×1080 HLG HDR | seven100-v1 validation sources |
+| session-003 | IMG_0526–IMG_0532 | 7 | 3840×2160 SDR | Unassigned |
+| session-004 | IMG_7807–IMG_7814 | 8 | 1920×1080 HLG HDR | Unassigned |
+
+The December 5 additions contribute 15 raw clips. The owner confirmed that each
+supplied folder represents one recording visit. These additions have no released
+frames, labels or train/validation/test assignments. December 5 is the intake
+date, not an asserted capture date.
+
+The existing **seven100-v1** annotation draft is unchanged: 100 native PNGs with
+proposed ball objects, source hashes and recording-session split assignments.
 
 | Split | Recording | Frames | Native stored geometry |
 |---|---|---:|---|
@@ -39,8 +55,9 @@ recording-session split assignments.
 
 Orders 001–090 are training and 091–100 validation. The team confirmed that the
 original four recordings share one session and the new three share a different
-session (`new-three-session-01`). Exact capture dates for the new clips are not
-asserted; dates in `raw/incoming/` identify an upload batch.
+session. Their current IDs are `session-001` and `session-002`; the historical
+IDs `2026-11-03-night-pilot` and `new-three-session-01` remain in the frozen
+annotation metadata. `manifests/sessions.json` records aliases and path migration.
 
 ## Annotation status
 
@@ -65,8 +82,10 @@ release; no preprocessing improvement is claimed here.
 
 ```text
 README.md
-raw/pilot/*.MOV
-raw/incoming/2026-11-17/*.MOV
+raw/session-001/*.MOV
+raw/session-002/*.MOV
+raw/session-003/*.MOV
+raw/session-004/*.MOV
 frames/seven100-v1/*.png
 frames/seven100-v1/frames.json
 annotations/seven100-v1/proposals.json
@@ -74,16 +93,24 @@ annotations/seven100-v1/train.json
 annotations/seven100-v1/validation.json
 manifests/pilot-videos.csv
 manifests/captures-2026-11-17.csv
+manifests/captures-2026-12-05.csv
+manifests/captures-2026-12-05.metadata.json
+manifests/sessions.json
 manifests/video-metadata.json
 manifests/annotation-seven100-v1.csv
 manifests/seven100-v1.sha256.json
+manifests/sessions-v1.sha256.json
 recipes/seven100-v1/
 ```
 
 Frame/label records retain project-relative `data/...` paths. Restore payloads
 into the GitHub checkout's `data/` directory so those paths resolve. Source video
-paths such as `raw/pilot/...` are relative to this dataset repository. Pin the
-immutable commit SHA of this release when downloading.
+paths are relative to this dataset repository. Frozen seven100-v1 records retain
+their historical source paths and checksums. Use the current capture manifests
+and session registry to locate the same source bytes; the updated GitHub
+annotation builder performs this lookup. Recipe snapshots under
+`recipes/seven100-v1/` describe the historical release and are not updated code.
+Pin the immutable commit SHA of this release when downloading.
 
 ```sh
 hf download CourtRef/ece-253 --repo-type dataset \
@@ -93,27 +120,30 @@ hf download CourtRef/ece-253 --repo-type dataset \
   --include "recipes/seven100-v1/**"
 ```
 
-The SHA-256 ledger covers the released batch files, small source/split manifests,
-recipe files and this card; it excludes itself to avoid a circular checksum.
-Raw recording checksums remain in the capture manifests. Source-video revision
-IDs inside extraction provenance identify the original raw input revision, not
-necessarily the later commit that first publishes these derived frames.
+`manifests/sessions-v1.sha256.json` covers every file in this release except
+itself, including all 22 recordings and this card. Raw checksums also appear in
+the capture manifests. The unchanged `seven100-v1.sha256.json` is a historical
+ledger for revision `77e5428dc5d56f31ffffe05d846b4fbf50225c12`; its source
+manifest/card hashes describe that earlier revision. Source-video revision IDs
+inside extraction provenance also identify earlier source snapshots.
 
 ## Input processing and limitations
 
-The original SDR frames retain their RGB24 extraction. New 10-bit HLG sources use
+The original SDR frames retain their RGB24 extraction. The seven100-v1 HLG views use
 one fixed native-geometry annotation conversion:
 `hlg1000-reinhard100-srgb-v1`. The recipe, implementation and locked environment
 are included under `recipes/seven100-v1/`. Native images are not resized or
 rotated; cropped/magnified review images and detector outputs are not included.
 Use identical converted inputs in every future paired preprocessing arm.
 
-There are only two recording sessions and ten deliberately selected validation
+The annotated batch still covers only two recording sessions and ten deliberately selected validation
 frames. Session, resolution and SDR/HLG input domain differ together. Closely
 spaced frames are correlated, and broad court/lighting/camera coverage is not
 established. This is a small development/validation draft, not a final held-out
 benchmark. Add reviewed negative cases and complete scene labels before
 interpreting false positives or AP. Keep all derivatives within their source split.
+Raw session-004 recordings remain HLG HDR; no conversion or annotation of the new
+sessions is included in this release.
 
 No external datasets, pretrained weights, training runs, predicted boxes or
 retired experimental results are mirrored in this release.

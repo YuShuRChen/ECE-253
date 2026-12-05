@@ -37,8 +37,7 @@ scripts/                  Repository checks, review/scoring scripts, upload-bund
 analysis/                 Secondary metrics and best-config selection (outside the run snapshot)
 reports/project-update/   Project-update deck: spec, figures, renderer, PPTX/PDF and script
 data/manifests/           Small capture inventory with SHA-256 checksums
-data/raw/pilot/           Four original MOV recordings [local / Hugging Face]
-data/raw/incoming/        Three additional HLG recordings [local / Hugging Face]
+data/raw/session-NNN/     Original MOV recordings grouped by recording visit [local / Hugging Face]
 data/frames/              Extracted dataset images [local / Hugging Face]
 data/annotations/         Bulk labels and split assignments [local / Hugging Face]
 data/processed/           Processed dataset variants [local / Hugging Face]
@@ -68,9 +67,11 @@ download the recordings. See the [original capture inventory](data/manifests/pil
 | Selected report figures and small metrics tables | Our trained model weights and large experiment outputs |
 | Data manifests, checksums, source attribution | Dataset card; model card when a trained model exists |
 
-All seven original recordings are stored in the private **dataset** repository
+All 22 original recordings are stored in the private **dataset** repository
 [`CourtRef/ece-253`](https://huggingface.co/datasets/CourtRef/ece-253), with the
-verified revision pinned in `configs/storage.json`. Create a separate **model**
+verified revision pinned in `configs/storage.json`. See `data/README.md` and
+`data/manifests/sessions.json` for the four recording visits and stable session IDs.
+Create a separate **model**
 repository when we have a checkpoint to preserve. Third-party datasets and
 pretrained models are downloaded from their original sources, with their own
 attribution and terms; they are not part of the pilot upload bundle. No
@@ -78,16 +79,16 @@ project-wide or dataset license has been selected.
 
 ### Published HF resources and download
 
-Pinned release: **`77e5428dc5d56f31ffffe05d846b4fbf50225c12`**.
+Pinned release: **`a10259f6b472d47f4dfac5ab29bf1a3703e1c6d7`**.
 These private links require dataset access:
 
 | Resource | HF location | Contents |
 | --- | --- | --- |
-| Raw recordings | [raw/](https://huggingface.co/datasets/CourtRef/ece-253/tree/77e5428dc5d56f31ffffe05d846b4fbf50225c12/raw) | Seven unchanged MOV files |
-| Native frames | [frames/seven100-v1/](https://huggingface.co/datasets/CourtRef/ece-253/tree/77e5428dc5d56f31ffffe05d846b4fbf50225c12/frames/seven100-v1) | 100 PNGs and frame/source manifest |
-| Draft labels and splits | [annotations/seven100-v1/](https://huggingface.co/datasets/CourtRef/ece-253/tree/77e5428dc5d56f31ffffe05d846b4fbf50225c12/annotations/seven100-v1) | Proposed objects and 90/10 split JSON |
-| Source/split metadata | [manifests/](https://huggingface.co/datasets/CourtRef/ece-253/tree/77e5428dc5d56f31ffffe05d846b4fbf50225c12/manifests) | Capture inventory, selection index and SHA-256 ledger |
-| Recipe snapshots | [recipes/seven100-v1/](https://huggingface.co/datasets/CourtRef/ece-253/tree/77e5428dc5d56f31ffffe05d846b4fbf50225c12/recipes/seven100-v1) | HLG policy, code snapshots and locked environment |
+| Raw recordings | [raw/](https://huggingface.co/datasets/CourtRef/ece-253/tree/a10259f6b472d47f4dfac5ab29bf1a3703e1c6d7/raw) | 22 original MOV files in four session folders |
+| Native frames | [frames/seven100-v1/](https://huggingface.co/datasets/CourtRef/ece-253/tree/a10259f6b472d47f4dfac5ab29bf1a3703e1c6d7/frames/seven100-v1) | 100 PNGs and frame/source manifest |
+| Draft labels and splits | [annotations/seven100-v1/](https://huggingface.co/datasets/CourtRef/ece-253/tree/a10259f6b472d47f4dfac5ab29bf1a3703e1c6d7/annotations/seven100-v1) | Proposed objects and 90/10 split JSON |
+| Source/split metadata | [manifests/](https://huggingface.co/datasets/CourtRef/ece-253/tree/a10259f6b472d47f4dfac5ab29bf1a3703e1c6d7/manifests) | Capture inventory, selection index and SHA-256 ledger |
+| Recipe snapshots | [recipes/seven100-v1/](https://huggingface.co/datasets/CourtRef/ece-253/tree/a10259f6b472d47f4dfac5ab29bf1a3703e1c6d7/recipes/seven100-v1) | HLG policy, code snapshots and locked environment |
 
 From the repository root, authenticate and restore the pinned payload into
 `data/`. Use the project environment's HF CLI; no separate global install is needed:
@@ -96,7 +97,7 @@ From the repository root, authenticate and restore the pinned payload into
 make bootstrap
 uv run --frozen hf auth login
 uv run --frozen hf download CourtRef/ece-253 --repo-type dataset \
-  --revision 77e5428dc5d56f31ffffe05d846b4fbf50225c12 --local-dir data \
+  --revision a10259f6b472d47f4dfac5ab29bf1a3703e1c6d7 --local-dir data \
   --include "raw/**" --include "frames/seven100-v1/**" \
   --include "annotations/seven100-v1/**" --include "manifests/**" \
   --include "recipes/seven100-v1/**"
