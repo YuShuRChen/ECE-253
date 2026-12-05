@@ -1,0 +1,10 @@
+# Design A fine-tuned detector; same inference settings as configs/detector.yaml except class 0.
+checkpoint: models/checkpoints/finetune-a-v1/yolo11n-ball-original.pt
+checkpoint_manifest: workspaces/contrast/experiments/finetune-a-v1/checkpoint.json
+classes: [0]
+expected_class: item  # Ultralytics names the single class "item" when single_cls=True
+imgsz: 1280
+conf: 0.05
+iou: 0.7
+max_det: 100
+device: cpu

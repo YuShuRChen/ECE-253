@@ -115,3 +115,34 @@ def test_clahe_decorrelation_matches_sequential_calls():
     np.testing.assert_array_equal(image, before)
     with pytest.raises(ValueError):
         clahe_decorrelation(image, {'order': 'both'})
+
+
+def test_decorrelation_preserve_luma_keeps_luma():
+    image = correlated_image(7)
+    out = decorrelation(image, {'max_gain': 2.0, 'preserve_luma': True, 'sample_step': 1})
+    luma = np.array([0.299, 0.587, 0.114])
+    unclipped = (out > 0).all(axis=2) & (out < 255).all(axis=2)
+    diff = np.abs(out.astype(float) @ luma - image.astype(float) @ luma)[unclipped]
+    assert diff.max() <= 1.0 and not np.array_equal(out, image)
+    with pytest.raises(ValueError):
+        decorrelation(image, {'preserve_luma': 'yes'})
+
+
+def test_decorrelation_min_gain_never_compresses_main_axis():
+    image = correlated_image(8)
+    out = decorrelation(image, {'min_gain': 1.0, 'max_gain': 2.0, 'sample_step': 1})
+    flat_in, flat_out = image.reshape(-1, 3).astype(float), out.reshape(-1, 3).astype(float)
+    axis = np.linalg.eigh(np.cov(flat_in, rowvar=False))[1][:, -1]
+    assert (flat_out @ axis).std() >= 0.97 * (flat_in @ axis).std()
+    with pytest.raises(ValueError):
+        decorrelation(image, {'min_gain': 3.0, 'max_gain': 2.0})
+
+
+def test_decorrelation_exclude_clipped_and_smoothing_options():
+    image = correlated_image(9); image[:8] = 255
+    out = decorrelation(image, {'exclude_clipped': True, 'smooth_sigma': 2.0, 'min_gain': 1.0, 'max_gain': 2.0})
+    assert out.shape == image.shape and out.dtype == np.uint8 and not np.array_equal(out, image)
+    np.testing.assert_array_equal(decorrelation(image, {'smooth_sigma': 0.0}), decorrelation(image, {}))
+    for bad in ({'exclude_clipped': 1}, {'smooth_sigma': -1}):
+        with pytest.raises(ValueError):
+            decorrelation(image, bad)

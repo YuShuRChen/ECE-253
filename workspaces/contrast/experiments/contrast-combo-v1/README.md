@@ -33,3 +33,20 @@ The combination has the highest S on both splits and is the only setting that fi
 alone (+0.001 train S, one ball) is small and within the noise; the gain over the
 original comes mainly from CLAHE on b\*. Validation is ten frames from one session, so
 it is descriptive only.
+
+## Detection fusion with the original (`fuse.py`, added after the runs above)
+
+Rule fixed before scoring: union of original and processed boxes per frame, greedy NMS at
+IoU 0.7, higher confidence kept. Detector outputs only. YOLO runs twice per frame.
+
+| Setting | Train S | Train found / 90 | Train kept | Val S | Val found / 10 | Val kept |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 0.1223 | 43 | 46 | 0.1422 | 5 | 12 |
+| Original ∪ decorrelation (gain ≤ 2, 0.25) | 0.1284 | **45** | 48 | 0.2013 | 6 | 14 |
+| Original ∪ combo (CLAHE → decorrelation 0.25) | **0.1352** | **45** | 48 | **0.2086** | 6 | 11 |
+| Original ∪ CLAHE L+b\* (train only) | 0.1329 | 45 | 49 | — | — | — |
+
+Train ΔS vs original: decorrelation fusion +0.0060 [+0.0022, +0.0116]; combo fusion
++0.0129 [+0.0063, +0.0214]. Fusion recovers the original's borderline balls (confidence
+near the 0.058 threshold) that single-arm processing drops. Validation was run once for
+the two selected fusions and was not used for selection.

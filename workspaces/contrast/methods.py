@@ -59,6 +59,12 @@ def decorrelation(image, params):
       ``null`` uses the mean RGB channel standard deviation (MATLAB decorrstretch).
     - ``regularization``: ``delta`` as a fraction of the largest eigenvalue (>= 0).
     - ``max_gain``: cap on every ``g_i`` (``null`` = uncapped).
+    - ``min_gain``: floor on every ``g_i``; 1.0 never compresses an axis, so the
+      dominant (brightness-like) axis keeps its contrast (``null`` = no floor).
+    - ``exclude_clipped`` (global only): estimate statistics without near-black or
+      near-saturated pixels (lamps, sky), so they do not set the colour axes.
+    - ``smooth_sigma``: Gaussian-smooth the change (output - input) in pixels, so
+      amplified pixel noise in weak colour axes is not added.
     - ``strength`` in [0, 1]: blend with the input.
     - ``sample_step``: covariance uses every n-th pixel in each direction.
     - ``space``: ``rgb`` (standard) or ``lab_ab``, which stretches only the OpenCV
@@ -66,6 +72,8 @@ def decorrelation(image, params):
     - ``tile_grid``: ``null`` (global statistics) or ``[rows, cols]``: fit one stretch per
       tile and interpolate means/matrices bilinearly between tile centres, like CLAHE.
       A tile without colour variance keeps an identity mapping.
+    - ``preserve_luma`` (rgb space): after stretching, shift each pixel equally in
+      R, G and B so its Rec. 601 luma equals the input's; only chroma changes.
     Output is clipped to [0, 255] and rounded. A near-uniform input (total variance
     below 1e-6) has no colour axes to stretch and is returned unchanged.
     """
@@ -87,10 +95,18 @@ def decorrelation(image, params):
             raise ValueError('max_gain must be positive and finite or null')
     if isinstance(step, bool) or not isinstance(step, (int, np.integer)) or step <= 0:
         raise ValueError('sample_step must be a positive integer')
+    min_gain = params.get('min_gain')
+    if min_gain is not None:
+        min_gain = float(min_gain)
+        if not np.isfinite(min_gain) or min_gain <= 0 or (max_gain is not None and min_gain > max_gain):
+            raise ValueError('min_gain must be positive, finite, at most max_gain, or null')
 
     space = params.get('space', 'rgb')
     if space not in ('rgb', 'lab_ab'):
         raise ValueError("space must be 'rgb' or 'lab_ab'")
+    preserve_luma = params.get('preserve_luma', False)
+    if not isinstance(preserve_luma, bool):
+        raise ValueError('preserve_luma must be true or false')
     if space == 'rgb':
         work, channels = image, slice(0, 3)
     else:
@@ -100,23 +116,39 @@ def decorrelation(image, params):
     if grid is not None and (len(grid) != 2 or any(isinstance(v, bool) or not isinstance(v, (int, np.integer))
                                                    or v <= 0 for v in grid)):
         raise ValueError('tile_grid must be null or two positive integers')
+    exclude_clipped = params.get('exclude_clipped', False)
+    smooth_sigma = float(params.get('smooth_sigma', 0.0))
+    if not isinstance(exclude_clipped, bool):
+        raise ValueError('exclude_clipped must be true or false')
+    if not np.isfinite(smooth_sigma) or smooth_sigma < 0:
+        raise ValueError('smooth_sigma must be nonnegative and finite')
     plane = work[:, :, channels].astype(np.float32)
     if grid is None:
-        fitted = _fit_stretch(work[::step, ::step, channels].reshape(-1, k), target, reg, max_gain)
+        sample = work[::step, ::step, channels].reshape(-1, k)
+        if exclude_clipped:
+            rgb_sample = image[::step, ::step].reshape(-1, 3)
+            usable = (rgb_sample.min(axis=1) > 5) & (rgb_sample.max(axis=1) < 250)
+            sample = sample[usable] if usable.sum() > 1 else sample
+        fitted = _fit_stretch(sample, target, reg, max_gain, min_gain)
         if fitted is None:
             return image.copy()
         mean, transform = fitted
         stretched = (plane - mean) @ transform.T.astype(np.float32) + mean
     else:
-        stretched = _tiled_stretch(plane, tuple(grid), step, target, reg, max_gain)
+        stretched = _tiled_stretch(plane, tuple(grid), step, target, reg, max_gain, min_gain)
+    if smooth_sigma > 0:
+        stretched = plane + cv2.GaussianBlur(stretched - plane, (0, 0), smooth_sigma)
     if strength < 1.0:
         stretched = (1.0 - strength) * plane + strength * stretched
+    if preserve_luma and space == 'rgb':
+        luma = np.array([0.299, 0.587, 0.114], dtype=np.float32)
+        stretched = stretched + ((plane - stretched) @ luma)[..., None]
     result = work.copy()
     result[:, :, channels] = np.clip(np.rint(stretched), 0, 255).astype(np.uint8)
     return result if space == 'rgb' else cv2.cvtColor(result, cv2.COLOR_LAB2RGB)
 
 
-def _fit_stretch(sample, target, reg, max_gain):
+def _fit_stretch(sample, target, reg, max_gain, min_gain=None):
     """Mean and stretch matrix for one region, or None when it has no colour variance."""
     sample = np.asarray(sample, dtype=np.float64)
     k = sample.shape[1]
@@ -132,10 +164,12 @@ def _fit_stretch(sample, target, reg, max_gain):
     gains = target / np.sqrt(floor)
     if max_gain is not None:
         gains = np.minimum(gains, max_gain)
+    if min_gain is not None:
+        gains = np.maximum(gains, min_gain)
     return mean.astype(np.float32), (eigenvectors * gains) @ eigenvectors.T
 
 
-def _tiled_stretch(plane, grid, step, target, reg, max_gain):
+def _tiled_stretch(plane, grid, step, target, reg, max_gain, min_gain=None):
     """Fit one stretch per tile, interpolate means and matrices bilinearly between tile centres."""
     height, width, k = plane.shape
     rows, cols = min(grid[0], height), min(grid[1], width)
@@ -144,7 +178,7 @@ def _tiled_stretch(plane, grid, step, target, reg, max_gain):
     for r in range(rows):
         for c in range(cols):
             tile = plane[ys[r]:ys[r + 1]:step, xs[c]:xs[c + 1]:step].reshape(-1, k)
-            fitted = _fit_stretch(tile, target, reg, max_gain)
+            fitted = _fit_stretch(tile, target, reg, max_gain, min_gain)
             mean, transform = fitted if fitted is not None else (tile.mean(axis=0), np.eye(k))
             params[r, c, :k], params[r, c, k:] = mean, np.asarray(transform, dtype=np.float32).ravel()
     out = np.empty_like(plane)
