@@ -1,0 +1,22 @@
+{
+  "name": "YOLO11n fine-tuned on original training frames (design A)",
+  "path": "models/checkpoints/finetune-a-v1/yolo11n-ball-original.pt",
+  "sha256": "270d55a84a4b1ba66aff0273f7cd1b366a1a1367712fbe504bb39f3639b0ba51",
+  "bytes": 5572954,
+  "base": "models/pretrained/yolo11n.pt",
+  "labels": "seven100-v1-review1 training frames (90)",
+  "settings": {
+    "epochs": 60,
+    "imgsz": 1280,
+    "batch": 4,
+    "device": "mps",
+    "seed": 0,
+    "deterministic": true,
+    "single_cls": true,
+    "workers": 2,
+    "patience": 0,
+    "plots": false,
+    "val": false
+  },
+  "selection": "last epoch; no validation-based checkpoint selection"
+}

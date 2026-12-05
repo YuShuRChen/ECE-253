@@ -1,0 +1,10 @@
+# contrast-combo-v1: fixed before scoring; select on training frames only.
+method: clahe_decorrelation
+workspace: contrast
+variant: adapted
+status: implemented
+entrypoint: workspaces.contrast.methods:clahe_decorrelation
+params:
+  order: decorrelation_first
+  clahe: {clip_limit: 1.0, tile_grid: [16, 16], channels: [L, b], strength: 0.5}
+  decorrelation: {target_sigma: null, regularization: 0.05, sample_step: 4, space: rgb, max_gain: 2.0, strength: 0.25}

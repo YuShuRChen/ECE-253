@@ -1,0 +1,14 @@
+# contrast-decorr-v3 (tiled): fixed before scoring; select on training frames only.
+method: decorrelation
+workspace: contrast
+variant: adapted
+status: implemented
+entrypoint: workspaces.contrast.methods:decorrelation
+params:
+  target_sigma: null
+  regularization: 0.05
+  sample_step: 4
+  space: rgb
+  tile_grid: [8, 8]
+  max_gain: 2.0
+  strength: 0.25

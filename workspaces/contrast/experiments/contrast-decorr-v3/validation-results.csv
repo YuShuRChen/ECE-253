@@ -1,0 +1,3 @@
+setting,S,detected_any_conf,mean_conf_detected,mean_iou_detected,matched,balls,recall,ap50,kept,precision_lb,median_center_error_px,dS,dS_ci95,frames_better,frames_worse
+identity,0.1422,5,0.4474,0.6617,5,10,0.5,0.4333,12,0.4167,1.97,0.0,"[0.0000, 0.0000]",0,0
+decorrelation-global-gain2-s0p25,0.2017,6,0.5266,0.6603,6,10,0.6,0.6,14,0.4286,2.17,0.0595,"[0.0044, 0.1436]",5,1

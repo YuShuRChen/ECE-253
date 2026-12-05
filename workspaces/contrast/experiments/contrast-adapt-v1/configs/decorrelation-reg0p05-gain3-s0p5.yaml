@@ -1,0 +1,12 @@
+# contrast-adapt-v1: fixed before scoring; select on training frames only.
+method: decorrelation
+workspace: contrast
+variant: adapted
+status: implemented
+entrypoint: workspaces.contrast.methods:decorrelation
+params:
+  target_sigma: null
+  regularization: 0.05
+  max_gain: 3.0
+  strength: 0.5
+  sample_step: 4

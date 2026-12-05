@@ -1,0 +1,7 @@
+setting,S,detected_any_conf,mean_conf_detected,mean_iou_detected,matched,balls,recall,ap50,kept,precision_lb,median_center_error_px,dS,dS_ci95,frames_better,frames_worse
+identity,0.1223,43,0.3868,0.6815,43,90,0.4778,0.4696,46,0.9348,1.87,0.0,"[0.0000, 0.0000]",0,0
+decorrelation-nocomp-gain1p5-s1,0.1248,43,0.3935,0.6842,41,90,0.4556,0.4765,42,0.9762,1.88,0.0025,"[-0.0037, 0.0100]",18,28
+decorrelation-nocomp-gain2-s0p25,0.1247,43,0.3944,0.6773,42,90,0.4667,0.4768,44,0.9545,1.83,0.0023,"[-0.0019, 0.0080]",19,26
+decorrelation-nocomp-gain2-s0p5,0.1248,43,0.3935,0.6842,41,90,0.4556,0.4765,42,0.9762,1.88,0.0025,"[-0.0037, 0.0100]",18,28
+decorrelation-nocomp-gain2-s1,0.1244,44,0.3795,0.6856,37,90,0.4111,0.4834,39,0.9487,1.76,0.0021,"[-0.0068, 0.0124]",20,28
+decorrelation-nocomp-gain3-s0p5,0.124,42,0.3983,0.6859,38,90,0.4222,0.4629,41,0.9268,1.9,0.0017,"[-0.0053, 0.0101]",17,28
