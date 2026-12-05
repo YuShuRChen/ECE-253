@@ -162,3 +162,21 @@ def _tiled_stretch(plane, grid, step, target, reg, max_gain):
         mean, matrix = local[..., :k], local[..., k:].reshape(y1 - y0, width, k, k)
         out[y0:y1] = np.einsum('hwij,hwj->hwi', matrix, plane[y0:y1] - mean) + mean
     return out
+
+
+def clahe_decorrelation(image, params):
+    """Experimental combination: run ``clahe`` and ``decorrelation`` in sequence.
+
+    ``params`` holds ``clahe`` and ``decorrelation`` parameter mappings and ``order``
+    (``clahe_first``, default, or ``decorrelation_first``). The two standalone methods
+    are called unchanged.
+    """
+    validate_rgb(image)
+    order = params.get('order', 'clahe_first')
+    steps = {'clahe_first': (clahe, decorrelation), 'decorrelation_first': (decorrelation, clahe)}
+    if order not in steps:
+        raise ValueError("order must be 'clahe_first' or 'decorrelation_first'")
+    first, second = steps[order]
+    names = {clahe: 'clahe', decorrelation: 'decorrelation'}
+    intermediate = first(image, dict(params.get(names[first], {})))
+    return second(intermediate, dict(params.get(names[second], {})))

@@ -103,3 +103,15 @@ def test_tiled_decorrelation_one_tile_matches_global():
 def test_tiled_decorrelation_rejects_bad_grid(grid):
     with pytest.raises(ValueError):
         decorrelation(correlated_image(), {'tile_grid': grid})
+
+
+def test_clahe_decorrelation_matches_sequential_calls():
+    from workspaces.contrast.methods import clahe_decorrelation
+    image = correlated_image(6); before = image.copy()
+    c, d = {'clip_limit': 1.0, 'tile_grid': [4, 4], 'channels': ['L', 'b'], 'strength': 0.5}, {'max_gain': 2.0, 'strength': 0.25}
+    np.testing.assert_array_equal(clahe_decorrelation(image, {'clahe': c, 'decorrelation': d}), decorrelation(clahe(image, c), d))
+    np.testing.assert_array_equal(clahe_decorrelation(image, {'clahe': c, 'decorrelation': d, 'order': 'decorrelation_first'}),
+                                  clahe(decorrelation(image, d), c))
+    np.testing.assert_array_equal(image, before)
+    with pytest.raises(ValueError):
+        clahe_decorrelation(image, {'order': 'both'})
