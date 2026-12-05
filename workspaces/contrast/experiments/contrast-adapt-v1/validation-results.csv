@@ -1,0 +1,4 @@
+setting,S,detected_any_conf,mean_conf_detected,mean_iou_detected,matched,balls,recall,ap50,kept,precision_lb,median_center_error_px,dS,dS_ci95,frames_better,frames_worse
+identity,0.1422,5,0.4474,0.6617,5,10,0.5,0.4333,12,0.4167,1.97,0.0,"[0.0000, 0.0000]",0,0
+clahe-Lb-clip1-tile16_16-s0p5,0.182,6,0.4688,0.6695,6,10,0.6,0.5857,8,0.75,2.85,0.0398,"[-0.0045, 0.1088]",3,3
+decorrelation-reg0p05-gain3-s0p25,0.2109,6,0.5444,0.6671,6,10,0.6,0.6,13,0.4615,2.12,0.0687,"[0.0083, 0.1574]",5,1
