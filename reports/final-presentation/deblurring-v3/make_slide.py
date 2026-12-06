@@ -4,7 +4,8 @@ Rewrites the deck's v1 deblurring slide (header "DEBLURRING ..."): header, title
 keep their original formatting; the v1 image strips, table, chart and footnote are replaced.
 
 Inputs (run make_examples.py and make_chart.py first): deblurring-v3-examples.png,
-deblurring-v3-tuning.png, slide-table.json, and the TEXT block below.
+deblurring-v3-validation.png, slide-table.json, and the TEXT block below. Table cells above the original
+frame's value are green; those with ▲ (significant) are also bold.
 
     uv run --frozen --with python-pptx python reports/final-presentation/deblurring-v3/make_slide.py [--into-deck]
 
@@ -40,21 +41,25 @@ TEXT = {
               'one restored only around YOLO candidate boxes (ROI). ★ = highest training S among settings keeping '
               '≤ 1.5× the original frame\'s boxes. In the crops, full-strength Wiener (v1) adds stripes and the '
               '★s barely change the image.'),
-    'footnote': ('▲▼: 95 % paired bootstrap CI vs the original frame excludes 0 · recall, precision at the frozen '
-                 'threshold, IoU ≥ 0.5 (precision is a lower bound) · AP50: all-point · validation run once; 3 '
+    'footnote': ('green: higher than the original frame · ▲: and its 95 % paired bootstrap CI excludes 0 · declines '
+                 'are not marked · '
+                 'recall, precision at the frozen threshold, IoU ≥ 0.5 (precision is a lower bound) · AP50: '
+                 'all-point · validation run once; 3 '
                  'rolling-ball frames dropped afterwards (no ΔS sign change with all 35) · train and val clips '
                  'share one session · not comparable with the 90/10-frame slides'),
     'takeaway': ('Blending + ROI brings both methods close to the original frame, but none beats it (training '
                  'ΔS −0.010 / −0.008, CIs below 0). On 32 new validation frames Wiener is worse, RL\'s CI '
                  'includes 0, and no AP50 gain is significant → keep the original frame.'),
     'notes': ('Chi-Han Chiu · 45 s\n\n'
-              'For motion blur, we tuned Wiener and Richardson–Lucy deconvolution on 246 training frames, 2.7 '
-              'times more than before. At full strength, deconvolution changes the whole image: full-strength '
-              'Wiener adds visible stripes. Blending with the original and restoring only around YOLO\'s '
-              'candidate boxes moved the score close to the original frame, but none of the 18 settings beat '
-              'it. On the 32 new validation frames, Wiener is worse and RL shows no clear difference, and the '
-              'standard metrics agree: no significant gain in AP50. Even the two most elongated balls, chosen '
-              'by a fixed rule, are missed by every setting. So for deblurring, we keep the original frame.'),
+              'For motion blur, we tuned Wiener and Richardson–Lucy deconvolution on 246 training frames. '
+              'Full-strength Wiener adds visible stripes. Blending with the original and restoring only around '
+              'YOLO\'s candidate boxes moved the score close to the original frame, but none of the 18 settings '
+              'beat it on training. The chart shows the 32 new validation frames: Wiener is worse and RL shows '
+              'no clear difference. Merging the original and RL star detections finds 14 balls instead of 11, '
+              'the only significant gain, but merging only adds boxes, and it lowers precision on training. The '
+              'examples show where it helped: full-strength Wiener finds a ball the original misses, but across '
+              'all training frames it finds 7 new balls and loses 40. So for deblurring, we keep the original '
+              'frame.'),
 }
 
 # Layout in inches (slide 13.32 × 7.5; the takeaway bar stays where the deck has it, y 6.50).
@@ -118,7 +123,10 @@ def keep_only(prs, keep):
             lst.remove(sld_id)
 
 
-def cell_text(tc, text, align, size, bold=None):
+GAIN_RGB = '15803D'   # cells with ▲ (significantly better than the original frame)
+
+
+def cell_text(tc, text, align, size, bold=None, color=None):
     p = tc.find('.//' + qn('a:p'))
     runs = p.findall(qn('a:r'))
     for r in runs[1:]:
@@ -128,6 +136,8 @@ def cell_text(tc, text, align, size, bold=None):
     rpr.set('sz', str(size))
     if bold is not None:
         rpr.set('b', '1' if bold else '0')
+    if color is not None:
+        rpr.find(qn('a:solidFill')).find(qn('a:srgbClr')).set('val', color)
     ppr = p.find(qn('a:pPr'))
     ppr.set('algn', align)
 
@@ -176,6 +186,7 @@ def build_table(shape, table):
         for split in ('train', 'val'):
             tc = deepcopy(hdr); cell_text(tc, split, 'ctr', 800); cells.append(tc)
     new_row(cells)
+    base = next(r for r in table['rows'] if r['setting'] == 'identity')['cells']
     for k, row in enumerate(table['rows']):
         first, other = bodies[k % 2]
         bold = row['setting'] == 'identity'
@@ -184,7 +195,12 @@ def build_table(shape, table):
         cell_text(cells[0], label, 'l', 900, bold)
         for m in metrics:
             for split in ('train', 'val'):
-                tc = deepcopy(other); cell_text(tc, row['cells'][m][split], 'ctr', 900, bold); cells.append(tc)
+                value = row['cells'][m][split]
+                gain = value.endswith('▲')
+                higher = float(value.rstrip('▲')) > float(base[m][split])   # same rounding as shown
+                tc = deepcopy(other)
+                cell_text(tc, value, 'ctr', 900, True if gain else bold, GAIN_RGB if higher else None)
+                cells.append(tc)
         new_row(cells)
     n_rows = 2 + len(table['rows'])
     place(shape, RIGHT_X, 0, RIGHT_W, ROW_H * n_rows)
@@ -231,8 +247,8 @@ def main():
     set_default_run(tuned, sz=950, i=0, color='1F2A44')
     place(tuned, LEFT_X + 0.03, Emu(ex.top + ex.height).inches + 0.08, LEFT_W - 0.06)
 
-    # right column: tuning chart, table heading, table, footnote
-    tune = slide.shapes.add_picture(str(HERE / 'deblurring-v3-tuning.png'), Inches(RIGHT_X), Inches(TOP),
+    # right column: validation chart, table heading, table, footnote
+    tune = slide.shapes.add_picture(str(HERE / 'deblurring-v3-validation.png'), Inches(RIGHT_X), Inches(TOP),
                                     width=Inches(RIGHT_W - 0.1))
     y = Emu(tune.top + tune.height).inches + 0.04
     heading = by_name(slide, 'TextBox 8')

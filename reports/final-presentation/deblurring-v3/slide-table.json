@@ -37,11 +37,11 @@
       "setting": "wiener-l11-lam0p1-s0p5-roi",
       "cells": {
         "S": {
-          "train": "0.066▼",
-          "val": "0.049▼"
+          "train": "0.066",
+          "val": "0.049"
         },
         "recall": {
-          "train": "0.260▼",
+          "train": "0.260",
           "val": "0.313"
         },
         "precision": {
@@ -59,11 +59,11 @@
       "setting": "rl-l7-s0p25-roi",
       "cells": {
         "S": {
-          "train": "0.067▼",
+          "train": "0.067",
           "val": "0.070"
         },
         "recall": {
-          "train": "0.256▼",
+          "train": "0.256",
           "val": "0.406"
         },
         "precision": {
@@ -89,11 +89,11 @@
           "val": "0.375"
         },
         "precision": {
-          "train": "0.244▼",
-          "val": "0.064▼"
+          "train": "0.244",
+          "val": "0.064"
         },
         "AP50": {
-          "train": "0.182▼",
+          "train": "0.182",
           "val": "0.043"
         }
       }
@@ -111,7 +111,7 @@
           "val": "0.438"
         },
         "precision": {
-          "train": "0.293▼",
+          "train": "0.293",
           "val": "0.095"
         },
         "AP50": {

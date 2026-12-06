@@ -17,7 +17,14 @@ decorrelation are not yet.
   Wiener, RL and CLAHE reach the original frames' S on training; MSR improves but stays below.
 - **Validation** (10 frames, run once after selection): only CLAHE shows no clear difference from the
   original; MSR, RL and Wiener score lower, likely because kernel sizes were tuned in 4K pixels and
-  validation is 1080p ([best-settings results](results/best-settings-v1/README.md)).
+  validation is 1080p ([best-settings results](results/best-settings-v1/README.md)). For Wiener and
+  RL this reason is not supported: deblurring train-sweep-v2 found ball streaks of similar pixel
+  length in both splits (box-shape proxy).
+- **Deblurring, final** ([train-sweep-v3](workspaces/deblurring/experiments/train-sweep-v3/README.md),
+  246 training frames including eleven-v1): strength blending and ROI restoration were added.
+  - No Wiener/RL setting beats the original frames; all 18 training CIs are below zero.
+  - The 32 new validation frames agree.
+  - Decision: no deblurring.
 
 Planned: scale-aware tuning, Uformer, decorrelation, per-method adaptations, detector fine-tuning,
 a second label review and a new held-out test session. Start with [team onboarding](docs/team-workspaces.md).

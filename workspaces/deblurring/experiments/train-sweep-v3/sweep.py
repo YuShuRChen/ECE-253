@@ -260,6 +260,17 @@ def distance(backend, params):
     return sum(params.get(k, v) != v for k, v in V1_DEFAULT[backend].items())
 
 
+def strength_stem(setting, strength):
+    """Setting name without its trailing strength token, e.g. ('rl-l7-s0p25', 0.25) -> 'rl-l7'.
+
+    Fails loudly if the name does not end with the token of its own strength (review fix, 2026-12-06;
+    replaces a split on '-s0p' that only worked for the names used so far)."""
+    token = f'-s{strength:g}'.replace('.', 'p')
+    if not setting.endswith(token):
+        raise ValueError(f'{setting}: name does not end with its strength token {token}')
+    return setting[:-len(token)]
+
+
 def rank(rows):
     return sorted(rows, key=lambda r: (-r['S'], -r['matched'], r['kept'], distance(r['backend'], r['params'])))
 
@@ -270,9 +281,15 @@ def score():
     ident, ref = load(IDENTITY, set(ids))
     specs, preds_by = [], {'identity': ident}
     for stage in ('reference', 'phaseA', 'phaseB'):
-        for cfg in sorted((CFG / stage).glob('*.yaml')) if (CFG / stage).exists() else []:
+        cfgs = sorted((CFG / stage).glob('*.yaml')) if (CFG / stage).exists() else []
+        # A missing run must not silently drop out of selection (review fix, 2026-12-06). Only Phase B may be
+        # missing entirely: the first score pass writes its configs before they are run.
+        missing = [c.stem for c in cfgs if not (ROOT / f'runs/deblurring/{PREFIX}{c.stem}/predictions.json').exists()]
+        if missing and (stage != 'phaseB' or len(missing) < len(cfgs)):
+            raise FileNotFoundError(f'{stage}: no predictions for {missing}; run them before scoring')
+        for cfg in cfgs:
             rd = f'runs/deblurring/{PREFIX}{cfg.stem}'
-            if not (ROOT / rd / 'predictions.json').exists():
+            if cfg.stem in missing:
                 continue
             c = yaml.safe_load(cfg.read_text())
             preds_by[cfg.stem] = load(rd, set(ids), ref)[0]
@@ -293,7 +310,8 @@ def score():
             p = top['params']
             write_config('phaseB', f"{top['setting']}-roi", backend, {**p, 'roi': True})
             if p['strength'] != 1:
-                write_config('phaseB', f"{top['setting'].rsplit('-s0p', 1)[0]}-s1-roi", backend, {**p, 'strength': 1.0, 'roi': True})
+                write_config('phaseB', f"{strength_stem(top['setting'], p['strength'])}-s1-roi", backend,
+                             {**p, 'strength': 1.0, 'roi': True})
         final = [r for r in rows if r['backend'] == backend and r['stage'] in ('phaseA', 'phaseB') and r['eligible']]
         if final:
             top = rank(final)[0]
@@ -389,12 +407,14 @@ def validate():
                'old (seven100)': [k for k in ids if lab[k]['label_source'] == SEVEN],
                **{v: [k for k in ids if lab[k]['video_id'] == v] for v in sorted({lab[k]['video_id'] for k in ids})}}
     rows, parts = evaluate(defaults + star + v2_only, lab, ids, thr, ident, subsets)
+    # Write before printing, so that no validation number is shown unless the run-once guard above is armed
+    # (review fix, 2026-12-06; the original run printed first and then wrote).
+    write_rows(parts, HERE / 'validation-results-by-subset.csv')
+    write_rows(rows, out)
     for name in ('new (eleven-v1)', 'old (seven100)'):
         print_table([r for r in parts if r['subset'] == name], f'validation, {name}: {len(subsets[name])} frames')
     print_table(rows, f'validation, all {len(ids)} frames')
     print(f'validation frames {len(ids)}, elongated {len(elongated_ids(lab, ids))}')
-    write_rows(parts, HERE / 'validation-results-by-subset.csv')
-    write_rows(rows, out)
 
 
 if __name__ == '__main__':

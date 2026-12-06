@@ -6,9 +6,13 @@ working tree, they are read from a git ref (default: member/chi-han-deblurring).
     uv run --frozen python reports/final-presentation/deblurring-v3/make_chart.py [git-ref]
 
 Writes next to this file:
-- deblurring-v3-tuning.png: training ΔS of every setting tried, with the v1 -> blend -> ★ path;
+- deblurring-v3-validation.png (on the slide since 2026-12-06): ΔS of the four table configs on the
+  new validation frames, with 95 % CIs and balls found;
+- deblurring-v3-tuning.png (no longer on the slide): training ΔS of every setting tried, with the
+  v1 -> blend -> ★ path;
 - slide-table.json / slide-table.md: S, recall, precision, AP50 as training / new validation, with
-  ▲▼ where the 95 % paired bootstrap CI of the difference to the original frame excludes 0.
+  ▲ where the config is better than the original frame and the 95 % paired bootstrap CI of the
+  difference excludes 0. Declines are not marked (2026-12-06); the slide footnote says so.
 """
 import csv
 import io
@@ -28,6 +32,7 @@ ROOT = HERE.parents[2]
 V3 = 'workspaces/deblurring/experiments/train-sweep-v3'
 REF = sys.argv[1] if len(sys.argv) > 1 else 'member/chi-han-deblurring'
 BG, INK, GRAY = '#F6F1E7', '#1F2A44', '#6B7280'   # deck colours (reports/project-update/figures)
+GOLD, TEAL, GREEN = '#F2C14E', '#1A7F7A', '#15803D'
 
 WIENER, RL = 'wiener-l11-lam0p1-s0p5-roi', 'rl-l7-s0p25-roi'
 ARMS = [('original frame', 'identity'), ('Wiener ★', WIENER), ('RL ★', RL),
@@ -122,6 +127,65 @@ def tuning_chart():
     print('wrote', out.relative_to(ROOT), '| settings per backend:', counts, '| all CIs below 0:', all_below)
 
 
+def validation_chart(figsize=(4.276, 2.268)):   # 1395 x 816 px, the old chart's size on the slide
+    """ΔS on the new validation frames for the table's four configs: 95 % CI, point, balls found."""
+    rows = {r['setting']: r for r in read('validation-results-by-subset-posthoc.csv') if r['subset'] == NEW_VAL}
+    base = rows['identity']
+    n, balls = int(base['balls']), int(base['matched'])
+    arms = ARMS[1:]
+    fig, (ax, side) = plt.subplots(1, 2, figsize=figsize, sharey=True, gridspec_kw={'width_ratios': [3.0, 1.45],
+                                                                                    'wspace': 0.04})
+    fig.patch.set_facecolor(BG)
+    for a in (ax, side):
+        a.patch.set_visible(False)
+    lo_all = min(ci(rows[a]['dS_ci95'])[0] for _, a in arms)
+    hi_all = max(ci(rows[a]['dS_ci95'])[1] for _, a in arms)
+    xmin, xmax = lo_all - 0.005, max(hi_all, 0) + 0.006
+    ytop = len(arms) - 0.45
+    ax.fill_between([0, xmax], -0.5, ytop, color=GREEN, alpha=0.07, lw=0, zorder=0)
+    ax.plot([0, 0], [-0.5, ytop], color=INK, ls='--', lw=1.3, zorder=1)
+    for k, (label, arm) in enumerate(arms):
+        y = len(arms) - 1 - k
+        r = rows[arm]
+        lo, hi = ci(r['dS_ci95'])
+        star = not arm.startswith('fuse-')
+        ax.plot([lo, hi], [y, y], color='#B8860B' if star else TEAL, lw=2.2, solid_capstyle='round', zorder=2)
+        if star:
+            ax.plot([float(r['dS'])], [y], '*', ms=14, color=GOLD, mec=INK, mew=1, zorder=4)
+        else:
+            ax.plot([float(r['dS'])], [y], 'D', ms=7, color=TEAL, mec=INK, mew=1, zorder=4)
+        gain, more = verdict(lo, hi) == 'better', int(r['matched']) > balls
+        side.text(0.02, y, signed(r['dS']) + (' ▲' if gain else ''), ha='left', va='center', fontsize=9.5,
+                  color=GREEN if gain else INK, weight='bold' if gain else 'normal')
+        side.text(0.9, y, r['matched'], ha='right', va='center', fontsize=9.5,
+                  color=GREEN if more else INK, weight='bold' if more else 'normal')
+    side.text(0.02, ytop, 'ΔS', ha='left', va='bottom', fontsize=8.5, color=GRAY)
+    side.text(1.0, ytop, f'balls / {n}', ha='right', va='bottom', fontsize=8.5, color=GRAY)
+    side.set_xlim(0, 1)
+    side.axis('off')
+    ax.text(0, ytop, f'original: {balls} balls', ha='center', va='bottom', fontsize=8.5, color=INK)
+    ax.text(xmax, -0.78, 'better →', ha='right', va='center', fontsize=8.5, color=GREEN)
+    ax.text(xmin, -0.78, '← worse', ha='left', va='center', fontsize=8.5, color=GRAY)
+    ax.set_yticks(range(len(arms)), [label for label, _ in reversed(arms)], fontsize=10, color=INK)
+    ax.tick_params(axis='y', length=0)
+    ax.set_ylim(-1.0, len(arms) - 0.1)
+    ax.set_xlim(xmin, xmax)
+    ax.xaxis.set_major_locator(MultipleLocator(0.02))
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: '0' if abs(x) < 1e-12 else signed(x, 2)))
+    ax.tick_params(axis='x', labelsize=8.5, colors=INK, pad=1)
+    ax.set_xlabel(f'change in S vs original frame ({n} new validation frames)', fontsize=9, color=INK, labelpad=2)
+    for spine in ('left', 'right', 'top'):
+        ax.spines[spine].set_visible(False)
+    fig.text(0.5, -0.1, 'line = 95% CI · ▲ = CI above 0 · orig. + ★ = both detections merged:\n'
+             'it only adds boxes, and S does not count the extra ones', ha='center', va='top', fontsize=7.5,
+             color=GRAY, linespacing=1.3)
+    fig.tight_layout(pad=0.3)
+    out = HERE / 'deblurring-v3-validation.png'
+    fig.savefig(out, dpi=300, bbox_inches='tight', facecolor=BG)
+    plt.close(fig)
+    print('wrote', out.relative_to(ROOT), {a: (rows[a]['dS'], rows[a]['dS_ci95'], rows[a]['matched']) for _, a in arms})
+
+
 def slide_table():
     train_s = {r['setting']: r for r in read('fusion-train-results.csv')}
     val_s = {r['setting']: r for r in read('validation-results-by-subset-posthoc.csv') if r['subset'] == NEW_VAL}
@@ -137,7 +201,7 @@ def slide_table():
         else:
             r = std[(sets[split], arm)]
             value, band = r[metric], r[f'ci_{metric}']
-        mark = '' if arm == 'identity' else {'better': '▲', 'worse': '▼', 'n.s.': ''}[verdict(*ci(band))]
+        mark = '▲' if arm != 'identity' and verdict(*ci(band)) == 'better' else ''   # declines not marked
         return f'{half_up(value):.3f}{mark}'
 
     rows = [{'config': label, 'setting': arm,
@@ -152,8 +216,9 @@ def slide_table():
     for r in rows:
         lines.append(f"| {r['config']} | " + ' | '.join(f"{r['cells'][m]['train']} | {r['cells'][m]['val']}"
                                                        for m in METRICS) + ' |')
-    (HERE / 'slide-table.md').write_text('<!-- generated by make_chart.py; ▲▼ = 95 % CI of the difference to the '
-                                         'original frame excludes 0 -->\n' + '\n'.join(lines) + '\n')
+    (HERE / 'slide-table.md').write_text('<!-- generated by make_chart.py; ▲ = better than the original frame, 95 % CI '
+                                         'of the difference excludes 0; declines are not marked -->\n'
+                                         + '\n'.join(lines) + '\n')
     print('wrote slide-table.json, slide-table.md')
     print('\n'.join(lines))
 
@@ -162,4 +227,5 @@ if __name__ == '__main__':
     plt.xkcd(scale=0.5, length=120, randomness=1)
     plt.rcParams['font.family'] = ['Comic Sans MS', 'DejaVu Sans']
     tuning_chart()
+    validation_chart()
     slide_table()
