@@ -1,0 +1,13 @@
+# train-sweep-v2; see PLAN.md
+method: wiener
+workspace: deblurring
+variant: sweep-v2-phaseA
+status: implemented
+entrypoint: workspaces.deblurring.methods:wiener
+params:
+  length_px: 11
+  angle_deg: 0
+  regularization: 0.1
+  pad: 16
+  strength: 0.5
+  roi: false

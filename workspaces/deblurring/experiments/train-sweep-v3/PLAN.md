@@ -7,8 +7,15 @@ dated plan.
 
 ## Preconditions (nothing runs before all three hold)
 
-1. Chi-Han has reviewed the eleven-v1 AI drafts, and the decisions are in a tracked review record
-   (`data/manifests/eleven-v1-review1.json`). Only frames with reviewed labels are scored (AI.md).
+1. ~~Chi-Han has reviewed the eleven-v1 AI drafts, and the decisions are in a tracked review record
+   (`data/manifests/eleven-v1-review1.json`). Only frames with reviewed labels are scored (AI.md).~~
+   Done 2026-12-05. An AI second pass prefilled suggestions; Chi-Han decided every frame:
+   - 187 accepted unchanged and 4 corrected (orders 010, 012, 160, 193);
+   - 2 excluded for a ball cut by the frame edge (orders 071, 114);
+   - order 160's draft box was on the paddle grip and now marks the in-flight ball.
+
+   `scripts/apply_eleven_review.py` builds `eleven-v1-review1` (191 frames: 156 training,
+   35 validation). The labels' SHA-256 is in the record.
 2. ~~The recording session of IMG_3783/3785/3787 is decided.~~ Decided 2026-12-05: the user
    confirmed they were recorded on the same visit as IMG_7807–7814, so all eleven are session-004.
    The new validation clips are not session-independent from the new training clips, and the report
@@ -23,9 +30,9 @@ dated plan.
 | Split | Source | Frames | Format |
 |---|---|---:|---|
 | Training | seven100-v1-review1, orders 001–090 | 90 | 3840×2160 SDR (session-001) |
-| Training | eleven-v1-review1, IMG_7807–7814 | ≤ 158 (drafts before review) | 1920×1080 HLG, fixed SDR conversion (session-004) |
+| Training | eleven-v1-review1, IMG_7807–7814 | 156 (158 drafts; 2 excluded in review) | 1920×1080 HLG, fixed SDR conversion (session-004) |
 | Validation | seven100-v1-review1, orders 091–100 | 10 | 1920×1080 HLG (session-002) |
-| Validation | eleven-v1-review1, IMG_3783/3785/3787 | ≤ 35 (drafts before review) | 1920×1080 HLG, fixed SDR conversion (session-004, shared with training) |
+| Validation | eleven-v1-review1, IMG_3783/3785/3787 | 35 (none excluded in review) | 1920×1080 HLG, fixed SDR conversion (session-004, shared with training) |
 
 - Frames that the review rejects are dropped, and the count is reported.
 - Boxes changed in review are used as reviewed.
@@ -80,6 +87,20 @@ stop and investigate.
   video shared across splits. The only session shared across splits is session-004; the test
   asserts exactly that, so any other overlap fails.
 - `workspaces/deblurring/methods.py` does not change.
+
+**As implemented (2026-12-05, before any v3 run was scored).**
+
+- The combined loader lives in this folder's `sweep.py`. The shared `analysis/best_settings.py`
+  is not changed, because the other workspaces also use its `labels_by_split`.
+- The loader refuses label files whose SHA-256 differs from their review record.
+- `sweep.py prepare` writes the frame lists (`data/frames/train-sweep-v3/`, every reviewed frame,
+  no label fields) and copies the v2 Phase A and reference configs byte for byte.
+- Beyond paths and run prefixes, the copy has three changes:
+  - the reproduction check reads the train-sweep-v2 tables;
+  - the breakdown tables (`*-by-source.csv`, `validation-results-by-subset.csv`) are new;
+  - `validate` also runs any v2 ★ that is not a v3 ★, for the old-10 reproduction check only. Its
+    rows are labelled as such.
+- `test_sweep_v3.py` holds the loader test and a frame-list test.
 
 ## Reporting
 

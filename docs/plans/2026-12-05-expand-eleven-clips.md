@@ -90,6 +90,24 @@ New version name: **eleven-v1** (frames `data/frames/eleven-v1/`, drafts
 `data/annotations/eleven-v1/`). The combined scoring set is seven100-v1-review1 + the
 reviewed eleven-v1 revision.
 
+**Review (2026-12-05, done).**
+
+- **Prefill.** An AI second pass prefilled one suggestion per frame. It flagged 11 frames and
+  measured replacement boxes on native pixels.
+- **Decisions.** Chi-Han Chiu decided all 193 frames:
+  - 187 accepted unchanged;
+  - 4 corrected (010 and 012 tightened, 193 extended across a court line, 160 moved from the
+    paddle grip to the in-flight ball);
+  - 2 excluded (071 and 114, ball cut by the frame edge).
+- **Faint tails.** For 095 and 113, the reviewer judged the faint tails to be phone video
+  processing, so the boxes stay as drafted.
+- **Record and labels.**
+  - Record: `data/manifests/eleven-v1-review1.json`. It keeps each AI suggestion next to the human
+    decision.
+  - Labels: `scripts/apply_eleven_review.py` builds `eleven-v1-review1`, 191 frames (156 training,
+    35 validation).
+- **Not done.** No second review was performed.
+
 ## Hugging Face
 
 - Upload IMG_3783/3785/3787 to `raw/session-004/` (IMG_7807–7814 are already there,
