@@ -1,0 +1,14 @@
+# train-sweep-v3 post-hoc AP50 counterfactual; see ap50.py
+method: richardson_lucy
+workspace: deblurring
+variant: sweep-v3-posthoc-ap50-phaseB
+status: implemented
+entrypoint: workspaces.deblurring.methods:richardson_lucy
+params:
+  length_px: 11
+  angle_deg: 0
+  iterations: 10
+  epsilon: 1.0e-06
+  pad: 16
+  strength: 0.5
+  roi: true
