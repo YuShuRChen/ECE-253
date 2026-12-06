@@ -1,0 +1,129 @@
+{
+  "metrics": [
+    "S",
+    "recall",
+    "precision",
+    "AP50"
+  ],
+  "splits": {
+    "train": 246,
+    "val": 32
+  },
+  "rows": [
+    {
+      "config": "original frame",
+      "setting": "identity",
+      "cells": {
+        "S": {
+          "train": "0.075",
+          "val": "0.076"
+        },
+        "recall": {
+          "train": "0.309",
+          "val": "0.344"
+        },
+        "precision": {
+          "train": "0.305",
+          "val": "0.084"
+        },
+        "AP50": {
+          "train": "0.189",
+          "val": "0.057"
+        }
+      }
+    },
+    {
+      "config": "Wiener ★",
+      "setting": "wiener-l11-lam0p1-s0p5-roi",
+      "cells": {
+        "S": {
+          "train": "0.066▼",
+          "val": "0.049▼"
+        },
+        "recall": {
+          "train": "0.260▼",
+          "val": "0.313"
+        },
+        "precision": {
+          "train": "0.350▲",
+          "val": "0.086"
+        },
+        "AP50": {
+          "train": "0.193",
+          "val": "0.040"
+        }
+      }
+    },
+    {
+      "config": "RL ★",
+      "setting": "rl-l7-s0p25-roi",
+      "cells": {
+        "S": {
+          "train": "0.067▼",
+          "val": "0.070"
+        },
+        "recall": {
+          "train": "0.256▼",
+          "val": "0.406"
+        },
+        "precision": {
+          "train": "0.303",
+          "val": "0.107"
+        },
+        "AP50": {
+          "train": "0.175",
+          "val": "0.073"
+        }
+      }
+    },
+    {
+      "config": "orig. + Wiener ★",
+      "setting": "fuse-identity+wiener-l11-lam0p1-s0p5-roi",
+      "cells": {
+        "S": {
+          "train": "0.077▲",
+          "val": "0.080"
+        },
+        "recall": {
+          "train": "0.309",
+          "val": "0.375"
+        },
+        "precision": {
+          "train": "0.244▼",
+          "val": "0.064▼"
+        },
+        "AP50": {
+          "train": "0.182▼",
+          "val": "0.043"
+        }
+      }
+    },
+    {
+      "config": "orig. + RL ★",
+      "setting": "fuse-identity+rl-l7-s0p25-roi",
+      "cells": {
+        "S": {
+          "train": "0.074",
+          "val": "0.086▲"
+        },
+        "recall": {
+          "train": "0.301",
+          "val": "0.438"
+        },
+        "precision": {
+          "train": "0.293▼",
+          "val": "0.095"
+        },
+        "AP50": {
+          "train": "0.179",
+          "val": "0.070"
+        }
+      }
+    }
+  ],
+  "sources": [
+    "fusion-train-results.csv (S, training)",
+    "validation-results-by-subset-posthoc.csv (S, new validation)",
+    "posthoc-standard-metrics.csv (recall, precision, AP50)"
+  ]
+}
