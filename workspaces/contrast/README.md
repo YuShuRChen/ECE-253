@@ -37,7 +37,12 @@ held-out labels or present illustrative images as measured gains.
 
 ## Current seed implementation
 
-Standard CLAHE is implemented and covered by shared/owner tests.
-decorrelation remains pending. Diagnostic settings are fixed examples, not tuned
+Standard CLAHE and the regularized decorrelation stretch are implemented and
+covered by owner tests. CLAHE also accepts `strength` (blend with the original)
+and `channels` (Lab L/a/b); defaults reproduce the standard method. Decorrelation
+estimates RGB covariance over the whole input frame, applies
+`g_i = target / sqrt(lam_i + delta)` per principal axis (optional gain cap and input
+blend), clips to [0, 255], and returns near-uniform inputs unchanged. Next sweep:
+[contrast-adapt-v1](experiments/contrast-adapt-v1/PLAN.md). Diagnostic settings are fixed examples, not tuned
 parameters or evidence of detection gains. See
 [the baseline experiment](../../docs/development-baselines.md).

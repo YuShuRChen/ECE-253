@@ -1,7 +1,12 @@
-# Owner supplies documented parameters and implements the corresponding function.
+# Standard fixed-gain decorrelation stretch; fixed before scoring, not tuned.
 method: decorrelation
 workspace: contrast
 variant: standard
-status: pending
+status: implemented
 entrypoint: workspaces.contrast.methods:decorrelation
-params: {}
+params:
+  target_sigma: null
+  regularization: 0.001
+  max_gain: null
+  strength: 1.0
+  sample_step: 4

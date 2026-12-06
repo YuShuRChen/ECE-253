@@ -1,0 +1,10 @@
+# contrast-adapt-v1: fixed before scoring; select on training frames only.
+method: clahe
+workspace: contrast
+variant: adapted
+status: implemented
+entrypoint: workspaces.contrast.methods:clahe
+params:
+  clip_limit: 1.0
+  tile_grid: [16, 16]
+  channels: [b]
