@@ -27,7 +27,7 @@ ARMS = [('original', ROOT / 'configs/identity.yaml'),
         ('CLAHE L+b*', EXP / 'contrast-adapt-v1/configs/clahe-Lb-clip1-tile16_16-s0p5.yaml'),
         ('decorrelation', EXP / 'contrast-robust-v6/configs/decorrelation-nocomp-noclip-s0p25.yaml'),
         ('★ CLAHE → decorr.', EXP / 'contrast-combo-v1/configs/combo-clahe-then-decorr-s0p25.yaml')]
-FRAMES = [('IMG_0417_f000013', 'Scene: look-alike background', 'same frame and crop as slide 9 · all four still miss this ball', 'scene.png', 200, 1.0),
+FRAMES = [('IMG_0417_f000013', 'Scene: look-alike background', '', 'scene.png', 200, 1.0),
           ('IMG_0419_f000054', 'Close-up: ball the original misses', 'IMG_0419_f000054 · training', 'closeup.png', 200, 1.4)]
 
 
