@@ -102,6 +102,16 @@ stop and investigate.
     rows are labelled as such.
 - `test_sweep_v3.py` holds the loader test and a frame-list test.
 
+**Post-hoc amendment (2026-12-05, after the validation run was seen).** Chi-Han Chiu dropped three
+new validation frames from the reported tables: orders 183–185, where the ball rolls on the court
+and its box is at most 8×7 px. Details:
+
+- The frames and the reason are in `posthoc-exclusions.json`.
+- `posthoc.py` re-scores the stored validation detections without them and writes
+  `validation-results*-posthoc.csv`.
+- Unchanged: the labels, training, the frozen ★s and the locked validation tables.
+- The README reports the 32-frame tables and states that the choice is post-hoc.
+
 ## Reporting
 
 - **Per setting:** everything train-sweep-v2 reports, failures included. That is S, ΔS against

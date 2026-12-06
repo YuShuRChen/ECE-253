@@ -1,0 +1,19 @@
+{
+  "purpose": "Validation frames dropped from the reported train-sweep-v3 validation tables after the single validation run.",
+  "decided_by": "Chi-Han Chiu",
+  "decision_date": "2026-12-05",
+  "timing": "post-hoc: decided after the validation results (validation-results.csv) were seen; not in PLAN.md",
+  "criterion": "The ball is rolling on the court surface (not in flight) and its reviewed box is at most 8 x 7 px at 1920 x 1080. Judged from the reviewed label boxes and the frame images, not from any detector output.",
+  "basis": "AI visual inspection of the 35 new validation frames (full frame plus zoomed crop with the reviewed box) proposed these three; the reviewer chose them over dropping IMG_3783 and IMG_3787 whole, where most balls are clearly visible and the detector misses them.",
+  "effect_note": "Every scored setting, identity included, scores 0 on these three frames, so the per-frame differences are unchanged; only the frame count (and so the averages and bootstrap CIs) changes.",
+  "scope": {
+    "labels": "eleven-v1-review1 is unchanged; its review record keeps these frames as accepted_unchanged (rolling ball kept).",
+    "training": "Not applied to training. The frozen final stars and choice.json were made with the full training set and are unchanged.",
+    "locked_tables": "validation-results.csv and validation-results-by-subset.csv (all 35 new frames) are kept as written by the locked run."
+  },
+  "frames": [
+    {"frame_id": "IMG_3787_f000036", "order": 183, "bbox_xyxy": [1265, 467, 1273, 473]},
+    {"frame_id": "IMG_3787_f000042", "order": 184, "bbox_xyxy": [1274, 468, 1282, 474]},
+    {"frame_id": "IMG_3787_f000048", "order": 185, "bbox_xyxy": [1281, 468, 1289, 475]}
+  ]
+}
