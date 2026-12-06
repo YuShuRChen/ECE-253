@@ -1,0 +1,40 @@
+{
+  "version": "eleven-v1",
+  "hf_dataset_repo": "CourtRef/ece-253",
+  "hf_dataset_revision": "3857027f9eb8691ca0507b86fbd8ef5e1050725f",
+  "commit_url": "https://huggingface.co/datasets/CourtRef/ece-253/commit/3857027f9eb8691ca0507b86fbd8ef5e1050725f",
+  "parent_revision": "a10259f6b472d47f4dfac5ab29bf1a3703e1c6d7",
+  "verified_on": "2026-12-05",
+  "verification": "Every ledger file re-downloaded at the new revision into an empty directory and byte/SHA-256 checked; every file of the parent revision compared by blob/LFS identity: unchanged except the five approved registry files; nothing removed.",
+  "verified_files": 216,
+  "verified_frame_pngs": 193,
+  "verified_bytes": 475368768,
+  "split_counts": {
+    "train": 158,
+    "validation": 35
+  },
+  "session": "session-004 for all eleven clips; validation is not session-independent from training",
+  "human_reviewed_frames": 0,
+  "annotation_status": "AI visual proposals; objects remain null; human review required before training/scoring",
+  "annotation_reference_sha256": "3dca23190dfa80e2568fa0de453f97c5b70c02280182d0206bf6e0b2fcc84476",
+  "payload_ledger": {
+    "path": "manifests/eleven-v1.sha256.json",
+    "sha256": "d20ab1ac36f0a6f3915c8ac04b5243e55bacc6b67d3cd2bcc0641fa01fc24e73"
+  },
+  "raw_added": [
+    "raw/session-004/IMG_3783.MOV",
+    "raw/session-004/IMG_3785.MOV",
+    "raw/session-004/IMG_3787.MOV"
+  ],
+  "registry_files_appended": [
+    ".gitattributes",
+    "README.md",
+    "manifests/captures-2026-12-05.csv",
+    "manifests/captures-2026-12-05.metadata.json",
+    "manifests/sessions.json"
+  ],
+  "registry_edit_authorization": "Chi-Han Chiu approved append-only edits to the teammate-maintained registry files on 2026-12-05",
+  "storage_pin_updated": false,
+  "storage_pin_note": "configs/storage.json stays at the seven100-v1 revision until the sessions-v1 GitHub change (session-path capture manifests and restore lookup) is in the repository; the legacy raw paths used by src/ece253/data.py do not exist at this revision.",
+  "private": true
+}
