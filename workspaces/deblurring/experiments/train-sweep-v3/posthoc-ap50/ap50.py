@@ -171,7 +171,8 @@ def train():
         p = top['params']
         wanted = [(f"{top['setting']}-roi", {**p, 'roi': True})]
         if p['strength'] != 1:
-            wanted.append((f"{top['setting'].rsplit('-s0p', 1)[0]}-s1-roi", {**p, 'strength': 1.0, 'roi': True}))
+            wanted.append((f"{sweep.strength_stem(top['setting'], p['strength'])}-s1-roi",
+                           {**p, 'strength': 1.0, 'roi': True}))
         print(f'{backend}: AP50 Phase-A star {top["setting"]} (AP50 {top["ap50"]})', flush=True)
         for stem, params in wanted:
             same = locked_b.get(tuple(sorted(params.items())))

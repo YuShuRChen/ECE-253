@@ -381,6 +381,25 @@ Readings:
 - **Selection.** eleven-v1 frames were selected and drafted by AI visual inspection and reviewed by
   one person; single, moving, visible balls are over-represented by design.
 - **No test set.** There is still no independent test set.
+- **One fixed PSF for every frame and ball** (added 2026-12-06, after review).
+  - **What was tested.** Each setting applies a single linear-motion PSF to the whole training set:
+    - 7 or 11 px long, measured in source pixels;
+    - 0° in 17 of the 18 settings (45° in v1 rl-angle45);
+    - the same kernel on 4K and 1080p frames.
+  - **What was not tested.** Per-ball or per-frame PSF estimation, blind deconvolution, and
+    resolution-normalised kernels. The conclusion is about a fixed global PSF, even when blended and
+    region-limited. It is not about motion deblurring in general.
+  - **The two resolutions behave differently** (`train-results-by-source.csv`).
+    - Full-strength v1 Wiener on the 90 seven100 frames (4K): ΔS +0.0076 [−0.0133, +0.0279], 40 of
+      43 balls.
+    - The same setting on the 156 eleven-v1 frames (1080p): ΔS −0.0446 [−0.0629, −0.0286], 3 of 33
+      balls.
+    - The ★s are slightly below the original on both sources: Wiener ★ −0.0032 and −0.0135, RL ★
+      −0.0065 and −0.0092.
+    - The 1080p frames are 63 % of training and dominate the pooled ΔS.
+  - **Possible cause.** This fits v2's observation that the ringing is stronger on 1080p frames,
+    which YOLO downsizes 1.5× instead of 3×. It cannot be attributed to resolution alone: resolution
+    changes together with the session, the HLG conversion and the content.
 
 ## Files and commands
 
@@ -422,3 +441,16 @@ uv run --frozen --extra detector python workspaces/deblurring/experiments/train-
   - Original frames: `runs/shared/deblur-v3-identity[-val]`.
   - The runs record `working_tree_dirty` and the source hashes.
 - **Tests:** `test_sweep_v3.py` checks the label loader and the frame lists.
+- **Code edits after the runs** (2026-12-06, after review; no result changes):
+  - `sweep.py score` stops if a config has no run, instead of leaving it out of the selection. The
+    one exception is the first pass, before any Phase B config has been run.
+  - `strength_stem()` builds the Phase B *s* = 1 name in `sweep.py` and `posthoc-ap50/ap50.py`. It
+    replaces a split on `-s0p` and fails if a name does not end with its own strength.
+  - `sweep.py validate` writes both CSVs before it prints any validation number. The locked run
+    printed first; it was not rerun.
+  - `methods.py`: the Wiener λ variable is renamed from `strength` to `lam`, because `strength` is
+    the blending parameter. A fingerprint over test inputs is byte-identical before and after.
+    Because `methods.py` changed, its hash in new runs will differ from the one recorded in these runs.
+  - **Check:** after the edits, `score`, `fuse` and `posthoc-ap50/ap50.py train` were rerun on the
+    stored runs. They rewrote every tracked CSV, both `choice.json` files and the Phase B configs
+    byte for byte, and started no new run.

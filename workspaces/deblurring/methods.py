@@ -103,9 +103,9 @@ def psf_to_otf(kernel, shape):
 def wiener(image, params):
     """Fixed-PSF H*/(|H|^2+lambda) restoration, reflect pad, native-size crop."""
     validate_rgb(image)
-    strength = float(params.get('regularization', 0.01))
+    lam = float(params.get('regularization', 0.01))     # Wiener lambda; 'strength' is the blending parameter
     pad = params.get('pad', 16)
-    if not np.isfinite(strength) or strength <= 0:
+    if not np.isfinite(lam) or lam <= 0:
         raise ValueError('regularization must be positive and finite')
     if isinstance(pad, bool) or not isinstance(pad, (int, np.integer)) or pad < 0:
         raise ValueError('pad must be a nonnegative integer')
@@ -115,7 +115,7 @@ def wiener(image, params):
     height, width = image.shape[:2]
     shape = (height + 2 * pad, width + 2 * pad)
     transfer = psf_to_otf(kernel, shape)
-    inverse = transfer.conj() / (np.abs(transfer)**2 + strength)
+    inverse = transfer.conj() / (np.abs(transfer)**2 + lam)
     restored_all = np.empty(image.shape, dtype=np.float64)
     for channel in range(3):
         source = np.pad(image[:, :, channel].astype(np.float64), pad, mode='reflect') if pad else image[:, :, channel].astype(np.float64)
