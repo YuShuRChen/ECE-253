@@ -29,6 +29,7 @@
 | `slide-table.json`、`slide-table.md` | 右下表格：S、recall、precision、AP50（訓練 / 新驗證），只標 ▲ | `make_chart.py` |
 | `deblurring-v3-slide.pptx` | 組好的單頁；頁面文字與講稿在 `make_slide.py` 的 `TEXT` | `make_slide.py` |
 | 簡報第 8 頁 | 同一頁，直接寫進簡報 | `make_slide.py --into-deck` |
+| `discussion-facts.txt` | 簡報第 10/10 頁（Discussion）右欄的數字：還原前後球的清晰度（Sobel 平均梯度、Laplacian 變異數；原解析度和 YOLO 輸入）、球和拖影在 YOLO 輸入的大小、依長寬比的原圖找到率。只用來描述，不用來選設定；需要 v3 runs | `discussion_facts.py` |
 
 依序執行（數字全部讀自 `member/chi-han-deblurring` 上的 v3 結果 CSV，圖片和偵測框讀自存好的 v3 runs）。
 v3 runs 只在本機（不在 Git 也不在 HF）；沒有 runs 時，範例圖改用 `--from-crops`，從 `example-crops/` 重畫，
@@ -42,6 +43,9 @@ uv run --frozen python reports/final-presentation/deblurring-v3/make_examples.py
 ```
 ```bash
 uv run --frozen python reports/final-presentation/deblurring-v3/make_chart.py
+```
+```bash
+uv run --frozen python reports/final-presentation/deblurring-v3/discussion_facts.py
 ```
 ```bash
 uv run --frozen --with python-pptx python reports/final-presentation/deblurring-v3/make_slide.py
