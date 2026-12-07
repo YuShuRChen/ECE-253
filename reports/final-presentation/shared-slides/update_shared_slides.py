@@ -6,7 +6,8 @@ member result slides are not touched except slide 9's page number. Safe to rerun
     uv run --frozen --with python-pptx python reports/final-presentation/shared-slides/update_shared_slides.py [--date "Month D, YYYY"]
 
 Sources of every number (see CHANGES.md):
-- deblurring: workspaces/deblurring/experiments/train-sweep-v3 (slide 8);
+- deblurring: workspaces/deblurring/experiments/train-sweep-v3 (slide 8; validation merge: 14 vs 11 balls,
+  validation-results-by-subset-posthoc.csv, new frames);
 - contrast: workspaces/contrast/experiments/contrast-combo-v1 and finetune-a-v1 (slide 9);
 - illumination: slide 7 (MSR best S 0.099; Uformer in progress);
 - data: data/manifests/eleven-v1-review1.json, seven100-v1-review1.json, eleven-v1-release.json.
@@ -58,42 +59,51 @@ NOTES = {
         'eleven clips from a new session: 156 training and 35 validation frames. Here we split by clip, so this '
         'validation set is not independent of training. Every label started as an AI draft and was reviewed by '
         'one of us. So far, only the deblurring results use the new frames.'),
-    'Limitations and Next Steps': (
+    'discussion': (
         'to be assigned · 55 s\n\n'
-        'To wrap up. After tuning, only contrast enhancement beat the original frames: CLAHE followed by '
-        'decorrelation raises S from 0.122 to 0.133 on training. Glare correction with Retinex and deblurring '
-        'stay below the original. A YOLO fine-tuned on our 90 training frames changes much more: validation S '
-        'rises from 0.14 to 0.35, and with that detector the contrast gain is no longer confirmed. Our data also '
-        'limit us. Each label was reviewed by one person, glare and contrast used only the first 100 frames, and '
-        'validation is small and not independent. Next, we test glare and deblurring with the fine-tuned '
-        'detector, finish the Uformer and try other learning-based methods, and record a held-out test session '
-        "that includes daytime play. Thank you, we're happy to take questions."),
+        'To wrap up, one artifact at a time. Glare and low light: [TBD]. '
+        'Motion blur: at full strength, Wiener and RL visibly sharpen every ball, but S did not follow. Our one '
+        'fixed kernel is likely too long for the 1080p streaks, so those frames ring, and YOLO shrinks each frame '
+        'to 1280 pixels and misses even nearly round balls two times in three. '
+        'Look-alike background: the gain comes from equalising the blue-yellow '
+        'b-star channel; lightness alone stays within noise. Plain decorrelation compressed brightness '
+        'contrast by about forty percent and dropped borderline balls. With a YOLO fine-tuned on our training '
+        'frames, no contrast setting is confirmed, and decorrelation adds false alarms. '
+        "Thank you, we're happy to take questions."),
 }
 
 TEXT = {
     'title': {'TextBox 7': 'ECE 253  ·  Final presentation'},
     'Dataset': {'TextBox 15': '291 AI-drafted ball labels, each reviewed by one of us'},
-    'Limitations and Next Steps': {
-        'TextBox 9': 'Only contrast enhancement beat the original frames',
+    'discussion': {
+        'TextBox 2': 'COMPARISON AND DISCUSSION',
+        'TextBox 5': 'Discussion and Limitations',
+        'TextBox 9': 'Only contrast enhancement beat the original on training',
         'TextBox 10': 'With the pretrained YOLO, tuned CLAHE → decorrelation beats the original on training '
                       '(S 0.133 vs 0.122, CI above 0). Tuned MSR stays below it (0.099), and so does deblurring '
-                      'on 246 training frames (ΔS −0.010 Wiener, −0.008 RL).',
+                      '(ΔS −0.010 Wiener, −0.008 RL). Deblurring lead: on 32 new validation frames, merging the '
+                      'original and RL ★ detections finds 14 vs 11 balls.',
         'TextBox 14': 'Labels are AI drafts reviewed by one of us; no second review yet. 291 frames from three '
                       'sessions is still small, and glare and contrast were scored on the first 100 frames only.',
         'TextBox 18': '10 frames from another session, at a different resolution and input type, so method effects '
                       "mix with domain shift. Deblurring's 32 new validation frames share a session with training "
                       'clips. No independent test set yet.',
-        'TextBox 22': 'Small-scale YOLO fine-tune: first result',
-        'TextBox 23': 'YOLO11n fine-tuned on the 90 training frames lifts validation S from 0.14 to 0.35. With it, '
-                      'contrast preprocessing shows no confirmed gain (all CIs include 0, 10 frames). Next: test '
-                      'glare and deblurring with it.',
-        'TextBox 27': 'Finish the Flare7k++ Uformer for glare, then try learned deblurring for motion blur and '
-                      'learned colour/contrast enhancement for look-alike backgrounds.',
-        'TextBox 31': 'Eleven clips from a new session (191 frames) were added in December. Still needed: daytime '
-                      'play, a second label review, and a new held-out session as the final test set.',
-        'TextBox 34': 'Tuned preprocessing beat the original frames only for contrast, by a small margin that a '
-                      'fine-tuned YOLO does not confirm; next we test glare and deblurring with the fine-tuned '
-                      'detector, try learning-based methods and add a held-out test session.',
+        'TextBox 19': 'Discussion by artifact',
+        'TextBox 22': 'Glare and low light',
+        'TextBox 23': '[TBD]',
+        'TextBox 26': 'Motion blur: sharper to the eye, not to YOLO',
+        'TextBox 27': 'Full-strength Wiener and RL sharpen every training ball (edge gradient 1.6–2.5×). The score '
+                      'did not follow: one fixed 7–11\u00a0px kernel fits 4K streaks (~10\u00a0px) but likely overshoots '
+                      "1080p ones (~5\u00a0px) and rings, and YOLO shrinks frames to 1280\u00a0px and finds even near-round "
+                      'balls only 24 of 71 times.',
+        'TextBox 30': 'Look-alike background: the gain is in colour, not lightness',
+        'TextBox 31': 'The gain comes from CLAHE on the blue–yellow b* channel; CLAHE on lightness alone stays '
+                      'within noise of the original. Plain decorrelation cuts brightness contrast by ~40\u00a0% and '
+                      'drops borderline balls. With a fine-tuned YOLO no setting shows a confirmed gain, and '
+                      'decorrelation adds false alarms (16–18 boxes vs 11).',
+        'TextBox 34': 'Glare and low light: [TBD]. Motion blur: deblurring visibly sharpens the ball, but one fixed '
+                      'kernel and the pretrained YOLO kept that from raising the score. Look-alike background: colour CLAHE '
+                      'gave the only training gain, which a fine-tuned YOLO does not confirm.',
     },
 }
 
@@ -121,6 +131,8 @@ def slide_key(slide):
         return 'title'
     if texts.get('TextBox 2', '').startswith('CONTRAST') and texts['TextBox 2'].endswith('UPDATE'):
         return 'contrast update'
+    if texts.get('TextBox 2', '').startswith('COMPARISON AND'):   # last page; its title changed on 2026-12-06
+        return 'discussion'
     return texts.get('TextBox 5')
 
 

@@ -1,0 +1,40 @@
+== seven100 (4K): 90 frames, YOLO input = source / 3.00
+   ball long side: median 52.0 px source, 17.3 px at YOLO input
+   streak excess (long - short): median 10.5 px source, 3.5 px at YOLO input
+   box aspect: median 1.31
+   found by the original, aspect <1.2   : 12/30 (40%)
+   found by the original, aspect 1.2-1.5: 23/38 (61%)
+   found by the original, aspect 1.5-2  : 7/18 (39%)
+   found by the original, aspect >=2    : 1/4 (25%)
+   restored / original, Sobel, source resolution             , Wiener v1, s = 1  : median 2.16, IQR 1.94-2.45, >1 in 100%
+   restored / original, Sobel, source resolution             , Wiener ★, s = 0.5 : median 1.00, IQR 0.97-1.00, >1 in 21%
+   restored / original, Sobel, source resolution             , RL v1, s = 1      : median 1.63, IQR 1.53-1.78, >1 in 100%
+   restored / original, Sobel, source resolution             , RL ★, s = 0.25    : median 1.03, IQR 1.00-1.05, >1 in 70%
+   restored / original, Laplacian variance, source resolution, Wiener v1, s = 1  : median 7.08, IQR 5.01-10.08, >1 in 100%
+   restored / original, Laplacian variance, source resolution, Wiener ★, s = 0.5 : median 0.91, IQR 0.83-1.00, >1 in 2%
+   restored / original, Laplacian variance, source resolution, RL v1, s = 1      : median 3.96, IQR 3.68-4.35, >1 in 100%
+   restored / original, Laplacian variance, source resolution, RL ★, s = 0.25    : median 1.09, IQR 1.00-1.16, >1 in 70%
+   restored / original, Sobel, YOLO input                    , Wiener v1, s = 1  : median 1.42, IQR 1.29-1.57, >1 in 100%
+   restored / original, Sobel, YOLO input                    , Wiener ★, s = 0.5 : median 1.00, IQR 0.98-1.00, >1 in 19%
+   restored / original, Sobel, YOLO input                    , RL v1, s = 1      : median 1.15, IQR 1.12-1.21, >1 in 100%
+   restored / original, Sobel, YOLO input                    , RL ★, s = 0.25    : median 1.01, IQR 1.00-1.02, >1 in 71%
+== eleven-v1 (1080p): 156 frames, YOLO input = source / 1.50
+   ball long side: median 21.0 px source, 14.0 px at YOLO input
+   streak excess (long - short): median 5.0 px source, 3.3 px at YOLO input
+   box aspect: median 1.38
+   found by the original, aspect <1.2   : 12/41 (29%)
+   found by the original, aspect 1.2-1.5: 9/48 (19%)
+   found by the original, aspect 1.5-2  : 9/31 (29%)
+   found by the original, aspect >=2    : 3/36 (8%)
+   restored / original, Sobel, source resolution             , Wiener v1, s = 1  : median 2.52, IQR 2.16-2.99, >1 in 100%
+   restored / original, Sobel, source resolution             , Wiener ★, s = 0.5 : median 1.00, IQR 1.00-1.01, >1 in 27%
+   restored / original, Sobel, source resolution             , RL v1, s = 1      : median 1.86, IQR 1.73-2.01, >1 in 100%
+   restored / original, Sobel, source resolution             , RL ★, s = 0.25    : median 1.00, IQR 1.00-1.05, >1 in 37%
+   restored / original, Laplacian variance, source resolution, Wiener v1, s = 1  : median 6.98, IQR 5.03-8.78, >1 in 100%
+   restored / original, Laplacian variance, source resolution, Wiener ★, s = 0.5 : median 1.00, IQR 0.86-1.00, >1 in 3%
+   restored / original, Laplacian variance, source resolution, RL v1, s = 1      : median 3.33, IQR 2.77-3.90, >1 in 100%
+   restored / original, Laplacian variance, source resolution, RL ★, s = 0.25    : median 1.00, IQR 1.00-1.05, >1 in 32%
+   restored / original, Sobel, YOLO input                    , Wiener v1, s = 1  : median 2.18, IQR 1.89-2.57, >1 in 100%
+   restored / original, Sobel, YOLO input                    , Wiener ★, s = 0.5 : median 1.00, IQR 1.00-1.00, >1 in 26%
+   restored / original, Sobel, YOLO input                    , RL v1, s = 1      : median 1.63, IQR 1.52-1.77, >1 in 100%
+   restored / original, Sobel, YOLO input                    , RL ★, s = 0.25    : median 1.00, IQR 1.00-1.04, >1 in 37%
