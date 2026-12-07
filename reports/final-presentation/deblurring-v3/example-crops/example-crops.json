@@ -1,0 +1,255 @@
+{
+ "threshold": 0.058215562254190445,
+ "train_frames": 246,
+ "column_counts": [
+  "76 balls found",
+  "+7 found / −40 lost",
+  "+1 found / −13 lost",
+  "+4 found / −27 lost",
+  "+0 found / −13 lost"
+ ],
+ "rows": [
+  {
+   "frame_id": "IMG_0417_f000024",
+   "shows": "Missed by the original, found after deblurring",
+   "label": "Missed by the original, found after deblurring  ·  IMG_0417_f000024, 4K",
+   "tiles": [
+    {
+     "title": "original",
+     "star": false,
+     "file": "IMG_0417_f000024__0.png",
+     "sha256": "6130795d8e6d7d281429d2846105254ffefc055ef1f998b6daf26e4d46928868",
+     "ref": [
+      60,
+      45,
+      40,
+      30
+     ],
+     "boxes": [],
+     "status": "not detected",
+     "tone": "same",
+     "ball_conf": null,
+     "kept": 0,
+     "mean_abs_diff": 0.0
+    },
+    {
+     "title": "Wiener v1, s = 1",
+     "star": false,
+     "file": "IMG_0417_f000024__1.png",
+     "sha256": "f04891a3feb3f7b5675ca050d60e260eda0c56c17d8f9a140706edc2cc95c798",
+     "ref": [
+      60,
+      45,
+      40,
+      30
+     ],
+     "boxes": [
+      [
+       61.5701904296875,
+       51.3038330078125,
+       37.152099609375,
+       20.7059326171875,
+       true
+      ]
+     ],
+     "status": "found · conf 0.47",
+     "tone": "better",
+     "ball_conf": 0.4727383553981781,
+     "kept": 4,
+     "mean_abs_diff": 5.28
+    },
+    {
+     "title": "Wiener ★, s = 0.5",
+     "star": true,
+     "file": "IMG_0417_f000024__2.png",
+     "sha256": "6b11a89594451ec2724f63c2e7a129dc91ee6ded3600d8274c7eca92b299d876",
+     "ref": [
+      60,
+      45,
+      40,
+      30
+     ],
+     "boxes": [],
+     "status": "not detected",
+     "tone": "same",
+     "ball_conf": null,
+     "kept": 0,
+     "mean_abs_diff": 2.69
+    },
+    {
+     "title": "RL v1, s = 1",
+     "star": false,
+     "file": "IMG_0417_f000024__3.png",
+     "sha256": "7f0dd67b3856b1b346f85c7720fc7d2d2d04994de60b4d7dccf7a593d57b3a59",
+     "ref": [
+      60,
+      45,
+      40,
+      30
+     ],
+     "boxes": [
+      [
+       61.7928466796875,
+       50.86181640625,
+       32.3115234375,
+       19.2615966796875,
+       true
+      ]
+     ],
+     "status": "found · conf 0.12",
+     "tone": "better",
+     "ball_conf": 0.12376566231250763,
+     "kept": 1,
+     "mean_abs_diff": 2.4
+    },
+    {
+     "title": "RL ★, s = 0.25",
+     "star": true,
+     "file": "IMG_0417_f000024__4.png",
+     "sha256": "2dec0cd64eb24a4c5a9f55bbac6c27f184393e2b632e4a817dd66f38bfaab6d8",
+     "ref": [
+      60,
+      45,
+      40,
+      30
+     ],
+     "boxes": [],
+     "status": "not detected",
+     "tone": "same",
+     "ball_conf": null,
+     "kept": 0,
+     "mean_abs_diff": 0.21
+    }
+   ]
+  },
+  {
+   "frame_id": "IMG_7809_f000006",
+   "shows": "Found by the original; a ★ raises the confidence",
+   "label": "Found by the original; a ★ raises the confidence  ·  IMG_7809_f000006, 1080p",
+   "tiles": [
+    {
+     "title": "original",
+     "star": false,
+     "file": "IMG_7809_f000006__0.png",
+     "sha256": "cc2bf6e8c7495df6465b01c867719feb8fbe596a11ca98cd57c9606fe0f235d7",
+     "ref": [
+      57,
+      42,
+      38,
+      30
+     ],
+     "boxes": [
+      [
+       56.598052978515625,
+       40.1715087890625,
+       38.4873046875,
+       30.06011962890625,
+       true
+      ]
+     ],
+     "status": "detected · conf 0.46",
+     "tone": "same",
+     "ball_conf": 0.4633587598800659,
+     "kept": 3,
+     "mean_abs_diff": 0.0
+    },
+    {
+     "title": "Wiener v1, s = 1",
+     "star": false,
+     "file": "IMG_7809_f000006__1.png",
+     "sha256": "5b4259d2dca34d2504e0135f9c17af8b9694d47fd9051ba41e46db9c63b8a8f0",
+     "ref": [
+      57,
+      42,
+      38,
+      30
+     ],
+     "boxes": [],
+     "status": "lost (orig. 0.46)",
+     "tone": "worse",
+     "ball_conf": null,
+     "kept": 0,
+     "mean_abs_diff": 11.05
+    },
+    {
+     "title": "Wiener ★, s = 0.5",
+     "star": true,
+     "file": "IMG_7809_f000006__2.png",
+     "sha256": "bbd636e5cc33328bbb6927e58283f6c5233fcc73932b2c7cfc835c7f16dadbaa",
+     "ref": [
+      57,
+      42,
+      38,
+      30
+     ],
+     "boxes": [
+      [
+       55.8638916015625,
+       40.46002197265625,
+       38.01251220703125,
+       29.1507568359375,
+       true
+      ]
+     ],
+     "status": "conf 0.54 (+0.07)",
+     "tone": "better",
+     "ball_conf": 0.5354756712913513,
+     "kept": 3,
+     "mean_abs_diff": 5.98
+    },
+    {
+     "title": "RL v1, s = 1",
+     "star": false,
+     "file": "IMG_7809_f000006__3.png",
+     "sha256": "abb81c8b1f31238f310dc90120a7d9ef0f97941946ef0889f7a33a3f85994cca",
+     "ref": [
+      57,
+      42,
+      38,
+      30
+     ],
+     "boxes": [
+      [
+       58.38616943359375,
+       40.936767578125,
+       37.6212158203125,
+       27.8294677734375,
+       true
+      ]
+     ],
+     "status": "conf 0.30 (−0.16)",
+     "tone": "worse",
+     "ball_conf": 0.30308809876441956,
+     "kept": 1,
+     "mean_abs_diff": 6.03
+    },
+    {
+     "title": "RL ★, s = 0.25",
+     "star": true,
+     "file": "IMG_7809_f000006__4.png",
+     "sha256": "ef98ae0633688c5ebd41def9ebaafc626ab1e58efb5b7f4e28f4184c78f56659",
+     "ref": [
+      57,
+      42,
+      38,
+      30
+     ],
+     "boxes": [
+      [
+       56.81475830078125,
+       40.0340576171875,
+       38.30364990234375,
+       30.057861328125,
+       true
+      ]
+     ],
+     "status": "conf 0.47 (+0.01)",
+     "tone": "better",
+     "ball_conf": 0.4697866439819336,
+     "kept": 3,
+     "mean_abs_diff": 0.91
+    }
+   ]
+  }
+ ]
+}

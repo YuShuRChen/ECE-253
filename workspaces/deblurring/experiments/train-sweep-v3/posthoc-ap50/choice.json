@@ -1,0 +1,43 @@
+{
+  "selection_metric": "AP50 (post-hoc counterfactual; the locked v3 choice uses S)",
+  "decided": "2026-12-06",
+  "kept_limit": 373.5,
+  "train_frames": 246,
+  "choice": {
+    "wiener": {
+      "phaseA_star": "wiener-l11-lam0p1-s0p5",
+      "phaseA_ap50": 0.2014,
+      "final_star": "wiener-l11-lam0p1-s0p5",
+      "final_config": "workspaces/deblurring/experiments/train-sweep-v3/configs/phaseA/wiener-l11-lam0p1-s0p5.yaml",
+      "final_params": {
+        "length_px": 11,
+        "angle_deg": 0,
+        "regularization": 0.1,
+        "pad": 16,
+        "strength": 0.5,
+        "roi": false
+      },
+      "final_ap50": 0.2014,
+      "identity_ap50": 0.1891,
+      "decision": "use"
+    },
+    "rl": {
+      "phaseA_star": "rl-l11-it10-s0p5",
+      "phaseA_ap50": 0.2155,
+      "final_star": "rl-l11-it10-s0p5",
+      "final_config": "workspaces/deblurring/experiments/train-sweep-v3/configs/phaseA/rl-l11-it10-s0p5.yaml",
+      "final_params": {
+        "length_px": 11,
+        "angle_deg": 0,
+        "iterations": 10,
+        "epsilon": 1e-06,
+        "pad": 16,
+        "strength": 0.5,
+        "roi": false
+      },
+      "final_ap50": 0.2155,
+      "identity_ap50": 0.1891,
+      "decision": "use"
+    }
+  }
+}

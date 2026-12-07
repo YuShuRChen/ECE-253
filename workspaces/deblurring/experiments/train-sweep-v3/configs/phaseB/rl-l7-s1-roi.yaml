@@ -1,0 +1,14 @@
+# train-sweep-v3; see PLAN.md
+method: richardson_lucy
+workspace: deblurring
+variant: sweep-v3-phaseB
+status: implemented
+entrypoint: workspaces.deblurring.methods:richardson_lucy
+params:
+  length_px: 7
+  angle_deg: 0
+  iterations: 20
+  epsilon: 1.0e-06
+  pad: 16
+  strength: 1.0
+  roi: true

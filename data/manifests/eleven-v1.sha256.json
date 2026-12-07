@@ -1,0 +1,878 @@
+{
+  "version": "eleven-v1",
+  "parent_revision": "a10259f6b472d47f4dfac5ab29bf1a3703e1c6d7",
+  "annotation_status": "AI visual proposals; all human objects null; not approved for training or scoring",
+  "split_counts": {
+    "train": 158,
+    "validation": 35
+  },
+  "session": "session-004 (all eleven clips; validation not session-independent)",
+  "path_policy": "Restore dataset payloads under the project data/ directory; records use data/... paths.",
+  "checksum_policy": "SHA-256 covers every file in this release commit except this ledger itself.",
+  "files": {
+    "raw/session-004/IMG_3783.MOV": {
+      "bytes": 13069645,
+      "sha256": "14472909c19de65f5309453029dcbdae229dcaf1ed0d689f60962b7c8d584371"
+    },
+    "raw/session-004/IMG_3785.MOV": {
+      "bytes": 8927313,
+      "sha256": "3a79bb736ca67dc9f04f36487ff34e8f614284abea6cb3661174bc4ed34af36c"
+    },
+    "raw/session-004/IMG_3787.MOV": {
+      "bytes": 12151610,
+      "sha256": "a75c5de5f8cab11cab19964eea9d3fecc831847f1b11648e24b888973857f86f"
+    },
+    "frames/eleven-v1/IMG_3783_f000018.png": {
+      "bytes": 2534235,
+      "sha256": "b0c5c7248232d7c6909a794a0f06f48cc52cac1a61fae992186e58f23c971ecb"
+    },
+    "frames/eleven-v1/IMG_3783_f000024.png": {
+      "bytes": 2643456,
+      "sha256": "67c1066377762ee52dd53138e4e29d8cf54556788632ad00784172c4f8a6f48c"
+    },
+    "frames/eleven-v1/IMG_3783_f000030.png": {
+      "bytes": 2627877,
+      "sha256": "dd5f876f148c38c2322b9462de2d71aae9f7e3c209f8e8b35e807599d3ccb516"
+    },
+    "frames/eleven-v1/IMG_3783_f000072.png": {
+      "bytes": 2596267,
+      "sha256": "273c56f934500f1e1bd62b335dfbe1a253d2133fd20ccc15456e999d3cca9286"
+    },
+    "frames/eleven-v1/IMG_3783_f000078.png": {
+      "bytes": 2517153,
+      "sha256": "72c28385bf43435c4599a713fd7ce6129211a8435716a87391de96c7025ac54f"
+    },
+    "frames/eleven-v1/IMG_3783_f000084.png": {
+      "bytes": 2711856,
+      "sha256": "5bf30d5b74e4124dd7461ba78289e2f6cb76766031d0bd3723e3b5cca67c6d98"
+    },
+    "frames/eleven-v1/IMG_3783_f000090.png": {
+      "bytes": 2577948,
+      "sha256": "7933b41f906f37c712cef0f11c15bc4f92d10edac9f8302e28c60a91ce39e7cf"
+    },
+    "frames/eleven-v1/IMG_3783_f000096.png": {
+      "bytes": 2480470,
+      "sha256": "3322789284c6eef5ec1cbffb6b86e4eb8b9d745699e643a30abfd60cadc212bf"
+    },
+    "frames/eleven-v1/IMG_3783_f000102.png": {
+      "bytes": 2516969,
+      "sha256": "77adab298df207301466511038f49692fda68f9d94e6905cc7cfbb9f79521bf5"
+    },
+    "frames/eleven-v1/IMG_3783_f000108.png": {
+      "bytes": 2608824,
+      "sha256": "87b54aed4b5a788009a2913c457ed3d4518eaa0ec164dfb326b2355ba12238f8"
+    },
+    "frames/eleven-v1/IMG_3783_f000126.png": {
+      "bytes": 2549690,
+      "sha256": "74109bf810978ffc6634f68682a9c3a457a257faf450b1f6be3386831069a406"
+    },
+    "frames/eleven-v1/IMG_3783_f000144.png": {
+      "bytes": 2684298,
+      "sha256": "2a3e7b82e00996edd98331eeb17b10b04d529f04c923bddabfa971ad05b8233e"
+    },
+    "frames/eleven-v1/IMG_3785_f000006.png": {
+      "bytes": 2093561,
+      "sha256": "fccfefccac2a1978604f3b93d60dcfa7d9f88f91cbcdb4643483f48cb7de2072"
+    },
+    "frames/eleven-v1/IMG_3785_f000012.png": {
+      "bytes": 2231700,
+      "sha256": "9665f0ee6e39d408f71c1a84824d144faf35495fdd34695358fbf9187d8b18b1"
+    },
+    "frames/eleven-v1/IMG_3785_f000030.png": {
+      "bytes": 2398060,
+      "sha256": "2371e993a8dd3e4d0740177fdadebc516454b8d753afb87d188aa54c5d4bbe6f"
+    },
+    "frames/eleven-v1/IMG_3785_f000042.png": {
+      "bytes": 2393816,
+      "sha256": "94ec5bc7271f80cc242e0d1c572ca8473b05c9c9958d582823096f659062bf2d"
+    },
+    "frames/eleven-v1/IMG_3785_f000060.png": {
+      "bytes": 2540682,
+      "sha256": "8813767bf81269937496f00520641accd88d1d67b91b9923086d3953c0ba406e"
+    },
+    "frames/eleven-v1/IMG_3785_f000066.png": {
+      "bytes": 2381143,
+      "sha256": "00b37f3fb26ca1fd778264741c8307079dbe7a1c78e3f733bb6d11f4977239d0"
+    },
+    "frames/eleven-v1/IMG_3785_f000084.png": {
+      "bytes": 2585100,
+      "sha256": "58eaebb3efba85f5f58ec4061a23f6dbc0e6620de9aa1e822078599fa39607c2"
+    },
+    "frames/eleven-v1/IMG_3785_f000096.png": {
+      "bytes": 2443236,
+      "sha256": "acd9df0308e0bf00bf55fc1454d5e274a9a986cd37568aa5ff247cccd08db099"
+    },
+    "frames/eleven-v1/IMG_3785_f000108.png": {
+      "bytes": 2549829,
+      "sha256": "1406339b4e364349d4de7759b07907aa289aaa84a68979f1346ab4499c05bdf8"
+    },
+    "frames/eleven-v1/IMG_3785_f000114.png": {
+      "bytes": 2456571,
+      "sha256": "1e0533e3640a53869bc82f4f8ba2fe618d64dfbe7cd66da7c959044924eebd8b"
+    },
+    "frames/eleven-v1/IMG_3785_f000120.png": {
+      "bytes": 2591740,
+      "sha256": "ea9fc8cee55c2fd8dcabfc58ae297b5e96b1ef603900bafcac70f380eef48e8e"
+    },
+    "frames/eleven-v1/IMG_3785_f000132.png": {
+      "bytes": 2505935,
+      "sha256": "2b231972a72c960cf5a63a03922634c02404c1feb2c2bdf3a35c4ca81883bfca"
+    },
+    "frames/eleven-v1/IMG_3787_f000036.png": {
+      "bytes": 2464682,
+      "sha256": "d99b03d68873e138b4290bf5ced85f362e87155dc50715f3e1b01419e42e05f7"
+    },
+    "frames/eleven-v1/IMG_3787_f000042.png": {
+      "bytes": 2433554,
+      "sha256": "b5b3777840c952856c9969a9aeac30c62e501bdbabffc378b8f2431f604ce7b9"
+    },
+    "frames/eleven-v1/IMG_3787_f000048.png": {
+      "bytes": 2548283,
+      "sha256": "621c50bc730dd1734c8e0dd80ae5390c6239405633d8d886f83ac781bc34074c"
+    },
+    "frames/eleven-v1/IMG_3787_f000060.png": {
+      "bytes": 2517686,
+      "sha256": "7730de452aba5c59f70c9070a30f3bdf80d9532c29d5b3b418fcd901394f4b6e"
+    },
+    "frames/eleven-v1/IMG_3787_f000066.png": {
+      "bytes": 2407542,
+      "sha256": "601f0a5211d4fc939f5c3e12922691fd1bbdb69895b1caf9d66f05ec8cbecff2"
+    },
+    "frames/eleven-v1/IMG_3787_f000090.png": {
+      "bytes": 2499280,
+      "sha256": "5c04741cadaaa0f841f0e5353d83411d6c65884f1da93b8922e9423ad72578fc"
+    },
+    "frames/eleven-v1/IMG_3787_f000108.png": {
+      "bytes": 2556706,
+      "sha256": "6e133a2282d7e1d486518c2fbdf2c91a773a50b7c7d6c9290c7ac64145093e8c"
+    },
+    "frames/eleven-v1/IMG_3787_f000114.png": {
+      "bytes": 2486909,
+      "sha256": "46372f40ca8e099e127f0e2fdd34e5e06483b5e366939a2acb301021da8f4c2f"
+    },
+    "frames/eleven-v1/IMG_3787_f000126.png": {
+      "bytes": 2474751,
+      "sha256": "49bf0db2d5e79e78db904860e9ccddcbc0fd9b15374ed0f97819701244f9bc20"
+    },
+    "frames/eleven-v1/IMG_3787_f000132.png": {
+      "bytes": 2504761,
+      "sha256": "233a1cde2a42c0b83d2179da5c4d1166f8d7d7a6eea1dda8a97b52a347ae20bc"
+    },
+    "frames/eleven-v1/IMG_3787_f000150.png": {
+      "bytes": 2384455,
+      "sha256": "6cbc4e72998a2126a15032571edbc542cd541556f73374c1975d41070cb7395c"
+    },
+    "frames/eleven-v1/IMG_7807_f000000.png": {
+      "bytes": 2065470,
+      "sha256": "b74d2bbea52fc333993b4fc00939afdfb5987fa01756c640f94d91b2265cb87f"
+    },
+    "frames/eleven-v1/IMG_7807_f000012.png": {
+      "bytes": 2281641,
+      "sha256": "2a1b8d3fc49f1df735f834057e57bdfb0c2b5807521c062dbaee6e8f6cfd4d68"
+    },
+    "frames/eleven-v1/IMG_7807_f000030.png": {
+      "bytes": 2180274,
+      "sha256": "39862c5f27654026ee73bf6dd30b1e628c6832375d73e16d4919ab9ca5f5340e"
+    },
+    "frames/eleven-v1/IMG_7807_f000036.png": {
+      "bytes": 2171907,
+      "sha256": "e47d78b9af6bf19580fd62ba5bbe8d93f002b967e9057525b5d9b9c1a2d5d60e"
+    },
+    "frames/eleven-v1/IMG_7807_f000066.png": {
+      "bytes": 2155573,
+      "sha256": "1a1062a8f84d98212c7d36dd4963a70c8d44fafb12ad91ed5d4074d8e5e09068"
+    },
+    "frames/eleven-v1/IMG_7807_f000072.png": {
+      "bytes": 2232976,
+      "sha256": "cda38496f6605e3e99e8eb05d20c606dd95a8c7df69da7dffffedb14e82973c9"
+    },
+    "frames/eleven-v1/IMG_7807_f000084.png": {
+      "bytes": 2333585,
+      "sha256": "bacde85233f22e60fe090633753fceb291cac2bbed1c72224e3d094a527997ad"
+    },
+    "frames/eleven-v1/IMG_7807_f000090.png": {
+      "bytes": 2300467,
+      "sha256": "c9a990d868f14526262600df21654dccb3666dec6918eac45569259be50ba4c5"
+    },
+    "frames/eleven-v1/IMG_7807_f000102.png": {
+      "bytes": 2247278,
+      "sha256": "6e6b957f6e07811138e07d3e2ae7e653812f0b11da82eb0ccba779b5a3e325d9"
+    },
+    "frames/eleven-v1/IMG_7807_f000108.png": {
+      "bytes": 2323038,
+      "sha256": "7da84811089effe54c5f809719e97eeec4771e40d0d1129164e301c02ecbaab3"
+    },
+    "frames/eleven-v1/IMG_7808_f000006.png": {
+      "bytes": 2176650,
+      "sha256": "c4746395c475ef9bfa77093e8c2878ef81ab61652a30653dd5cd34aa92c4ec48"
+    },
+    "frames/eleven-v1/IMG_7808_f000012.png": {
+      "bytes": 2257411,
+      "sha256": "c89719bf61fb092efc4b7b5318a7cfde383a2efade3d0f9d248bb04af4533db5"
+    },
+    "frames/eleven-v1/IMG_7808_f000018.png": {
+      "bytes": 2229326,
+      "sha256": "54ac9f0cc21e186e70bb61f06d69715934c20f45c278d813a26b7259ae79e514"
+    },
+    "frames/eleven-v1/IMG_7808_f000048.png": {
+      "bytes": 2244559,
+      "sha256": "f9957790a4a9238a9694b91c0475fd0ea5d41079be31a2ab2bdffb4633d09a18"
+    },
+    "frames/eleven-v1/IMG_7808_f000054.png": {
+      "bytes": 2221835,
+      "sha256": "f2c7edc1e4bad72a83bd374af7d2c0239f1e33a85dfac3f643c7feae921e1df8"
+    },
+    "frames/eleven-v1/IMG_7808_f000072.png": {
+      "bytes": 2074371,
+      "sha256": "1ff093f8507b48a44fcbb3147d115a3e1f066689d801f1014afb15d589c4f469"
+    },
+    "frames/eleven-v1/IMG_7808_f000108.png": {
+      "bytes": 2202983,
+      "sha256": "656ec8939dd509bcc07a309af56c3bfdc15492e59cd4aeb237ec56045cb4affc"
+    },
+    "frames/eleven-v1/IMG_7808_f000114.png": {
+      "bytes": 2187303,
+      "sha256": "18eb37d38001b77beb1adc34da69f0f772e9faf49e3eae14edc564f82a466b52"
+    },
+    "frames/eleven-v1/IMG_7808_f000120.png": {
+      "bytes": 2257820,
+      "sha256": "af7fd1bcac033a9b26c26e1cf0818ce568da610575bf5947fdb7658932253576"
+    },
+    "frames/eleven-v1/IMG_7808_f000180.png": {
+      "bytes": 2266050,
+      "sha256": "9067cfc13cc3361bba6270c003d7b8a6647a7c2c8d0af2a3d628596f39a1766d"
+    },
+    "frames/eleven-v1/IMG_7808_f000186.png": {
+      "bytes": 2230703,
+      "sha256": "9c7dc85a24a217ecbaf1ebe23e62b80406b14d426f8d7a4a56f21b2c168e9137"
+    },
+    "frames/eleven-v1/IMG_7808_f000198.png": {
+      "bytes": 2126936,
+      "sha256": "e54b9bd6d404402c80b5e61374dca8116730cbd593bdfbd7c726b52c8ef4a38d"
+    },
+    "frames/eleven-v1/IMG_7808_f000210.png": {
+      "bytes": 2193419,
+      "sha256": "42c0cdc5186b9457397127b592da4d396133354d1b306fce9172516992dc9094"
+    },
+    "frames/eleven-v1/IMG_7808_f000222.png": {
+      "bytes": 2116290,
+      "sha256": "c6be7bccce0681d206fc352f665d34fd00e9f2ccf79a4f29a5f009cf821b0066"
+    },
+    "frames/eleven-v1/IMG_7808_f000228.png": {
+      "bytes": 2102745,
+      "sha256": "127aece7e4f40e4d80279f72ab9bd0c07743bdf94e01c519f20ab8f7322447bf"
+    },
+    "frames/eleven-v1/IMG_7808_f000234.png": {
+      "bytes": 2171715,
+      "sha256": "44d1807470d9a121780937a7ca661e17dfac9695a4cb7b13be0847a5a9be887c"
+    },
+    "frames/eleven-v1/IMG_7808_f000240.png": {
+      "bytes": 2262539,
+      "sha256": "d2a81b17a249c26a4988614fabda92b0b4d2ea7947786b241b1fac5f20f46b9a"
+    },
+    "frames/eleven-v1/IMG_7808_f000264.png": {
+      "bytes": 2239763,
+      "sha256": "c0ccc4f1188b75231b8c290bcd26007a0af9ce7ff72b92665bb9ce5cca229b5a"
+    },
+    "frames/eleven-v1/IMG_7808_f000270.png": {
+      "bytes": 2228933,
+      "sha256": "cd77316303c0cd51f4f641e0020d42b6a12e2b100661ce2be312fdce27888f72"
+    },
+    "frames/eleven-v1/IMG_7808_f000276.png": {
+      "bytes": 2301129,
+      "sha256": "265f0d0ec124a65291e7fd50455449a067a20c321629ef41de0b700952b356ce"
+    },
+    "frames/eleven-v1/IMG_7808_f000282.png": {
+      "bytes": 2269487,
+      "sha256": "42953a0c1dca69b689727da353d4e755cdc7cf1e4af3eb78a864ad5a02fb7fc4"
+    },
+    "frames/eleven-v1/IMG_7808_f000288.png": {
+      "bytes": 2118653,
+      "sha256": "35b80b8219c775d8347f16ba1454b870d07d064092ce378d43e67e33ab4fcfcc"
+    },
+    "frames/eleven-v1/IMG_7808_f000294.png": {
+      "bytes": 2194134,
+      "sha256": "ea16e9500ee3096631a294216e71416e23a993cab3438b182b92eeb4e66755f7"
+    },
+    "frames/eleven-v1/IMG_7808_f000300.png": {
+      "bytes": 2264319,
+      "sha256": "0739d0c3a941e6e6b90b0e28c6e7aff159ff783cef49ea62c9cf7c7fe9bc1db9"
+    },
+    "frames/eleven-v1/IMG_7808_f000306.png": {
+      "bytes": 2262971,
+      "sha256": "17296c39fb698bdf97b5de0ef7fda7c5ac30232daf07f3ab117c0f8e8d12aaeb"
+    },
+    "frames/eleven-v1/IMG_7808_f000312.png": {
+      "bytes": 2311498,
+      "sha256": "ca8d394b3e4f170f0ac4542d5853bb97200f9732441d3b9bbf439166b389d907"
+    },
+    "frames/eleven-v1/IMG_7808_f000318.png": {
+      "bytes": 2179448,
+      "sha256": "cc3aa4478f5421e8821f2bf010fc8dee2aee73a71be0534c95e73af7f9e57f02"
+    },
+    "frames/eleven-v1/IMG_7808_f000324.png": {
+      "bytes": 2186663,
+      "sha256": "b574945e1d7de9118ca813daa0b5d4c7699a770e6af6c48044cfda3ae9294add"
+    },
+    "frames/eleven-v1/IMG_7808_f000330.png": {
+      "bytes": 2239503,
+      "sha256": "0922f6bffcfd345790453f4c5fc23b6753e8eb7b14f72c09b29c6aae77f09eed"
+    },
+    "frames/eleven-v1/IMG_7808_f000336.png": {
+      "bytes": 2281583,
+      "sha256": "2a0eec4bd260f58207eb8e0a6224913f51ae0da9ab1a619a9daa9cb96ffc75c5"
+    },
+    "frames/eleven-v1/IMG_7808_f000348.png": {
+      "bytes": 2314921,
+      "sha256": "9a3ff31ba859ff0e51315fddcff36449e7e7b75df6519610f496dc2799d912a6"
+    },
+    "frames/eleven-v1/IMG_7808_f000354.png": {
+      "bytes": 2163496,
+      "sha256": "a78c1710b65e6112d197bd2f178e5c0c82478c8c705d8ebc1edd3e2f1f8b9f5f"
+    },
+    "frames/eleven-v1/IMG_7808_f000360.png": {
+      "bytes": 2251823,
+      "sha256": "d77d2c7d02054751b9f6e40acf18fe73309668a2c08163f70862bce0849f5c25"
+    },
+    "frames/eleven-v1/IMG_7808_f000366.png": {
+      "bytes": 2256909,
+      "sha256": "973d76e3236320852a9ec73c2ef2f9be169d389b34fa64ac171443af919fc750"
+    },
+    "frames/eleven-v1/IMG_7808_f000372.png": {
+      "bytes": 2373386,
+      "sha256": "f6c844abcb69e93f056cf91dbcb0dec91b9b7c2926ff13d63fa6837c12ba3528"
+    },
+    "frames/eleven-v1/IMG_7808_f000378.png": {
+      "bytes": 2339712,
+      "sha256": "2a1db253277f96ea36d462d38cf27665cdccb15f9eae0e65ad8a7180bb631fe7"
+    },
+    "frames/eleven-v1/IMG_7808_f000390.png": {
+      "bytes": 2347127,
+      "sha256": "0972fa50942fcc146b28f234f1ce708270062e6987b24c3a7b3137635fb0acd9"
+    },
+    "frames/eleven-v1/IMG_7808_f000396.png": {
+      "bytes": 2441403,
+      "sha256": "9e81526ae2fca4cbac71ed0dfa56ffdf4e80d47c65b5186b349053696f4b06b0"
+    },
+    "frames/eleven-v1/IMG_7809_f000006.png": {
+      "bytes": 2007944,
+      "sha256": "23862fefa87b7c38bab27745115bd24c2da3dada45896b08804113c5dde44953"
+    },
+    "frames/eleven-v1/IMG_7809_f000012.png": {
+      "bytes": 2173116,
+      "sha256": "4f496b235a3f22d6f9c2a86fa62625c56eaa475eb530127a1eed9fb1c1028403"
+    },
+    "frames/eleven-v1/IMG_7809_f000018.png": {
+      "bytes": 2213083,
+      "sha256": "52e7068639f4fdb5862a7e977f755f5a3c8cd87e46d939179b6361b3382830cd"
+    },
+    "frames/eleven-v1/IMG_7809_f000030.png": {
+      "bytes": 2164300,
+      "sha256": "404056af037c475bb7bc6af28d34a9480c44676add02b5bd340be591d696dec6"
+    },
+    "frames/eleven-v1/IMG_7809_f000036.png": {
+      "bytes": 2197113,
+      "sha256": "015e5868eae685a477faac54b7794f63aaa16453436cce033dc4e91c86644ea7"
+    },
+    "frames/eleven-v1/IMG_7809_f000042.png": {
+      "bytes": 2212522,
+      "sha256": "d341a1e115ef3f55dc7c3148cbe0d67e5b6b09646c031884020ffa342b36fd21"
+    },
+    "frames/eleven-v1/IMG_7809_f000060.png": {
+      "bytes": 2349331,
+      "sha256": "db63276e2488ff2a99cc01b13b1b70996b8140f8c60108331239b6a00cf32eed"
+    },
+    "frames/eleven-v1/IMG_7809_f000066.png": {
+      "bytes": 2178721,
+      "sha256": "9d289b54c3c19cf2a4114640b7a9072ac94ae4988f88bbf5501f53d825e38d33"
+    },
+    "frames/eleven-v1/IMG_7809_f000072.png": {
+      "bytes": 2242792,
+      "sha256": "cd1d4a1103d5f3183ecb017babcb55e0fb70bb67c55b1cf5878182c9fd48c0bc"
+    },
+    "frames/eleven-v1/IMG_7809_f000078.png": {
+      "bytes": 2227471,
+      "sha256": "99c01e8e2c133cac93f2042d4e9cb74b5b44e5ace963aff03c23b5947bcb14d4"
+    },
+    "frames/eleven-v1/IMG_7809_f000090.png": {
+      "bytes": 2291678,
+      "sha256": "9f6a98e1fe29f6817cb56cf15fa7929aeb2c4b67b0d24d93dad11eb4fa490773"
+    },
+    "frames/eleven-v1/IMG_7809_f000102.png": {
+      "bytes": 2164555,
+      "sha256": "f4d4423981d403bdd5692277119b9208b6d8b4ba231676c192ce5056aab9900d"
+    },
+    "frames/eleven-v1/IMG_7809_f000108.png": {
+      "bytes": 2246613,
+      "sha256": "3384bc4327b141e07f196adae85daebcc31512fc1fec73e4e7e31aaa2aaa321f"
+    },
+    "frames/eleven-v1/IMG_7809_f000126.png": {
+      "bytes": 2155112,
+      "sha256": "a2c1417bbcbcc7470fe4997dc8fa0b39d2db63db39a60c5c9e844b593b057383"
+    },
+    "frames/eleven-v1/IMG_7809_f000132.png": {
+      "bytes": 2161815,
+      "sha256": "dbbb368dfa52bf541c831e5f3dbc7ced7368a479596ef479c753fb6a679fbeab"
+    },
+    "frames/eleven-v1/IMG_7809_f000138.png": {
+      "bytes": 2220778,
+      "sha256": "9b957afea4186064c7112c8c8f74ce2b6eb6a9fc7acc98cb303d25300e8cfb36"
+    },
+    "frames/eleven-v1/IMG_7809_f000144.png": {
+      "bytes": 2292734,
+      "sha256": "f5c7c75e21e7abdf3c7eb17b9bb719368179a1532a0f666ebe64c0c67900b2db"
+    },
+    "frames/eleven-v1/IMG_7809_f000150.png": {
+      "bytes": 2253481,
+      "sha256": "2d10f7b8ada8201235f92e7d46bdd209f10d71cfa76d820058b5d97253d4b015"
+    },
+    "frames/eleven-v1/IMG_7809_f000156.png": {
+      "bytes": 2328745,
+      "sha256": "0bf3b957d093f0a264091629616199e87efd47ece4beb224f4ccae724fe9aa00"
+    },
+    "frames/eleven-v1/IMG_7809_f000162.png": {
+      "bytes": 2139432,
+      "sha256": "9ad0918be418b6dabd00ce2a653af3b7ed249bb08e69b7ed8335608be59f21ad"
+    },
+    "frames/eleven-v1/IMG_7809_f000168.png": {
+      "bytes": 2230122,
+      "sha256": "1f2458db76fc49c295445e54b072e9f1bf3048b6b5be7baffe419ee118e4f3c2"
+    },
+    "frames/eleven-v1/IMG_7809_f000174.png": {
+      "bytes": 2215567,
+      "sha256": "52e7aa8dbd687da8ccbdcb8e0957ee2cdd34ea8d48ca6015d37dc8a6fd8405a3"
+    },
+    "frames/eleven-v1/IMG_7809_f000192.png": {
+      "bytes": 2179976,
+      "sha256": "6f5c95530403b2fd64a805b29cdc7d3138910f017f1d4b2bb54cc66bbe228cca"
+    },
+    "frames/eleven-v1/IMG_7809_f000198.png": {
+      "bytes": 2202897,
+      "sha256": "00e4d05dbc7bc5b1fecfd131a4fb72c08264cbacfff7804b5b8352bcd9b0ef42"
+    },
+    "frames/eleven-v1/IMG_7809_f000204.png": {
+      "bytes": 2280906,
+      "sha256": "700d7e8e65e412356fb15a924a06c146c6d662813bb5d6f58e1b918e3354c320"
+    },
+    "frames/eleven-v1/IMG_7810_f000000.png": {
+      "bytes": 2197197,
+      "sha256": "0e3a2af89f1fb4c720606aca0ef0365e54608f8989073d134fbd3b7a79f39378"
+    },
+    "frames/eleven-v1/IMG_7810_f000006.png": {
+      "bytes": 2142953,
+      "sha256": "7f97a4694965eaf167cff172f3868ba8e8ccabeda2663a7468c23a76bfdba25c"
+    },
+    "frames/eleven-v1/IMG_7810_f000012.png": {
+      "bytes": 2246100,
+      "sha256": "a98110b0babc59b21378534a245619ae534adad7f216d1dc352b429312943d48"
+    },
+    "frames/eleven-v1/IMG_7810_f000018.png": {
+      "bytes": 2229211,
+      "sha256": "a57181f0305685317b72c2140f912f308f6c3fa374c6f1ed33519581d1a4f37f"
+    },
+    "frames/eleven-v1/IMG_7810_f000024.png": {
+      "bytes": 2339968,
+      "sha256": "7a5fcaf55f2b81e8779d856f02cc0cf5944eed8a152af5f62e31eadecc0b47ce"
+    },
+    "frames/eleven-v1/IMG_7810_f000030.png": {
+      "bytes": 2154588,
+      "sha256": "c352bd8c91fdd7fd02f2014ee1aa41cd3fd0e7a946726ddafe4d09b173ba48d7"
+    },
+    "frames/eleven-v1/IMG_7810_f000036.png": {
+      "bytes": 2152778,
+      "sha256": "5302b664117b0d20f6e9ee0db7c659e6106691946589cace4b012b9640f9929d"
+    },
+    "frames/eleven-v1/IMG_7810_f000042.png": {
+      "bytes": 2194094,
+      "sha256": "d386f03781c84c961a04dca2599096fa75fc88fccf29c1ad4a311b10d3ff3239"
+    },
+    "frames/eleven-v1/IMG_7810_f000048.png": {
+      "bytes": 2250565,
+      "sha256": "968f6ca008f08e9233f46e63e38ce36b354239219beed5c61f7ac668489f7e45"
+    },
+    "frames/eleven-v1/IMG_7810_f000054.png": {
+      "bytes": 2233459,
+      "sha256": "8a0ea4cef1a106b5f429b5ea333d9e21efafa7cfef5534058e4bb073ec3163fc"
+    },
+    "frames/eleven-v1/IMG_7810_f000060.png": {
+      "bytes": 2295539,
+      "sha256": "4ab6f16d2948277358bac776d27f3eb5812ff2be56aba094f9d9131ee0dc9563"
+    },
+    "frames/eleven-v1/IMG_7810_f000066.png": {
+      "bytes": 2090293,
+      "sha256": "753efc91acbf35dc113a325162fec478dc6adfbc00075d93f6b5a0f5eea1a4ea"
+    },
+    "frames/eleven-v1/IMG_7810_f000072.png": {
+      "bytes": 2156294,
+      "sha256": "b1ee3807d8d246bad3997deb54b92f2dd354b29ea5a990dae344e0a070e05245"
+    },
+    "frames/eleven-v1/IMG_7810_f000078.png": {
+      "bytes": 2169827,
+      "sha256": "e0e4db2deab5f12f61892ce550d725f2c856c84dae77715cb20206e7777f919f"
+    },
+    "frames/eleven-v1/IMG_7810_f000084.png": {
+      "bytes": 2258049,
+      "sha256": "b77c32a997fc4626dd160bdb2d222d09ca7338bd46920ec6983bb458f9c1066f"
+    },
+    "frames/eleven-v1/IMG_7810_f000090.png": {
+      "bytes": 2207034,
+      "sha256": "2219f1fe22872c12f00429e3eb50f6c8fc4e01479f02ab919ce1418b367f3c87"
+    },
+    "frames/eleven-v1/IMG_7810_f000096.png": {
+      "bytes": 2032393,
+      "sha256": "aafdd8846027ac22d029848a26e9a81f919646b0ce431e339bafda4c45379cee"
+    },
+    "frames/eleven-v1/IMG_7810_f000102.png": {
+      "bytes": 2119967,
+      "sha256": "19eacc7d1a073ac7e6e523bbdc5b1c5a85f7b8a69809b4a2744355bd6b782e76"
+    },
+    "frames/eleven-v1/IMG_7810_f000114.png": {
+      "bytes": 2235298,
+      "sha256": "c4f30627d06847f61176172397cf4cbb5b6b97b04539a92065362f4a9f306cc2"
+    },
+    "frames/eleven-v1/IMG_7810_f000120.png": {
+      "bytes": 2296729,
+      "sha256": "2930f5d807a3b5ad5fcf01cb8c49b2ee5316d2dee10ceee9f4bb1c3aad08c4db"
+    },
+    "frames/eleven-v1/IMG_7810_f000126.png": {
+      "bytes": 2145305,
+      "sha256": "6ca718f6f23d9fa865c2ebabb56daadf90aae877e9a8648dbd988898a0a36b76"
+    },
+    "frames/eleven-v1/IMG_7810_f000150.png": {
+      "bytes": 2229017,
+      "sha256": "73775c6d201f843859963cc37e8ea80d3cafa08ef3f83066d863f2d2e6552b97"
+    },
+    "frames/eleven-v1/IMG_7810_f000156.png": {
+      "bytes": 2327092,
+      "sha256": "1944022a24971fdc2ba5fbd52684fa8a6c10f9ded52cb566c9a5a69e9b5bf2cd"
+    },
+    "frames/eleven-v1/IMG_7810_f000162.png": {
+      "bytes": 2192721,
+      "sha256": "a780e718b0dcf53b39cf6acd1a3884ce721c0983b2d2f7a724ef26c55316a24f"
+    },
+    "frames/eleven-v1/IMG_7810_f000180.png": {
+      "bytes": 2151586,
+      "sha256": "4d1aaa322039de60f942cb1548bab32bf46a88f519b0730c89323a25c262073b"
+    },
+    "frames/eleven-v1/IMG_7810_f000186.png": {
+      "bytes": 2142882,
+      "sha256": "80e76e9a43af64fcbd1c57f6f3877840f6b7311db69acc4437bbec6ddf3d53a3"
+    },
+    "frames/eleven-v1/IMG_7811_f000168.png": {
+      "bytes": 1970136,
+      "sha256": "a9a4ea6f4b9e98e220eb870f903300985f823094c78ab75c04d889d1aeeda92e"
+    },
+    "frames/eleven-v1/IMG_7811_f000174.png": {
+      "bytes": 2046731,
+      "sha256": "f6811885e247df6e98f9c4f40e19784c24b94b31595ec52789e18bd744c3c993"
+    },
+    "frames/eleven-v1/IMG_7811_f000186.png": {
+      "bytes": 2147033,
+      "sha256": "a0f1e8a769f144183611953df835ea2148b1c9d1b9b1c9c09cd97d121c13edbb"
+    },
+    "frames/eleven-v1/IMG_7811_f000198.png": {
+      "bytes": 2111266,
+      "sha256": "aa7936b97e4f3b70d5549ef73fb58e1df58aca666d6f8e9ce46ebb79526d7c56"
+    },
+    "frames/eleven-v1/IMG_7811_f000204.png": {
+      "bytes": 2157364,
+      "sha256": "fdca307251b83d39312d4d59b3e5fced08fbff8a5f217013902e3545811ead28"
+    },
+    "frames/eleven-v1/IMG_7811_f000210.png": {
+      "bytes": 2100042,
+      "sha256": "8075bcdcfde034dfe7e680ce57510be80c0a4076a4b7105ca151bcfddf6a6714"
+    },
+    "frames/eleven-v1/IMG_7811_f000216.png": {
+      "bytes": 2220342,
+      "sha256": "b222e3d39cdd6370758df4170a64397e6ff87026256f61e00d4d55e10ee1b956"
+    },
+    "frames/eleven-v1/IMG_7812_f000006.png": {
+      "bytes": 2113422,
+      "sha256": "7a9f095d41d1400803c63d3e8996463538ee96adb827cc5ac9ae94bc446b6998"
+    },
+    "frames/eleven-v1/IMG_7812_f000024.png": {
+      "bytes": 2296900,
+      "sha256": "82b617bcf395e5e3d92f344fc001c327c417c4b98b1c90430521bbf451eac40a"
+    },
+    "frames/eleven-v1/IMG_7812_f000036.png": {
+      "bytes": 2133515,
+      "sha256": "68f9ac13c8417f6ccc16a0d48436df5e71c6cef3e0fc016a757e4f9295767a1f"
+    },
+    "frames/eleven-v1/IMG_7812_f000048.png": {
+      "bytes": 2288813,
+      "sha256": "89f90ade2ab15ddd6365e22a8aae9b499ddd8704ab2899ce09bcb79c9812c888"
+    },
+    "frames/eleven-v1/IMG_7812_f000066.png": {
+      "bytes": 2275820,
+      "sha256": "65629edc618cf03cf3b1b81469bbdcc387c1013fc488b93e94e84b87809aa3ff"
+    },
+    "frames/eleven-v1/IMG_7812_f000072.png": {
+      "bytes": 2313451,
+      "sha256": "f1c2c90fa9fd45494e47105b5e86aef892227f7269f10e52f7c1e6692b253a4d"
+    },
+    "frames/eleven-v1/IMG_7812_f000078.png": {
+      "bytes": 2307656,
+      "sha256": "167c7935acdb831f27f037f47c64d35c014672588261cdb6d06542c81e20e2e7"
+    },
+    "frames/eleven-v1/IMG_7812_f000084.png": {
+      "bytes": 2354962,
+      "sha256": "31fcd97ef18360bdc461185944439c2f0fdb1727be177900ddfe5c9ec49478b5"
+    },
+    "frames/eleven-v1/IMG_7812_f000090.png": {
+      "bytes": 2309784,
+      "sha256": "b2e0075d3445432ced3bf970706812a874d209eaf69cd467b7de60ff9ed8eaec"
+    },
+    "frames/eleven-v1/IMG_7812_f000096.png": {
+      "bytes": 2077591,
+      "sha256": "0d6b4745130d4e0168a59bc528f2efc25983d6c9be2fc3aa11daa8414bf50d96"
+    },
+    "frames/eleven-v1/IMG_7812_f000102.png": {
+      "bytes": 2218590,
+      "sha256": "7398fd2bc0d025b216854e1c79595a8f53de1c5c0641ec5e9760a6b734f0ac08"
+    },
+    "frames/eleven-v1/IMG_7812_f000108.png": {
+      "bytes": 2268116,
+      "sha256": "3d06e13b9f11e04b4841d22e84f6cddd392b7066379c6b0828d63cdea8aa8fe7"
+    },
+    "frames/eleven-v1/IMG_7812_f000138.png": {
+      "bytes": 2193472,
+      "sha256": "c7d0a3d5ba726e2ba11890fa3f9295bb951ded32c7b7cd81666d7c52dfa2a258"
+    },
+    "frames/eleven-v1/IMG_7812_f000150.png": {
+      "bytes": 2184071,
+      "sha256": "f12ed36bb769ed2dacfce5321b5058c4c8f9ca149f9ccf29b73b4394b8007679"
+    },
+    "frames/eleven-v1/IMG_7812_f000162.png": {
+      "bytes": 2181978,
+      "sha256": "64f53745236e9b874295a20ff2a4d5b0b2a6c956b8acb44bebac015843f02fd8"
+    },
+    "frames/eleven-v1/IMG_7812_f000174.png": {
+      "bytes": 2258022,
+      "sha256": "bbdac1edca2c872987d1c88b6260db8d1ccc0d7e445ee992efd49792f3f67551"
+    },
+    "frames/eleven-v1/IMG_7812_f000180.png": {
+      "bytes": 2310317,
+      "sha256": "8002cc5f07ae35d206575c1860e9d8c4b1d9f2bd6291ecbf96caedc23cb59ca2"
+    },
+    "frames/eleven-v1/IMG_7812_f000186.png": {
+      "bytes": 2203603,
+      "sha256": "186d7c61c154f522389f58b3152cdc657e0cbff3d1110255417d06b4170e426a"
+    },
+    "frames/eleven-v1/IMG_7813_f000030.png": {
+      "bytes": 2165055,
+      "sha256": "78a2bf45093134fce942a57f9fc4a0a615cefae0cba32cf3fa64cf9d43b111f8"
+    },
+    "frames/eleven-v1/IMG_7813_f000036.png": {
+      "bytes": 2140790,
+      "sha256": "861493af98e9776dd405d1ac5efb354da14c9fa35a20915c6fca6fef88ad1ddc"
+    },
+    "frames/eleven-v1/IMG_7813_f000054.png": {
+      "bytes": 2236293,
+      "sha256": "9ce032b538eb29546a8b61e06ee15c0c88401834d9c662d7dac834cade020e0c"
+    },
+    "frames/eleven-v1/IMG_7813_f000060.png": {
+      "bytes": 2312876,
+      "sha256": "9f083b9f18bceb7cd3372a68f52783f68e3d304037f4005af47fecb2dee590fb"
+    },
+    "frames/eleven-v1/IMG_7813_f000066.png": {
+      "bytes": 2187280,
+      "sha256": "f2781887afaa75329683cd416ebca95e709304567ffd8ad9b5c67c9cc8a5e8d1"
+    },
+    "frames/eleven-v1/IMG_7813_f000072.png": {
+      "bytes": 2245559,
+      "sha256": "0007d24810f409a206588a9ad0d92d546c4cb62a12086a4de2ae19c34da16eb3"
+    },
+    "frames/eleven-v1/IMG_7813_f000102.png": {
+      "bytes": 2168851,
+      "sha256": "e81162f0566e59659b57d4864a9d87bc25a91d3a530a22de297c9399f227c0c6"
+    },
+    "frames/eleven-v1/IMG_7813_f000108.png": {
+      "bytes": 2225140,
+      "sha256": "6675b5f257c802005511a84af6b7855901db80e604b0b35910b0dfece37b56e7"
+    },
+    "frames/eleven-v1/IMG_7813_f000132.png": {
+      "bytes": 2188623,
+      "sha256": "6573b6167c8df765262b5f71e4db24e675ca34151ccd1f0221fb618cb41aa651"
+    },
+    "frames/eleven-v1/IMG_7813_f000138.png": {
+      "bytes": 2205473,
+      "sha256": "43485f11b9298a70b88aae6115e7b91b68d039b641ffc22d4f0277b4317194fc"
+    },
+    "frames/eleven-v1/IMG_7813_f000144.png": {
+      "bytes": 2267473,
+      "sha256": "04160229fae534d2f153d3d24cced6426abf0b783223236948da0af982f48b55"
+    },
+    "frames/eleven-v1/IMG_7813_f000150.png": {
+      "bytes": 2299808,
+      "sha256": "b210ec423d1064a9f3512ce136216d41635887dea6d6e50466ee3cbd63673783"
+    },
+    "frames/eleven-v1/IMG_7813_f000156.png": {
+      "bytes": 2366098,
+      "sha256": "199c0265835ed401ade0b9f96da219b083484ce8ea26488c406e7d63f5ce0b1b"
+    },
+    "frames/eleven-v1/IMG_7813_f000162.png": {
+      "bytes": 2176056,
+      "sha256": "9277b29d7df0ca08e1d52c967c67646ed7899712b67d6fcd46baf54a550fa45e"
+    },
+    "frames/eleven-v1/IMG_7813_f000168.png": {
+      "bytes": 2250981,
+      "sha256": "01ac43ace4c1b4aecf1add5db3a7e3ce63bf8a4ecf14904e4cec484f13e2fda7"
+    },
+    "frames/eleven-v1/IMG_7813_f000180.png": {
+      "bytes": 2325415,
+      "sha256": "fd1bb529966c08d27c13d2251c3c1da795a2390129999662729092aae2f874a3"
+    },
+    "frames/eleven-v1/IMG_7813_f000192.png": {
+      "bytes": 2214175,
+      "sha256": "0b239717a927a3ac70fad09c8a2c666840f4090638b57f29f7441ec1457b9174"
+    },
+    "frames/eleven-v1/IMG_7813_f000198.png": {
+      "bytes": 2268242,
+      "sha256": "902a10c31ea9dec524b6fd93ce61d09ba614c9a570f04683cba074b0cf9fec7d"
+    },
+    "frames/eleven-v1/IMG_7814_f000006.png": {
+      "bytes": 2347577,
+      "sha256": "4f768628e4bd7634756cc920c7d82fb063d805c771c77489fb280aab4f77532e"
+    },
+    "frames/eleven-v1/IMG_7814_f000012.png": {
+      "bytes": 2322765,
+      "sha256": "8fecc273521b41af4c28155bf55f1b42c6141767b1653dbe97d2beb2aa348af4"
+    },
+    "frames/eleven-v1/IMG_7814_f000072.png": {
+      "bytes": 2288142,
+      "sha256": "1655cabec2020f53b0d4c220823b96d7e1efe0c8390fbe223168f1a2105b9c65"
+    },
+    "frames/eleven-v1/IMG_7814_f000078.png": {
+      "bytes": 2311101,
+      "sha256": "a333926cf310294acdcf829db52b4ddc7ab8552514fa00c91b28651987271fa1"
+    },
+    "frames/eleven-v1/IMG_7814_f000084.png": {
+      "bytes": 2359944,
+      "sha256": "425ee19f96a01c5c1cea054fc464c4fceaef45325ab1f8f84e6cae12040d1ebf"
+    },
+    "frames/eleven-v1/IMG_7814_f000090.png": {
+      "bytes": 2383387,
+      "sha256": "4132b172ca2722447a5a8ed7a2523d3fa3cb18d7f66fef5c3ba625fe1828ea5b"
+    },
+    "frames/eleven-v1/IMG_7814_f000096.png": {
+      "bytes": 2224274,
+      "sha256": "e67e7ccdb0b1232b0762a15731c6cfda64be9e0817dd17c2443b7fc26a59bd18"
+    },
+    "frames/eleven-v1/IMG_7814_f000126.png": {
+      "bytes": 2293756,
+      "sha256": "bf12b50bea2d43518f053c90adf7c9648f3b5be74c056eb252729aa47ce39dc7"
+    },
+    "frames/eleven-v1/IMG_7814_f000132.png": {
+      "bytes": 2288301,
+      "sha256": "dc00361d12b299b62159801251b39608da7e960f6454cc26cb02232ef95a8641"
+    },
+    "frames/eleven-v1/IMG_7814_f000138.png": {
+      "bytes": 2341374,
+      "sha256": "39c545bdfb1ec93c319cbf07280ddaed466a9bb028c48532bff6fcedd671bc6a"
+    },
+    "frames/eleven-v1/IMG_7814_f000150.png": {
+      "bytes": 2419684,
+      "sha256": "e0c8280c002be23c89943b39c32cbaceab64be662a17fa51f661fb39e3c50bd3"
+    },
+    "frames/eleven-v1/IMG_7814_f000168.png": {
+      "bytes": 2311009,
+      "sha256": "bc92fff6de8cdf21177ff7d4f4fc2b7fa9fe8873735396641dbf1a7a5756605c"
+    },
+    "frames/eleven-v1/IMG_7814_f000186.png": {
+      "bytes": 2387932,
+      "sha256": "c0509b86d5efcf68203bddb8b90102fc383f7ac1fa6a3651f35ee9fe686f2f48"
+    },
+    "frames/eleven-v1/IMG_7814_f000198.png": {
+      "bytes": 2302505,
+      "sha256": "7e6b1f596d69bac1adc57983036694ea6b20d953fc8c7135e48bf28b9988d8e0"
+    },
+    "frames/eleven-v1/IMG_7814_f000204.png": {
+      "bytes": 2353871,
+      "sha256": "3880ae7010e479b59f7f310a495af0c41aadbd9143c8e55a0856db25a6d535b1"
+    },
+    "frames/eleven-v1/IMG_7814_f000210.png": {
+      "bytes": 2353751,
+      "sha256": "101e3ce28808163dd68fede9c9c19cdf117f528ffaac8610fe272d7b71876bb8"
+    },
+    "frames/eleven-v1/frames.json": {
+      "bytes": 127834,
+      "sha256": "bd054c26274d84a5690188ceed158abecef95c3d97e443227f1b3224ef13c68d"
+    },
+    "annotations/eleven-v1/proposals.json": {
+      "bytes": 508061,
+      "sha256": "3dca23190dfa80e2568fa0de453f97c5b70c02280182d0206bf6e0b2fcc84476"
+    },
+    "annotations/eleven-v1/train.json": {
+      "bytes": 415856,
+      "sha256": "d0c04080e4c644a140d68f1508a765a6812c56b5c9006b70169b220cdbe7d48a"
+    },
+    "annotations/eleven-v1/validation.json": {
+      "bytes": 94270,
+      "sha256": "5403d6fb1e62b1ba67cefd7a0a7408e9209cd12ec6b6aff5337ab59ff6e6f127"
+    },
+    "annotations/eleven-v1/excluded.json": {
+      "bytes": 26904,
+      "sha256": "67d06266bbdb120179ae9f7ff50e2849e41ca1aec005bef316550a37e7106849"
+    },
+    "manifests/annotation-eleven-v1.csv": {
+      "bytes": 63957,
+      "sha256": "8dfd72183664ae38b5e2588af2071255a1e831851cdb2ff49c50d681514c247a"
+    },
+    "manifests/eleven-v1-sources.csv": {
+      "bytes": 2839,
+      "sha256": "d05852dd05f58d19891909582e915a32f00389d2d30ae3aa1b53c730e8f481e1"
+    },
+    "manifests/eleven-v1-ai-selection.csv": {
+      "bytes": 16014,
+      "sha256": "253cca9d9be7f78873ee53432b677d8a46421c02a8b8aa43cd22a6583c4dec72"
+    },
+    "recipes/eleven-v1/prepare_annotation_eleven.py": {
+      "bytes": 6795,
+      "sha256": "0f781106127cc7333b1105e8e7a5357840eb6f59059a212d243a9062e3b2dfdf"
+    },
+    "recipes/eleven-v1/build_annotation_eleven.py": {
+      "bytes": 22360,
+      "sha256": "ca0c422f0cd768fa1b64548dc9dd06df8ea89828a6dcecd8225860a3b8375d08"
+    },
+    "recipes/eleven-v1/prepare_annotation_seven.py": {
+      "bytes": 4973,
+      "sha256": "51bb396733fa305537af8efd806e073354a5555f0736b17b9dfc758e2de16dc6"
+    },
+    "recipes/eleven-v1/annotation-hlg-policy.md": {
+      "bytes": 2782,
+      "sha256": "a461e068243800dcc2db65bcde5113d38131eeeae9746ec89280962aa012dcea"
+    },
+    "recipes/eleven-v1/annotation-protocol.md": {
+      "bytes": 5069,
+      "sha256": "a24e56bce22d8f0a3336b9abe32989b7dc08fec64fbcbd5c9804dacfea95711c"
+    },
+    "recipes/eleven-v1/pyproject.toml": {
+      "bytes": 743,
+      "sha256": "22a19fc4816fa7d1775d007eaa2ac0ff0cad9a17ffbfb155620357b31a42fb92"
+    },
+    "recipes/eleven-v1/uv.lock": {
+      "bytes": 105828,
+      "sha256": "ab390a9f4ebdb6d13f0a78b964d06146bbaec17d0c5d684d24134bc2bffc34e5"
+    },
+    ".gitattributes": {
+      "bytes": 4129,
+      "sha256": "a391fa4c3066f4e60e9151444d740a5b80ce7ee3d4523b6c42f850e2ea6db30c"
+    },
+    "README.md": {
+      "bytes": 9667,
+      "sha256": "043f2c5514a5f30ba0429b7bead68a8105014b5b405df2368dae5e5f2e1fc010"
+    },
+    "manifests/captures-2026-12-05.csv": {
+      "bytes": 4220,
+      "sha256": "e9aa4bb8216444799240ce8921d1ad4e5d1cea3c7d29030e8d640ef6714ccb18"
+    },
+    "manifests/captures-2026-12-05.metadata.json": {
+      "bytes": 14317,
+      "sha256": "e4753a3565092c823192c03b0f9fcc76b948f59a7bef877a2d037a4dd8d0072b"
+    },
+    "manifests/sessions.json": {
+      "bytes": 4531,
+      "sha256": "5a4c73ad1b9ed513babcc0e5d415fda8d74f81d3c3a9e4b3fcc91083e7e35326"
+    }
+  }
+}

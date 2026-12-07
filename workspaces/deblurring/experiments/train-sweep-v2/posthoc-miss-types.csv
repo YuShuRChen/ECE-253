@@ -1,0 +1,9 @@
+split,shape,balls,matched,low_conf,bad_box,nothing,median_long_px_at_detector,median_short_px_at_detector
+train,<1.2,30,12,0,1,17,20.2,17.3
+train,1.2-1.5,38,23,0,1,14,15.3,11.8
+train,1.5-2,18,7,0,0,11,17.3,10.0
+train,>=2,4,1,0,0,3,16.7,8.0
+validation,<1.2,2,1,0,1,0,21.0,19.0
+validation,1.2-1.5,4,4,0,0,0,23.0,16.0
+validation,1.5-2,3,0,0,0,3,26.0,14.7
+validation,>=2,1,0,0,0,1,42.7,12.0

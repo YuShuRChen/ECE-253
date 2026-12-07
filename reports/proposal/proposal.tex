@@ -105,6 +105,8 @@ We will first attempt to recover and document the YOLO checkpoint used in our ea
 
 Figure~\ref{fig:pipeline} defines the planned paired comparison: unprocessed input, standard A, adapted A, standard B, and adapted B for each issue. Detector weights, class mapping, confidence threshold, NMS, and input-size policy will remain identical. Both standard and adapted methods will receive a documented, comparable validation search budget; settings will be frozen before testing. Table~\ref{tab:adaptations} defines operational baselines, not universal defaults. Code revisions, weights, parameters, and paired outputs will document the planned contributions. Combined processing will be optional after individual analysis; positive, null, and negative changes will all be reported.
 
+This protocol adapts two task-driven evaluations of restoration. DeblurGAN runs a pretrained YOLO on blurred and deblurred versions of the same images and reports precision, recall, and F1 \cite{kupyn2018}; the UG$^2$ challenge workshop at CVPR 2018 scored restoration and enhancement entries by the accuracy of fixed pretrained classifiers on the processed images \cite{vidal2018,vidalmata2021}. We keep their principle that the recognizer is frozen and only its input changes, but score against human-reviewed boxes, because real footage has no sharp counterpart on which detector outputs could serve as references.
+
 \begin{table*}[t]
 \centering
 \caption{Planned standard/adapted comparisons. Search ranges and thresholds will be selected on validation data and recorded before testing.}

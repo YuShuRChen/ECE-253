@@ -1,0 +1,3623 @@
+{
+  "label_revision": "eleven-v1-review1",
+  "parent_revision": "eleven-v1-ai-draft",
+  "status": "Complete. Every frame has a human_decision; the AI prefill is kept for provenance. Apply with scripts/apply_eleven_review.py.",
+  "reviewer": "Chi-Han Chiu",
+  "review_date": "2026-12-05",
+  "scope": "All 193 eleven-v1 frames (orders 001-193; 158 train, 35 validation).",
+  "source_proposals": "data/annotations/eleven-v1/proposals.json",
+  "source_proposals_sha256": "3dca23190dfa80e2568fa0de453f97c5b70c02280182d0206bf6e0b2fcc84476",
+  "hf_dataset_revision": "3857027f9eb8691ca0507b86fbd8ef5e1050725f",
+  "ai_prefill": {
+    "by": "Claude (AI) second-pass visual review of all 193 drafts on 2026-12-05",
+    "method": "Native-pixel crops viewed up to 8x. Suggested box edges measured from CIELAB b* components and b* profiles along streaks; neighbouring candidate frames checked for order 160. No detector output was used.",
+    "meaning": "ai_suggestion is a proposal, not a review decision. Only human_decision entries count. A frame without a human_decision is unreviewed."
+  },
+  "decision_vocabulary": {
+    "accepted_unchanged": "The proposed object becomes the reference label as drafted.",
+    "corrected": "bbox_xyxy replaces the proposed box (center_xy recomputed as its midpoint); other fields carried over unless the decision gives them, such as visibility.",
+    "excluded": "The frame is left out of eleven-v1-review1 and its reason is recorded."
+  },
+  "second_review": null,
+  "second_review_note": "Not performed. The annotation protocol asks for a second member to review a sample.",
+  "recorded_by": "Recorded in the repository by Claude at the reviewer's instruction; human_decision entries restate the reviewer's chat replies on the date given.",
+  "not_reviewed": "Issue tags (motion_blur, illumination_glare, background_similarity) stay null.",
+  "progress": {
+    "human_decided": 193,
+    "pending": 0,
+    "ai_flagged_pending": []
+  },
+  "outcome": "187 accepted unchanged, 4 corrected, 2 excluded; 191 labelled frames (156 train, 35 validation).",
+  "decisions": {
+    "IMG_7807_f000000": {
+      "order": 1,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1048,
+        401,
+        1066,
+        415
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7807_f000012": {
+      "order": 2,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        889,
+        554,
+        913,
+        569
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7807_f000030": {
+      "order": 3,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1038,
+        375,
+        1068,
+        393
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7807_f000036": {
+      "order": 4,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1124,
+        372,
+        1143,
+        386
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7807_f000066": {
+      "order": 5,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1259,
+        452,
+        1271,
+        463
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7807_f000072": {
+      "order": 6,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1231,
+        438,
+        1244,
+        448
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7807_f000084": {
+      "order": 7,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1095,
+        407,
+        1119,
+        422
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7807_f000090": {
+      "order": 8,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        987,
+        452,
+        1017,
+        474
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7807_f000102": {
+      "order": 9,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        571,
+        725,
+        626,
+        749
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7807_f000108": {
+      "order": 10,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        183,
+        796,
+        301,
+        856
+      ],
+      "ai_suggestion": {
+        "action": "corrected",
+        "bbox_xyxy": [
+          183,
+          798,
+          280,
+          856
+        ],
+        "confidence": "judgement_call",
+        "reason": "The yellow streak ends at about x=278; the draft extends to x=301 to include beige debris (x ~253-300, y ~817-838). Suggested right edge 280; the debris part that overlaps the streak stays inside."
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "corrected",
+        "bbox_xyxy": [
+          183,
+          798,
+          280,
+          856
+        ],
+        "note": "Reviewer agreed the box can be tightened. Coordinates are the AI measurement."
+      }
+    },
+    "IMG_7808_f000006": {
+      "order": 11,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1194,
+        403,
+        1204,
+        412
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000012": {
+      "order": 12,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1207,
+        416,
+        1223,
+        438
+      ],
+      "ai_suggestion": {
+        "action": "corrected",
+        "bbox_xyxy": [
+          1207,
+          421,
+          1218,
+          433
+        ],
+        "confidence": "judgement_call",
+        "reason": "Ball in hand occupies about x 1208-1217, y 422-433. The draft adds about 5 px of background above and the hand below."
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "corrected",
+        "bbox_xyxy": [
+          1207,
+          421,
+          1218,
+          433
+        ],
+        "note": "Reviewer: tighten. Coordinates are the AI measurement."
+      }
+    },
+    "IMG_7808_f000018": {
+      "order": 13,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1219,
+        431,
+        1227,
+        437
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000048": {
+      "order": 14,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1320,
+        439,
+        1328,
+        447
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000054": {
+      "order": 15,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1336,
+        429,
+        1346,
+        437
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000072": {
+      "order": 16,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1405,
+        474,
+        1414,
+        485
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000108": {
+      "order": 17,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1500,
+        465,
+        1511,
+        474
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000114": {
+      "order": 18,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1515,
+        469,
+        1529,
+        479
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000120": {
+      "order": 19,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1526,
+        475,
+        1537,
+        486
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000180": {
+      "order": 20,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1165,
+        443,
+        1203,
+        454
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000186": {
+      "order": 21,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        958,
+        463,
+        999,
+        477
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000198": {
+      "order": 22,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        507,
+        535,
+        545,
+        552
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000210": {
+      "order": 23,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        824,
+        317,
+        860,
+        333
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000222": {
+      "order": 24,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1121,
+        278,
+        1145,
+        290
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000228": {
+      "order": 25,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1210,
+        305,
+        1235,
+        323
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000234": {
+      "order": 26,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1277,
+        351,
+        1293,
+        367
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000240": {
+      "order": 27,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1326,
+        410,
+        1340,
+        427
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000264": {
+      "order": 28,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1377,
+        411,
+        1394,
+        426
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000270": {
+      "order": 29,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1309,
+        362,
+        1329,
+        378
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000276": {
+      "order": 30,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1219,
+        343,
+        1247,
+        357
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000282": {
+      "order": 31,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1102,
+        366,
+        1132,
+        386
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000288": {
+      "order": 32,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        931,
+        459,
+        974,
+        493
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000294": {
+      "order": 33,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        694,
+        674,
+        735,
+        699
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000300": {
+      "order": 34,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        439,
+        605,
+        501,
+        630
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000306": {
+      "order": 35,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        559,
+        432,
+        639,
+        479
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000312": {
+      "order": 36,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        894,
+        326,
+        932,
+        346
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000318": {
+      "order": 37,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1044,
+        312,
+        1079,
+        331
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000324": {
+      "order": 38,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1135,
+        342,
+        1158,
+        358
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000330": {
+      "order": 39,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1188,
+        394,
+        1201,
+        410
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000336": {
+      "order": 40,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1215,
+        460,
+        1223,
+        471
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000348": {
+      "order": 41,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1243,
+        449,
+        1253,
+        457
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000354": {
+      "order": 42,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1244,
+        440,
+        1260,
+        458
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000360": {
+      "order": 43,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1271,
+        409,
+        1284,
+        422
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000366": {
+      "order": 44,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1303,
+        379,
+        1318,
+        391
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000372": {
+      "order": 45,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1345,
+        371,
+        1368,
+        386
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000378": {
+      "order": 46,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1407,
+        404,
+        1433,
+        426
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000390": {
+      "order": 47,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1605,
+        720,
+        1645,
+        756
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7808_f000396": {
+      "order": 48,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1729,
+        659,
+        1777,
+        686
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7809_f000006": {
+      "order": 49,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        395,
+        554,
+        433,
+        584
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7809_f000012": {
+      "order": 50,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        486,
+        509,
+        512,
+        530
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7809_f000018": {
+      "order": 51,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        522,
+        535,
+        551,
+        562
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7809_f000030": {
+      "order": 52,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1019,
+        407,
+        1057,
+        424
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7809_f000036": {
+      "order": 53,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1147,
+        404,
+        1169,
+        416
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7809_f000042": {
+      "order": 54,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1211,
+        433,
+        1226,
+        445
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7809_f000060": {
+      "order": 55,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1239,
+        431,
+        1257,
+        442
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7809_f000066": {
+      "order": 56,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1143,
+        408,
+        1166,
+        418
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7809_f000072": {
+      "order": 57,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1031,
+        408,
+        1059,
+        421
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7809_f000078": {
+      "order": 58,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        909,
+        443,
+        933,
+        457
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7809_f000090": {
+      "order": 59,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        638,
+        527,
+        664,
+        543
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7809_f000102": {
+      "order": 60,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        975,
+        447,
+        1023,
+        460
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7809_f000108": {
+      "order": 61,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1208,
+        443,
+        1247,
+        456
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7809_f000126": {
+      "order": 62,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1598,
+        534,
+        1617,
+        545
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7809_f000132": {
+      "order": 63,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1658,
+        520,
+        1681,
+        530
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7809_f000138": {
+      "order": 64,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1714,
+        540,
+        1728,
+        552
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7809_f000144": {
+      "order": 65,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1757,
+        538,
+        1772,
+        548
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7809_f000150": {
+      "order": 66,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1793,
+        547,
+        1805,
+        558
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7809_f000156": {
+      "order": 67,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1830,
+        544,
+        1842,
+        553
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7809_f000162": {
+      "order": 68,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1862,
+        547,
+        1876,
+        555
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7809_f000168": {
+      "order": 69,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1888,
+        547,
+        1900,
+        557
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7809_f000174": {
+      "order": 70,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1898,
+        555,
+        1910,
+        563
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7809_f000192": {
+      "order": 71,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1909,
+        560,
+        1920,
+        568
+      ],
+      "ai_suggestion": {
+        "action": "excluded",
+        "confidence": "clear_error",
+        "reason": "The ball is cut by the right frame edge (box reaches x=1920). The eleven-v1 selection excluded edge-truncated balls; this frame slipped through."
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "excluded",
+        "reason": "The ball is cut by the right frame edge (box reaches x=1920). The eleven-v1 selection excluded edge-truncated balls; this frame slipped through.",
+        "note": "Reviewer accepted the AI suggestion."
+      }
+    },
+    "IMG_7809_f000198": {
+      "order": 72,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1878,
+        555,
+        1894,
+        564
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7809_f000204": {
+      "order": 73,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1854,
+        556,
+        1865,
+        564
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7810_f000000": {
+      "order": 74,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        206,
+        513,
+        228,
+        532
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7810_f000006": {
+      "order": 75,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        244,
+        517,
+        268,
+        538
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7810_f000012": {
+      "order": 76,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        281,
+        492,
+        300,
+        508
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7810_f000018": {
+      "order": 77,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        297,
+        491,
+        313,
+        505
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7810_f000024": {
+      "order": 78,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        306,
+        483,
+        327,
+        498
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7810_f000030": {
+      "order": 79,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        294,
+        479,
+        312,
+        492
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7810_f000036": {
+      "order": 80,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        245,
+        480,
+        264,
+        495
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7810_f000042": {
+      "order": 81,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        235,
+        612,
+        251,
+        641
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7810_f000048": {
+      "order": 82,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        223,
+        521,
+        240,
+        544
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7810_f000054": {
+      "order": 83,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        215,
+        477,
+        231,
+        493
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7810_f000060": {
+      "order": 84,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        207,
+        471,
+        226,
+        486
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7810_f000066": {
+      "order": 85,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        216,
+        497,
+        237,
+        517
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7810_f000072": {
+      "order": 86,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        240,
+        484,
+        262,
+        500
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7810_f000078": {
+      "order": 87,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        246,
+        493,
+        265,
+        509
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7810_f000084": {
+      "order": 88,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        246,
+        557,
+        264,
+        576
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7810_f000090": {
+      "order": 89,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        684,
+        461,
+        752,
+        481
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7810_f000096": {
+      "order": 90,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        985,
+        445,
+        1029,
+        458
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7810_f000102": {
+      "order": 91,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1176,
+        471,
+        1209,
+        485
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7810_f000114": {
+      "order": 92,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1661,
+        378,
+        1681,
+        388
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7810_f000120": {
+      "order": 93,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1746,
+        362,
+        1764,
+        369
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7810_f000126": {
+      "order": 94,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1820,
+        369,
+        1834,
+        377
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7810_f000150": {
+      "order": 95,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        898,
+        675,
+        929,
+        697
+      ],
+      "ai_suggestion": {
+        "action": "corrected",
+        "bbox_xyxy": [
+          898,
+          630,
+          992,
+          697
+        ],
+        "confidence": "judgement_call",
+        "reason": "A faint yellow band runs up-right from the ball to about (990, 632); b* contrast stays >=5 to about (975, 642).",
+        "alternative": {
+          "action": "accepted_unchanged",
+          "reason": "Keep the draft if the band is not ball extent."
+        }
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer: ignore the faint tail; it looks like a phone video-processing artefact, not ball extent."
+      }
+    },
+    "IMG_7810_f000156": {
+      "order": 96,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        672,
+        664,
+        722,
+        687
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7810_f000162": {
+      "order": 97,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        354,
+        738,
+        440,
+        779
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7810_f000180": {
+      "order": 98,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1704,
+        569,
+        1754,
+        588
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7810_f000186": {
+      "order": 99,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1871,
+        626,
+        1897,
+        645
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7811_f000168": {
+      "order": 100,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1083,
+        454,
+        1119,
+        464
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7811_f000174": {
+      "order": 101,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        917,
+        491,
+        957,
+        517
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7811_f000186": {
+      "order": 102,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        511,
+        615,
+        546,
+        626
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7811_f000198": {
+      "order": 103,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        858,
+        460,
+        897,
+        476
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7811_f000204": {
+      "order": 104,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1012,
+        453,
+        1038,
+        465
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7811_f000210": {
+      "order": 105,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1107,
+        471,
+        1125,
+        484
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7811_f000216": {
+      "order": 106,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1841,
+        526,
+        1852,
+        538
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7812_f000006": {
+      "order": 107,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        840,
+        490,
+        892,
+        507
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7812_f000024": {
+      "order": 108,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1230,
+        538,
+        1242,
+        550
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7812_f000036": {
+      "order": 109,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1297,
+        532,
+        1314,
+        544
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7812_f000048": {
+      "order": 110,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1271,
+        497,
+        1283,
+        506
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7812_f000066": {
+      "order": 111,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1192,
+        631,
+        1208,
+        652
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7812_f000072": {
+      "order": 112,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1769,
+        543,
+        1779,
+        551
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7812_f000078": {
+      "order": 113,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1176,
+        655,
+        1195,
+        682
+      ],
+      "ai_suggestion": {
+        "action": "corrected",
+        "bbox_xyxy": [
+          1176,
+          641,
+          1195,
+          682
+        ],
+        "confidence": "judgement_call",
+        "reason": "A thin faint trail (about 3 px wide) runs from the top of the ball up to y=641.",
+        "alternative": {
+          "action": "accepted_unchanged",
+          "reason": "Keep the draft if the trail is not ball extent."
+        }
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer: ignore the faint tail; it looks like a phone video-processing artefact, not ball extent."
+      }
+    },
+    "IMG_7812_f000084": {
+      "order": 114,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1895,
+        408,
+        1920,
+        425
+      ],
+      "ai_suggestion": {
+        "action": "excluded",
+        "confidence": "clear_error",
+        "reason": "The ball is cut by the right frame edge (box reaches x=1920). The eleven-v1 selection excluded edge-truncated balls; this frame slipped through."
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "excluded",
+        "reason": "The ball is cut by the right frame edge (box reaches x=1920). The eleven-v1 selection excluded edge-truncated balls; this frame slipped through.",
+        "note": "Reviewer accepted the AI suggestion."
+      }
+    },
+    "IMG_7812_f000090": {
+      "order": 115,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1131,
+        489,
+        1147,
+        508
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7812_f000096": {
+      "order": 116,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1112,
+        456,
+        1130,
+        472
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7812_f000102": {
+      "order": 117,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1099,
+        463,
+        1114,
+        477
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7812_f000108": {
+      "order": 118,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1088,
+        490,
+        1103,
+        508
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7812_f000138": {
+      "order": 119,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1016,
+        533,
+        1035,
+        544
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7812_f000150": {
+      "order": 120,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        823,
+        528,
+        847,
+        545
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7812_f000162": {
+      "order": 121,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        579,
+        607,
+        610,
+        634
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7812_f000174": {
+      "order": 122,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        650,
+        504,
+        674,
+        527
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7812_f000180": {
+      "order": 123,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        721,
+        494,
+        736,
+        504
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7812_f000186": {
+      "order": 124,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        763,
+        502,
+        777,
+        512
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7813_f000030": {
+      "order": 125,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1072,
+        538,
+        1099,
+        547
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7813_f000036": {
+      "order": 126,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        918,
+        564,
+        952,
+        582
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7813_f000054": {
+      "order": 127,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        537,
+        603,
+        573,
+        620
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7813_f000060": {
+      "order": 128,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        823,
+        520,
+        863,
+        536
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7813_f000066": {
+      "order": 129,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        981,
+        507,
+        1007,
+        518
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7813_f000072": {
+      "order": 130,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1076,
+        520,
+        1094,
+        531
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7813_f000102": {
+      "order": 131,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        978,
+        531,
+        1006,
+        542
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7813_f000108": {
+      "order": 132,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        816,
+        561,
+        849,
+        577
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7813_f000132": {
+      "order": 133,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        645,
+        519,
+        674,
+        532
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7813_f000138": {
+      "order": 134,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        805,
+        483,
+        833,
+        497
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7813_f000144": {
+      "order": 135,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        908,
+        481,
+        931,
+        493
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7813_f000150": {
+      "order": 136,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        984,
+        495,
+        1002,
+        509
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7813_f000156": {
+      "order": 137,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1040,
+        524,
+        1054,
+        535
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7813_f000162": {
+      "order": 138,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1054,
+        516,
+        1063,
+        526
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7813_f000168": {
+      "order": 139,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1058,
+        520,
+        1070,
+        531
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7813_f000180": {
+      "order": 140,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1093,
+        659,
+        1110,
+        674
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7813_f000192": {
+      "order": 141,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1108,
+        659,
+        1133,
+        688
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7813_f000198": {
+      "order": 142,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1136,
+        855,
+        1165,
+        913
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7814_f000006": {
+      "order": 143,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1591,
+        561,
+        1602,
+        572
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7814_f000012": {
+      "order": 144,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1079,
+        451,
+        1089,
+        457
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7814_f000072": {
+      "order": 145,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1557,
+        455,
+        1570,
+        479
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7814_f000078": {
+      "order": 146,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1605,
+        347,
+        1624,
+        369
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7814_f000084": {
+      "order": 147,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1663,
+        253,
+        1685,
+        275
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7814_f000090": {
+      "order": 148,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1733,
+        182,
+        1758,
+        201
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7814_f000096": {
+      "order": 149,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1821,
+        143,
+        1852,
+        159
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7814_f000126": {
+      "order": 150,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1086,
+        511,
+        1097,
+        522
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7814_f000132": {
+      "order": 151,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1073,
+        500,
+        1085,
+        510
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7814_f000138": {
+      "order": 152,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1059,
+        522,
+        1071,
+        538
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7814_f000150": {
+      "order": 153,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1012,
+        663,
+        1032,
+        681
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7814_f000168": {
+      "order": 154,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1071,
+        532,
+        1086,
+        546
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7814_f000186": {
+      "order": 155,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        1034,
+        574,
+        1047,
+        583
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7814_f000198": {
+      "order": 156,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        999,
+        587,
+        1015,
+        599
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7814_f000204": {
+      "order": 157,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        982,
+        595,
+        996,
+        609
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_7814_f000210": {
+      "order": 158,
+      "split": "train",
+      "proposed_bbox_xyxy": [
+        962,
+        599,
+        977,
+        614
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_3783_f000018": {
+      "order": 159,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        541,
+        312,
+        555,
+        324
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_3783_f000024": {
+      "order": 160,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        1444,
+        675,
+        1462,
+        694
+      ],
+      "ai_suggestion": {
+        "action": "corrected",
+        "bbox_xyxy": [
+          591,
+          297,
+          619,
+          308
+        ],
+        "visibility": "visible",
+        "confidence": "clear_error",
+        "reason": "The draft box is on the yellow paddle grip between the fingers, not a ball. A clear in-flight streak is visible at about x 591-619, y 297-308, overlapping the top of the net tape. It lies between the balls drafted in the neighbouring candidates (order 159, f000018, at x 541-555; order 161, f000030, at x 697-729). The left end fades into the net tape.",
+        "alternative": {
+          "action": "excluded",
+          "reason": "Exclude instead if the in-flight streak is not accepted as the ball."
+        }
+      },
+      "human_finding": {
+        "date": "2026-12-05",
+        "note": "Reviewer: the drafted in-hand target is wrong; there is no ball in the hand."
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "corrected",
+        "bbox_xyxy": [
+          591,
+          297,
+          619,
+          308
+        ],
+        "visibility": "visible",
+        "note": "Reviewer accepted the AI suggestion. Relabel to the in-flight ball; coordinates are the AI measurement."
+      }
+    },
+    "IMG_3783_f000030": {
+      "order": 161,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        697,
+        334,
+        729,
+        354
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_3783_f000072": {
+      "order": 162,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        458,
+        8,
+        479,
+        37
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_3783_f000078": {
+      "order": 163,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        430,
+        112,
+        448,
+        142
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_3783_f000084": {
+      "order": 164,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        413,
+        228,
+        429,
+        255
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_3783_f000090": {
+      "order": 165,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        409,
+        348,
+        423,
+        373
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_3783_f000096": {
+      "order": 166,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        406,
+        406,
+        419,
+        426
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_3783_f000102": {
+      "order": 167,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        399,
+        353,
+        416,
+        368
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_3783_f000108": {
+      "order": 168,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        399,
+        338,
+        412,
+        348
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_3783_f000126": {
+      "order": 169,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        1270,
+        430,
+        1284,
+        439
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_3783_f000144": {
+      "order": 170,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        1678,
+        513,
+        1720,
+        532
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_3785_f000006": {
+      "order": 171,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        1486,
+        456,
+        1504,
+        472
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_3785_f000012": {
+      "order": 172,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        1448,
+        500,
+        1475,
+        525
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_3785_f000030": {
+      "order": 173,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        500,
+        313,
+        545,
+        326
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_3785_f000042": {
+      "order": 174,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        165,
+        422,
+        191,
+        442
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_3785_f000060": {
+      "order": 175,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        228,
+        463,
+        266,
+        476
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_3785_f000066": {
+      "order": 176,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        413,
+        471,
+        456,
+        491
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_3785_f000084": {
+      "order": 177,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        1119,
+        630,
+        1153,
+        642
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_3785_f000096": {
+      "order": 178,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        767,
+        541,
+        799,
+        554
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_3785_f000108": {
+      "order": 179,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        736,
+        570,
+        756,
+        582
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_3785_f000114": {
+      "order": 180,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        820,
+        584,
+        841,
+        597
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_3785_f000120": {
+      "order": 181,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        911,
+        599,
+        929,
+        609
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_3785_f000132": {
+      "order": 182,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        1603,
+        578,
+        1620,
+        593
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_3787_f000036": {
+      "order": 183,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        1265,
+        467,
+        1273,
+        473
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged",
+        "confidence": "judgement_call",
+        "reason": "Slowly rolling ball (8x6 px) just before a pickup; three near-duplicate validation frames. It is moving, so the static/pickup-pause exclusion does not clearly apply.",
+        "alternative": {
+          "action": "excluded",
+          "reason": "Exclude as part of a ball-pickup sequence."
+        }
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted the AI suggestion. The rolling ball is kept."
+      }
+    },
+    "IMG_3787_f000042": {
+      "order": 184,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        1274,
+        468,
+        1282,
+        474
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged",
+        "confidence": "judgement_call",
+        "reason": "Slowly rolling ball (8x6 px) just before a pickup; three near-duplicate validation frames. It is moving, so the static/pickup-pause exclusion does not clearly apply.",
+        "alternative": {
+          "action": "excluded",
+          "reason": "Exclude as part of a ball-pickup sequence."
+        }
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted the AI suggestion. The rolling ball is kept."
+      }
+    },
+    "IMG_3787_f000048": {
+      "order": 185,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        1281,
+        468,
+        1289,
+        475
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged",
+        "confidence": "judgement_call",
+        "reason": "Slowly rolling ball (8x6 px) just before a pickup; three near-duplicate validation frames. It is moving, so the static/pickup-pause exclusion does not clearly apply.",
+        "alternative": {
+          "action": "excluded",
+          "reason": "Exclude as part of a ball-pickup sequence."
+        }
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted the AI suggestion. The rolling ball is kept."
+      }
+    },
+    "IMG_3787_f000060": {
+      "order": 186,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        1332,
+        508,
+        1375,
+        526
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_3787_f000066": {
+      "order": 187,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        1519,
+        495,
+        1552,
+        507
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_3787_f000090": {
+      "order": 188,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        650,
+        338,
+        681,
+        353
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_3787_f000108": {
+      "order": 189,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        334,
+        423,
+        349,
+        435
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_3787_f000114": {
+      "order": 190,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        272,
+        406,
+        296,
+        425
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_3787_f000126": {
+      "order": 191,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        357,
+        335,
+        388,
+        353
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_3787_f000132": {
+      "order": 192,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        495,
+        322,
+        537,
+        345
+      ],
+      "ai_suggestion": {
+        "action": "accepted_unchanged"
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "accepted_unchanged",
+        "note": "Reviewer accepted all remaining unflagged drafts unchanged, answering \"after viewing the review pages, record the other 182 as accepted unchanged?\" with \"accept all\"."
+      }
+    },
+    "IMG_3787_f000150": {
+      "order": 193,
+      "split": "validation",
+      "proposed_bbox_xyxy": [
+        1507,
+        850,
+        1545,
+        880
+      ],
+      "ai_suggestion": {
+        "action": "corrected",
+        "bbox_xyxy": [
+          1505,
+          840,
+          1596,
+          881
+        ],
+        "confidence": "clear_error",
+        "reason": "The streak crosses a white court line, where it blends into the line. The draft covers only the left segment (to x=1545); the right segment continues to about x=1596. Suggested box covers both segments; soft edges, about +/-3 px."
+      },
+      "human_decision": {
+        "date": "2026-12-05",
+        "action": "corrected",
+        "bbox_xyxy": [
+          1505,
+          840,
+          1596,
+          881
+        ],
+        "note": "Reviewer accepted the AI suggestion. Coordinates are the AI measurement."
+      }
+    }
+  },
+  "labels_path": "data/annotations/eleven-v1-review1/labels.json",
+  "labels_sha256": "bac55b67aa4b964617f3502752f8f1c527af5a85e99b6985607a063f9498eb0a"
+}
