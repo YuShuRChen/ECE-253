@@ -1,0 +1,6 @@
+method: resize_roundtrip
+workspace: illumination
+variant: scale-control-v1
+status: implemented
+entrypoint: workspaces.illumination.methods:resize_roundtrip
+params: {}

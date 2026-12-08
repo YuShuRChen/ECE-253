@@ -1,0 +1,273 @@
+{
+  "archive_sha256": "0e4462e8bec99827a7d906fef16e715d3abbf01a8c8274ac75ceba406594da1d",
+  "plan_sha256": "263432aa28fa2186a10833d956e4d3864b0595cc078c65e2a2da10d75eff0376",
+  "runner_sha256": "de72d2cea32ca518b1247ca537519db35c271665dbdc355f248039d3e6815e28",
+  "source_hashes": {
+    "configs/all-frames-v1.yaml": "f8b1de4eb9c7f655d909f8d020f64b8bc779a4fd88ba92b6091d8b778811ec27",
+    "configs/detector.yaml": "e4303cb5808255a03f6372873a9c6e969e5dd85751c745d380365cebc1044534",
+    "configs/development.yaml": "f78fa9603d5f64d42d3e724b74fd671bf33ede76eac24ba90abcbe45c17654d4",
+    "configs/identity.yaml": "7a64e6173f517a91de11a30cce5364133fc872366cecc5f9b644acf63f3d882c",
+    "models/flare7kpp-uformer.json": "15e6901f23bde3e6b14ba595dd3efc0c739bdb4e321c33e4a30e548c88069b81",
+    "models/yolo11n.json": "9075c501f6e88301acd84bdb3f15415c0caaae7f1bc317db15bf6ff1b736f99b",
+    "pyproject.toml": "98cdb71e4250e602dff7cd4acb2e51f5160d6d3c6d9fe7c02fd3165777c4df49",
+    "scripts/apply_seven100_review.py": "1cc9619311d24bffb897ac07d04048c645f1019039cb23ee58c5d53873792861",
+    "scripts/build_annotation_seven.py": "2ff861daac635fb28f422c2939c7995cb0dbc079686b8b03c8afb2412c8f7cf5",
+    "scripts/build_frame_archive_index.py": "350dd02ceab2ff9d943abbdd385ac2d4f082536514533439e6dc51679ed6ee2a",
+    "scripts/build_html_index.py": "308540227ec2addb63fc2415a0646f9744dd5bf5e57e261c2d92adeff19ac055",
+    "scripts/build_labbook.py": "680660225a4ad69a71fb7ff3ddb2e1b42cb86a6f8c0abf957ab06ff487dac6ce",
+    "scripts/check_repository.py": "f23e68142842abf1d6eaa95b8ad9eb6bd61ba80bee8688164c145f86c481ee19",
+    "scripts/prepare_annotation_seven.py": "25718901648775ed8a6aecce3f5e255fe682059bdf4cc86930fa23ea4f830120",
+    "scripts/prepare_hf_dataset.py": "1b5a25bc420ab3bbb310f2a78042b22c03f800b589c096442baff262dcd684db",
+    "scripts/run_development_baselines.py": "cca24f32cd9359f15705a794b73cd306f220371ab2e90a8f9e792ae6ec41b22e",
+    "scripts/score_seven100.py": "a4326b79ab4a6693a2ff3273bb386411188e4606ef14bd333ca50ba8ec289a9c",
+    "src/ece253/__init__.py": "e3d9dffc0cf82665267cfec1f92081f564853f75cddfa1050c44d1661476cc5f",
+    "src/ece253/annotations.py": "5542531a48b0cb4bcdfec1dfa58120492f1f67da3c7c6271475ba03014dee5ac",
+    "src/ece253/cli.py": "6d5810a27b3dc3c8f63f99881fa0ae10a1e2ad4022ae3f8696d1822c14eaf6ea",
+    "src/ece253/color.py": "f0fd6aadb5ea2343f1c32fb27b60752ab6c28cf7df4a5841affc0fb5fa70a095",
+    "src/ece253/data.py": "f8f1d82bb33e425c298d9daae3cc4f5d586a411c51a0955e66eeb3abd53d6882",
+    "src/ece253/detector.py": "bec142f441f4d16cd8c0425a5ab104f247b15d1b4c963c0e393703cffa834d97",
+    "src/ece253/diagnostics.py": "a125e2336dae978db6955b296c010f3647efc54d8cc1dec99ca10466428c3a66",
+    "src/ece253/evaluation.py": "e4c81777d94b2b4efd73b917cc024dbb0ef3bf37181ef6f660e746c7333d1277",
+    "src/ece253/frame_archive.py": "575d1129f12935e660edc7d58f6f505c5a3c0c210755584dd90eae3639e3d67d",
+    "src/ece253/frame_inspection.py": "1eb4904c908c1d98e7fd92836606d9b6c65eb66a1f68445b13bd054f5c4da544",
+    "src/ece253/pipeline.py": "51034c7081c666a2dc65e4a2f93bf30b5f6a87524cf1116ae7b53c513bd5100c",
+    "src/ece253/processing.py": "ff57d444e86f363c1618ce807f58cabf362be77d5358cee1229ad77ac74b454d",
+    "src/ece253/video.py": "e45f6b921c0b916809167b13c50f20511bb08025f78ca2e0ea5c50464906708b",
+    "uv.lock": "77af5a57c00a110c59078fe89d28c0159823ae12a61690067f28a36c76047bff",
+    "workspaces/contrast/__init__.py": "860cc4452d551183ed80f3e2d46703b0bad3d8008dc12d899a6def22e5f3e3f2",
+    "workspaces/contrast/configs/clahe.yaml": "ed80099fd0a1f8a796331e28ec9ecea4b498865b1a656bab230752260f7b5be5",
+    "workspaces/contrast/configs/decorrelation.yaml": "1b3e60577006fb48b33d9b4fdd4eabbbd9c03f2036e4c48b891918cfe92bc703",
+    "workspaces/contrast/methods.py": "0e7d9f67280a9e153dfb53f436ed7852b2ad873f469b14a52f109e5b4f56bedc",
+    "workspaces/deblurring/__init__.py": "860cc4452d551183ed80f3e2d46703b0bad3d8008dc12d899a6def22e5f3e3f2",
+    "workspaces/deblurring/configs/richardson_lucy.yaml": "932ab103796d7f2065cc914cdcd5ec3a61b4b1994c45d7bdef9601b01f195316",
+    "workspaces/deblurring/configs/wiener.yaml": "23846ddc273870c79a0d6774354796ae5fbad869bd4e2820016571f8eaac2a87",
+    "workspaces/deblurring/methods.py": "e2302aa02fa2f1a2679139ed18ab7cafd2a4d78b19fb4c3deefb9e1755f27c53",
+    "workspaces/illumination/__init__.py": "860cc4452d551183ed80f3e2d46703b0bad3d8008dc12d899a6def22e5f3e3f2",
+    "workspaces/illumination/checkpoints.py": "bcd66090529895cf04f696cbb1ce7466f098c60225450bd657b4fef18e876d92",
+    "workspaces/illumination/configs/msr.yaml": "01729a09e194ce550b57567e4ec2cd365d86e37f9371070607a324f2a121f493",
+    "workspaces/illumination/configs/msr_adapted.yaml": "e7cd61fa2183d25742d38f39446b4760ac1a8b474bfd08505e90b36646928326",
+    "workspaces/illumination/configs/uformer.yaml": "490d71ab3d0c61e84ffe4c16ab8c2ec9a094d1fa5ed3bea714455a1946b72f09",
+    "workspaces/illumination/configs/uformer_adapted.yaml": "5cdabb51838d347ed5681fded69b6c04e1445d5cd5d299e8cc6c9dfc83322215",
+    "workspaces/illumination/highlights.py": "f8498fb2cf2694500603d6b44e5caa63a5b89649ee1fcef15f21348a7b631b5d",
+    "workspaces/illumination/inspect.py": "77556af3a46ac106531c4f905aac782354167a14234d65c3fc7a2d80723f4e2c",
+    "workspaces/illumination/inspection.py": "4f42c628b12438357b10b8477c419701a64643007a9363ff9d6b5fc65bfbf0fb",
+    "workspaces/illumination/methods.py": "9f5b3144e04b7bb648d5d1da34a9d84ab6bfff0d2b791b29eae42e7943e0ed0b",
+    "workspaces/illumination/prepare_uformer.py": "3ec08cc8f4c3a204ebd1e98d0fc64749636c976c0fff317e22518e54cabfc6ff",
+    "workspaces/illumination/tiling.py": "bc696fe7705d6994c89d1f8a6a544b21db4d0c3a0196c16b4f009a360afa0030",
+    "workspaces/illumination/uformer_backend.py": "03036443eea463b3bde18f5fd161d493c02d377a8871b5c617240061dcef6e84",
+    "workspaces/illumination/uformer_context.py": "8c3d80d7804dfc03b4cd56bb8ef2ebc5ba059a6e2b488e3b6c27a97876ee3564",
+    "workspaces/illumination/vendor/__init__.py": "a03f678809f44f16163680917adaa892405a9c23193ae196c3b4ed3b044c3029",
+    "workspaces/illumination/vendor/flare7k/LICENSE": "cfd654022bdc44fdd809670d50239bcb1ebf2f4a661dca7e328f93c269538246",
+    "workspaces/illumination/vendor/flare7k/UPSTREAM.json": "b22927f512a2b9dd22c521252b2f769d5895250f0986da02be2f7d92898e0d3f",
+    "workspaces/illumination/vendor/flare7k/__init__.py": "a03f678809f44f16163680917adaa892405a9c23193ae196c3b4ed3b044c3029",
+    "workspaces/illumination/vendor/flare7k/uformer_arch.py": "361414b180d3d6f8408b4262b25c0af84f53b37922c09ff0c7476d351f5eccdf"
+  },
+  "detector": {
+    "checkpoint": "models/pretrained/yolo11n.pt",
+    "checkpoint_manifest": "models/yolo11n.json",
+    "classes": [
+      32
+    ],
+    "expected_class": "sports ball",
+    "imgsz": 1280,
+    "conf": 0.05,
+    "iou": 0.7,
+    "max_det": 100,
+    "device": "cpu"
+  },
+  "model": {
+    "name": "YOLO11n",
+    "path": "models/pretrained/yolo11n.pt",
+    "source": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt",
+    "sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+    "bytes": 5613764,
+    "training_source": "upstream COCO pretrained; not pickleball-fine-tuned",
+    "purpose": "initial diagnostic baseline; no accuracy claimed"
+  },
+  "identity_config": {
+    "method": "identity",
+    "workspace": "shared",
+    "variant": "baseline",
+    "status": "implemented",
+    "entrypoint": "identity",
+    "params": {}
+  },
+  "status": "complete",
+  "run_root": "runs/illumination/allframes-pretrained-v1",
+  "frames_total": 4352,
+  "frames_completed": 4352,
+  "videos_total": 22,
+  "runs": {
+    "IMG_0416": {
+      "path": "runs/illumination/allframes-pretrained-v1/videos/IMG_0416",
+      "frames": 87,
+      "run_json_sha256": "a5bb539a0d4e01fe5ac10dd81d504548f77c1b22bdac174662530835262a53ec",
+      "predictions_sha256": "f334ca613f47b3f4200a769762e4403681d831ebbd7ed75bd858c521c6170ac3"
+    },
+    "IMG_0417": {
+      "path": "runs/illumination/allframes-pretrained-v1/videos/IMG_0417",
+      "frames": 104,
+      "run_json_sha256": "9771f11361c9ea1cef3de4f2853e32e67653ff43a050043cf3693fa5ae00892a",
+      "predictions_sha256": "e6e1236137dbe60523c4945063e6659f9d2ae9f120e820ad6d3b30ed76d451f6"
+    },
+    "IMG_0419": {
+      "path": "runs/illumination/allframes-pretrained-v1/videos/IMG_0419",
+      "frames": 82,
+      "run_json_sha256": "cd83585e7c5ac0fce169cbf4e7f30471cee6bc0710ae63cf62f1d3d8d5c26269",
+      "predictions_sha256": "12c5e07db780b5893a7f17644198d8ff190182d92f6ce01a906be2563ddb5762"
+    },
+    "IMG_0420": {
+      "path": "runs/illumination/allframes-pretrained-v1/videos/IMG_0420",
+      "frames": 130,
+      "run_json_sha256": "c3401ddd7782d769c860b7c278ae8d2d6410be8c88736cd3952ccaad5260355e",
+      "predictions_sha256": "c5bf3b288bab934fe2bea99268527e4d5c9ff34f74385be7d065d569855e4437"
+    },
+    "IMG_0526": {
+      "path": "runs/illumination/allframes-pretrained-v1/videos/IMG_0526",
+      "frames": 54,
+      "run_json_sha256": "b2c84bdfc6d038e0fc3dfaa2abe91f2c0077ced06620c2f46f0da24b6249d0fd",
+      "predictions_sha256": "25d81cd8f900364969503fa86b2a39abcd14993e8ba59f69fa7d4744e884d8d0"
+    },
+    "IMG_0527": {
+      "path": "runs/illumination/allframes-pretrained-v1/videos/IMG_0527",
+      "frames": 157,
+      "run_json_sha256": "9831e19c925a438b22d1fd2239768c8f89d418ec50f316edf364238e52864e69",
+      "predictions_sha256": "109465e716f582a757d56d5864702b598871ee3050058d96442f1a4eb7cb351a"
+    },
+    "IMG_0528": {
+      "path": "runs/illumination/allframes-pretrained-v1/videos/IMG_0528",
+      "frames": 423,
+      "run_json_sha256": "ee65dee0031499c5cf5a0b5efe828bc5c49b25a5ea9012290e7345310a5007c9",
+      "predictions_sha256": "7d851fdd691e3b15fc97df3412469b96099e06649a6434e94217b189cdebb316"
+    },
+    "IMG_0529": {
+      "path": "runs/illumination/allframes-pretrained-v1/videos/IMG_0529",
+      "frames": 452,
+      "run_json_sha256": "f5f95f157ada1d455c22c4d5de5ef15a56f0827889fcd20a06961b5853c2bcf0",
+      "predictions_sha256": "b01cb8fe66d927eb55e2f77539521d93d8841d82890fe5aa898b018b6a6e250a"
+    },
+    "IMG_0530": {
+      "path": "runs/illumination/allframes-pretrained-v1/videos/IMG_0530",
+      "frames": 97,
+      "run_json_sha256": "2897c447306457d7ab774a411f75577695ad7ffa2be8aca0a0366950458367a4",
+      "predictions_sha256": "e93c4b090200a40021f5a0b2b7e851f1968a2d2cd47ccac997b9929a9a63c0da"
+    },
+    "IMG_0531": {
+      "path": "runs/illumination/allframes-pretrained-v1/videos/IMG_0531",
+      "frames": 100,
+      "run_json_sha256": "311458197e57aaba2436aa430b1fe02fa3794354a443bf52f69f0dff5aff13e7",
+      "predictions_sha256": "5e79f8d4e83b90867d6b83595f815ad401e90e45f2af646233869187c311aaf9"
+    },
+    "IMG_0532": {
+      "path": "runs/illumination/allframes-pretrained-v1/videos/IMG_0532",
+      "frames": 153,
+      "run_json_sha256": "03e268322dcd91596b207ea8a23d9190e488135dad85e014589364a74c0d55d7",
+      "predictions_sha256": "8c532aad07b50da3f5fec08788a4d82e6816188c4b2051b5556b1abfcd300595"
+    },
+    "IMG_2041": {
+      "path": "runs/illumination/allframes-pretrained-v1/videos/IMG_2041",
+      "frames": 119,
+      "run_json_sha256": "daa236391d9ef3fe2add862a2726d09700bca6136080c6b9deefd2edd04f4981",
+      "predictions_sha256": "df06a54dcef6756c92f2b4cf21fd9ce002020d90f617d653ec74ec043f1aeb14"
+    },
+    "IMG_2044": {
+      "path": "runs/illumination/allframes-pretrained-v1/videos/IMG_2044",
+      "frames": 154,
+      "run_json_sha256": "ed4d15cec4454b203367ca3d85fd6d89ff5d04efa3c015fc29b9da2289435d7a",
+      "predictions_sha256": "190b6d05d0c0bbf3e0889cc2228c1375c36e6e9fd27d4844b6c1581543984ea9"
+    },
+    "IMG_2045": {
+      "path": "runs/illumination/allframes-pretrained-v1/videos/IMG_2045",
+      "frames": 231,
+      "run_json_sha256": "8404aa7ea57a83ca49342d22f7487990c9ac947224a71868fd261bea17d1adea",
+      "predictions_sha256": "f6c9cfba4f12ca1782101d0e67e505a6007d28244acc40d18d7553a56726d37a"
+    },
+    "IMG_7807": {
+      "path": "runs/illumination/allframes-pretrained-v1/videos/IMG_7807",
+      "frames": 167,
+      "run_json_sha256": "596d22f089df53d95f05db75d9f463c0bb1aa0b1b347a4f79d9aab49f55b024b",
+      "predictions_sha256": "e5c41116c405c242ab69acf5b91260adab26d6fa10a3a9a68ac528fe7ec24aa1"
+    },
+    "IMG_7808": {
+      "path": "runs/illumination/allframes-pretrained-v1/videos/IMG_7808",
+      "frames": 409,
+      "run_json_sha256": "3efcc39edf0aefed8091a8ca0b480e52aabf11314dba52027f9bb39be77ba5e4",
+      "predictions_sha256": "59d6586af1cf105c5a83e666ed582ec79fd0fb077a180d50e28ea42aa69baaab"
+    },
+    "IMG_7809": {
+      "path": "runs/illumination/allframes-pretrained-v1/videos/IMG_7809",
+      "frames": 210,
+      "run_json_sha256": "6eb86ab17046845e5ca450ea164a917c31ac63af92769e732ccd991457a9df3a",
+      "predictions_sha256": "b677613b837eae0ff950799891db4f759d39ddec3eea5b4e66b04791fe28211d"
+    },
+    "IMG_7810": {
+      "path": "runs/illumination/allframes-pretrained-v1/videos/IMG_7810",
+      "frames": 230,
+      "run_json_sha256": "fbd0045701d339038900036145f8aea5d3f75c8114ca56ec2fdb3d7521ff1ffe",
+      "predictions_sha256": "7dec59de688ca04a18fe90122284d880b72c857c2568759b239047f3eda7d6bc"
+    },
+    "IMG_7811": {
+      "path": "runs/illumination/allframes-pretrained-v1/videos/IMG_7811",
+      "frames": 279,
+      "run_json_sha256": "7ec2259974e10a8e3d11a0c97adc69052a4953b1241ca36960f2c876207eedc8",
+      "predictions_sha256": "aa18962afd3ea0bc3d5878e1c011233684140a13d22a80332087c510eccbe31e"
+    },
+    "IMG_7812": {
+      "path": "runs/illumination/allframes-pretrained-v1/videos/IMG_7812",
+      "frames": 254,
+      "run_json_sha256": "ea6a84016b413788524ae7468edf2d143a1b15796be7c4185c7e4505a71fe6db",
+      "predictions_sha256": "26f373589794a9cdfd063cf35a57c3b22e5e213488044ce9d1280d981c611e0c"
+    },
+    "IMG_7813": {
+      "path": "runs/illumination/allframes-pretrained-v1/videos/IMG_7813",
+      "frames": 237,
+      "run_json_sha256": "33cf1b048a3a014fd99b25298bf4f0762f2a90ad81500f3bdf73b94db8650c0c",
+      "predictions_sha256": "2863e02f831f7eb54827288652b052f917b7a24c18f9e793a194d2010f768c08"
+    },
+    "IMG_7814": {
+      "path": "runs/illumination/allframes-pretrained-v1/videos/IMG_7814",
+      "frames": 223,
+      "run_json_sha256": "29e3d9a7d2a502c4f40e598e12136dea4aecedb897b9c3c881fe736c84f86e66",
+      "predictions_sha256": "c139c36557714d1efae07f1647335f5df825074d4d1c5dc52718bb622d515978"
+    }
+  },
+  "decoder_probe": {
+    "frames": [
+      {
+        "frame_id": "IMG_0416_f000000",
+        "session_id": "session-001",
+        "pixel_hash": "fc852a3382128b52ee0478e5fc04524bf3bb998d861df6d40b7e8346d61c3743",
+        "PIL_OpenCV_RGB_identical": true
+      },
+      {
+        "frame_id": "IMG_2041_f000000",
+        "session_id": "session-002",
+        "pixel_hash": "ccf4becc94a25dd6df1b4d5d96d99edf150707352c882e9b328e42481831674e",
+        "PIL_OpenCV_RGB_identical": true
+      },
+      {
+        "frame_id": "IMG_0526_f000000",
+        "session_id": "session-003",
+        "pixel_hash": "ed1da6f3d1ffeaf22bb55f6ddb62f6e195bb36088b9924cea1f62412605f9c34",
+        "PIL_OpenCV_RGB_identical": true
+      },
+      {
+        "frame_id": "IMG_7807_f000000",
+        "session_id": "session-004",
+        "pixel_hash": "7bcc15ed5ffabe2db857c73ab881b9b6881f9fe449868abdef41a69257cb1306",
+        "PIL_OpenCV_RGB_identical": true
+      }
+    ],
+    "all_four_sessions_pixel_and_prediction_equivalent": true
+  },
+  "operating_threshold": {
+    "value": 0.058215562254190445,
+    "selected_on": "identity / train",
+    "train_f1": 0.6324
+  },
+  "annotation_status": "unreviewed archive diagnostic; no new human labels or accuracy metrics",
+  "started_unix": 1796563933.771295,
+  "merged_predictions_sha256": "9b23bbb4fca8355e8ac41b1f17de0dc33a85e681d1428cba4dbdc01fb7f42a84",
+  "prior_ten_frame_predictions_identical": true,
+  "completed_unix": 1796564836.6751192
+}

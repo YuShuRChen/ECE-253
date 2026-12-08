@@ -1,0 +1,712 @@
+{
+  "status": "verified unlabeled diagnostic; no accuracy metrics",
+  "targets": [
+    {
+      "candidate_id": "G1",
+      "frame_id": "IMG_0529_f000120",
+      "role": "candidate",
+      "proposed_tasks": [
+        "glare_distractor"
+      ],
+      "inspection_roi_xyxy": [
+        1680,
+        320,
+        1760,
+        385
+      ],
+      "context_crop_xyxy": [
+        1350,
+        50,
+        2050,
+        650
+      ],
+      "selection_reason": "YOLO places a box on the green section of a spectral flare ray, at confidence about 0.45. Test whether flare removal suppresses this distraction while retaining real balls.",
+      "uncertainty": "AI-proposed artifact identity, not a reviewed false positive. Real balls and other distractors in the full frame still need annotation. Same flare family as G2.",
+      "event_group": "session003-spectral-flare-family",
+      "support_frame_ids": [
+        "IMG_0529_f000119",
+        "IMG_0529_f000120",
+        "IMG_0529_f000121"
+      ],
+      "human_review_status": "pending",
+      "reviewed_objects": null,
+      "reviewed_issues": null
+    },
+    {
+      "candidate_id": "E3",
+      "frame_id": "IMG_0530_f000030",
+      "role": "control",
+      "proposed_tasks": [
+        "veiling_haze_hypothesis",
+        "motion_blur"
+      ],
+      "inspection_roi_xyxy": [
+        1820,
+        805,
+        1930,
+        915
+      ],
+      "context_crop_xyxy": [
+        1550,
+        600,
+        2250,
+        1200
+      ],
+      "selection_reason": "A ball in the hazy scene is already detected at about 0.766. Check ball retention while testing glare removal.",
+      "uncertainty": "Lamp haze in the scene does not prove that glare limits this particular detection.",
+      "event_group": "session003-IMG0530-near-return",
+      "support_frame_ids": [
+        "IMG_0530_f000029",
+        "IMG_0530_f000030",
+        "IMG_0530_f000031"
+      ],
+      "human_review_status": "pending",
+      "reviewed_objects": null,
+      "reviewed_issues": null
+    }
+  ],
+  "region_policy": "Fixed AI-proposed inspection regions; box overlap is spatial association, not a verified match. Pixel change is not restoration quality.",
+  "measurements": [
+    {
+      "target": "G1",
+      "frame_id": "IMG_0529_f000120",
+      "arm": "original",
+      "best_confidence_overlapping_inspection_region": 0.4523079991340637,
+      "boxes_overlapping_region_at_025": 1,
+      "boxes_full_frame_at_025": 3,
+      "boxes_full_frame_at_floor": 3,
+      "image_mean_abs_rgb_change_0_255": 0.0,
+      "region_mean_abs_rgb_change_0_255": 0.0,
+      "image_changed_pixel_fraction": 0.0,
+      "region_mean_encoded_brightness_0_255": 158.8024703846154,
+      "region_mean_red": 161.99346153846153,
+      "region_mean_green": 158.12634615384616,
+      "region_mean_blue": 156.10384615384615,
+      "preprocessing_seconds_single_observation": 0.0005813339957967401,
+      "overlapping_region_predictions": [
+        {
+          "index": 2,
+          "box_xyxy": [
+            1698.340576171875,
+            335.98309326171875,
+            1738.27734375,
+            367.6495361328125
+          ],
+          "confidence": 0.4523079991340637
+        }
+      ],
+      "center_in_region_predictions": [
+        {
+          "index": 2,
+          "box_xyxy": [
+            1698.340576171875,
+            335.98309326171875,
+            1738.27734375,
+            367.6495361328125
+          ],
+          "confidence": 0.4523079991340637
+        }
+      ],
+      "method_runtime": {}
+    },
+    {
+      "target": "G1",
+      "frame_id": "IMG_0529_f000120",
+      "arm": "msr",
+      "best_confidence_overlapping_inspection_region": 0.1466919481754303,
+      "boxes_overlapping_region_at_025": 0,
+      "boxes_full_frame_at_025": 2,
+      "boxes_full_frame_at_floor": 6,
+      "image_mean_abs_rgb_change_0_255": 73.63217709137089,
+      "region_mean_abs_rgb_change_0_255": 7.514679487179487,
+      "image_changed_pixel_fraction": 0.9994499903549383,
+      "region_mean_encoded_brightness_0_255": 162.85595746153845,
+      "region_mean_red": 162.77076923076922,
+      "region_mean_green": 162.96384615384616,
+      "region_mean_blue": 162.03807692307691,
+      "preprocessing_seconds_single_observation": 3.0114332499797456,
+      "overlapping_region_predictions": [
+        {
+          "index": 5,
+          "box_xyxy": [
+            1698.147216796875,
+            335.5617370605469,
+            1738.974609375,
+            367.5132751464844
+          ],
+          "confidence": 0.1466919481754303
+        }
+      ],
+      "center_in_region_predictions": [
+        {
+          "index": 5,
+          "box_xyxy": [
+            1698.147216796875,
+            335.5617370605469,
+            1738.974609375,
+            367.5132751464844
+          ],
+          "confidence": 0.1466919481754303
+        }
+      ],
+      "method_runtime": {
+        "baseline": "Equal-weight RGB MSR; common percentile output mapping"
+      }
+    },
+    {
+      "target": "G1",
+      "frame_id": "IMG_0529_f000120",
+      "arm": "msr_adapted",
+      "best_confidence_overlapping_inspection_region": 0.3744053840637207,
+      "boxes_overlapping_region_at_025": 1,
+      "boxes_full_frame_at_025": 3,
+      "boxes_full_frame_at_floor": 4,
+      "image_mean_abs_rgb_change_0_255": 36.797137426054526,
+      "region_mean_abs_rgb_change_0_255": 3.766025641025641,
+      "image_changed_pixel_fraction": 0.9989626736111111,
+      "region_mean_encoded_brightness_0_255": 160.8375858076923,
+      "region_mean_red": 162.3821153846154,
+      "region_mean_green": 160.5553846153846,
+      "region_mean_blue": 159.085,
+      "preprocessing_seconds_single_observation": 2.859733374993084,
+      "overlapping_region_predictions": [
+        {
+          "index": 2,
+          "box_xyxy": [
+            1698.385986328125,
+            335.4015197753906,
+            1739.138671875,
+            367.35699462890625
+          ],
+          "confidence": 0.3744053840637207
+        }
+      ],
+      "center_in_region_predictions": [
+        {
+          "index": 2,
+          "box_xyxy": [
+            1698.385986328125,
+            335.4015197753906,
+            1739.138671875,
+            367.35699462890625
+          ],
+          "confidence": 0.3744053840637207
+        }
+      ],
+      "method_runtime": {
+        "baseline": "Equal-weight RGB MSR; common percentile output mapping",
+        "highlight_blend": {
+          "threshold": 0.95,
+          "min_area_fraction": 5e-05,
+          "feather_fraction": 0.005,
+          "strength": 0.5
+        },
+        "mask_policy": "Input-only encoded-RGB brightness; 8-connected area gate; outward smoothstep distance feather",
+        "blend_policy": "w=strength*(1-protection); output=(1-w)*input+w*baseline"
+      }
+    },
+    {
+      "target": "G1",
+      "frame_id": "IMG_0529_f000120",
+      "arm": "uformer",
+      "best_confidence_overlapping_inspection_region": 0.2449646294116974,
+      "boxes_overlapping_region_at_025": 0,
+      "boxes_full_frame_at_025": 2,
+      "boxes_full_frame_at_floor": 3,
+      "image_mean_abs_rgb_change_0_255": 0.2428292181069959,
+      "region_mean_abs_rgb_change_0_255": 2.010705128205128,
+      "image_changed_pixel_fraction": 0.12030128761574074,
+      "region_mean_encoded_brightness_0_255": 156.4933769230769,
+      "region_mean_red": 160.43134615384616,
+      "region_mean_green": 155.55346153846153,
+      "region_mean_blue": 154.20826923076922,
+      "preprocessing_seconds_single_observation": 19.796383249980863,
+      "overlapping_region_predictions": [
+        {
+          "index": 2,
+          "box_xyxy": [
+            1699.3978271484375,
+            337.69512939453125,
+            1734.6064453125,
+            366.58843994140625
+          ],
+          "confidence": 0.2449646294116974
+        }
+      ],
+      "center_in_region_predictions": [
+        {
+          "index": 2,
+          "box_xyxy": [
+            1699.3978271484375,
+            337.69512939453125,
+            1734.6064453125,
+            366.58843994140625
+          ],
+          "confidence": 0.2449646294116974
+        }
+      ],
+      "method_runtime": {
+        "checkpoint": "models/pretrained/flare7kpp-uformer.pth",
+        "checkpoint_sha256": "75f0fc77ab43703c7a9c7876621f8a651d6ce3a0cfb7c6e2377b3c8e2331b0e2",
+        "checkpoint_bytes": 82605273,
+        "checkpoint_manifest_sha256": "15e6901f23bde3e6b14ba595dd3efc0c739bdb4e321c33e4a30e548c88069b81",
+        "state_dict_key": "root",
+        "upstream": {
+          "repository": "https://github.com/ykdai/Flare7K",
+          "revision": "d1fb66ecb3c75fb3f4bfa715c49ef9265892d56f",
+          "architecture_sha256": "7c9c793a1e7bbaaa3bc18601f3848937c247f3567c3fee9a8d69e55c0a6ec9be",
+          "vendored_architecture_sha256": "361414b180d3d6f8408b4262b25c0af84f53b37922c09ff0c7476d351f5eccdf",
+          "license": "S-Lab License 1.0",
+          "license_file": "workspaces/illumination/vendor/flare7k/LICENSE"
+        },
+        "architecture": {
+          "img_size": 512,
+          "img_ch": 3,
+          "output_ch": 6
+        },
+        "device": "mps",
+        "dtype": "float32",
+        "packages": {
+          "torch": "2.15.0",
+          "torchvision": "0.29.2",
+          "timm": "0.6.13",
+          "einops": "0.8.2"
+        },
+        "output_policy": "Flare7K++ flag behavior: sigmoid output channels 0:3 are the restored image; channels 3:6 are predicted flare. No legacy Flare7K light-source blend.",
+        "gradients_enabled": false,
+        "model_training": false,
+        "tile_size": 512,
+        "overlap": 64,
+        "geometry_policy": "Native pixel grid; reflected short-axis padding; normalized overlap-add; crop to original shape",
+        "reference_departure": "Authors test_large.py resizes the short side to 512; this adapter does not resize",
+        "quantization": "Clip [0,1], round once after tile assembly, RGB uint8"
+      }
+    },
+    {
+      "target": "G1",
+      "frame_id": "IMG_0529_f000120",
+      "arm": "uformer_adapted",
+      "best_confidence_overlapping_inspection_region": 0.378750741481781,
+      "boxes_overlapping_region_at_025": 1,
+      "boxes_full_frame_at_025": 3,
+      "boxes_full_frame_at_floor": 3,
+      "image_mean_abs_rgb_change_0_255": 0.11581420396090535,
+      "region_mean_abs_rgb_change_0_255": 1.0006410256410256,
+      "image_changed_pixel_fraction": 0.08631486304012345,
+      "region_mean_encoded_brightness_0_255": 157.6461382307692,
+      "region_mean_red": 161.2276923076923,
+      "region_mean_green": 156.83211538461538,
+      "region_mean_blue": 155.16346153846155,
+      "preprocessing_seconds_single_observation": 17.22476337500848,
+      "overlapping_region_predictions": [
+        {
+          "index": 2,
+          "box_xyxy": [
+            1699.238525390625,
+            336.5086975097656,
+            1736.5458984375,
+            366.6482238769531
+          ],
+          "confidence": 0.378750741481781
+        }
+      ],
+      "center_in_region_predictions": [
+        {
+          "index": 2,
+          "box_xyxy": [
+            1699.238525390625,
+            336.5086975097656,
+            1736.5458984375,
+            366.6482238769531
+          ],
+          "confidence": 0.378750741481781
+        }
+      ],
+      "method_runtime": {
+        "checkpoint": "models/pretrained/flare7kpp-uformer.pth",
+        "checkpoint_sha256": "75f0fc77ab43703c7a9c7876621f8a651d6ce3a0cfb7c6e2377b3c8e2331b0e2",
+        "checkpoint_bytes": 82605273,
+        "checkpoint_manifest_sha256": "15e6901f23bde3e6b14ba595dd3efc0c739bdb4e321c33e4a30e548c88069b81",
+        "state_dict_key": "root",
+        "upstream": {
+          "repository": "https://github.com/ykdai/Flare7K",
+          "revision": "d1fb66ecb3c75fb3f4bfa715c49ef9265892d56f",
+          "architecture_sha256": "7c9c793a1e7bbaaa3bc18601f3848937c247f3567c3fee9a8d69e55c0a6ec9be",
+          "vendored_architecture_sha256": "361414b180d3d6f8408b4262b25c0af84f53b37922c09ff0c7476d351f5eccdf",
+          "license": "S-Lab License 1.0",
+          "license_file": "workspaces/illumination/vendor/flare7k/LICENSE"
+        },
+        "architecture": {
+          "img_size": 512,
+          "img_ch": 3,
+          "output_ch": 6
+        },
+        "device": "mps",
+        "dtype": "float32",
+        "packages": {
+          "torch": "2.15.0",
+          "torchvision": "0.29.2",
+          "timm": "0.6.13",
+          "einops": "0.8.2"
+        },
+        "output_policy": "Flare7K++ flag behavior: sigmoid output channels 0:3 are the restored image; channels 3:6 are predicted flare. No legacy Flare7K light-source blend.",
+        "gradients_enabled": false,
+        "model_training": false,
+        "tile_size": 512,
+        "overlap": 64,
+        "geometry_policy": "Native pixel grid; reflected short-axis padding; normalized overlap-add; crop to original shape",
+        "reference_departure": "Authors test_large.py resizes the short side to 512; this adapter does not resize",
+        "quantization": "Clip [0,1], round once after tile assembly, RGB uint8",
+        "highlight_blend": {
+          "threshold": 0.95,
+          "min_area_fraction": 5e-05,
+          "feather_fraction": 0.005,
+          "strength": 0.5
+        },
+        "mask_policy": "Input-only encoded-RGB brightness; 8-connected area gate; outward smoothstep distance feather",
+        "blend_policy": "w=strength*(1-protection); output=(1-w)*input+w*baseline"
+      }
+    },
+    {
+      "target": "E3",
+      "frame_id": "IMG_0530_f000030",
+      "arm": "original",
+      "best_confidence_overlapping_inspection_region": 0.7660486698150635,
+      "boxes_overlapping_region_at_025": 1,
+      "boxes_full_frame_at_025": 1,
+      "boxes_full_frame_at_floor": 2,
+      "image_mean_abs_rgb_change_0_255": 0.0,
+      "region_mean_abs_rgb_change_0_255": 0.0,
+      "image_changed_pixel_fraction": 0.0,
+      "region_mean_encoded_brightness_0_255": 160.450842446281,
+      "region_mean_red": 166.0994214876033,
+      "region_mean_green": 160.17768595041323,
+      "region_mean_blue": 146.52388429752065,
+      "preprocessing_seconds_single_observation": 0.0019371250236872584,
+      "overlapping_region_predictions": [
+        {
+          "index": 0,
+          "box_xyxy": [
+            1849.325439453125,
+            838.6834716796875,
+            1892.71337890625,
+            875.858642578125
+          ],
+          "confidence": 0.7660486698150635
+        }
+      ],
+      "center_in_region_predictions": [
+        {
+          "index": 0,
+          "box_xyxy": [
+            1849.325439453125,
+            838.6834716796875,
+            1892.71337890625,
+            875.858642578125
+          ],
+          "confidence": 0.7660486698150635
+        }
+      ],
+      "method_runtime": {}
+    },
+    {
+      "target": "E3",
+      "frame_id": "IMG_0530_f000030",
+      "arm": "msr",
+      "best_confidence_overlapping_inspection_region": 0.8012433052062988,
+      "boxes_overlapping_region_at_025": 1,
+      "boxes_full_frame_at_025": 5,
+      "boxes_full_frame_at_floor": 9,
+      "image_mean_abs_rgb_change_0_255": 59.03496379083076,
+      "region_mean_abs_rgb_change_0_255": 18.16702479338843,
+      "image_changed_pixel_fraction": 0.9999949363425926,
+      "region_mean_encoded_brightness_0_255": 143.34312319008265,
+      "region_mean_red": 143.3609917355372,
+      "region_mean_green": 143.37818181818182,
+      "region_mean_blue": 142.94322314049586,
+      "preprocessing_seconds_single_observation": 2.4796948750154115,
+      "overlapping_region_predictions": [
+        {
+          "index": 0,
+          "box_xyxy": [
+            1849.3941650390625,
+            839.81103515625,
+            1889.7000732421875,
+            876.019775390625
+          ],
+          "confidence": 0.8012433052062988
+        }
+      ],
+      "center_in_region_predictions": [
+        {
+          "index": 0,
+          "box_xyxy": [
+            1849.3941650390625,
+            839.81103515625,
+            1889.7000732421875,
+            876.019775390625
+          ],
+          "confidence": 0.8012433052062988
+        }
+      ],
+      "method_runtime": {
+        "baseline": "Equal-weight RGB MSR; common percentile output mapping"
+      }
+    },
+    {
+      "target": "E3",
+      "frame_id": "IMG_0530_f000030",
+      "arm": "msr_adapted",
+      "best_confidence_overlapping_inspection_region": 0.7808622717857361,
+      "boxes_overlapping_region_at_025": 1,
+      "boxes_full_frame_at_025": 1,
+      "boxes_full_frame_at_floor": 3,
+      "image_mean_abs_rgb_change_0_255": 29.49218102977109,
+      "region_mean_abs_rgb_change_0_255": 9.083746556473828,
+      "image_changed_pixel_fraction": 0.999507740162037,
+      "region_mean_encoded_brightness_0_255": 151.89986165289255,
+      "region_mean_red": 154.72504132231404,
+      "region_mean_green": 151.78363636363636,
+      "region_mean_blue": 144.73214876033057,
+      "preprocessing_seconds_single_observation": 2.7464993330067955,
+      "overlapping_region_predictions": [
+        {
+          "index": 0,
+          "box_xyxy": [
+            1849.3040771484375,
+            839.7733154296875,
+            1890.8876953125,
+            875.5938720703125
+          ],
+          "confidence": 0.7808622717857361
+        }
+      ],
+      "center_in_region_predictions": [
+        {
+          "index": 0,
+          "box_xyxy": [
+            1849.3040771484375,
+            839.7733154296875,
+            1890.8876953125,
+            875.5938720703125
+          ],
+          "confidence": 0.7808622717857361
+        }
+      ],
+      "method_runtime": {
+        "baseline": "Equal-weight RGB MSR; common percentile output mapping",
+        "highlight_blend": {
+          "threshold": 0.95,
+          "min_area_fraction": 5e-05,
+          "feather_fraction": 0.005,
+          "strength": 0.5
+        },
+        "mask_policy": "Input-only encoded-RGB brightness; 8-connected area gate; outward smoothstep distance feather",
+        "blend_policy": "w=strength*(1-protection); output=(1-w)*input+w*baseline"
+      }
+    },
+    {
+      "target": "E3",
+      "frame_id": "IMG_0530_f000030",
+      "arm": "uformer",
+      "best_confidence_overlapping_inspection_region": 0.763375461101532,
+      "boxes_overlapping_region_at_025": 1,
+      "boxes_full_frame_at_025": 1,
+      "boxes_full_frame_at_floor": 1,
+      "image_mean_abs_rgb_change_0_255": 0.3715957352752058,
+      "region_mean_abs_rgb_change_0_255": 0.04426997245179063,
+      "image_changed_pixel_fraction": 0.1313647762345679,
+      "region_mean_encoded_brightness_0_255": 160.4507452892562,
+      "region_mean_red": 166.04520661157025,
+      "region_mean_green": 160.19578512396694,
+      "region_mean_blue": 146.50289256198346,
+      "preprocessing_seconds_single_observation": 17.14743870901293,
+      "overlapping_region_predictions": [
+        {
+          "index": 0,
+          "box_xyxy": [
+            1849.3912353515625,
+            838.7896728515625,
+            1892.6546630859375,
+            875.8597412109375
+          ],
+          "confidence": 0.763375461101532
+        }
+      ],
+      "center_in_region_predictions": [
+        {
+          "index": 0,
+          "box_xyxy": [
+            1849.3912353515625,
+            838.7896728515625,
+            1892.6546630859375,
+            875.8597412109375
+          ],
+          "confidence": 0.763375461101532
+        }
+      ],
+      "method_runtime": {
+        "checkpoint": "models/pretrained/flare7kpp-uformer.pth",
+        "checkpoint_sha256": "75f0fc77ab43703c7a9c7876621f8a651d6ce3a0cfb7c6e2377b3c8e2331b0e2",
+        "checkpoint_bytes": 82605273,
+        "checkpoint_manifest_sha256": "15e6901f23bde3e6b14ba595dd3efc0c739bdb4e321c33e4a30e548c88069b81",
+        "state_dict_key": "root",
+        "upstream": {
+          "repository": "https://github.com/ykdai/Flare7K",
+          "revision": "d1fb66ecb3c75fb3f4bfa715c49ef9265892d56f",
+          "architecture_sha256": "7c9c793a1e7bbaaa3bc18601f3848937c247f3567c3fee9a8d69e55c0a6ec9be",
+          "vendored_architecture_sha256": "361414b180d3d6f8408b4262b25c0af84f53b37922c09ff0c7476d351f5eccdf",
+          "license": "S-Lab License 1.0",
+          "license_file": "workspaces/illumination/vendor/flare7k/LICENSE"
+        },
+        "architecture": {
+          "img_size": 512,
+          "img_ch": 3,
+          "output_ch": 6
+        },
+        "device": "mps",
+        "dtype": "float32",
+        "packages": {
+          "torch": "2.15.0",
+          "torchvision": "0.29.2",
+          "timm": "0.6.13",
+          "einops": "0.8.2"
+        },
+        "output_policy": "Flare7K++ flag behavior: sigmoid output channels 0:3 are the restored image; channels 3:6 are predicted flare. No legacy Flare7K light-source blend.",
+        "gradients_enabled": false,
+        "model_training": false,
+        "tile_size": 512,
+        "overlap": 64,
+        "geometry_policy": "Native pixel grid; reflected short-axis padding; normalized overlap-add; crop to original shape",
+        "reference_departure": "Authors test_large.py resizes the short side to 512; this adapter does not resize",
+        "quantization": "Clip [0,1], round once after tile assembly, RGB uint8"
+      }
+    },
+    {
+      "target": "E3",
+      "frame_id": "IMG_0530_f000030",
+      "arm": "uformer_adapted",
+      "best_confidence_overlapping_inspection_region": 0.7647774815559387,
+      "boxes_overlapping_region_at_025": 1,
+      "boxes_full_frame_at_025": 1,
+      "boxes_full_frame_at_floor": 1,
+      "image_mean_abs_rgb_change_0_255": 0.1816624469521605,
+      "region_mean_abs_rgb_change_0_255": 0.021487603305785124,
+      "image_changed_pixel_fraction": 0.09612678433641976,
+      "region_mean_encoded_brightness_0_255": 160.45034426446279,
+      "region_mean_red": 166.0723966942149,
+      "region_mean_green": 160.18611570247933,
+      "region_mean_blue": 146.51305785123967,
+      "preprocessing_seconds_single_observation": 17.181813832983607,
+      "overlapping_region_predictions": [
+        {
+          "index": 0,
+          "box_xyxy": [
+            1849.348876953125,
+            838.732421875,
+            1892.703857421875,
+            875.8663940429688
+          ],
+          "confidence": 0.7647774815559387
+        }
+      ],
+      "center_in_region_predictions": [
+        {
+          "index": 0,
+          "box_xyxy": [
+            1849.348876953125,
+            838.732421875,
+            1892.703857421875,
+            875.8663940429688
+          ],
+          "confidence": 0.7647774815559387
+        }
+      ],
+      "method_runtime": {
+        "checkpoint": "models/pretrained/flare7kpp-uformer.pth",
+        "checkpoint_sha256": "75f0fc77ab43703c7a9c7876621f8a651d6ce3a0cfb7c6e2377b3c8e2331b0e2",
+        "checkpoint_bytes": 82605273,
+        "checkpoint_manifest_sha256": "15e6901f23bde3e6b14ba595dd3efc0c739bdb4e321c33e4a30e548c88069b81",
+        "state_dict_key": "root",
+        "upstream": {
+          "repository": "https://github.com/ykdai/Flare7K",
+          "revision": "d1fb66ecb3c75fb3f4bfa715c49ef9265892d56f",
+          "architecture_sha256": "7c9c793a1e7bbaaa3bc18601f3848937c247f3567c3fee9a8d69e55c0a6ec9be",
+          "vendored_architecture_sha256": "361414b180d3d6f8408b4262b25c0af84f53b37922c09ff0c7476d351f5eccdf",
+          "license": "S-Lab License 1.0",
+          "license_file": "workspaces/illumination/vendor/flare7k/LICENSE"
+        },
+        "architecture": {
+          "img_size": 512,
+          "img_ch": 3,
+          "output_ch": 6
+        },
+        "device": "mps",
+        "dtype": "float32",
+        "packages": {
+          "torch": "2.15.0",
+          "torchvision": "0.29.2",
+          "timm": "0.6.13",
+          "einops": "0.8.2"
+        },
+        "output_policy": "Flare7K++ flag behavior: sigmoid output channels 0:3 are the restored image; channels 3:6 are predicted flare. No legacy Flare7K light-source blend.",
+        "gradients_enabled": false,
+        "model_training": false,
+        "tile_size": 512,
+        "overlap": 64,
+        "geometry_policy": "Native pixel grid; reflected short-axis padding; normalized overlap-add; crop to original shape",
+        "reference_departure": "Authors test_large.py resizes the short side to 512; this adapter does not resize",
+        "quantization": "Clip [0,1], round once after tile assembly, RGB uint8",
+        "highlight_blend": {
+          "threshold": 0.95,
+          "min_area_fraction": 5e-05,
+          "feather_fraction": 0.005,
+          "strength": 0.5
+        },
+        "mask_policy": "Input-only encoded-RGB brightness; 8-connected area gate; outward smoothstep distance feather",
+        "blend_policy": "w=strength*(1-protection); output=(1-w)*input+w*baseline"
+      }
+    }
+  ],
+  "blend_checks": {
+    "G1": {
+      "protected_core_pixels": 3456,
+      "protected_core_fraction": 0.0004166666666666667,
+      "protection_mean_in_inspection_region": 0.0,
+      "blends": {
+        "msr": {
+          "max_difference_from_declared_blend": 0,
+          "protected_cores_exact": true
+        },
+        "uformer": {
+          "max_difference_from_declared_blend": 0,
+          "protected_cores_exact": true
+        }
+      }
+    },
+    "E3": {
+      "protected_core_pixels": 3359,
+      "protected_core_fraction": 0.00040497202932098767,
+      "protection_mean_in_inspection_region": 0.0,
+      "blends": {
+        "msr": {
+          "max_difference_from_declared_blend": 0,
+          "protected_cores_exact": true
+        },
+        "uformer": {
+          "max_difference_from_declared_blend": 0,
+          "protected_cores_exact": true
+        }
+      }
+    }
+  },
+  "original_predictions_reproduce_discovery": {
+    "G1": true,
+    "E3": true
+  },
+  "all_ten_outputs_verified": true,
+  "plan_runner_input_output_model_code_checks_passed": true,
+  "analysis_script_sha256": "62d0e771325b1f37ba781649d977581871f6488a7270186b11169847a3d7c248",
+  "run_record_sha256": "bf454776cad6ba428bd7c611a9cbf8ff59353ed221312d8c932a58afc79dce2d",
+  "summary_sha256": "8359e64589c261b3d4649a3897af3ed7acb9b84279dbd91f7285a958518172c0"
+}

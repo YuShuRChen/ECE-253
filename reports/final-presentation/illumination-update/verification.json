@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "source_commit": "6f48a1d",
+  "source_deck_sha256": "0cc55c98e4e174af1c77a3b646f9fd3e39449f61e3a1b8b77854bb1d973959e4",
+  "updated_deck_sha256": "6980c7ea24a8ce40d5d4e2ebc8fde0b81563f02e9b82c80ba90548dcea731c08",
+  "stored_slides": 11,
+  "visible_slides": 10,
+  "edited_stored_slides": [
+    7,
+    11
+  ],
+  "other_slide_xml_preserved_byte_for_byte": true,
+  "native_table_matches_saved_csv": true,
+  "notes_headers_sources_and_native_bullets_verified": true,
+  "rendered_with": "LibreOffice",
+  "first_party_reimport_passed": true,
+  "source_hashes": {
+    "workspaces/illumination/experiments/reviewed-seven-finetuned-v1/summary.csv": "2e18b0bb7ec428fb3a3b79dccfa01824152263b7be446bf4878747cb35d16c10",
+    "workspaces/illumination/experiments/reviewed-seventeen-finetuned-v1/summary.csv": "be3252e72b447f9c7691183291523c38c549c8a0be0d7e9253fa898f86c146ae",
+    "workspaces/illumination/experiments/broader100-review-v1/confirmation-record.json": "38eda023adbae1b114dfd91a1cf410f1844d575210b9677c62b176da583bf2f6"
+  },
+  "existing_geometry_warning_slides": [
+    1,
+    8,
+    10
+  ]
+}

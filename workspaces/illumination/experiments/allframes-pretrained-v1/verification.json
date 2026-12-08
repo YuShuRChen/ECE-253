@@ -1,0 +1,25 @@
+{
+  "complete_frames": 4352,
+  "videos": 22,
+  "counts_by_session": {
+    "session-001": 403,
+    "session-002": 504,
+    "session-003": 1436,
+    "session-004": 2009
+  },
+  "model": "YOLO11n",
+  "model_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+  "class_ids": [
+    32
+  ],
+  "saved_proposals_at_floor": 7074,
+  "all_source_and_prediction_hashes_verified": true,
+  "unique_complete_coverage": true,
+  "no_sampling_or_artifact_filtering": true,
+  "four_session_pixel_prediction_format_probe_passed": true,
+  "prior_ten_frame_predictions_identical": true,
+  "new_human_reviewed_labels": 0,
+  "accuracy_metrics_computed": false,
+  "verifier_sha256": "494aa704f23555ad050b27da09174ec0931ecada96bac2069550652d906b2b32",
+  "record_sha256": "ffa494c3be822004d2aca00412035def6e14a20eca5183e8dc96ff583662890c"
+}

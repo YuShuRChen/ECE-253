@@ -1,0 +1,69 @@
+{
+  "selection_stage": "post hoc, after observing extra MSR control-frame boxes; no settings changed",
+  "annotation_status": "AI-proposed flare identity, human review pending",
+  "frame_id": "IMG_0530_f000030",
+  "region_xyxy": [
+    1690,
+    315,
+    1775,
+    390
+  ],
+  "context_crop_xyxy": [
+    1400,
+    80,
+    2050,
+    680
+  ],
+  "arms": {
+    "original": {
+      "best_confidence": 0.06252188980579376,
+      "overlapping_predictions": [
+        {
+          "box_xyxy": [
+            1716.0443115234375,
+            333.1044616699219,
+            1760.1141357421875,
+            365.0548095703125
+          ],
+          "confidence": 0.06252188980579376
+        }
+      ]
+    },
+    "msr": {
+      "best_confidence": 0.43216472864151,
+      "overlapping_predictions": [
+        {
+          "box_xyxy": [
+            1713.1644287109375,
+            332.6628112792969,
+            1761.7657470703125,
+            366.163818359375
+          ],
+          "confidence": 0.43216472864151
+        }
+      ]
+    },
+    "msr_adapted": {
+      "best_confidence": 0.20148161053657532,
+      "overlapping_predictions": [
+        {
+          "box_xyxy": [
+            1713.478271484375,
+            332.3150939941406,
+            1762.83984375,
+            365.8717346191406
+          ],
+          "confidence": 0.20148161053657532
+        }
+      ]
+    },
+    "uformer": {
+      "best_confidence": null,
+      "overlapping_predictions": []
+    },
+    "uformer_adapted": {
+      "best_confidence": null,
+      "overlapping_predictions": []
+    }
+  }
+}

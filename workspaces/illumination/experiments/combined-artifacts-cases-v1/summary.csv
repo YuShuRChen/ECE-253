@@ -1,0 +1,12 @@
+arm,frames,balls,matched,reference_recall,all_references_matched_frames,S_ref,mean_iou_matched,kept_predictions,precision_against_known_references_lower_bound,unmatched_predictions_not_verified_false_positives,selected_reference_ap50_diagnostic,gained_vs_original,lost_vs_original
+original,2,2,1,0.5,1,0.4036,1.0,6,0.1667,5,0.5,0,0
+msr,2,2,0,0.0,0,0.0623,0.0,8,0.0,8,0.05,0,1
+msr_adapted,2,2,1,0.5,1,0.3719,0.9424,6,0.1667,5,0.25,0,0
+uformer_large,2,2,1,0.5,1,0.3948,0.9813,6,0.1667,5,0.5,0,0
+uformer_large_adapted,2,2,1,0.5,1,0.3952,0.9821,6,0.1667,5,0.5,0,0
+resize_only,2,2,1,0.5,1,0.4,0.9904,5,0.2,4,0.5,0,0
+wiener,2,2,1,0.5,1,0.3649,0.902,6,0.1667,5,0.5,0,0
+rl,2,2,1,0.5,1,0.3929,0.964,6,0.1667,5,0.5,0,0
+clahe_Lb,2,2,1,0.5,1,0.3841,0.9375,6,0.1667,5,0.5,0,0
+decorrelation,2,2,1,0.5,1,0.3883,0.9659,6,0.1667,5,0.5,0,0
+clahe_decorrelation,2,2,1,0.5,1,0.3847,0.9396,7,0.1429,6,0.5,0,0

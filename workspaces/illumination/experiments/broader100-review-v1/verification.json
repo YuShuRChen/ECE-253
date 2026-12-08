@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "frames": 100,
+  "sources_and_neighbor_hashes": true,
+  "sampling_and_training_exclusion": true,
+  "native_geometry": true,
+  "drafts_rejected_by_importer": true,
+  "partial_human_import_boundary": true,
+  "generated_ui_checks": {
+    "frames": 100,
+    "checks": "prefill, untouched drafts, attestation, scope, absence and ambiguity passed"
+  },
+  "asset_hashes": true,
+  "html_links": true,
+  "reviewed_frames_created": 0,
+  "accuracy_metrics_computed": false,
+  "verifier_sha256": "1b5861c30c51be76221a248a8fc2e8dcb78fc61fd438b4d112c145b576534201",
+  "ui_checker_sha256": "f168a828ede4e1636ecc51c443ff6f565efcef0a23bdb56ab5efdc5897bacfd8",
+  "review_selection_sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+}

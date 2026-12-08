@@ -1,0 +1,7 @@
+arm,matched,balls,kept_predictions,false_positive_boxes,recall,precision
+original,3,7,9,6,0.4286,0.3333
+msr,4,7,26,22,0.5714,0.1538
+msr_adapted,4,7,14,10,0.5714,0.2857
+uformer_large,3,7,7,4,0.4286,0.4286
+uformer_large_adapted,4,7,10,6,0.5714,0.4
+resize_only,3,7,8,5,0.4286,0.375

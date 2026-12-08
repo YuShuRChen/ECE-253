@@ -1,0 +1,90 @@
+{
+  "values": [
+    [
+      "Input",
+      "Found",
+      "Extra",
+      "S"
+    ],
+    [
+      "Original",
+      "3/7",
+      "6",
+      "0.182"
+    ],
+    [
+      "MSR",
+      "4/7",
+      "22",
+      "0.312"
+    ],
+    [
+      "MSR + protection",
+      "4/7",
+      "10",
+      "0.288"
+    ],
+    [
+      "Uformer (large)",
+      "3/7",
+      "4",
+      "0.212"
+    ],
+    [
+      "Uformer + protection",
+      "4/7",
+      "6",
+      "0.203"
+    ]
+  ],
+  "rows": [
+    {
+      "key": "T01",
+      "title": "T01: ball beside flare",
+      "arms": [
+        "original",
+        "uformer_large",
+        "uformer_large_adapted"
+      ],
+      "names": [
+        "Original",
+        "Uformer (large)",
+        "Uformer + protection"
+      ],
+      "caps": [
+        "Missed (confidence 0.065)",
+        "Matched (0.662)",
+        "Matched (0.330)"
+      ],
+      "y": 137
+    },
+    {
+      "key": "T03",
+      "title": "T03: blurred ball against the building",
+      "arms": [
+        "original",
+        "msr",
+        "msr_adapted"
+      ],
+      "names": [
+        "Original",
+        "MSR",
+        "MSR + protection"
+      ],
+      "caps": [
+        "Missed (confidence 0.064)",
+        "Matched at threshold 0.25",
+        "Matched at threshold 0.25"
+      ],
+      "y": 365
+    }
+  ],
+  "sources": [
+    "workspaces/illumination/experiments/reviewed-seven-finetuned-v1/{summary.csv,per-frame.csv,record.json,verification.json}",
+    "workspaces/illumination/experiments/reviewed-seventeen-finetuned-v1/{summary.csv,record.json,verification.json}",
+    "workspaces/illumination/experiments/broader100-review-v1/{chat-confirmation.json,confirmation-record.json}",
+    "workspaces/illumination/highlights.py; workspaces/illumination/configs/{uformer.yaml,uformer_adapted.yaml,msr_adapted.yaml}"
+  ],
+  "notes7": "Notes\nYu-Shu Chen, about 70 seconds. We now have both MSR and Uformer running, plus a protected blend that keeps the brightest cores closer to the original image.\nOn the left are two reviewed examples. In T01, large-policy Uformer raises the ball confidence above our fixed detection threshold. In T03, MSR raises the confidence of a weak box that was already near the ball. These frames also have blur and background contrast issues, so this does not isolate glare as the cause.\nAcross seven reviewed frames, protected Uformer finds four balls instead of three, with no lost original matches. MSR also finds four, but its extra boxes rise from six to twenty-two. Protection reduces those extra boxes to ten.\nIn the broader seventeen-frame check, protected Uformer finds nine balls versus eight. The earlier ten frames add no further recovery. These are development results. We have seventy-two more images with confirmed boxes, but have not run that comparison yet.\nTechnical caveat: Uformer (large) changes scaling, stitching and residual handling together. The native-policy Uformer and resize-only control add no matches. Only T06 has confirmed local illumination impairment. Extra means unmatched predictions on the seven completely reviewed positive frames, not a negative-frame false-positive rate. S uses confidence times IoU, zero for misses; it can improve when confidence rises without adding a threshold match.\n\n\nSources\nworkspaces/illumination/experiments/reviewed-seven-finetuned-v1/{summary.csv,per-frame.csv,record.json,verification.json}\nworkspaces/illumination/experiments/reviewed-seventeen-finetuned-v1/{summary.csv,record.json,verification.json}\nworkspaces/illumination/experiments/broader100-review-v1/{chat-confirmation.json,confirmation-record.json}\nworkspaces/illumination/highlights.py; workspaces/illumination/configs/{uformer.yaml,uformer_adapted.yaml,msr_adapted.yaml}",
+  "notes11": "Notes\nTo be assigned, about 70 seconds.\n\nTo wrap up, one artifact at a time. Glare and low light: protected Uformer adds one match, from eight to nine out of seventeen development frames, and keeps all original matches. The earlier ten frames show no additional recovery, so this is a useful example, not evidence of a broad improvement. A separate low-light benefit remains untested. Motion blur: at full strength, Wiener and RL visibly sharpen every ball, but S did not follow. Our one fixed kernel is likely too long for the 1080p streaks, so those frames ring, and YOLO shrinks each frame to 1280 pixels and misses even nearly round balls two times in three. Look-alike background: the gain comes from equalising the blue-yellow b-star channel; lightness alone stays within noise. Plain decorrelation compressed brightness contrast by about forty percent and dropped borderline balls. With a YOLO fine-tuned on our training frames, no contrast setting is confirmed, and decorrelation adds false alarms. Thank you, we're happy to take questions.\nIllumination evidence is selected and correlated, with one reviewer and no independent test. Seventy-two additional images have confirmed ball boxes, but their artifact flags and preprocessing comparison remain pending. Do not combine these with the deck’s dataset total without checking for overlap.\n\n\nSources\nworkspaces/illumination/experiments/reviewed-seven-finetuned-v1/{summary.csv,per-frame.csv,record.json,verification.json}\nworkspaces/illumination/experiments/reviewed-seventeen-finetuned-v1/{summary.csv,record.json,verification.json}\nworkspaces/illumination/experiments/broader100-review-v1/{chat-confirmation.json,confirmation-record.json}\nworkspaces/illumination/highlights.py; workspaces/illumination/configs/{uformer.yaml,uformer_adapted.yaml,msr_adapted.yaml}"
+}

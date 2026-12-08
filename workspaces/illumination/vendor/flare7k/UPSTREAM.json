@@ -1,0 +1,42 @@
+{
+  "repo": "https://github.com/ykdai/Flare7K",
+  "revision": "d1fb66ecb3c75fb3f4bfa715c49ef9265892d56f",
+  "files": [
+    {
+      "path": "basicsr/archs/uformer_arch.py",
+      "sha256": "7c9c793a1e7bbaaa3bc18601f3848937c247f3567c3fee9a8d69e55c0a6ec9be",
+      "bytes": 101866
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "cfd654022bdc44fdd809670d50239bcb1ebf2f4a661dca7e328f93c269538246",
+      "bytes": 1717
+    },
+    {
+      "path": "test.py",
+      "sha256": "f469772cd7b2cdd29bd868b28e96f9d6193c6d0eed9c8c8e487b421a8da41e00",
+      "bytes": 4429
+    },
+    {
+      "path": "test_large.py",
+      "sha256": "09925b8a961e053718ed675fc2beb6ffda81337a9a9e1bb9493b5b096147623e",
+      "bytes": 7729
+    },
+    {
+      "path": "basicsr/utils/flare_util.py",
+      "sha256": "fa7e8b76f732fe31141bb1622220c4a77d1952c44c4f7c3e280395148af83b9f",
+      "bytes": 5297
+    },
+    {
+      "path": "options/uformer_flare7kpp_baseline_option.yml",
+      "sha256": "18411f7b3ddd076901e9180e03c4a68fda5c0db22ade6a781ea7319090d410c4",
+      "bytes": 2461
+    }
+  ],
+  "vendored_path": "workspaces/illumination/vendor/flare7k/uformer_arch.py",
+  "vendored_sha256": "361414b180d3d6f8408b4262b25c0af84f53b37922c09ff0c7476d351f5eccdf",
+  "modifications": [
+    "Removed the BasicSR registry import and Uformer registration decorator only; all architecture/inference operations are unchanged.",
+    "Normalized trailing whitespace only; verified unchanged Python AST after removing registry coupling."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "status": "prepared; human review pending",
+  "selection_sha256": "a8403cc5a7160d047bd124eede52a2be8ad1af879150170703ed37ae3e119528",
+  "preparer_sha256": "860ef34a4893aedab0cc3371555682181aa72ea9fcd0c70785fca9bd3453afcc",
+  "run_root": "runs/illumination/illumination-review-v1",
+  "run_json_sha256": "1a933c264ee5aac587b66bc9feb7f19cb1a82b18c2281de46a8d1ebbceeca222",
+  "predictions_sha256": "8b6a34dbdde1763dcb42d9f909df8621c77c4946480495f7a8f5cb9cacedd62c",
+  "frames": 16,
+  "clips": 16,
+  "sessions": [
+    "session-001",
+    "session-003",
+    "session-004"
+  ],
+  "reviewed_frames": 0,
+  "accuracy_metrics_computed": false
+}

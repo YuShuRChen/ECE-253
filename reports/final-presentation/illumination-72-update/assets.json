@@ -1,0 +1,116 @@
+[
+  {
+    "path": "assets/B090-original.png",
+    "sha256": "e5b56a7ce7db3e9908d17ff10c7e3033d6ff424e3be5d22e885bf5c1e3cd9377",
+    "source": "runs/illumination/reviewed-72-finetuned-v1/original/IMG_7813_f000065.webp",
+    "source_sha256": "7b00731245bfd160d1d7c97a42216c6924075289deadd9a425fe7123536bbfd5",
+    "reference_index": 0,
+    "crop_xyxy": [
+      898,
+      447,
+      1046,
+      581
+    ],
+    "matched": false
+  },
+  {
+    "path": "assets/B090-msr.png",
+    "sha256": "ed3325764e6c6186165ef3aa9b5c478c4f3255f699e767ae773debe77c07b9e1",
+    "source": "runs/illumination/reviewed-72-finetuned-v1/msr/IMG_7813_f000065.png",
+    "source_sha256": "5971ebffa0a49ce8ee176fc45d28f68ad81365d3c6668b49e8968fcdf80ffd90",
+    "reference_index": 0,
+    "crop_xyxy": [
+      898,
+      447,
+      1046,
+      581
+    ],
+    "matched": true
+  },
+  {
+    "path": "assets/B090-msr_adapted.png",
+    "sha256": "b8e164230a36f6ea31e45b77d70dd2ec30e040745abf8495cc7469167266a4e6",
+    "source": "runs/illumination/reviewed-72-finetuned-v1/msr_adapted/IMG_7813_f000065.png",
+    "source_sha256": "1d078c86e5f79e72dc524ee5f02588912f2172695015a026663f089e4ae83a9f",
+    "reference_index": 0,
+    "crop_xyxy": [
+      898,
+      447,
+      1046,
+      581
+    ],
+    "matched": true
+  },
+  {
+    "path": "assets/T08-pretrained-original-full.png",
+    "sha256": "97a411d95c3d60f49c35c58774be44daf37fde1deab2e479e2fbc1708576ad5e",
+    "source": "runs/illumination/reviewed-seven-pretrained-v1/original/IMG_0530_f000015.png",
+    "source_sha256": "1aa004f45a022ca143e7720daaef532a48c110bcfa66e255e92a0bf88a435fbe",
+    "crop_xyxy": [
+      0,
+      0,
+      3840,
+      2160
+    ],
+    "output_width": 1000,
+    "model": "COCO-pretrained YOLO11n",
+    "threshold": 0.058215562254190445,
+    "false_alarm_count_full_frame": 5,
+    "true_ball_matched": false,
+    "numbered_callouts_are_actual_saved_predictions": true
+  },
+  {
+    "path": "assets/T08-pretrained-original-ground.png",
+    "sha256": "67285d7a16fffaea2fb945b0b51226d5cdbd3438e90eb21d7c62d25ab2ad7e12",
+    "source": "runs/illumination/reviewed-seven-pretrained-v1/original/IMG_0530_f000015.png",
+    "source_sha256": "1aa004f45a022ca143e7720daaef532a48c110bcfa66e255e92a0bf88a435fbe",
+    "crop_xyxy": [
+      650,
+      900,
+      2850,
+      2050
+    ],
+    "output_width": 1000,
+    "model": "COCO-pretrained YOLO11n",
+    "threshold": 0.058215562254190445,
+    "false_alarm_count_full_frame": 5,
+    "true_ball_matched": false,
+    "numbered_callouts_are_actual_saved_predictions": true
+  },
+  {
+    "path": "assets/T08-pretrained-msr-full.png",
+    "sha256": "a4636ff792a75da96808a469d88d8c84df2154b0947c2f483454368f0bd630b1",
+    "source": "runs/illumination/reviewed-seven-pretrained-v1/msr/IMG_0530_f000015.png",
+    "source_sha256": "585adec5082397d0ffac8756cabd083a95baf44efe7b977b3a1998120e6b9653",
+    "crop_xyxy": [
+      0,
+      0,
+      3840,
+      2160
+    ],
+    "output_width": 1000,
+    "model": "COCO-pretrained YOLO11n",
+    "threshold": 0.058215562254190445,
+    "false_alarm_count_full_frame": 0,
+    "true_ball_matched": false,
+    "numbered_callouts_are_actual_saved_predictions": true
+  },
+  {
+    "path": "assets/T08-pretrained-msr-ground.png",
+    "sha256": "5e95c5d92a8b9ff64305c78dc8cc4da19bf1f9f50fcb6f12de5c0df35fc53b51",
+    "source": "runs/illumination/reviewed-seven-pretrained-v1/msr/IMG_0530_f000015.png",
+    "source_sha256": "585adec5082397d0ffac8756cabd083a95baf44efe7b977b3a1998120e6b9653",
+    "crop_xyxy": [
+      650,
+      900,
+      2850,
+      2050
+    ],
+    "output_width": 1000,
+    "model": "COCO-pretrained YOLO11n",
+    "threshold": 0.058215562254190445,
+    "false_alarm_count_full_frame": 0,
+    "true_ball_matched": false,
+    "numbered_callouts_are_actual_saved_predictions": true
+  }
+]

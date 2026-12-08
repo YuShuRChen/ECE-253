@@ -133,6 +133,13 @@ verification and source identities. All 100 earlier selected frames reproduce
 pixel-identical RGB views in this archive; their original PNGs and reviewed
 labels remain unchanged.
 
+For baseline inference over the entire archive before new labeling, see
+[`allframes-pretrained-v1`](../workspaces/illumination/experiments/allframes-pretrained-v1/README.md).
+That experiment uses the non-fine-tuned COCO detector, preserves every source
+frame and session split, and stores bulk predictions/labeling packets under
+`runs/illumination/allframes-pretrained-v1/`. Detector proposals remain unreviewed;
+they do not replace the existing reviewed labels or imply ball absence when empty.
+
 ## Planned annotation and evaluation protocol
 
 These are proposed collection/evaluation rules, not completed annotations or

@@ -1,0 +1,14 @@
+method: uformer
+workspace: illumination
+variant: upstream-large-protected-audit-v1
+status: implemented
+entrypoint: workspaces.illumination.methods:uformer
+params:
+  checkpoint_manifest: models/flare7kpp-uformer.json
+  device: auto
+  inference_policy: upstream_large
+  highlight_blend:
+    threshold: 0.95
+    min_area_fraction: 5.0e-05
+    feather_fraction: 0.005
+    strength: 0.5

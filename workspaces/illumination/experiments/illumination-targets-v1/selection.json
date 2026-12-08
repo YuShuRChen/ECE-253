@@ -1,0 +1,3845 @@
+{
+  "version": "illumination-targets-v1",
+  "status": "AI-selected original-image candidates; human labels pending",
+  "selection_scope": "Exploratory development selection, not a representative or independent final test. Current inspection uses original RGB archive frames and saved COCO-pretrained predictions. Some carried-over candidates were previously inspected with fine-tuned YOLO; two familiar diagnostic frames have previously viewed preprocessing outputs and are flagged separately.",
+  "selection_spec_sha256": "bf6d5d267be64172a489223d36fac0b247893e58acbc9399abe62c8727fe00cb",
+  "baseline_predictions_sha256": "9b23bbb4fca8355e8ac41b1f17de0dc33a85e681d1428cba4dbdc01fb7f42a84",
+  "model": {
+    "name": "YOLO11n",
+    "path": "models/pretrained/yolo11n.pt",
+    "source": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt",
+    "sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+    "bytes": 5613764,
+    "training_source": "upstream COCO pretrained; not pickleball-fine-tuned",
+    "purpose": "initial diagnostic baseline; no accuracy claimed"
+  },
+  "detector": {
+    "checkpoint": "models/pretrained/yolo11n.pt",
+    "checkpoint_manifest": "models/yolo11n.json",
+    "classes": [
+      32
+    ],
+    "expected_class": "sports ball",
+    "imgsz": 1280,
+    "conf": 0.05,
+    "iou": 0.7,
+    "max_det": 100,
+    "device": "cpu"
+  },
+  "operating_threshold": {
+    "value": 0.058215562254190445,
+    "selected_on": "identity / train",
+    "train_f1": 0.6324
+  },
+  "split_policy": "Keep source session/split; no new training/test assignment",
+  "frames": [
+    {
+      "review_id": "T01",
+      "frame": {
+        "frame_id": "IMG_0532_f000027",
+        "video_id": "IMG_0532",
+        "frame_index": 27,
+        "pts": 540,
+        "time_base": "1/600",
+        "timestamp_seconds": 0.9,
+        "width": 3840,
+        "height": 2160,
+        "path": "data/frames/all-frames-v1/session-003/IMG_0532/IMG_0532_f000027.webp",
+        "bytes": 4769424,
+        "sha256": "df9c33e3d44c3979c7f068cf49c08fbcbc438c9b4037d476a144b2b66bb473dd",
+        "rgb_sha256": "a77dac62dbc1fc9192a9c331230aa6f282b94cae6eabd3f6e4a799f25eb3cd46",
+        "source_path": "raw/session-003/IMG_0532.MOV",
+        "source_sha256": "6841d46f1bd9a38180cd22e3916b95dbcb88323177543ba8155d522cca636d83",
+        "session_id": "session-003",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "SDR",
+        "color_conversion": "original-SDR-RGB24",
+        "annotation_status": "unreviewed"
+      },
+      "group": "priority",
+      "proposed_role": "Start here: ball near flare, haze or background light",
+      "review_crop_xyxy": [
+        1250,
+        90,
+        2000,
+        700
+      ],
+      "note": "Moving ball beside the colored flare ray. Compare its local visibility with frame 30 of the same event; blur and glare coexist. Distinguish the moving ball from the stationary flare.",
+      "event_group": "session-003/IMG_0532/first-return",
+      "conservative_analysis_group": "session-003/IMG_0532",
+      "previous_shortlist_exposure": false,
+      "prior_preprocessing_exposure": false,
+      "detector_training_session": false,
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            2064.14453125,
+            1493.43017578125,
+            2097.927490234375,
+            1534.61279296875
+          ],
+          "center_xy": [
+            2081.0360107421875,
+            1514.021484375
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.11915042996406555,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        }
+      ],
+      "proposed_artifact_regions": [],
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "reviewer": null,
+      "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0532/IMG_0532_f000027.webp",
+      "neighbors": [
+        {
+          "frame_id": "IMG_0532_f000025",
+          "offset": -2,
+          "sha256": "1f102d241ebc6ecd50b7c619cce767510b7f57d6e69d5ea9a30cc6c5d813128b",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0532/IMG_0532_f000025.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0532/IMG_0532_f000025.webp",
+          "preview_url": "assets/01--2.jpg"
+        },
+        {
+          "frame_id": "IMG_0532_f000026",
+          "offset": -1,
+          "sha256": "76e1573e7cdf09294a0a532243f6cf10fe4d6bc6ae9cda4802dec99bc40f9c9d",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0532/IMG_0532_f000026.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0532/IMG_0532_f000026.webp",
+          "preview_url": "assets/01--1.jpg"
+        },
+        {
+          "frame_id": "IMG_0532_f000027",
+          "offset": 0,
+          "sha256": "df9c33e3d44c3979c7f068cf49c08fbcbc438c9b4037d476a144b2b66bb473dd",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0532/IMG_0532_f000027.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0532/IMG_0532_f000027.webp",
+          "preview_url": "assets/01-+0.jpg"
+        },
+        {
+          "frame_id": "IMG_0532_f000028",
+          "offset": 1,
+          "sha256": "6244f5e5c4800c3147485badf831e785e26946a3a0125f6bf0c89cdd64c5b419",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0532/IMG_0532_f000028.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0532/IMG_0532_f000028.webp",
+          "preview_url": "assets/01-+1.jpg"
+        },
+        {
+          "frame_id": "IMG_0532_f000029",
+          "offset": 2,
+          "sha256": "efc46367385f80478fa61955f188eb00045eb360f9158019731711e15740c233",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0532/IMG_0532_f000029.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0532/IMG_0532_f000029.webp",
+          "preview_url": "assets/01-+2.jpg"
+        }
+      ]
+    },
+    {
+      "review_id": "T02",
+      "frame": {
+        "frame_id": "IMG_0532_f000030",
+        "video_id": "IMG_0532",
+        "frame_index": 30,
+        "pts": 600,
+        "time_base": "1/600",
+        "timestamp_seconds": 1.0,
+        "width": 3840,
+        "height": 2160,
+        "path": "data/frames/all-frames-v1/session-003/IMG_0532/IMG_0532_f000030.webp",
+        "bytes": 4720760,
+        "sha256": "19c6748d568191ee601f9503f4550d99d139f8613a30604e6f0df0bf4953ed49",
+        "rgb_sha256": "4086be8229b940085e782519af4f235257c5bab367b0959fced5f52477a61bb4",
+        "source_path": "raw/session-003/IMG_0532.MOV",
+        "source_sha256": "6841d46f1bd9a38180cd22e3916b95dbcb88323177543ba8155d522cca636d83",
+        "session_id": "session-003",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "SDR",
+        "color_conversion": "original-SDR-RGB24",
+        "annotation_status": "unreviewed"
+      },
+      "group": "priority",
+      "proposed_role": "Start here: ball near flare, haze or background light",
+      "review_crop_xyxy": [
+        1230,
+        90,
+        1900,
+        660
+      ],
+      "note": "Visible ball/streak near the broad flare. Label the ball, not the green section of the flare ray. Correlated with the previous frame; not an independent event.",
+      "event_group": "session-003/IMG_0532/first-return",
+      "conservative_analysis_group": "session-003/IMG_0532",
+      "previous_shortlist_exposure": true,
+      "prior_preprocessing_exposure": false,
+      "detector_training_session": false,
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            2061.98291015625,
+            1492.657470703125,
+            2097.481201171875,
+            1534.5413818359375
+          ],
+          "center_xy": [
+            2079.7320556640625,
+            1513.5994262695312
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.22442398965358734,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        },
+        {
+          "bbox_xyxy": [
+            2968.549072265625,
+            1107.236572265625,
+            3060.55517578125,
+            1205.6019287109375
+          ],
+          "center_xy": [
+            3014.5521240234375,
+            1156.4192504882812
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.06829532980918884,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        }
+      ],
+      "proposed_artifact_regions": [],
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "reviewer": null,
+      "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0532/IMG_0532_f000030.webp",
+      "neighbors": [
+        {
+          "frame_id": "IMG_0532_f000028",
+          "offset": -2,
+          "sha256": "6244f5e5c4800c3147485badf831e785e26946a3a0125f6bf0c89cdd64c5b419",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0532/IMG_0532_f000028.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0532/IMG_0532_f000028.webp",
+          "preview_url": "assets/02--2.jpg"
+        },
+        {
+          "frame_id": "IMG_0532_f000029",
+          "offset": -1,
+          "sha256": "efc46367385f80478fa61955f188eb00045eb360f9158019731711e15740c233",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0532/IMG_0532_f000029.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0532/IMG_0532_f000029.webp",
+          "preview_url": "assets/02--1.jpg"
+        },
+        {
+          "frame_id": "IMG_0532_f000030",
+          "offset": 0,
+          "sha256": "19c6748d568191ee601f9503f4550d99d139f8613a30604e6f0df0bf4953ed49",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0532/IMG_0532_f000030.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0532/IMG_0532_f000030.webp",
+          "preview_url": "assets/02-+0.jpg"
+        },
+        {
+          "frame_id": "IMG_0532_f000031",
+          "offset": 1,
+          "sha256": "e981104ea6f32d287ec441139599e5a4b0e67b5985ab919ab7ca0f49c99a8989",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0532/IMG_0532_f000031.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0532/IMG_0532_f000031.webp",
+          "preview_url": "assets/02-+1.jpg"
+        },
+        {
+          "frame_id": "IMG_0532_f000032",
+          "offset": 2,
+          "sha256": "a83ec216b705ac3f993336674d24c9bb9018aeacb624a334b0623a957c33401c",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0532/IMG_0532_f000032.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0532/IMG_0532_f000032.webp",
+          "preview_url": "assets/02-+2.jpg"
+        }
+      ]
+    },
+    {
+      "review_id": "T03",
+      "frame": {
+        "frame_id": "IMG_7808_f000210",
+        "video_id": "IMG_7808",
+        "frame_index": 210,
+        "pts": 4203,
+        "time_base": "1/600",
+        "timestamp_seconds": 7.005,
+        "width": 1920,
+        "height": 1080,
+        "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000210.webp",
+        "bytes": 1334400,
+        "sha256": "39dfa80d7a762b74c5966a220d07a153721d34921f907ad0f48b3656068c192d",
+        "rgb_sha256": "93d769c866ade33786c594524ac804abc8b2fb7a61984e53837b7ec21bd6f454",
+        "source_path": "raw/session-004/IMG_7808.MOV",
+        "source_sha256": "d7753f2b7b86d77044b7574c43c6a520db463e0536a584b91414cab4d90974f3",
+        "session_id": "session-004",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "HLG",
+        "color_conversion": "hlg1000-reinhard100-srgb-v1",
+        "annotation_status": "unreviewed"
+      },
+      "group": "priority",
+      "proposed_role": "Start here: ball near flare, haze or background light",
+      "review_crop_xyxy": [
+        650,
+        250,
+        1050,
+        570
+      ],
+      "note": "Ball streak crosses the hazy building/fence region below a bright lamp. Assess local glare separately from directional blur.",
+      "event_group": "session-004/IMG_7808/lob",
+      "conservative_analysis_group": "session-004/IMG_7808",
+      "previous_shortlist_exposure": false,
+      "prior_preprocessing_exposure": false,
+      "detector_training_session": false,
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            719.1846923828125,
+            846.315673828125,
+            732.9791259765625,
+            860.807373046875
+          ],
+          "center_xy": [
+            726.0819091796875,
+            853.5615234375
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.5835700631141663,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        },
+        {
+          "bbox_xyxy": [
+            1099.5125732421875,
+            428.1998596191406,
+            1128.7061767578125,
+            461.16204833984375
+          ],
+          "center_xy": [
+            1114.109375,
+            444.6809539794922
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.11859892308712006,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        }
+      ],
+      "proposed_artifact_regions": [],
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "reviewer": null,
+      "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000210.webp",
+      "neighbors": [
+        {
+          "frame_id": "IMG_7808_f000208",
+          "offset": -2,
+          "sha256": "f535cee36e097a5d247e5fc8c1900fd59f2a82ea18ce34425758570bc8802006",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000208.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000208.webp",
+          "preview_url": "assets/03--2.jpg"
+        },
+        {
+          "frame_id": "IMG_7808_f000209",
+          "offset": -1,
+          "sha256": "25054f46041108ee9eac4931d94f45ca7ca63f6a57c34ff20f56784a532b10ab",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000209.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000209.webp",
+          "preview_url": "assets/03--1.jpg"
+        },
+        {
+          "frame_id": "IMG_7808_f000210",
+          "offset": 0,
+          "sha256": "39dfa80d7a762b74c5966a220d07a153721d34921f907ad0f48b3656068c192d",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000210.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000210.webp",
+          "preview_url": "assets/03-+0.jpg"
+        },
+        {
+          "frame_id": "IMG_7808_f000211",
+          "offset": 1,
+          "sha256": "f5d716ff269cdfb16efeff152ef8f8f4216c66a766f6bf20670d83f902cec54a",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000211.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000211.webp",
+          "preview_url": "assets/03-+1.jpg"
+        },
+        {
+          "frame_id": "IMG_7808_f000212",
+          "offset": 2,
+          "sha256": "87a63f8838ae02d8dae47c9dd8ba127e4dd2f840a6c448aab7ab78a9018b2647",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000212.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000212.webp",
+          "preview_url": "assets/03-+2.jpg"
+        }
+      ]
+    },
+    {
+      "review_id": "T04",
+      "frame": {
+        "frame_id": "IMG_7808_f000225",
+        "video_id": "IMG_7808",
+        "frame_index": 225,
+        "pts": 4504,
+        "time_base": "1/600",
+        "timestamp_seconds": 7.506666666666667,
+        "width": 1920,
+        "height": 1080,
+        "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000225.webp",
+        "bytes": 1244526,
+        "sha256": "6d6221fd4dd46fcd783aac6d8c4f7be90373dbcf58c340d73f12faa5d141604c",
+        "rgb_sha256": "79929422e1a71ef1cedb6c50898a57ebd2fb5056cf8127e5508f8e8c0918ef23",
+        "source_path": "raw/session-004/IMG_7808.MOV",
+        "source_sha256": "d7753f2b7b86d77044b7574c43c6a520db463e0536a584b91414cab4d90974f3",
+        "session_id": "session-004",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "HLG",
+        "color_conversion": "hlg1000-reinhard100-srgb-v1",
+        "annotation_status": "unreviewed"
+      },
+      "group": "priority",
+      "proposed_role": "Start here: ball near flare, haze or background light",
+      "review_crop_xyxy": [
+        990,
+        160,
+        1340,
+        510
+      ],
+      "note": "Same lob, now against the tree/fence near the bright-light field. A paired position comparison, not an independent event. Local illumination impairment remains a question.",
+      "event_group": "session-004/IMG_7808/lob",
+      "conservative_analysis_group": "session-004/IMG_7808",
+      "previous_shortlist_exposure": true,
+      "prior_preprocessing_exposure": false,
+      "detector_training_session": false,
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            710.7748413085938,
+            847.0424194335938,
+            724.964599609375,
+            859.7144165039062
+          ],
+          "center_xy": [
+            717.8697204589844,
+            853.37841796875
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.40546926856040955,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        },
+        {
+          "bbox_xyxy": [
+            1168.682373046875,
+            288.97479248046875,
+            1188.0369873046875,
+            304.109375
+          ],
+          "center_xy": [
+            1178.3596801757812,
+            296.5420837402344
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.05836037918925285,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        },
+        {
+          "bbox_xyxy": [
+            1091.631591796875,
+            426.9152526855469,
+            1120.67724609375,
+            459.7072448730469
+          ],
+          "center_xy": [
+            1106.1544189453125,
+            443.3112487792969
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.05684813857078552,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        }
+      ],
+      "proposed_artifact_regions": [],
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "reviewer": null,
+      "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000225.webp",
+      "neighbors": [
+        {
+          "frame_id": "IMG_7808_f000223",
+          "offset": -2,
+          "sha256": "d1d47b197550d414dee79dfa549e97ff7a2754979cdfcf8418a647994fd95749",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000223.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000223.webp",
+          "preview_url": "assets/04--2.jpg"
+        },
+        {
+          "frame_id": "IMG_7808_f000224",
+          "offset": -1,
+          "sha256": "c2bcf18e585a9dfea6747ca42f9ee1be8ddef6551d6e6120a8d5deb029c44a48",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000224.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000224.webp",
+          "preview_url": "assets/04--1.jpg"
+        },
+        {
+          "frame_id": "IMG_7808_f000225",
+          "offset": 0,
+          "sha256": "6d6221fd4dd46fcd783aac6d8c4f7be90373dbcf58c340d73f12faa5d141604c",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000225.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000225.webp",
+          "preview_url": "assets/04-+0.jpg"
+        },
+        {
+          "frame_id": "IMG_7808_f000226",
+          "offset": 1,
+          "sha256": "d014b979ae4f21a97db94a9856260dd80a8645bccc1c266488798b78118f3edc",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000226.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000226.webp",
+          "preview_url": "assets/04-+1.jpg"
+        },
+        {
+          "frame_id": "IMG_7808_f000227",
+          "offset": 2,
+          "sha256": "d683c4786c637cec8832ad2ecca08e4d7e0b5a31316118b95fcf963961fa23f4",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000227.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000227.webp",
+          "preview_url": "assets/04-+2.jpg"
+        }
+      ]
+    },
+    {
+      "review_id": "T05",
+      "frame": {
+        "frame_id": "IMG_7810_f000090",
+        "video_id": "IMG_7810",
+        "frame_index": 90,
+        "pts": 1801,
+        "time_base": "1/600",
+        "timestamp_seconds": 3.0016666666666665,
+        "width": 1920,
+        "height": 1080,
+        "path": "data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000090.webp",
+        "bytes": 1361728,
+        "sha256": "76453cfcd5a0a42aca5132ee4a9132fb352988347c4e9aa8307dfb9e64f22829",
+        "rgb_sha256": "36c375c05891640276cbaef249ed9d1ac50fe8b0fe2f8eb974b0fea1f41c7d07",
+        "source_path": "raw/session-004/IMG_7810.MOV",
+        "source_sha256": "bc1fba1355f938ac0af741d3f04b65097574685aa223c8385ed23cad66a53a5d",
+        "session_id": "session-004",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "HLG",
+        "color_conversion": "hlg1000-reinhard100-srgb-v1",
+        "annotation_status": "unreviewed"
+      },
+      "group": "priority",
+      "proposed_role": "Start here: ball near flare, haze or background light",
+      "review_crop_xyxy": [
+        550,
+        350,
+        1050,
+        700
+      ],
+      "note": "Long visible ball streak approaching a background light. Review the full visible extent; motion blur is an important competing explanation.",
+      "event_group": "session-004/IMG_7810/light-crossing",
+      "conservative_analysis_group": "session-004/IMG_7810",
+      "previous_shortlist_exposure": false,
+      "prior_preprocessing_exposure": false,
+      "detector_training_session": false,
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            506.2705078125,
+            877.2808837890625,
+            521.8187255859375,
+            891.9862670898438
+          ],
+          "center_xy": [
+            514.0446166992188,
+            884.6335754394531
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.2074430137872696,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        }
+      ],
+      "proposed_artifact_regions": [],
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "reviewer": null,
+      "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000090.webp",
+      "neighbors": [
+        {
+          "frame_id": "IMG_7810_f000088",
+          "offset": -2,
+          "sha256": "0cd5c1cc3c1ac8f14addd1805d9ce01b4ff592116eac4584159a1b4402c4c045",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000088.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000088.webp",
+          "preview_url": "assets/05--2.jpg"
+        },
+        {
+          "frame_id": "IMG_7810_f000089",
+          "offset": -1,
+          "sha256": "0a6935771b36840a5a041427d0b068e292c7194f07e7a88800672318a818274d",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000089.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000089.webp",
+          "preview_url": "assets/05--1.jpg"
+        },
+        {
+          "frame_id": "IMG_7810_f000090",
+          "offset": 0,
+          "sha256": "76453cfcd5a0a42aca5132ee4a9132fb352988347c4e9aa8307dfb9e64f22829",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000090.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000090.webp",
+          "preview_url": "assets/05-+0.jpg"
+        },
+        {
+          "frame_id": "IMG_7810_f000091",
+          "offset": 1,
+          "sha256": "7562db567f02504aa89d03c364cf08329b59fb728bf1a2ca8edfea845cc7e66e",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000091.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000091.webp",
+          "preview_url": "assets/05-+1.jpg"
+        },
+        {
+          "frame_id": "IMG_7810_f000092",
+          "offset": 2,
+          "sha256": "0b0c7c597e3f518872d77120c10a0b059ea82ad8f598536b20f089cfd7c6882d",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000092.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000092.webp",
+          "preview_url": "assets/05-+2.jpg"
+        }
+      ]
+    },
+    {
+      "review_id": "T06",
+      "frame": {
+        "frame_id": "IMG_7810_f000091",
+        "video_id": "IMG_7810",
+        "frame_index": 91,
+        "pts": 1821,
+        "time_base": "1/600",
+        "timestamp_seconds": 3.035,
+        "width": 1920,
+        "height": 1080,
+        "path": "data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000091.webp",
+        "bytes": 1346850,
+        "sha256": "7562db567f02504aa89d03c364cf08329b59fb728bf1a2ca8edfea845cc7e66e",
+        "rgb_sha256": "27f352e10c2e57c937c208bb4bb23c705893a5dc2f2dfb3882f43705891416f5",
+        "source_path": "raw/session-004/IMG_7810.MOV",
+        "source_sha256": "bc1fba1355f938ac0af741d3f04b65097574685aa223c8385ed23cad66a53a5d",
+        "session_id": "session-004",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "HLG",
+        "color_conversion": "hlg1000-reinhard100-srgb-v1",
+        "annotation_status": "unreviewed"
+      },
+      "group": "priority",
+      "proposed_role": "Start here: ball near flare, haze or background light",
+      "review_crop_xyxy": [
+        600,
+        350,
+        1050,
+        700
+      ],
+      "note": "The same streak overlaps a bright background light. Mark ambiguous if the ball cannot be separated reliably from the light; do not force a box or mark absent.",
+      "event_group": "session-004/IMG_7810/light-crossing",
+      "conservative_analysis_group": "session-004/IMG_7810",
+      "previous_shortlist_exposure": true,
+      "prior_preprocessing_exposure": false,
+      "detector_training_session": false,
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            506.1365661621094,
+            876.9244995117188,
+            520.5426635742188,
+            891.4268188476562
+          ],
+          "center_xy": [
+            513.3396148681641,
+            884.1756591796875
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.23284819722175598,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        }
+      ],
+      "proposed_artifact_regions": [],
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "reviewer": null,
+      "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000091.webp",
+      "neighbors": [
+        {
+          "frame_id": "IMG_7810_f000089",
+          "offset": -2,
+          "sha256": "0a6935771b36840a5a041427d0b068e292c7194f07e7a88800672318a818274d",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000089.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000089.webp",
+          "preview_url": "assets/06--2.jpg"
+        },
+        {
+          "frame_id": "IMG_7810_f000090",
+          "offset": -1,
+          "sha256": "76453cfcd5a0a42aca5132ee4a9132fb352988347c4e9aa8307dfb9e64f22829",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000090.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000090.webp",
+          "preview_url": "assets/06--1.jpg"
+        },
+        {
+          "frame_id": "IMG_7810_f000091",
+          "offset": 0,
+          "sha256": "7562db567f02504aa89d03c364cf08329b59fb728bf1a2ca8edfea845cc7e66e",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000091.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000091.webp",
+          "preview_url": "assets/06-+0.jpg"
+        },
+        {
+          "frame_id": "IMG_7810_f000092",
+          "offset": 1,
+          "sha256": "0b0c7c597e3f518872d77120c10a0b059ea82ad8f598536b20f089cfd7c6882d",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000092.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000092.webp",
+          "preview_url": "assets/06-+1.jpg"
+        },
+        {
+          "frame_id": "IMG_7810_f000093",
+          "offset": 2,
+          "sha256": "98998fe583e34a0ee236469044d2ebc7c1f6e3bd559452b00cd9db03d6993a68",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000093.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000093.webp",
+          "preview_url": "assets/06-+2.jpg"
+        }
+      ]
+    },
+    {
+      "review_id": "T07",
+      "frame": {
+        "frame_id": "IMG_0527_f000075",
+        "video_id": "IMG_0527",
+        "frame_index": 75,
+        "pts": 1500,
+        "time_base": "1/600",
+        "timestamp_seconds": 2.5,
+        "width": 3840,
+        "height": 2160,
+        "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000075.webp",
+        "bytes": 4587082,
+        "sha256": "19050cd7c1300f34fe307a399b7673a9aa272b2d87be5e0fb17a0a3fcfd72601",
+        "rgb_sha256": "6070f4585a55bded3f86248157027eaf52ffddf57cd454aeceacd3c6ee01ec0a",
+        "source_path": "raw/session-003/IMG_0527.MOV",
+        "source_sha256": "1bbe79a2810851a06ee25fe48f37436f7231159da80f8a3fb3c724a4fa03e204",
+        "session_id": "session-003",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "SDR",
+        "color_conversion": "original-SDR-RGB24",
+        "annotation_status": "unreviewed"
+      },
+      "group": "priority",
+      "proposed_role": "Start here: ball near flare, haze or background light",
+      "review_crop_xyxy": [
+        1700,
+        500,
+        2350,
+        1150
+      ],
+      "note": "Far-player ball streak against a darker fence in a hazy scene. Small size and blur may dominate; decide whether illumination actually limits this ball.",
+      "event_group": "session-003/IMG_0527/rally",
+      "conservative_analysis_group": "session-003/IMG_0527",
+      "previous_shortlist_exposure": true,
+      "prior_preprocessing_exposure": false,
+      "detector_training_session": false,
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            1973.6905517578125,
+            720.0209350585938,
+            2016.4053955078125,
+            745.853271484375
+          ],
+          "center_xy": [
+            1995.0479736328125,
+            732.9371032714844
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.11150968819856644,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        }
+      ],
+      "proposed_artifact_regions": [],
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "reviewer": null,
+      "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000075.webp",
+      "neighbors": [
+        {
+          "frame_id": "IMG_0527_f000073",
+          "offset": -2,
+          "sha256": "80a519fbc8db0e882b0669dd39ed3339d479f05da34117ddbede4d3d05ef4d0a",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000073.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000073.webp",
+          "preview_url": "assets/07--2.jpg"
+        },
+        {
+          "frame_id": "IMG_0527_f000074",
+          "offset": -1,
+          "sha256": "1d2dd975fab4e4dd8c7b64ebf66fc59a00594da02f2df2334691495b6fc1822c",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000074.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000074.webp",
+          "preview_url": "assets/07--1.jpg"
+        },
+        {
+          "frame_id": "IMG_0527_f000075",
+          "offset": 0,
+          "sha256": "19050cd7c1300f34fe307a399b7673a9aa272b2d87be5e0fb17a0a3fcfd72601",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000075.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000075.webp",
+          "preview_url": "assets/07-+0.jpg"
+        },
+        {
+          "frame_id": "IMG_0527_f000076",
+          "offset": 1,
+          "sha256": "5f501874ad2aaa1af5bfa5e5b8ae6b90024d20cb6c584d60041e133930b2ee61",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000076.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000076.webp",
+          "preview_url": "assets/07-+1.jpg"
+        },
+        {
+          "frame_id": "IMG_0527_f000077",
+          "offset": 2,
+          "sha256": "ca709184c146c4856c77f00a9e4ea7bc9a882332e32e807bd5630be681b2ce07",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000077.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000077.webp",
+          "preview_url": "assets/07-+2.jpg"
+        }
+      ]
+    },
+    {
+      "review_id": "T08",
+      "frame": {
+        "frame_id": "IMG_0530_f000015",
+        "video_id": "IMG_0530",
+        "frame_index": 15,
+        "pts": 300,
+        "time_base": "1/600",
+        "timestamp_seconds": 0.5,
+        "width": 3840,
+        "height": 2160,
+        "path": "data/frames/all-frames-v1/session-003/IMG_0530/IMG_0530_f000015.webp",
+        "bytes": 4957712,
+        "sha256": "51c1ceab6f0fe0688eb7d98a86f2df059d977dca9caa17cade22c63183559b0e",
+        "rgb_sha256": "9d0d73ae0b440f9788fdd67ade0f270fa8abdb88a96ec89437288b8abb7ffda0",
+        "source_path": "raw/session-003/IMG_0530.MOV",
+        "source_sha256": "82adebfd22b7a1f7c96530a34f4540d63aa6954f089c4115705241f784d72f89",
+        "session_id": "session-003",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "SDR",
+        "color_conversion": "original-SDR-RGB24",
+        "annotation_status": "unreviewed"
+      },
+      "group": "priority",
+      "proposed_role": "Start here: ball near flare, haze or background light",
+      "review_crop_xyxy": [
+        650,
+        350,
+        1250,
+        950
+      ],
+      "note": "Moving ball streak above the far net in a veiled scene. Blur is obvious; the contribution from haze needs your review.",
+      "event_group": "session-003/IMG_0530/return",
+      "conservative_analysis_group": "session-003/IMG_0530",
+      "previous_shortlist_exposure": false,
+      "prior_preprocessing_exposure": false,
+      "detector_training_session": false,
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            2422.16552734375,
+            1174.7296142578125,
+            2454.52880859375,
+            1191.5888671875
+          ],
+          "center_xy": [
+            2438.34716796875,
+            1183.1592407226562
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.5165429711341858,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        },
+        {
+          "bbox_xyxy": [
+            2355.690673828125,
+            1007.0626831054688,
+            2375.185546875,
+            1026.0147705078125
+          ],
+          "center_xy": [
+            2365.4381103515625,
+            1016.5387268066406
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.17654934525489807,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        },
+        {
+          "bbox_xyxy": [
+            2111.250244140625,
+            1551.9049072265625,
+            2147.080322265625,
+            1596.9210205078125
+          ],
+          "center_xy": [
+            2129.165283203125,
+            1574.4129638671875
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.13750232756137848,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        },
+        {
+          "bbox_xyxy": [
+            936.6557006835938,
+            1882.872802734375,
+            962.3963012695312,
+            1912.658935546875
+          ],
+          "center_xy": [
+            949.5260009765625,
+            1897.765869140625
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.08700750768184662,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        },
+        {
+          "bbox_xyxy": [
+            2208.649169921875,
+            1005.905517578125,
+            2255.784912109375,
+            1058.6195068359375
+          ],
+          "center_xy": [
+            2232.217041015625,
+            1032.2625122070312
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.06612660735845566,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        }
+      ],
+      "proposed_artifact_regions": [],
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "reviewer": null,
+      "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0530/IMG_0530_f000015.webp",
+      "neighbors": [
+        {
+          "frame_id": "IMG_0530_f000013",
+          "offset": -2,
+          "sha256": "28d6f6c3048949da6d3f7324bb036ba57950744a4abd578a938545ef9d6357b1",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0530/IMG_0530_f000013.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0530/IMG_0530_f000013.webp",
+          "preview_url": "assets/08--2.jpg"
+        },
+        {
+          "frame_id": "IMG_0530_f000014",
+          "offset": -1,
+          "sha256": "290a1aea58580a6854c6c37a2aacdbed5006972bf87a9d69661850668922fd90",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0530/IMG_0530_f000014.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0530/IMG_0530_f000014.webp",
+          "preview_url": "assets/08--1.jpg"
+        },
+        {
+          "frame_id": "IMG_0530_f000015",
+          "offset": 0,
+          "sha256": "51c1ceab6f0fe0688eb7d98a86f2df059d977dca9caa17cade22c63183559b0e",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0530/IMG_0530_f000015.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0530/IMG_0530_f000015.webp",
+          "preview_url": "assets/08-+0.jpg"
+        },
+        {
+          "frame_id": "IMG_0530_f000016",
+          "offset": 1,
+          "sha256": "35960e188c69aad9499e78119265e26de27e09fa92795ca239b280db62c058ed",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0530/IMG_0530_f000016.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0530/IMG_0530_f000016.webp",
+          "preview_url": "assets/08-+1.jpg"
+        },
+        {
+          "frame_id": "IMG_0530_f000017",
+          "offset": 2,
+          "sha256": "8035fdfcd5d4f438b986c4e1b95d173072f67ad6990d9e505a56b87145d321d2",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0530/IMG_0530_f000017.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0530/IMG_0530_f000017.webp",
+          "preview_url": "assets/08-+2.jpg"
+        }
+      ]
+    },
+    {
+      "review_id": "T09",
+      "frame": {
+        "frame_id": "IMG_0527_f000060",
+        "video_id": "IMG_0527",
+        "frame_index": 60,
+        "pts": 1200,
+        "time_base": "1/600",
+        "timestamp_seconds": 2.0,
+        "width": 3840,
+        "height": 2160,
+        "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000060.webp",
+        "bytes": 4206616,
+        "sha256": "08f5952ea3f7ec069cad388be19a39d84e222f25aff10dd9a3ca0643084b0fc5",
+        "rgb_sha256": "5e32adc2377b36d154731b2018520ccd3310298417a9d7bcab92d1f4a58d8d52",
+        "source_path": "raw/session-003/IMG_0527.MOV",
+        "source_sha256": "1bbe79a2810851a06ee25fe48f37436f7231159da80f8a3fb3c724a4fa03e204",
+        "session_id": "session-003",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "SDR",
+        "color_conversion": "original-SDR-RGB24",
+        "annotation_status": "unreviewed"
+      },
+      "group": "mixed",
+      "proposed_role": "Then: contrast, scale and blur comparisons",
+      "review_crop_xyxy": [
+        2200,
+        400,
+        2850,
+        1050
+      ],
+      "note": "Small ball against darker fence away from the main lamp. Contrast/scale comparison within the same rally; not a confirmed underexposure example.",
+      "event_group": "session-003/IMG_0527/rally",
+      "conservative_analysis_group": "session-003/IMG_0527",
+      "previous_shortlist_exposure": false,
+      "prior_preprocessing_exposure": false,
+      "detector_training_session": false,
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            1048.3140869140625,
+            1424.7911376953125,
+            1146.339111328125,
+            1493.7197265625
+          ],
+          "center_xy": [
+            1097.3265991210938,
+            1459.2554321289062
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.28992438316345215,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        },
+        {
+          "bbox_xyxy": [
+            2435.990478515625,
+            688.2437744140625,
+            2463.330322265625,
+            711.4324340820312
+          ],
+          "center_xy": [
+            2449.660400390625,
+            699.8381042480469
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.16130875051021576,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        }
+      ],
+      "proposed_artifact_regions": [],
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "reviewer": null,
+      "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000060.webp",
+      "neighbors": [
+        {
+          "frame_id": "IMG_0527_f000058",
+          "offset": -2,
+          "sha256": "c20d19504acca4b36b4a983f9c8481f975146b97c31b5fcd4d6773d93af39505",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000058.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000058.webp",
+          "preview_url": "assets/09--2.jpg"
+        },
+        {
+          "frame_id": "IMG_0527_f000059",
+          "offset": -1,
+          "sha256": "5f1be4b8716a3a83089a916256433da0834c2f306ad87a8b3e715d6444265bb7",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000059.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000059.webp",
+          "preview_url": "assets/09--1.jpg"
+        },
+        {
+          "frame_id": "IMG_0527_f000060",
+          "offset": 0,
+          "sha256": "08f5952ea3f7ec069cad388be19a39d84e222f25aff10dd9a3ca0643084b0fc5",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000060.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000060.webp",
+          "preview_url": "assets/09-+0.jpg"
+        },
+        {
+          "frame_id": "IMG_0527_f000061",
+          "offset": 1,
+          "sha256": "33479300fd2c5d5d789fd338d7d93e0382580e33828dbe772afd3fd3c3fd9fac",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000061.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000061.webp",
+          "preview_url": "assets/09-+1.jpg"
+        },
+        {
+          "frame_id": "IMG_0527_f000062",
+          "offset": 2,
+          "sha256": "1b778d51790690bc6c296f3d68c62732cdfc967bb9f1846efaecd6872ea183dc",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000062.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000062.webp",
+          "preview_url": "assets/09-+2.jpg"
+        }
+      ]
+    },
+    {
+      "review_id": "T10",
+      "frame": {
+        "frame_id": "IMG_0527_f000135",
+        "video_id": "IMG_0527",
+        "frame_index": 135,
+        "pts": 2700,
+        "time_base": "1/600",
+        "timestamp_seconds": 4.5,
+        "width": 3840,
+        "height": 2160,
+        "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000135.webp",
+        "bytes": 4740926,
+        "sha256": "32a70b9d53fd287a026d158825a6d1535f3b7b1ead30caf5ecc470e32d8355f7",
+        "rgb_sha256": "7932710817f72e243bff81ab76368ed456d1b28abd60b791b55bb8c5de144dcf",
+        "source_path": "raw/session-003/IMG_0527.MOV",
+        "source_sha256": "1bbe79a2810851a06ee25fe48f37436f7231159da80f8a3fb3c724a4fa03e204",
+        "session_id": "session-003",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "SDR",
+        "color_conversion": "original-SDR-RGB24",
+        "annotation_status": "unreviewed"
+      },
+      "group": "mixed",
+      "proposed_role": "Then: contrast, scale and blur comparisons",
+      "review_crop_xyxy": [
+        1650,
+        650,
+        2250,
+        1200
+      ],
+      "note": "Ball near the far net/apron. Compare local background contrast with the fence positions; same rally, not independent replication.",
+      "event_group": "session-003/IMG_0527/rally",
+      "conservative_analysis_group": "session-003/IMG_0527",
+      "previous_shortlist_exposure": false,
+      "prior_preprocessing_exposure": false,
+      "detector_training_session": false,
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            1970.4859619140625,
+            912.1978149414062,
+            1994.439453125,
+            935.7356567382812
+          ],
+          "center_xy": [
+            1982.4627075195312,
+            923.9667358398438
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.47663405537605286,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        }
+      ],
+      "proposed_artifact_regions": [],
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "reviewer": null,
+      "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000135.webp",
+      "neighbors": [
+        {
+          "frame_id": "IMG_0527_f000133",
+          "offset": -2,
+          "sha256": "a0560a0b2d84c8cefb2a583769af1c787a1f6f4d0da17d2c4f35ec99d2658ca3",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000133.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000133.webp",
+          "preview_url": "assets/10--2.jpg"
+        },
+        {
+          "frame_id": "IMG_0527_f000134",
+          "offset": -1,
+          "sha256": "b76368bbeb9f0aad2541349495677645566f8081483227f8d4891cf92b086862",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000134.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000134.webp",
+          "preview_url": "assets/10--1.jpg"
+        },
+        {
+          "frame_id": "IMG_0527_f000135",
+          "offset": 0,
+          "sha256": "32a70b9d53fd287a026d158825a6d1535f3b7b1ead30caf5ecc470e32d8355f7",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000135.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000135.webp",
+          "preview_url": "assets/10-+0.jpg"
+        },
+        {
+          "frame_id": "IMG_0527_f000136",
+          "offset": 1,
+          "sha256": "bca096d1f1bd7094f67721c22c2bf74d1067566fc79a3a65c17d244d3587862c",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000136.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000136.webp",
+          "preview_url": "assets/10-+1.jpg"
+        },
+        {
+          "frame_id": "IMG_0527_f000137",
+          "offset": 2,
+          "sha256": "00738e6a5763cee455912b9b6304907c5d958b354c45aa3e7f6898492048b731",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000137.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000137.webp",
+          "preview_url": "assets/10-+2.jpg"
+        }
+      ]
+    },
+    {
+      "review_id": "T11",
+      "frame": {
+        "frame_id": "IMG_0528_f000240",
+        "video_id": "IMG_0528",
+        "frame_index": 240,
+        "pts": 4800,
+        "time_base": "1/600",
+        "timestamp_seconds": 8.0,
+        "width": 3840,
+        "height": 2160,
+        "path": "data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000240.webp",
+        "bytes": 4538282,
+        "sha256": "754045076374d17c4463da6bc5bb1c2f11ca22b2ceaf1c94745e434123b8c0ea",
+        "rgb_sha256": "2449c5eb38bfc75658936415fd393431392c8768ef913f68c8f4b84959d4e4a0",
+        "source_path": "raw/session-003/IMG_0528.MOV",
+        "source_sha256": "5779c1cdadbf580d83fe27ed2432b7368546b9174d534326e4433c9f4b90a3d8",
+        "session_id": "session-003",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "SDR",
+        "color_conversion": "original-SDR-RGB24",
+        "annotation_status": "unreviewed"
+      },
+      "group": "mixed",
+      "proposed_role": "Then: contrast, scale and blur comparisons",
+      "review_crop_xyxy": [
+        2230,
+        540,
+        2830,
+        1140
+      ],
+      "note": "Oblique ball streak by the far player. Likely blur/scale case; do not mark glare merely because the full scene contains a lamp.",
+      "event_group": "session-003/IMG_0528/far-return",
+      "conservative_analysis_group": "session-003/IMG_0528",
+      "previous_shortlist_exposure": false,
+      "prior_preprocessing_exposure": false,
+      "detector_training_session": false,
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            2483.58203125,
+            746.2373657226562,
+            2512.536865234375,
+            774.5993041992188
+          ],
+          "center_xy": [
+            2498.0594482421875,
+            760.4183349609375
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.05603267624974251,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        }
+      ],
+      "proposed_artifact_regions": [],
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "reviewer": null,
+      "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000240.webp",
+      "neighbors": [
+        {
+          "frame_id": "IMG_0528_f000238",
+          "offset": -2,
+          "sha256": "89c21c9cdf64beb7741f69f6eedb900aa72cfc861a2e0e2bc84a2809910c60bf",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000238.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000238.webp",
+          "preview_url": "assets/11--2.jpg"
+        },
+        {
+          "frame_id": "IMG_0528_f000239",
+          "offset": -1,
+          "sha256": "af9ab508a5d336e12fa3b681e36d3e0a9bd488f4e62376bc12ec787bc737f00c",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000239.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000239.webp",
+          "preview_url": "assets/11--1.jpg"
+        },
+        {
+          "frame_id": "IMG_0528_f000240",
+          "offset": 0,
+          "sha256": "754045076374d17c4463da6bc5bb1c2f11ca22b2ceaf1c94745e434123b8c0ea",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000240.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000240.webp",
+          "preview_url": "assets/11-+0.jpg"
+        },
+        {
+          "frame_id": "IMG_0528_f000241",
+          "offset": 1,
+          "sha256": "25b083d91623d6a9e037080603380c042d00f7a065a0b53938850459a5063138",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000241.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000241.webp",
+          "preview_url": "assets/11-+1.jpg"
+        },
+        {
+          "frame_id": "IMG_0528_f000242",
+          "offset": 2,
+          "sha256": "16bb967d9bde3d9f996270ad35e7272e18e92edefb16865f233b8e6f99beb5ed",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000242.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000242.webp",
+          "preview_url": "assets/11-+2.jpg"
+        }
+      ]
+    },
+    {
+      "review_id": "T12",
+      "frame": {
+        "frame_id": "IMG_7814_f000195",
+        "video_id": "IMG_7814",
+        "frame_index": 195,
+        "pts": 3903,
+        "time_base": "1/600",
+        "timestamp_seconds": 6.505,
+        "width": 1920,
+        "height": 1080,
+        "path": "data/frames/all-frames-v1/session-004/IMG_7814/IMG_7814_f000195.webp",
+        "bytes": 1367754,
+        "sha256": "2bf0418357ea59e15bee82f081c825c6156b36dc15b647963723eb2124989920",
+        "rgb_sha256": "2cf68be0a01caf77545ab1943995d53065c75284a7bc45e314d72f6481d0d76f",
+        "source_path": "raw/session-004/IMG_7814.MOV",
+        "source_sha256": "cbaf407378cc104bdd5c64a05921afd1e51355f1af765745c38cbc206d07fd5a",
+        "session_id": "session-004",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "HLG",
+        "color_conversion": "hlg1000-reinhard100-srgb-v1",
+        "annotation_status": "unreviewed"
+      },
+      "group": "mixed",
+      "proposed_role": "Then: contrast, scale and blur comparisons",
+      "review_crop_xyxy": [
+        850,
+        520,
+        1150,
+        750
+      ],
+      "note": "Small moving ball over the pale strip below the net. Background similarity and tiny scale compete; not a clean low-light example.",
+      "event_group": "session-004/IMG_7814/net-apron",
+      "conservative_analysis_group": "session-004/IMG_7814",
+      "previous_shortlist_exposure": true,
+      "prior_preprocessing_exposure": false,
+      "detector_training_session": false,
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            889.97607421875,
+            884.4380493164062,
+            906.227783203125,
+            896.4951782226562
+          ],
+          "center_xy": [
+            898.1019287109375,
+            890.4666137695312
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.1656542271375656,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        }
+      ],
+      "proposed_artifact_regions": [],
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "reviewer": null,
+      "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7814/IMG_7814_f000195.webp",
+      "neighbors": [
+        {
+          "frame_id": "IMG_7814_f000193",
+          "offset": -2,
+          "sha256": "fa22b1d8db94cfa18dde839413e266b98c1d27130f6ef2f41860c17eb4e333fb",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7814/IMG_7814_f000193.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7814/IMG_7814_f000193.webp",
+          "preview_url": "assets/12--2.jpg"
+        },
+        {
+          "frame_id": "IMG_7814_f000194",
+          "offset": -1,
+          "sha256": "cd50447ef4b37a87b37a71767d97c306cc599035216f7a1df29730c919299bea",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7814/IMG_7814_f000194.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7814/IMG_7814_f000194.webp",
+          "preview_url": "assets/12--1.jpg"
+        },
+        {
+          "frame_id": "IMG_7814_f000195",
+          "offset": 0,
+          "sha256": "2bf0418357ea59e15bee82f081c825c6156b36dc15b647963723eb2124989920",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7814/IMG_7814_f000195.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7814/IMG_7814_f000195.webp",
+          "preview_url": "assets/12-+0.jpg"
+        },
+        {
+          "frame_id": "IMG_7814_f000196",
+          "offset": 1,
+          "sha256": "43205d1315470316038876f0ed7836de3b3bf523bd64c33648d5fdbf8f1ba8eb",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7814/IMG_7814_f000196.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7814/IMG_7814_f000196.webp",
+          "preview_url": "assets/12-+1.jpg"
+        },
+        {
+          "frame_id": "IMG_7814_f000197",
+          "offset": 2,
+          "sha256": "47d3662b14c023008c58cdd65118bfa17c1aff8fdcacefd30360b2ec1a05b5a9",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7814/IMG_7814_f000197.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7814/IMG_7814_f000197.webp",
+          "preview_url": "assets/12-+2.jpg"
+        }
+      ]
+    },
+    {
+      "review_id": "T13",
+      "frame": {
+        "frame_id": "IMG_7812_f000075",
+        "video_id": "IMG_7812",
+        "frame_index": 75,
+        "pts": 1501,
+        "time_base": "1/600",
+        "timestamp_seconds": 2.5016666666666665,
+        "width": 1920,
+        "height": 1080,
+        "path": "data/frames/all-frames-v1/session-004/IMG_7812/IMG_7812_f000075.webp",
+        "bytes": 1396818,
+        "sha256": "68d70f2ae0a9ba2d6288c3fe9bac234a828c293cabab5de327ee057f7e84180e",
+        "rgb_sha256": "06b997c88840f8125384f9fe0e2b9bfc3d6a4413626a3c55cd46f033276c18fd",
+        "source_path": "raw/session-004/IMG_7812.MOV",
+        "source_sha256": "66284677ef5841f6e6569cf139ffb23c7a7b54d549e6e6e4c510c2e05757e6f1",
+        "session_id": "session-004",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "HLG",
+        "color_conversion": "hlg1000-reinhard100-srgb-v1",
+        "annotation_status": "unreviewed"
+      },
+      "group": "mixed",
+      "proposed_role": "Then: contrast, scale and blur comparisons",
+      "review_crop_xyxy": [
+        990,
+        470,
+        1400,
+        800
+      ],
+      "note": "Visible ball in front of the net on bright court. Check ball blur and background similarity independently of the moving player.",
+      "event_group": "session-004/IMG_7812/near-return",
+      "conservative_analysis_group": "session-004/IMG_7812",
+      "previous_shortlist_exposure": true,
+      "prior_preprocessing_exposure": false,
+      "detector_training_session": false,
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            1182.134765625,
+            629.0740966796875,
+            1197.2701416015625,
+            644.4397583007812
+          ],
+          "center_xy": [
+            1189.7024536132812,
+            636.7569274902344
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.356117308139801,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        }
+      ],
+      "proposed_artifact_regions": [],
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "reviewer": null,
+      "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7812/IMG_7812_f000075.webp",
+      "neighbors": [
+        {
+          "frame_id": "IMG_7812_f000073",
+          "offset": -2,
+          "sha256": "ca2b147e47f5b96e7a5e0272f8dc64a3341ce50bd1ca1f4c9ad65d0ef50215a5",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7812/IMG_7812_f000073.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7812/IMG_7812_f000073.webp",
+          "preview_url": "assets/13--2.jpg"
+        },
+        {
+          "frame_id": "IMG_7812_f000074",
+          "offset": -1,
+          "sha256": "fafaca00a5c63844795e285c61201cc27323d396b972196ffbc8b6ee5e70cfe9",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7812/IMG_7812_f000074.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7812/IMG_7812_f000074.webp",
+          "preview_url": "assets/13--1.jpg"
+        },
+        {
+          "frame_id": "IMG_7812_f000075",
+          "offset": 0,
+          "sha256": "68d70f2ae0a9ba2d6288c3fe9bac234a828c293cabab5de327ee057f7e84180e",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7812/IMG_7812_f000075.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7812/IMG_7812_f000075.webp",
+          "preview_url": "assets/13-+0.jpg"
+        },
+        {
+          "frame_id": "IMG_7812_f000076",
+          "offset": 1,
+          "sha256": "a201e81c88f97cb0d32984481e09e389ca0b8ca1d2f15f5c8976191df2b4b7dc",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7812/IMG_7812_f000076.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7812/IMG_7812_f000076.webp",
+          "preview_url": "assets/13-+1.jpg"
+        },
+        {
+          "frame_id": "IMG_7812_f000077",
+          "offset": 2,
+          "sha256": "bcaea59c21e3db6483c7d42b7b81ec9f60b982450447abadcd006fabe8e1895f",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7812/IMG_7812_f000077.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7812/IMG_7812_f000077.webp",
+          "preview_url": "assets/13-+2.jpg"
+        }
+      ]
+    },
+    {
+      "review_id": "T14",
+      "frame": {
+        "frame_id": "IMG_7812_f000165",
+        "video_id": "IMG_7812",
+        "frame_index": 165,
+        "pts": 3303,
+        "time_base": "1/600",
+        "timestamp_seconds": 5.505,
+        "width": 1920,
+        "height": 1080,
+        "path": "data/frames/all-frames-v1/session-004/IMG_7812/IMG_7812_f000165.webp",
+        "bytes": 1330712,
+        "sha256": "b3650e7b07b027a616519ef247cf14d52d08620650ffd01fed20f5e091a21d3d",
+        "rgb_sha256": "120e1a12c13581656d67ddd25d2b68a27ef35c9f05821cdb596ec6c25a89b96f",
+        "source_path": "raw/session-004/IMG_7812.MOV",
+        "source_sha256": "66284677ef5841f6e6569cf139ffb23c7a7b54d549e6e6e4c510c2e05757e6f1",
+        "session_id": "session-004",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "HLG",
+        "color_conversion": "hlg1000-reinhard100-srgb-v1",
+        "annotation_status": "unreviewed"
+      },
+      "group": "mixed",
+      "proposed_role": "Then: contrast, scale and blur comparisons",
+      "review_crop_xyxy": [
+        380,
+        420,
+        830,
+        770
+      ],
+      "note": "Ball/streak beside a moving player; possible partial occlusion. Mark ambiguous if no reliable visible boundary can be established.",
+      "event_group": "session-004/IMG_7812/swing",
+      "conservative_analysis_group": "session-004/IMG_7812",
+      "previous_shortlist_exposure": false,
+      "prior_preprocessing_exposure": false,
+      "detector_training_session": false,
+      "proposed_objects": [],
+      "proposed_artifact_regions": [],
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "reviewer": null,
+      "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7812/IMG_7812_f000165.webp",
+      "neighbors": [
+        {
+          "frame_id": "IMG_7812_f000163",
+          "offset": -2,
+          "sha256": "dac2083f48ac9eaad84a0c2f19408c6a451e5a3595c75bee6bcadf701f369414",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7812/IMG_7812_f000163.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7812/IMG_7812_f000163.webp",
+          "preview_url": "assets/14--2.jpg"
+        },
+        {
+          "frame_id": "IMG_7812_f000164",
+          "offset": -1,
+          "sha256": "f1422b080eb30c42f95a11dff2aad2dff10591a0640d492df6c739282ea31f75",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7812/IMG_7812_f000164.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7812/IMG_7812_f000164.webp",
+          "preview_url": "assets/14--1.jpg"
+        },
+        {
+          "frame_id": "IMG_7812_f000165",
+          "offset": 0,
+          "sha256": "b3650e7b07b027a616519ef247cf14d52d08620650ffd01fed20f5e091a21d3d",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7812/IMG_7812_f000165.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7812/IMG_7812_f000165.webp",
+          "preview_url": "assets/14-+0.jpg"
+        },
+        {
+          "frame_id": "IMG_7812_f000166",
+          "offset": 1,
+          "sha256": "b22efff9677f81b165e15022d9f01ac67cad1ad7dd94822015304b12ea70c768",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7812/IMG_7812_f000166.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7812/IMG_7812_f000166.webp",
+          "preview_url": "assets/14-+1.jpg"
+        },
+        {
+          "frame_id": "IMG_7812_f000167",
+          "offset": 2,
+          "sha256": "8a0ae10d84ff426b80ab5b3a8412cd7198ab9b8fac62d586e849f35b8bc9dcb9",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7812/IMG_7812_f000167.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7812/IMG_7812_f000167.webp",
+          "preview_url": "assets/14-+2.jpg"
+        }
+      ]
+    },
+    {
+      "review_id": "T15",
+      "frame": {
+        "frame_id": "IMG_7813_f000180",
+        "video_id": "IMG_7813",
+        "frame_index": 180,
+        "pts": 3603,
+        "time_base": "1/600",
+        "timestamp_seconds": 6.005,
+        "width": 1920,
+        "height": 1080,
+        "path": "data/frames/all-frames-v1/session-004/IMG_7813/IMG_7813_f000180.webp",
+        "bytes": 1449194,
+        "sha256": "be0b8c0b40c5aa65af3acf27dfba4bfce43ac3936e3300c7ac235f586bee0b74",
+        "rgb_sha256": "65def17ab52b85433cf5e3ae2fbca6c6dbd6548de4c2561c487f16f9e7f83e33",
+        "source_path": "raw/session-004/IMG_7813.MOV",
+        "source_sha256": "aff88b809ad93394cc6fc9adc2867e71f24839f4bf3a2f90915b454a8ac2236f",
+        "session_id": "session-004",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "HLG",
+        "color_conversion": "hlg1000-reinhard100-srgb-v1",
+        "annotation_status": "unreviewed"
+      },
+      "group": "mixed",
+      "proposed_role": "Then: contrast, scale and blur comparisons",
+      "review_crop_xyxy": [
+        890,
+        490,
+        1320,
+        830
+      ],
+      "note": "Small ball/streak against the bright court below the net. Useful local contrast case; nighttime alone does not establish poor illumination.",
+      "event_group": "session-004/IMG_7813/near-return",
+      "conservative_analysis_group": "session-004/IMG_7813",
+      "previous_shortlist_exposure": true,
+      "prior_preprocessing_exposure": false,
+      "detector_training_session": false,
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            1094.244140625,
+            659.0253295898438,
+            1107.479736328125,
+            673.4236450195312
+          ],
+          "center_xy": [
+            1100.8619384765625,
+            666.2244873046875
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.22360901534557343,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        },
+        {
+          "bbox_xyxy": [
+            901.8125610351562,
+            930.2743530273438,
+            918.0822143554688,
+            943.544921875
+          ],
+          "center_xy": [
+            909.9473876953125,
+            936.9096374511719
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.07664802670478821,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        }
+      ],
+      "proposed_artifact_regions": [],
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "reviewer": null,
+      "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7813/IMG_7813_f000180.webp",
+      "neighbors": [
+        {
+          "frame_id": "IMG_7813_f000178",
+          "offset": -2,
+          "sha256": "6cec7346b511ceea715a64081cb433b5938b126a36e2f0163c98c152ea10bc56",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7813/IMG_7813_f000178.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7813/IMG_7813_f000178.webp",
+          "preview_url": "assets/15--2.jpg"
+        },
+        {
+          "frame_id": "IMG_7813_f000179",
+          "offset": -1,
+          "sha256": "d629d87024d96d581b98cda1fbb7a41e86ed33cfe7cc2f1eb874ee4e50f466e3",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7813/IMG_7813_f000179.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7813/IMG_7813_f000179.webp",
+          "preview_url": "assets/15--1.jpg"
+        },
+        {
+          "frame_id": "IMG_7813_f000180",
+          "offset": 0,
+          "sha256": "be0b8c0b40c5aa65af3acf27dfba4bfce43ac3936e3300c7ac235f586bee0b74",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7813/IMG_7813_f000180.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7813/IMG_7813_f000180.webp",
+          "preview_url": "assets/15-+0.jpg"
+        },
+        {
+          "frame_id": "IMG_7813_f000181",
+          "offset": 1,
+          "sha256": "85a173bfd5fb236b2181c038cfad4b39ed6473a2d20054ef428aab0335c3c219",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7813/IMG_7813_f000181.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7813/IMG_7813_f000181.webp",
+          "preview_url": "assets/15-+1.jpg"
+        },
+        {
+          "frame_id": "IMG_7813_f000182",
+          "offset": 2,
+          "sha256": "f15b0e270fbf05eeac6eac3bba475c9bc8126c2a004cbdf6701750bb516856b3",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7813/IMG_7813_f000182.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7813/IMG_7813_f000182.webp",
+          "preview_url": "assets/15-+2.jpg"
+        }
+      ]
+    },
+    {
+      "review_id": "T16",
+      "frame": {
+        "frame_id": "IMG_7808_f000195",
+        "video_id": "IMG_7808",
+        "frame_index": 195,
+        "pts": 3903,
+        "time_base": "1/600",
+        "timestamp_seconds": 6.505,
+        "width": 1920,
+        "height": 1080,
+        "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000195.webp",
+        "bytes": 1271194,
+        "sha256": "f615c66226fa930406e713ce1cc673786a07a0d022e56a638722a7ba16bdb8fe",
+        "rgb_sha256": "1ee4e7cace165e41931b7f16f0909eafbfcd6b532fec5c853abbf193a734d432",
+        "source_path": "raw/session-004/IMG_7808.MOV",
+        "source_sha256": "d7753f2b7b86d77044b7574c43c6a520db463e0536a584b91414cab4d90974f3",
+        "session_id": "session-004",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "HLG",
+        "color_conversion": "hlg1000-reinhard100-srgb-v1",
+        "annotation_status": "unreviewed"
+      },
+      "group": "mixed",
+      "proposed_role": "Then: contrast, scale and blur comparisons",
+      "review_crop_xyxy": [
+        450,
+        530,
+        1000,
+        850
+      ],
+      "note": "Ball streak low over the left near court before the lob. Compare the bright court background with the later fence/tree positions in this same event.",
+      "event_group": "session-004/IMG_7808/lob",
+      "conservative_analysis_group": "session-004/IMG_7808",
+      "previous_shortlist_exposure": false,
+      "prior_preprocessing_exposure": false,
+      "detector_training_session": false,
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            711.9277954101562,
+            856.6821899414062,
+            725.8225708007812,
+            870.7673950195312
+          ],
+          "center_xy": [
+            718.8751831054688,
+            863.7247924804688
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.26056766510009766,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        },
+        {
+          "bbox_xyxy": [
+            1092.404296875,
+            433.70013427734375,
+            1120.937744140625,
+            466.75103759765625
+          ],
+          "center_xy": [
+            1106.6710205078125,
+            450.2255859375
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.20044808089733124,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        },
+        {
+          "bbox_xyxy": [
+            607.6732788085938,
+            568.547119140625,
+            636.9452514648438,
+            586.6302490234375
+          ],
+          "center_xy": [
+            622.3092651367188,
+            577.5886840820312
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.08250360935926437,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        }
+      ],
+      "proposed_artifact_regions": [],
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "reviewer": null,
+      "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000195.webp",
+      "neighbors": [
+        {
+          "frame_id": "IMG_7808_f000193",
+          "offset": -2,
+          "sha256": "8f45b26375d4e01ab58bebe5528e495c1cb914ca5136375278ad922b4119e65e",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000193.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000193.webp",
+          "preview_url": "assets/16--2.jpg"
+        },
+        {
+          "frame_id": "IMG_7808_f000194",
+          "offset": -1,
+          "sha256": "23033074c18ca9540da19fe62ba74032da57c2aefa27f82fe1c06d3403a241b7",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000194.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000194.webp",
+          "preview_url": "assets/16--1.jpg"
+        },
+        {
+          "frame_id": "IMG_7808_f000195",
+          "offset": 0,
+          "sha256": "f615c66226fa930406e713ce1cc673786a07a0d022e56a638722a7ba16bdb8fe",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000195.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000195.webp",
+          "preview_url": "assets/16-+0.jpg"
+        },
+        {
+          "frame_id": "IMG_7808_f000196",
+          "offset": 1,
+          "sha256": "4c82344bf25f6c89c8402d3a8b017450fd6409dd247e6709d48144e474ead7a8",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000196.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000196.webp",
+          "preview_url": "assets/16-+1.jpg"
+        },
+        {
+          "frame_id": "IMG_7808_f000197",
+          "offset": 2,
+          "sha256": "01674c5c1c7e1eb1f401b1c3aee203ce10b9848ccfc717ebe940c3bd299de5a2",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000197.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000197.webp",
+          "preview_url": "assets/16-+2.jpg"
+        }
+      ]
+    },
+    {
+      "review_id": "T17",
+      "frame": {
+        "frame_id": "IMG_7808_f000315",
+        "video_id": "IMG_7808",
+        "frame_index": 315,
+        "pts": 6305,
+        "time_base": "1/600",
+        "timestamp_seconds": 10.508333333333333,
+        "width": 1920,
+        "height": 1080,
+        "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000315.webp",
+        "bytes": 1376150,
+        "sha256": "2e850e0a2ae62d034782d5dd10447642909c5e444d4f22ea535915264682a509",
+        "rgb_sha256": "b80c81f8c804b9d3d81ca125fa44d3bbfae4ed59179a37b1d73a12d5ae66c04d",
+        "source_path": "raw/session-004/IMG_7808.MOV",
+        "source_sha256": "d7753f2b7b86d77044b7574c43c6a520db463e0536a584b91414cab4d90974f3",
+        "session_id": "session-004",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "HLG",
+        "color_conversion": "hlg1000-reinhard100-srgb-v1",
+        "annotation_status": "unreviewed"
+      },
+      "group": "mixed",
+      "proposed_role": "Then: contrast, scale and blur comparisons",
+      "review_crop_xyxy": [
+        750,
+        200,
+        1200,
+        600
+      ],
+      "note": "Visible streak against the hazy building/fence. Assess contrast and blur; any illumination limitation is provisional.",
+      "event_group": "session-004/IMG_7808/late-return",
+      "conservative_analysis_group": "session-004/IMG_7808",
+      "previous_shortlist_exposure": false,
+      "prior_preprocessing_exposure": false,
+      "detector_training_session": false,
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            714.543701171875,
+            840.8547973632812,
+            727.6897583007812,
+            855.7147216796875
+          ],
+          "center_xy": [
+            721.1167297363281,
+            848.2847595214844
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.1950264573097229,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        }
+      ],
+      "proposed_artifact_regions": [],
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "reviewer": null,
+      "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000315.webp",
+      "neighbors": [
+        {
+          "frame_id": "IMG_7808_f000313",
+          "offset": -2,
+          "sha256": "b9600684bae0a9e2444830fbad9eda2591c51fcda005bd7f0ce7a9566b165878",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000313.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000313.webp",
+          "preview_url": "assets/17--2.jpg"
+        },
+        {
+          "frame_id": "IMG_7808_f000314",
+          "offset": -1,
+          "sha256": "1898b2c8de36638147d0e37209df66036bc23f77a4926333e5b93f20e09cf561",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000314.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000314.webp",
+          "preview_url": "assets/17--1.jpg"
+        },
+        {
+          "frame_id": "IMG_7808_f000315",
+          "offset": 0,
+          "sha256": "2e850e0a2ae62d034782d5dd10447642909c5e444d4f22ea535915264682a509",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000315.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000315.webp",
+          "preview_url": "assets/17-+0.jpg"
+        },
+        {
+          "frame_id": "IMG_7808_f000316",
+          "offset": 1,
+          "sha256": "dac8daa583b1609ecd48d2aa827c216e7f2cafe92e8ccd5d9353555b41cf5783",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000316.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000316.webp",
+          "preview_url": "assets/17-+1.jpg"
+        },
+        {
+          "frame_id": "IMG_7808_f000317",
+          "offset": 2,
+          "sha256": "cddd4b5ba33fa4fca970ec26f66994a7d13f71dd9365bbb33b43efd1c5a75a62",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000317.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000317.webp",
+          "preview_url": "assets/17-+2.jpg"
+        }
+      ]
+    },
+    {
+      "review_id": "T18",
+      "frame": {
+        "frame_id": "IMG_0527_f000030",
+        "video_id": "IMG_0527",
+        "frame_index": 30,
+        "pts": 600,
+        "time_base": "1/600",
+        "timestamp_seconds": 1.0,
+        "width": 3840,
+        "height": 2160,
+        "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000030.webp",
+        "bytes": 4510144,
+        "sha256": "eac33730b26fc1da7bdbb6184fe1d22e18d02c133415abde55453afa183baa7b",
+        "rgb_sha256": "5bb016a3a34dd8a00c034782ab4786e9d62dc1992d91c80f05dfb7a1e8fdd2aa",
+        "source_path": "raw/session-003/IMG_0527.MOV",
+        "source_sha256": "1bbe79a2810851a06ee25fe48f37436f7231159da80f8a3fb3c724a4fa03e204",
+        "session_id": "session-003",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "SDR",
+        "color_conversion": "original-SDR-RGB24",
+        "annotation_status": "unreviewed"
+      },
+      "group": "mixed",
+      "proposed_role": "Then: contrast, scale and blur comparisons",
+      "review_crop_xyxy": [
+        2500,
+        400,
+        3100,
+        1050
+      ],
+      "note": "Small far-right ball against the darker fence. Label only if you can distinguish it confidently from scene details using the neighbors.",
+      "event_group": "session-003/IMG_0527/rally",
+      "conservative_analysis_group": "session-003/IMG_0527",
+      "previous_shortlist_exposure": false,
+      "prior_preprocessing_exposure": false,
+      "detector_training_session": false,
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            2610.192138671875,
+            907.9302978515625,
+            2633.57470703125,
+            933.1089477539062
+          ],
+          "center_xy": [
+            2621.8834228515625,
+            920.5196228027344
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.08019790053367615,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        }
+      ],
+      "proposed_artifact_regions": [],
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "reviewer": null,
+      "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000030.webp",
+      "neighbors": [
+        {
+          "frame_id": "IMG_0527_f000028",
+          "offset": -2,
+          "sha256": "6205e8bc65f41a8c44d2176590e04ef2ed98db60d1d34447f7a6fb0e404ef60c",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000028.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000028.webp",
+          "preview_url": "assets/18--2.jpg"
+        },
+        {
+          "frame_id": "IMG_0527_f000029",
+          "offset": -1,
+          "sha256": "2be46589d59976d0d73599f83899ae46402c8c6627f86f532db87b977478bf74",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000029.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000029.webp",
+          "preview_url": "assets/18--1.jpg"
+        },
+        {
+          "frame_id": "IMG_0527_f000030",
+          "offset": 0,
+          "sha256": "eac33730b26fc1da7bdbb6184fe1d22e18d02c133415abde55453afa183baa7b",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000030.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000030.webp",
+          "preview_url": "assets/18-+0.jpg"
+        },
+        {
+          "frame_id": "IMG_0527_f000031",
+          "offset": 1,
+          "sha256": "ddde4b4b515e18435d4b6bcfaade227d5d54c75fdcb20ca5ee661d0e6689a60a",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000031.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000031.webp",
+          "preview_url": "assets/18-+1.jpg"
+        },
+        {
+          "frame_id": "IMG_0527_f000032",
+          "offset": 2,
+          "sha256": "24a51a6ee1e056cb992402387a35adaed7d8667ddd8bfbb3f4df97843a89f6e0",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000032.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000032.webp",
+          "preview_url": "assets/18-+2.jpg"
+        }
+      ]
+    },
+    {
+      "review_id": "T19",
+      "frame": {
+        "frame_id": "IMG_0526_f000006",
+        "video_id": "IMG_0526",
+        "frame_index": 6,
+        "pts": 120,
+        "time_base": "1/600",
+        "timestamp_seconds": 0.2,
+        "width": 3840,
+        "height": 2160,
+        "path": "data/frames/all-frames-v1/session-003/IMG_0526/IMG_0526_f000006.webp",
+        "bytes": 4314258,
+        "sha256": "b580efd793d256b51834657e40cd5ca8b5f35004b52e79194693edcc44cb6da7",
+        "rgb_sha256": "7570f0d9061bcd836e87452b47a6940ac7e32500d0aac93de7c44ba5ca37204f",
+        "source_path": "raw/session-003/IMG_0526.MOV",
+        "source_sha256": "33e66f9c977d5ccfb9dbb4230e318933723469c5d331b09b22222dcc77c9bcf1",
+        "session_id": "session-003",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "SDR",
+        "color_conversion": "original-SDR-RGB24",
+        "annotation_status": "unreviewed"
+      },
+      "group": "control",
+      "proposed_role": "Controls: check ball preservation",
+      "review_crop_xyxy": [
+        2150,
+        900,
+        2750,
+        1500
+      ],
+      "note": "Clear nearby yellow ball over blue court. Retention control: haze elsewhere need not impair this target.",
+      "event_group": "session-003/IMG_0526/near-ball",
+      "conservative_analysis_group": "session-003/IMG_0526",
+      "previous_shortlist_exposure": true,
+      "prior_preprocessing_exposure": false,
+      "detector_training_session": false,
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            2412.624755859375,
+            1152.562255859375,
+            2459.6162109375,
+            1203.0975341796875
+          ],
+          "center_xy": [
+            2436.1204833984375,
+            1177.8298950195312
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.3058907687664032,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        }
+      ],
+      "proposed_artifact_regions": [],
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "reviewer": null,
+      "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0526/IMG_0526_f000006.webp",
+      "neighbors": [
+        {
+          "frame_id": "IMG_0526_f000004",
+          "offset": -2,
+          "sha256": "05a9e8b29934c3babc7d26332f684cc717023d0036effd1e1021f4caf0ceac68",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0526/IMG_0526_f000004.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0526/IMG_0526_f000004.webp",
+          "preview_url": "assets/19--2.jpg"
+        },
+        {
+          "frame_id": "IMG_0526_f000005",
+          "offset": -1,
+          "sha256": "b92dcf9fbcedea920a38e37ffa258048efe294510798ad1ee04424db09b1dad0",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0526/IMG_0526_f000005.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0526/IMG_0526_f000005.webp",
+          "preview_url": "assets/19--1.jpg"
+        },
+        {
+          "frame_id": "IMG_0526_f000006",
+          "offset": 0,
+          "sha256": "b580efd793d256b51834657e40cd5ca8b5f35004b52e79194693edcc44cb6da7",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0526/IMG_0526_f000006.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0526/IMG_0526_f000006.webp",
+          "preview_url": "assets/19-+0.jpg"
+        },
+        {
+          "frame_id": "IMG_0526_f000007",
+          "offset": 1,
+          "sha256": "54bcb693c607d9fcfc338f59daaebffa3453367017c159c7b65afee66387d858",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0526/IMG_0526_f000007.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0526/IMG_0526_f000007.webp",
+          "preview_url": "assets/19-+1.jpg"
+        },
+        {
+          "frame_id": "IMG_0526_f000008",
+          "offset": 2,
+          "sha256": "8d0d23b13b75c122399b4e0c30f18e50ba3e93d29e0285f5cdb733f41e4e1926",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0526/IMG_0526_f000008.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0526/IMG_0526_f000008.webp",
+          "preview_url": "assets/19-+2.jpg"
+        }
+      ]
+    },
+    {
+      "review_id": "T20",
+      "frame": {
+        "frame_id": "IMG_0528_f000090",
+        "video_id": "IMG_0528",
+        "frame_index": 90,
+        "pts": 1800,
+        "time_base": "1/600",
+        "timestamp_seconds": 3.0,
+        "width": 3840,
+        "height": 2160,
+        "path": "data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000090.webp",
+        "bytes": 4601258,
+        "sha256": "802b50a15519342d08af8a1bb7071387545c7fda7234e02ffe0e882bba845e52",
+        "rgb_sha256": "6de090dfc41bd947db2db7e70a76e705b738c3c9a825655c3d464b42c7d73a6c",
+        "source_path": "raw/session-003/IMG_0528.MOV",
+        "source_sha256": "5779c1cdadbf580d83fe27ed2432b7368546b9174d534326e4433c9f4b90a3d8",
+        "session_id": "session-003",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "SDR",
+        "color_conversion": "original-SDR-RGB24",
+        "annotation_status": "unreviewed"
+      },
+      "group": "control",
+      "proposed_role": "Controls: check ball preservation",
+      "review_crop_xyxy": [
+        1950,
+        950,
+        2550,
+        1550
+      ],
+      "note": "Large nearby streak with clear color separation. Blur-retention control; label its whole visible extent.",
+      "event_group": "session-003/IMG_0528/near-streak",
+      "conservative_analysis_group": "session-003/IMG_0528",
+      "previous_shortlist_exposure": true,
+      "prior_preprocessing_exposure": false,
+      "detector_training_session": false,
+      "proposed_objects": [],
+      "proposed_artifact_regions": [],
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "reviewer": null,
+      "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000090.webp",
+      "neighbors": [
+        {
+          "frame_id": "IMG_0528_f000088",
+          "offset": -2,
+          "sha256": "163d9500bf75414c9bc6378b10096b6afe19d120f4be25e7c32fec6092b4489d",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000088.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000088.webp",
+          "preview_url": "assets/20--2.jpg"
+        },
+        {
+          "frame_id": "IMG_0528_f000089",
+          "offset": -1,
+          "sha256": "89e4b9afe71f38afd486e3a703524a2facfb088766cbb6110b16b7f1402fb822",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000089.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000089.webp",
+          "preview_url": "assets/20--1.jpg"
+        },
+        {
+          "frame_id": "IMG_0528_f000090",
+          "offset": 0,
+          "sha256": "802b50a15519342d08af8a1bb7071387545c7fda7234e02ffe0e882bba845e52",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000090.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000090.webp",
+          "preview_url": "assets/20-+0.jpg"
+        },
+        {
+          "frame_id": "IMG_0528_f000091",
+          "offset": 1,
+          "sha256": "4656c70f53aa6142edda606d9985d94939877071e65a448fcfe28c22f3f98263",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000091.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000091.webp",
+          "preview_url": "assets/20-+1.jpg"
+        },
+        {
+          "frame_id": "IMG_0528_f000092",
+          "offset": 2,
+          "sha256": "eef4d613c50c99c2ece38124ca066f993c7f090ec58b3ceadb31a487da1af541",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000092.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000092.webp",
+          "preview_url": "assets/20-+2.jpg"
+        }
+      ]
+    },
+    {
+      "review_id": "T21",
+      "frame": {
+        "frame_id": "IMG_7809_f000015",
+        "video_id": "IMG_7809",
+        "frame_index": 15,
+        "pts": 300,
+        "time_base": "1/600",
+        "timestamp_seconds": 0.5,
+        "width": 1920,
+        "height": 1080,
+        "path": "data/frames/all-frames-v1/session-004/IMG_7809/IMG_7809_f000015.webp",
+        "bytes": 1332774,
+        "sha256": "3555194ba8d44d7915d777c8ec21cb8e096e545c76068fa5c1dfc47876999ebb",
+        "rgb_sha256": "c099fed7104a22e589dc66e6f03a3f122f76ba4473daf74dc66a5752fc7fdf32",
+        "source_path": "raw/session-004/IMG_7809.MOV",
+        "source_sha256": "1809ae8074ad03287e107574f81ab79250b59f23e1f39dc67eb4f16137af4a19",
+        "session_id": "session-004",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "HLG",
+        "color_conversion": "hlg1000-reinhard100-srgb-v1",
+        "annotation_status": "unreviewed"
+      },
+      "group": "control",
+      "proposed_role": "Controls: check ball preservation",
+      "review_crop_xyxy": [
+        350,
+        370,
+        750,
+        720
+      ],
+      "note": "Clearly visible ball by the near player's paddle. HLG-view retention control, not a presumed detector success.",
+      "event_group": "session-004/IMG_7809/near-ball",
+      "conservative_analysis_group": "session-004/IMG_7809",
+      "previous_shortlist_exposure": true,
+      "prior_preprocessing_exposure": false,
+      "detector_training_session": false,
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            504.5988464355469,
+            512.5346069335938,
+            531.0262451171875,
+            532.5381469726562
+          ],
+          "center_xy": [
+            517.8125457763672,
+            522.536376953125
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.772286593914032,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        },
+        {
+          "bbox_xyxy": [
+            612.5006713867188,
+            817.41357421875,
+            627.1470947265625,
+            830.562744140625
+          ],
+          "center_xy": [
+            619.8238830566406,
+            823.9881591796875
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.12699508666992188,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        },
+        {
+          "bbox_xyxy": [
+            475.5052185058594,
+            677.0806274414062,
+            542.4021606445312,
+            726.1027221679688
+          ],
+          "center_xy": [
+            508.9536895751953,
+            701.5916748046875
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.07334551960229874,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        }
+      ],
+      "proposed_artifact_regions": [],
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "reviewer": null,
+      "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7809/IMG_7809_f000015.webp",
+      "neighbors": [
+        {
+          "frame_id": "IMG_7809_f000013",
+          "offset": -2,
+          "sha256": "32667ebc234acbe7e5020da357af29fed0da28dab2b37e8ecb253e3193918bde",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7809/IMG_7809_f000013.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7809/IMG_7809_f000013.webp",
+          "preview_url": "assets/21--2.jpg"
+        },
+        {
+          "frame_id": "IMG_7809_f000014",
+          "offset": -1,
+          "sha256": "54b4ca8cab034f350d07ddfe4e81e72cdb45416f38585c7afec9f5f2b11396b0",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7809/IMG_7809_f000014.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7809/IMG_7809_f000014.webp",
+          "preview_url": "assets/21--1.jpg"
+        },
+        {
+          "frame_id": "IMG_7809_f000015",
+          "offset": 0,
+          "sha256": "3555194ba8d44d7915d777c8ec21cb8e096e545c76068fa5c1dfc47876999ebb",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7809/IMG_7809_f000015.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7809/IMG_7809_f000015.webp",
+          "preview_url": "assets/21-+0.jpg"
+        },
+        {
+          "frame_id": "IMG_7809_f000016",
+          "offset": 1,
+          "sha256": "bb0c54d60ff0177e209538a0e9cf12b551cdda318f2398f86df9d0fe7b57921e",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7809/IMG_7809_f000016.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7809/IMG_7809_f000016.webp",
+          "preview_url": "assets/21-+1.jpg"
+        },
+        {
+          "frame_id": "IMG_7809_f000017",
+          "offset": 2,
+          "sha256": "6a334e2cb2ecad19cde6a58473f05b2be45f7257fe8faa58343310b3afead7a6",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7809/IMG_7809_f000017.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7809/IMG_7809_f000017.webp",
+          "preview_url": "assets/21-+2.jpg"
+        }
+      ]
+    },
+    {
+      "review_id": "T22",
+      "frame": {
+        "frame_id": "IMG_7807_f000020",
+        "video_id": "IMG_7807",
+        "frame_index": 20,
+        "pts": 400,
+        "time_base": "1/600",
+        "timestamp_seconds": 0.6666666666666666,
+        "width": 1920,
+        "height": 1080,
+        "path": "data/frames/all-frames-v1/session-004/IMG_7807/IMG_7807_f000020.webp",
+        "bytes": 1457420,
+        "sha256": "6bd56e4dc8c8d706409f0bb30db240ad6a4cac8dfd04237c562697c6ac7861a9",
+        "rgb_sha256": "4ef824466cb8c8a4333bb8af284d831c83f8ccd725cdfa4904b094e1668eab9a",
+        "source_path": "raw/session-004/IMG_7807.MOV",
+        "source_sha256": "436b194046c31a17b30445b9547f6c81476cd3d428ef1210b0f43d32a86bb2c9",
+        "session_id": "session-004",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "HLG",
+        "color_conversion": "hlg1000-reinhard100-srgb-v1",
+        "annotation_status": "unreviewed"
+      },
+      "group": "control",
+      "proposed_role": "Controls: check ball preservation",
+      "review_crop_xyxy": [
+        500,
+        430,
+        950,
+        780
+      ],
+      "note": "Nearby ball over the bright court. Distinguish it from the stationary white background light in this clip.",
+      "event_group": "session-004/IMG_7807/near-return",
+      "conservative_analysis_group": "session-004/IMG_7807",
+      "previous_shortlist_exposure": true,
+      "prior_preprocessing_exposure": false,
+      "detector_training_session": false,
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            803.8284301757812,
+            851.8570556640625,
+            821.6881713867188,
+            866.51171875
+          ],
+          "center_xy": [
+            812.75830078125,
+            859.1843872070312
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.10274349898099899,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        },
+        {
+          "bbox_xyxy": [
+            689.9630126953125,
+            606.476806640625,
+            720.608642578125,
+            634.4205322265625
+          ],
+          "center_xy": [
+            705.2858276367188,
+            620.4486694335938
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.05493960529565811,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        }
+      ],
+      "proposed_artifact_regions": [],
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "reviewer": null,
+      "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7807/IMG_7807_f000020.webp",
+      "neighbors": [
+        {
+          "frame_id": "IMG_7807_f000018",
+          "offset": -2,
+          "sha256": "f53a1890a0997e5c169eb0fffc3f68957ca977c75d67a9899781d5a64e37179b",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7807/IMG_7807_f000018.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7807/IMG_7807_f000018.webp",
+          "preview_url": "assets/22--2.jpg"
+        },
+        {
+          "frame_id": "IMG_7807_f000019",
+          "offset": -1,
+          "sha256": "e701b379042c462bca2f27006ba798d7dbebf74d3f21ca34731bbdb6c9d1be81",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7807/IMG_7807_f000019.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7807/IMG_7807_f000019.webp",
+          "preview_url": "assets/22--1.jpg"
+        },
+        {
+          "frame_id": "IMG_7807_f000020",
+          "offset": 0,
+          "sha256": "6bd56e4dc8c8d706409f0bb30db240ad6a4cac8dfd04237c562697c6ac7861a9",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7807/IMG_7807_f000020.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7807/IMG_7807_f000020.webp",
+          "preview_url": "assets/22-+0.jpg"
+        },
+        {
+          "frame_id": "IMG_7807_f000021",
+          "offset": 1,
+          "sha256": "e4fb6becaeac21328611caa35a0c9660b500abbf0013624ca88dd3a4a8c7edd1",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7807/IMG_7807_f000021.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7807/IMG_7807_f000021.webp",
+          "preview_url": "assets/22-+1.jpg"
+        },
+        {
+          "frame_id": "IMG_7807_f000022",
+          "offset": 2,
+          "sha256": "d1ccafc20534d9cf71efeac1f3329e7330e52e96f6f05544ad007b3e35de28cc",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7807/IMG_7807_f000022.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7807/IMG_7807_f000022.webp",
+          "preview_url": "assets/22-+2.jpg"
+        }
+      ]
+    },
+    {
+      "review_id": "T23",
+      "frame": {
+        "frame_id": "IMG_0530_f000030",
+        "video_id": "IMG_0530",
+        "frame_index": 30,
+        "pts": 600,
+        "time_base": "1/600",
+        "timestamp_seconds": 1.0,
+        "width": 3840,
+        "height": 2160,
+        "path": "data/frames/all-frames-v1/session-003/IMG_0530/IMG_0530_f000030.webp",
+        "bytes": 4633580,
+        "sha256": "536e1d1003f1676adff28040da8e94d1f4076df6b8f47c2ba04fa2145ee20bba",
+        "rgb_sha256": "3db07d45c3e2927cb6fd194c45b08de7333c6f1c4feda7f0f7547a4dc12a77e6",
+        "source_path": "raw/session-003/IMG_0530.MOV",
+        "source_sha256": "82adebfd22b7a1f7c96530a34f4540d63aa6954f089c4115705241f784d72f89",
+        "session_id": "session-003",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "SDR",
+        "color_conversion": "original-SDR-RGB24",
+        "annotation_status": "unreviewed"
+      },
+      "group": "control",
+      "proposed_role": "Controls: check ball preservation",
+      "review_crop_xyxy": [
+        1550,
+        600,
+        2250,
+        1200
+      ],
+      "note": "Familiar E3 ball-retention diagnostic, already processed in earlier comparisons. Useful control, but not fresh validation evidence.",
+      "event_group": "session-003/IMG_0530/return",
+      "conservative_analysis_group": "session-003/IMG_0530",
+      "previous_shortlist_exposure": true,
+      "prior_preprocessing_exposure": true,
+      "detector_training_session": false,
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            2418.19140625,
+            1181.2655029296875,
+            2446.6123046875,
+            1197.0513916015625
+          ],
+          "center_xy": [
+            2432.40185546875,
+            1189.158447265625
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.3297230899333954,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        },
+        {
+          "bbox_xyxy": [
+            1318.7406005859375,
+            1219.762939453125,
+            1333.9127197265625,
+            1241.0599365234375
+          ],
+          "center_xy": [
+            1326.32666015625,
+            1230.4114379882812
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.18347731232643127,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        },
+        {
+          "bbox_xyxy": [
+            2110.652587890625,
+            1557.800537109375,
+            2146.515625,
+            1601.6099853515625
+          ],
+          "center_xy": [
+            2128.5841064453125,
+            1579.7052612304688
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.12544292211532593,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        },
+        {
+          "bbox_xyxy": [
+            931.2722778320312,
+            1889.6092529296875,
+            959.8641967773438,
+            1922.4832763671875
+          ],
+          "center_xy": [
+            945.5682373046875,
+            1906.0462646484375
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.07397472113370895,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        }
+      ],
+      "proposed_artifact_regions": [],
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "reviewer": null,
+      "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0530/IMG_0530_f000030.webp",
+      "neighbors": [
+        {
+          "frame_id": "IMG_0530_f000028",
+          "offset": -2,
+          "sha256": "6645d07a7e9a9e009e86113cf9f627cc4809c353fa92dcb3962e932554bd86aa",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0530/IMG_0530_f000028.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0530/IMG_0530_f000028.webp",
+          "preview_url": "assets/23--2.jpg"
+        },
+        {
+          "frame_id": "IMG_0530_f000029",
+          "offset": -1,
+          "sha256": "efbc3cd5e7ef04ea477989b5f9c2c5cd70bbbec2b12dd42481f6777fe2dfec77",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0530/IMG_0530_f000029.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0530/IMG_0530_f000029.webp",
+          "preview_url": "assets/23--1.jpg"
+        },
+        {
+          "frame_id": "IMG_0530_f000030",
+          "offset": 0,
+          "sha256": "536e1d1003f1676adff28040da8e94d1f4076df6b8f47c2ba04fa2145ee20bba",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0530/IMG_0530_f000030.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0530/IMG_0530_f000030.webp",
+          "preview_url": "assets/23-+0.jpg"
+        },
+        {
+          "frame_id": "IMG_0530_f000031",
+          "offset": 1,
+          "sha256": "6e820929e503f8178c8ec0e576a2d3cc6de9b195d9a7dade5783121b56fe7658",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0530/IMG_0530_f000031.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0530/IMG_0530_f000031.webp",
+          "preview_url": "assets/23-+1.jpg"
+        },
+        {
+          "frame_id": "IMG_0530_f000032",
+          "offset": 2,
+          "sha256": "b102409ff43fc561d8660ba1deabac912df36e99a15397a7496e4be02de9a9d7",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0530/IMG_0530_f000032.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0530/IMG_0530_f000032.webp",
+          "preview_url": "assets/23-+2.jpg"
+        }
+      ]
+    },
+    {
+      "review_id": "T24",
+      "frame": {
+        "frame_id": "IMG_7810_f000149",
+        "video_id": "IMG_7810",
+        "frame_index": 149,
+        "pts": 2982,
+        "time_base": "1/600",
+        "timestamp_seconds": 4.97,
+        "width": 1920,
+        "height": 1080,
+        "path": "data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000149.webp",
+        "bytes": 1364378,
+        "sha256": "4e4681fbe98fdb04ec3f5094b22a2a8e2ec0851c32ee154fd571854149dcd759",
+        "rgb_sha256": "71ac0932d7fe4323b56a623f786249a7747264d5a07cac0131b4b0b810cf6cb4",
+        "source_path": "raw/session-004/IMG_7810.MOV",
+        "source_sha256": "bc1fba1355f938ac0af741d3f04b65097574685aa223c8385ed23cad66a53a5d",
+        "session_id": "session-004",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "HLG",
+        "color_conversion": "hlg1000-reinhard100-srgb-v1",
+        "annotation_status": "unreviewed"
+      },
+      "group": "control",
+      "proposed_role": "Controls: check ball preservation",
+      "review_crop_xyxy": [
+        700,
+        480,
+        1150,
+        850
+      ],
+      "note": "Pale ball streak over bright court. Inspect the faint full extent; useful retention comparison rather than a presumed miss.",
+      "event_group": "session-004/IMG_7810/court-bounce",
+      "conservative_analysis_group": "session-004/IMG_7810",
+      "previous_shortlist_exposure": false,
+      "prior_preprocessing_exposure": false,
+      "detector_training_session": false,
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            498.4875183105469,
+            870.7062377929688,
+            514.6897583007812,
+            887.1099243164062
+          ],
+          "center_xy": [
+            506.58863830566406,
+            878.9080810546875
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.24177399277687073,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        }
+      ],
+      "proposed_artifact_regions": [],
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "reviewer": null,
+      "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000149.webp",
+      "neighbors": [
+        {
+          "frame_id": "IMG_7810_f000147",
+          "offset": -2,
+          "sha256": "1806149a4e6933dc067b6fee0f9b4b9d389e9938dc903d7b2837758631f73dbc",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000147.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000147.webp",
+          "preview_url": "assets/24--2.jpg"
+        },
+        {
+          "frame_id": "IMG_7810_f000148",
+          "offset": -1,
+          "sha256": "cf0930497dd7b020b9a7f5dbf8911543f9c247b6812f80c86fe06c6dd52a4fb7",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000148.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000148.webp",
+          "preview_url": "assets/24--1.jpg"
+        },
+        {
+          "frame_id": "IMG_7810_f000149",
+          "offset": 0,
+          "sha256": "4e4681fbe98fdb04ec3f5094b22a2a8e2ec0851c32ee154fd571854149dcd759",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000149.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000149.webp",
+          "preview_url": "assets/24-+0.jpg"
+        },
+        {
+          "frame_id": "IMG_7810_f000150",
+          "offset": 1,
+          "sha256": "7315da027c459aba7242d3aa5afed675ef628383dcc78195cd93019c910787dc",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000150.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000150.webp",
+          "preview_url": "assets/24-+1.jpg"
+        },
+        {
+          "frame_id": "IMG_7810_f000151",
+          "offset": 2,
+          "sha256": "5950066f4a29468ba3bb0cfb82d23d14eba65a9e216e8c1a363fb76b37534617",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000151.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000151.webp",
+          "preview_url": "assets/24-+2.jpg"
+        }
+      ]
+    },
+    {
+      "review_id": "T25",
+      "frame": {
+        "frame_id": "IMG_0527_f000120",
+        "video_id": "IMG_0527",
+        "frame_index": 120,
+        "pts": 2400,
+        "time_base": "1/600",
+        "timestamp_seconds": 4.0,
+        "width": 3840,
+        "height": 2160,
+        "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000120.webp",
+        "bytes": 4215496,
+        "sha256": "784f9dba7a6d946189f61746bea8446b77d97874f34ec5866a51f2e74814aec4",
+        "rgb_sha256": "e7b455cbf4b6d0044fdbc5d692307aaa9d35cf4601cf7ee9e4f8f9e6fbd2f8ef",
+        "source_path": "raw/session-003/IMG_0527.MOV",
+        "source_sha256": "1bbe79a2810851a06ee25fe48f37436f7231159da80f8a3fb3c724a4fa03e204",
+        "session_id": "session-003",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "SDR",
+        "color_conversion": "original-SDR-RGB24",
+        "annotation_status": "unreviewed"
+      },
+      "group": "mixed",
+      "proposed_role": "Then: contrast, scale and blur comparisons",
+      "review_crop_xyxy": [
+        1700,
+        800,
+        2350,
+        1400
+      ],
+      "note": "Ball near the far player's feet/net. A lower-contrast background position from the same rally; confirm identity from neighbors.",
+      "event_group": "session-003/IMG_0527/rally",
+      "conservative_analysis_group": "session-003/IMG_0527",
+      "previous_shortlist_exposure": false,
+      "prior_preprocessing_exposure": false,
+      "detector_training_session": false,
+      "proposed_objects": [],
+      "proposed_artifact_regions": [],
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "reviewer": null,
+      "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000120.webp",
+      "neighbors": [
+        {
+          "frame_id": "IMG_0527_f000118",
+          "offset": -2,
+          "sha256": "55de82bf5e08d1ea5bbb287449d8adb3f55d1df0c9a09af13f4ee6f4b934bcd9",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000118.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000118.webp",
+          "preview_url": "assets/25--2.jpg"
+        },
+        {
+          "frame_id": "IMG_0527_f000119",
+          "offset": -1,
+          "sha256": "4b95e5c9dc498d36242a4fab302a627da81f3b37fa112f4a807f4d19563389ae",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000119.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000119.webp",
+          "preview_url": "assets/25--1.jpg"
+        },
+        {
+          "frame_id": "IMG_0527_f000120",
+          "offset": 0,
+          "sha256": "784f9dba7a6d946189f61746bea8446b77d97874f34ec5866a51f2e74814aec4",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000120.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000120.webp",
+          "preview_url": "assets/25-+0.jpg"
+        },
+        {
+          "frame_id": "IMG_0527_f000121",
+          "offset": 1,
+          "sha256": "984ba69f4b5bb6c3d80aef6b720476b7831f2d220dff611b41e4c062f10228db",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000121.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000121.webp",
+          "preview_url": "assets/25-+1.jpg"
+        },
+        {
+          "frame_id": "IMG_0527_f000122",
+          "offset": 2,
+          "sha256": "5b00982d8deb226931d6a4b0c13b9f83553fcda9f1728f9c3172031f038dcb4e",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000122.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000122.webp",
+          "preview_url": "assets/25-+2.jpg"
+        }
+      ]
+    },
+    {
+      "review_id": "T26",
+      "frame": {
+        "frame_id": "IMG_7808_f000270",
+        "video_id": "IMG_7808",
+        "frame_index": 270,
+        "pts": 5404,
+        "time_base": "1/600",
+        "timestamp_seconds": 9.006666666666666,
+        "width": 1920,
+        "height": 1080,
+        "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000270.webp",
+        "bytes": 1352722,
+        "sha256": "52880575f14c86ee618678a6563bb38195eaa0d137574d0fd003264f6d7b3ede",
+        "rgb_sha256": "15481b43631199da29d346ad2d01963654c1d532865de150aac8ea16bada6d3f",
+        "source_path": "raw/session-004/IMG_7808.MOV",
+        "source_sha256": "d7753f2b7b86d77044b7574c43c6a520db463e0536a584b91414cab4d90974f3",
+        "session_id": "session-004",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "HLG",
+        "color_conversion": "hlg1000-reinhard100-srgb-v1",
+        "annotation_status": "unreviewed"
+      },
+      "group": "mixed",
+      "proposed_role": "Then: contrast, scale and blur comparisons",
+      "review_crop_xyxy": [
+        1100,
+        250,
+        1550,
+        700
+      ],
+      "note": "Ball near the right side of the far court against fence/building detail. Inspect scale, blur and local haze separately.",
+      "event_group": "session-004/IMG_7808/late-return",
+      "conservative_analysis_group": "session-004/IMG_7808",
+      "previous_shortlist_exposure": false,
+      "prior_preprocessing_exposure": false,
+      "detector_training_session": false,
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            697.7477416992188,
+            846.9261474609375,
+            712.3348388671875,
+            859.41650390625
+          ],
+          "center_xy": [
+            705.0412902832031,
+            853.1713256835938
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.5245401859283447,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        },
+        {
+          "bbox_xyxy": [
+            1080.44384765625,
+            424.0950622558594,
+            1108.7130126953125,
+            458.0177307128906
+          ],
+          "center_xy": [
+            1094.5784301757812,
+            441.056396484375
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.08140614628791809,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        }
+      ],
+      "proposed_artifact_regions": [],
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "reviewer": null,
+      "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000270.webp",
+      "neighbors": [
+        {
+          "frame_id": "IMG_7808_f000268",
+          "offset": -2,
+          "sha256": "3832875cedee4faab849b8bc57be99cb6f1e38fbfd5828a71906d07f406e5bf7",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000268.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000268.webp",
+          "preview_url": "assets/26--2.jpg"
+        },
+        {
+          "frame_id": "IMG_7808_f000269",
+          "offset": -1,
+          "sha256": "bdd65d1eb52e4b5b1f55d46336d370d71bd08cc462182cae3fedc7059d3a2a4b",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000269.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000269.webp",
+          "preview_url": "assets/26--1.jpg"
+        },
+        {
+          "frame_id": "IMG_7808_f000270",
+          "offset": 0,
+          "sha256": "52880575f14c86ee618678a6563bb38195eaa0d137574d0fd003264f6d7b3ede",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000270.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000270.webp",
+          "preview_url": "assets/26-+0.jpg"
+        },
+        {
+          "frame_id": "IMG_7808_f000271",
+          "offset": 1,
+          "sha256": "7d8d77e3703e40a5a62589db2a514de2eccb048da3c84150b6d2a252cee6a565",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000271.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000271.webp",
+          "preview_url": "assets/26-+1.jpg"
+        },
+        {
+          "frame_id": "IMG_7808_f000272",
+          "offset": 2,
+          "sha256": "0bfcbc1b3324bda6fc0f4639e6fc155594ce0dc7792ba9e777f3526377a0db43",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000272.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000272.webp",
+          "preview_url": "assets/26-+2.jpg"
+        }
+      ]
+    },
+    {
+      "review_id": "T27",
+      "frame": {
+        "frame_id": "IMG_0529_f000120",
+        "video_id": "IMG_0529",
+        "frame_index": 120,
+        "pts": 2400,
+        "time_base": "1/600",
+        "timestamp_seconds": 4.0,
+        "width": 3840,
+        "height": 2160,
+        "path": "data/frames/all-frames-v1/session-003/IMG_0529/IMG_0529_f000120.webp",
+        "bytes": 4435894,
+        "sha256": "7afa1a7a6837adf4eba7e41323440ae33729de9684f601515b4d7e8393e01d2d",
+        "rgb_sha256": "51006017b7a2dc364f2f625f159ec1238ef1714c5bf853d262bbb0c90faf4307",
+        "source_path": "raw/session-003/IMG_0529.MOV",
+        "source_sha256": "f6ad462a953a3e54902949836e686e56e3504319a627ddeda07954f450c2e7ba",
+        "session_id": "session-003",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "SDR",
+        "color_conversion": "original-SDR-RGB24",
+        "annotation_status": "unreviewed"
+      },
+      "group": "distractor",
+      "proposed_role": "Last: artifact identity and ambiguity checks",
+      "review_crop_xyxy": [
+        1350,
+        50,
+        2050,
+        650
+      ],
+      "note": "Familiar G1 flare-distraction diagnostic; the focused region is not a proposed ball. Use artifact-only review unless you separately locate and annotate a real ball. Whole-frame absence is not implied. Previously processed.",
+      "event_group": "session-003/spectral-flare-family",
+      "conservative_analysis_group": "session-003/IMG_0529",
+      "previous_shortlist_exposure": true,
+      "prior_preprocessing_exposure": true,
+      "detector_training_session": false,
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            3331.8310546875,
+            713.833984375,
+            3404.66455078125,
+            769.4215087890625
+          ],
+          "center_xy": [
+            3368.247802734375,
+            741.6277465820312
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.15086635947227478,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        },
+        {
+          "bbox_xyxy": [
+            2332.728759765625,
+            1202.0,
+            2362.782958984375,
+            1217.3966064453125
+          ],
+          "center_xy": [
+            2347.755859375,
+            1209.6983032226562
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.12465169280767441,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        },
+        {
+          "bbox_xyxy": [
+            2738.296630859375,
+            1342.6131591796875,
+            2764.56298828125,
+            1359.7298583984375
+          ],
+          "center_xy": [
+            2751.4298095703125,
+            1351.1715087890625
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.09638310223817825,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        },
+        {
+          "bbox_xyxy": [
+            1226.943359375,
+            1459.1153564453125,
+            1247.292236328125,
+            1479.176513671875
+          ],
+          "center_xy": [
+            1237.1177978515625,
+            1469.1459350585938
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.09205571562051773,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        }
+      ],
+      "proposed_artifact_regions": [],
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "reviewer": null,
+      "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0529/IMG_0529_f000120.webp",
+      "neighbors": [
+        {
+          "frame_id": "IMG_0529_f000118",
+          "offset": -2,
+          "sha256": "291e1ddbb47b468d6770624072eca2fe0a74f1d4f3baa3e21cb47662982abfa9",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0529/IMG_0529_f000118.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0529/IMG_0529_f000118.webp",
+          "preview_url": "assets/27--2.jpg"
+        },
+        {
+          "frame_id": "IMG_0529_f000119",
+          "offset": -1,
+          "sha256": "7ce176783d16184829ae946f46355bac85ff42146377313985bbd1671dbac123",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0529/IMG_0529_f000119.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0529/IMG_0529_f000119.webp",
+          "preview_url": "assets/27--1.jpg"
+        },
+        {
+          "frame_id": "IMG_0529_f000120",
+          "offset": 0,
+          "sha256": "7afa1a7a6837adf4eba7e41323440ae33729de9684f601515b4d7e8393e01d2d",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0529/IMG_0529_f000120.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0529/IMG_0529_f000120.webp",
+          "preview_url": "assets/27-+0.jpg"
+        },
+        {
+          "frame_id": "IMG_0529_f000121",
+          "offset": 1,
+          "sha256": "d9596798d90d01bc93cb0ed28c1ba2225f41ed0adb2d722dd26216b4b718c425",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0529/IMG_0529_f000121.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0529/IMG_0529_f000121.webp",
+          "preview_url": "assets/27-+1.jpg"
+        },
+        {
+          "frame_id": "IMG_0529_f000122",
+          "offset": 2,
+          "sha256": "f53d683c63457ac1169d425f0de1f76324dc3ff434c7d8db6bc22327d5866500",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0529/IMG_0529_f000122.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0529/IMG_0529_f000122.webp",
+          "preview_url": "assets/27-+2.jpg"
+        }
+      ]
+    },
+    {
+      "review_id": "T28",
+      "frame": {
+        "frame_id": "IMG_0531_f000090",
+        "video_id": "IMG_0531",
+        "frame_index": 90,
+        "pts": 1800,
+        "time_base": "1/600",
+        "timestamp_seconds": 3.0,
+        "width": 3840,
+        "height": 2160,
+        "path": "data/frames/all-frames-v1/session-003/IMG_0531/IMG_0531_f000090.webp",
+        "bytes": 4763618,
+        "sha256": "fca04b796b7f7317683fe6a6c67327324254352f246a8d8a2466bb09cfa6d675",
+        "rgb_sha256": "7aef66105f1f4c41a743147e0ba7c8660fbf8307d5d9a9a467b7e10718ad34a3",
+        "source_path": "raw/session-003/IMG_0531.MOV",
+        "source_sha256": "ca9ee83cf1b8fcc842d09dde94c22fab4a741cadece8ff40d6fe4fc8647344bd",
+        "session_id": "session-003",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "SDR",
+        "color_conversion": "original-SDR-RGB24",
+        "annotation_status": "unreviewed"
+      },
+      "group": "distractor",
+      "proposed_role": "Last: artifact identity and ambiguity checks",
+      "review_crop_xyxy": [
+        1400,
+        20,
+        2050,
+        620
+      ],
+      "note": "Similar colored flare in a second clip. The focused region is an artifact candidate, not a ball annotation or confirmed whole-frame negative.",
+      "event_group": "session-003/spectral-flare-family",
+      "conservative_analysis_group": "session-003/IMG_0531",
+      "previous_shortlist_exposure": true,
+      "prior_preprocessing_exposure": false,
+      "detector_training_session": false,
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            1320.08935546875,
+            908.85498046875,
+            1351.891357421875,
+            935.653564453125
+          ],
+          "center_xy": [
+            1335.9903564453125,
+            922.2542724609375
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.7891979813575745,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        },
+        {
+          "bbox_xyxy": [
+            2397.340087890625,
+            1134.0596923828125,
+            2429.434814453125,
+            1150.363037109375
+          ],
+          "center_xy": [
+            2413.387451171875,
+            1142.2113647460938
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.37930601835250854,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        },
+        {
+          "bbox_xyxy": [
+            2333.463134765625,
+            966.4277954101562,
+            2350.355712890625,
+            980.1524658203125
+          ],
+          "center_xy": [
+            2341.909423828125,
+            973.2901306152344
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.30211806297302246,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        },
+        {
+          "bbox_xyxy": [
+            1333.302978515625,
+            1387.7235107421875,
+            1358.3265380859375,
+            1408.343017578125
+          ],
+          "center_xy": [
+            1345.8147583007812,
+            1398.0332641601562
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.11979236453771591,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        },
+        {
+          "bbox_xyxy": [
+            2088.24755859375,
+            1515.273193359375,
+            2124.34033203125,
+            1558.93212890625
+          ],
+          "center_xy": [
+            2106.2939453125,
+            1537.1026611328125
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.10111141949892044,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        },
+        {
+          "bbox_xyxy": [
+            914.8756713867188,
+            1862.2342529296875,
+            941.4625854492188,
+            1895.2408447265625
+          ],
+          "center_xy": [
+            928.1691284179688,
+            1878.737548828125
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.08776085823774338,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        },
+        {
+          "bbox_xyxy": [
+            2807.608642578125,
+            1257.4930419921875,
+            2833.44140625,
+            1276.48583984375
+          ],
+          "center_xy": [
+            2820.5250244140625,
+            1266.9894409179688
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.07182808965444565,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        },
+        {
+          "bbox_xyxy": [
+            1295.228271484375,
+            1186.0174560546875,
+            1311.03662109375,
+            1213.54833984375
+          ],
+          "center_xy": [
+            1303.1324462890625,
+            1199.7828979492188
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.058029912412166595,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        },
+        {
+          "bbox_xyxy": [
+            1320.0916748046875,
+            906.1821899414062,
+            1357.8919677734375,
+            943.0662231445312
+          ],
+          "center_xy": [
+            1338.9918212890625,
+            924.6242065429688
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.050176236778497696,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        }
+      ],
+      "proposed_artifact_regions": [],
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "reviewer": null,
+      "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0531/IMG_0531_f000090.webp",
+      "neighbors": [
+        {
+          "frame_id": "IMG_0531_f000088",
+          "offset": -2,
+          "sha256": "115748800aca542cf3c08a8ff333494626e143608ceb285e22be64c0b3a157aa",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0531/IMG_0531_f000088.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0531/IMG_0531_f000088.webp",
+          "preview_url": "assets/28--2.jpg"
+        },
+        {
+          "frame_id": "IMG_0531_f000089",
+          "offset": -1,
+          "sha256": "04d06f35c9c1ea936e0d4b9bd8746519f6085624eb85b945703aeacbf813395f",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0531/IMG_0531_f000089.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0531/IMG_0531_f000089.webp",
+          "preview_url": "assets/28--1.jpg"
+        },
+        {
+          "frame_id": "IMG_0531_f000090",
+          "offset": 0,
+          "sha256": "fca04b796b7f7317683fe6a6c67327324254352f246a8d8a2466bb09cfa6d675",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0531/IMG_0531_f000090.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0531/IMG_0531_f000090.webp",
+          "preview_url": "assets/28-+0.jpg"
+        },
+        {
+          "frame_id": "IMG_0531_f000091",
+          "offset": 1,
+          "sha256": "9fd4a215bff17ce7e0cc06b9d17882d57b813276f4d4bc8af8dde138e776f11e",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0531/IMG_0531_f000091.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0531/IMG_0531_f000091.webp",
+          "preview_url": "assets/28-+1.jpg"
+        },
+        {
+          "frame_id": "IMG_0531_f000092",
+          "offset": 2,
+          "sha256": "10de3cce3808957d9e6118bf356af41d086d0fdf5abeb27044cf987d760b953c",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0531/IMG_0531_f000092.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0531/IMG_0531_f000092.webp",
+          "preview_url": "assets/28-+2.jpg"
+        }
+      ]
+    },
+    {
+      "review_id": "T29",
+      "frame": {
+        "frame_id": "IMG_7807_f000000",
+        "video_id": "IMG_7807",
+        "frame_index": 0,
+        "pts": 0,
+        "time_base": "1/600",
+        "timestamp_seconds": 0.0,
+        "width": 1920,
+        "height": 1080,
+        "path": "data/frames/all-frames-v1/session-004/IMG_7807/IMG_7807_f000000.webp",
+        "bytes": 1258256,
+        "sha256": "079d0f16f6f13dfe50ea6ba632b1717fb74eba13702d1bc1e7fa946df3d07769",
+        "rgb_sha256": "7bcc15ed5ffabe2db857c73ab881b9b6881f9fe449868abdef41a69257cb1306",
+        "source_path": "raw/session-004/IMG_7807.MOV",
+        "source_sha256": "436b194046c31a17b30445b9547f6c81476cd3d428ef1210b0f43d32a86bb2c9",
+        "session_id": "session-004",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "HLG",
+        "color_conversion": "hlg1000-reinhard100-srgb-v1",
+        "annotation_status": "unreviewed"
+      },
+      "group": "distractor",
+      "proposed_role": "Last: artifact identity and ambiguity checks",
+      "review_crop_xyxy": [
+        580,
+        330,
+        780,
+        530
+      ],
+      "note": "Stationary white background light can resemble a ball. Use neighboring originals to check identity. Do not declare the whole image ball-absent from this crop.",
+      "event_group": "session-004/IMG_7807/background-light",
+      "conservative_analysis_group": "session-004/IMG_7807",
+      "previous_shortlist_exposure": false,
+      "prior_preprocessing_exposure": false,
+      "detector_training_session": false,
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            816.243896484375,
+            842.8775024414062,
+            832.7567138671875,
+            857.6383666992188
+          ],
+          "center_xy": [
+            824.5003051757812,
+            850.2579345703125
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null,
+          "proposal_confidence": 0.09978592395782471,
+          "proposal_class_id": 32,
+          "proposal_source": "COCO-pretrained YOLO11n; unreviewed"
+        }
+      ],
+      "proposed_artifact_regions": [],
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "reviewer": null,
+      "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7807/IMG_7807_f000000.webp",
+      "neighbors": [
+        {
+          "frame_id": "IMG_7807_f000000",
+          "offset": 0,
+          "sha256": "079d0f16f6f13dfe50ea6ba632b1717fb74eba13702d1bc1e7fa946df3d07769",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7807/IMG_7807_f000000.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7807/IMG_7807_f000000.webp",
+          "preview_url": "assets/29-+0.jpg"
+        },
+        {
+          "frame_id": "IMG_7807_f000001",
+          "offset": 1,
+          "sha256": "e5eaca5b5c259cf42fa774593136c8ad600e3f8bd2098961f3a20efa46329995",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7807/IMG_7807_f000001.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7807/IMG_7807_f000001.webp",
+          "preview_url": "assets/29-+1.jpg"
+        },
+        {
+          "frame_id": "IMG_7807_f000002",
+          "offset": 2,
+          "sha256": "a0aea7c5a1cb5fb5e2ad1966bb870ebea49c8cf6d6b02a898fcb770dd0d9ef00",
+          "path": "data/frames/all-frames-v1/session-004/IMG_7807/IMG_7807_f000002.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-004/IMG_7807/IMG_7807_f000002.webp",
+          "preview_url": "assets/29-+2.jpg"
+        }
+      ]
+    },
+    {
+      "review_id": "T30",
+      "frame": {
+        "frame_id": "IMG_0528_f000150",
+        "video_id": "IMG_0528",
+        "frame_index": 150,
+        "pts": 3000,
+        "time_base": "1/600",
+        "timestamp_seconds": 5.0,
+        "width": 3840,
+        "height": 2160,
+        "path": "data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000150.webp",
+        "bytes": 4597478,
+        "sha256": "88597b796d07c8c79150537afe46fe6396959afd161edb91609f740a5cf447a9",
+        "rgb_sha256": "518e04845cfff937cd2b601432c48e3d82fbe04ddb8bb5bee0d54db901d00fa4",
+        "source_path": "raw/session-003/IMG_0528.MOV",
+        "source_sha256": "5779c1cdadbf580d83fe27ed2432b7368546b9174d534326e4433c9f4b90a3d8",
+        "session_id": "session-003",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "SDR",
+        "color_conversion": "original-SDR-RGB24",
+        "annotation_status": "unreviewed"
+      },
+      "group": "distractor",
+      "proposed_role": "Last: artifact identity and ambiguity checks",
+      "review_crop_xyxy": [
+        2800,
+        1800,
+        3300,
+        2160
+      ],
+      "note": "Uncertain pale ground object, possibly debris. Useful ambiguity check; do not force it into a ball label or infer whole-frame absence.",
+      "event_group": "session-003/IMG_0528/ground-object",
+      "conservative_analysis_group": "session-003/IMG_0528",
+      "previous_shortlist_exposure": false,
+      "prior_preprocessing_exposure": false,
+      "detector_training_session": false,
+      "proposed_objects": [],
+      "proposed_artifact_regions": [],
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "reviewer": null,
+      "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000150.webp",
+      "neighbors": [
+        {
+          "frame_id": "IMG_0528_f000148",
+          "offset": -2,
+          "sha256": "bf32e2e5166d04d2e0e0a658254314160ca2eafa7632de01347f64651bab8d47",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000148.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000148.webp",
+          "preview_url": "assets/30--2.jpg"
+        },
+        {
+          "frame_id": "IMG_0528_f000149",
+          "offset": -1,
+          "sha256": "db48ac77242fe1877e206ba72afc9c211ebcdd3bc73225cf4aa9afc7584cb068",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000149.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000149.webp",
+          "preview_url": "assets/30--1.jpg"
+        },
+        {
+          "frame_id": "IMG_0528_f000150",
+          "offset": 0,
+          "sha256": "88597b796d07c8c79150537afe46fe6396959afd161edb91609f740a5cf447a9",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000150.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000150.webp",
+          "preview_url": "assets/30-+0.jpg"
+        },
+        {
+          "frame_id": "IMG_0528_f000151",
+          "offset": 1,
+          "sha256": "2a64af1f1e92595b0af415f922eb8b4288977c856c41c6a955a458bcc66b1304",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000151.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000151.webp",
+          "preview_url": "assets/30-+1.jpg"
+        },
+        {
+          "frame_id": "IMG_0528_f000152",
+          "offset": 2,
+          "sha256": "534365c5cc06417326095c50db81844fdee7acee6a7f1bccd03d2ef35119539e",
+          "path": "data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000152.webp",
+          "image_url": "../../../data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000152.webp",
+          "preview_url": "assets/30-+2.jpg"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+method: uformer
+workspace: illumination
+variant: standard
+status: implemented
+entrypoint: workspaces.illumination.methods:uformer
+params:
+  checkpoint_manifest: models/flare7kpp-uformer.json
+  device: auto
+  tile_size: 512
+  overlap: 64

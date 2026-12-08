@@ -1,0 +1,9 @@
+{
+  "status": "prepared; zero human approvals created by builder",
+  "frames": 16,
+  "source_hashes_verified": true,
+  "selection_sha256": "a8403cc5a7160d047bd124eede52a2be8ad1af879150170703ed37ae3e119528",
+  "builder_sha256": "4b0301152b18b7733406097771d953b384ded6b65bfa5697d5446b136bb60aa3",
+  "html_sha256": "cc72bcd80ea9af0c343ba353d45ddf87cdbd434b70736d841f436ea7c775b703",
+  "reviewed_frames": 0
+}

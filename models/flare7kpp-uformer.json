@@ -1,0 +1,28 @@
+{
+  "name": "Flare7K++ pretrained Uformer (released net_g_last.pth)",
+  "path": "models/pretrained/flare7kpp-uformer.pth",
+  "sha256": "75f0fc77ab43703c7a9c7876621f8a651d6ce3a0cfb7c6e2377b3c8e2331b0e2",
+  "bytes": 82605273,
+  "architecture": {
+    "img_size": 512,
+    "img_ch": 3,
+    "output_ch": 6
+  },
+  "output_policy": "Flare7K++ flag behavior: sigmoid output channels 0:3 are the restored image; channels 3:6 are predicted flare. No legacy Flare7K light-source blend.",
+  "upstream": {
+    "repository": "https://github.com/ykdai/Flare7K",
+    "revision": "d1fb66ecb3c75fb3f4bfa715c49ef9265892d56f",
+    "architecture_sha256": "7c9c793a1e7bbaaa3bc18601f3848937c247f3567c3fee9a8d69e55c0a6ec9be",
+    "vendored_architecture_sha256": "361414b180d3d6f8408b4262b25c0af84f53b37922c09ff0c7476d351f5eccdf",
+    "license": "S-Lab License 1.0",
+    "license_file": "workspaces/illumination/vendor/flare7k/LICENSE"
+  },
+  "download": {
+    "authors_link": "https://drive.google.com/file/d/17AX9BJ-GS0in9Ey7vw3BVPISm67Rpzho/view",
+    "url": "https://drive.usercontent.google.com/download?id=17AX9BJ-GS0in9Ey7vw3BVPISm67Rpzho&export=download&confirm=t",
+    "archive_sha256": "99d88d9c432798082f1bbb4772c16ee64e96ab4ef66647f71226327e721aaf53",
+    "archive_bytes": 76059895,
+    "member": "net_g_last.pth"
+  },
+  "checksum_provenance": "SHA-256 values pinned after retrieval from the authors official HTTPS checkpoint link; ZIP CRC verified while reading. No independent publisher checksum was provided."
+}

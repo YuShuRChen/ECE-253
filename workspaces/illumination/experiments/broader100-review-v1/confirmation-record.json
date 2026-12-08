@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "reviewed_frames": 72,
+  "reviewed_ball_boxes": 78,
+  "deferred_frames": 28,
+  "reviewed_sessions": {
+    "session-003": 43,
+    "session-004": 29
+  },
+  "reviewed_clips": 15,
+  "source_image_hashes_verified": true,
+  "native_geometry_verified": true,
+  "unapproved_flags_remain_null": true,
+  "full_frame_coverage_inferred": false,
+  "deferred_frames_remain_unreviewed": true,
+  "splits_preserved": true,
+  "accuracy_metrics_computed": false,
+  "labels_path": "data/annotations/broader100-review-v1/review-1.json",
+  "labels_sha256": "3a5b7c4462b3229a478a90fd8c664a0cfbf2cc9ed2def9b9340c7f0821cf9e29",
+  "confirmation_sha256": "04210cb1306d43fec6e613bfa90af65f061177a5b2371e1d1c03de5993d54c47",
+  "selection_sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590",
+  "builder_sha256": "b00caf2fba1925b1ee30daede9e4db436002d43b14ba82c8dc3a93fd853c389b"
+}

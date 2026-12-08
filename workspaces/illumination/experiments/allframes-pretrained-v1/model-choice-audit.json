@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-06",
+  "decision": "Use the requested COCO-pretrained detector first; compare the fine-tuned model later on the same newly reviewed labels.",
+  "script_assessment": "Reasonable training design: 90 original reviewed training frames, session-disjoint ten-frame validation excluded from training dataset, final last.pt exported without held-out checkpoint selection.",
+  "checkpoint_sha256_verified": {
+    "pretrained": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+    "fine_tuned": "270d55a84a4b1ba66aff0273f7cd1b366a1a1367712fbe504bb39f3639b0ba51"
+  },
+  "fine_tuned_embedded_record_checked": {
+    "training_rows": 60,
+    "epochs": 60,
+    "imgsz": 1280,
+    "batch": 4,
+    "device": "mps",
+    "seed": 0,
+    "single_cls": true,
+    "workers": 0,
+    "val": false,
+    "class_names": {
+      "0": "item"
+    }
+  },
+  "training_internal_val_note": "Dataset YAML points internal validation to training images. Training/fit metrics are not independent validation. Final held-out reporting used the separate ten frames.",
+  "earlier_original_image_validation": {
+    "frames": 10,
+    "visits": 1,
+    "pretrained_AP50": 0.4333,
+    "fine_tuned_AP50": 0.5703,
+    "pretrained_matched": 5,
+    "fine_tuned_matched": 5,
+    "pretrained_operating_threshold": 0.058215562254190445,
+    "fine_tuned_operating_threshold": 0.25
+  },
+  "limits": [
+    "90 training frames from one visit, with temporal correlation",
+    "Single reviewed reference per image; no reviewed negatives",
+    "Ten held-out frames from one visit; no established generalization to new visits",
+    "Confidence and S are not comparable calibrated accuracy measures across checkpoints",
+    "Unmatched predictions are not automatically reviewed false positives"
+  ],
+  "source_records": {
+    "workspaces/contrast/experiments/finetune-a-v1/train.py": "a6fdbb2de39c3f5e71605106107908250a2f388ca1da1d874ea9795afd8857b8",
+    "workspaces/contrast/experiments/finetune-a-v1/checkpoint.json": "7f449ab56dc8ae83700da41a4d64df9e46f1d67f2168c4094980c319c326abb1",
+    "workspaces/contrast/experiments/finetune-a-v1/validation-results.csv": "80f74207602293fec554a9778d59dbd53a6166aa66ca64e08b4de1bfafc72f5a",
+    "workspaces/illumination/experiments/pretrained-validation-v1/summary.csv": "b01b65c170cacb01236de4ab24a8c9c86c10c69848e09017c255e0303af17c2a",
+    "workspaces/illumination/experiments/finetuned-validation-v1/summary.csv": "1914c639e3b978ae1cee5a2eda03b3400ef9ac48d0277bb7ef4920e5159a0e7c"
+  }
+}

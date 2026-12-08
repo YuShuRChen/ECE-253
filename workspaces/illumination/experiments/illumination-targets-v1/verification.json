@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "frames": 30,
+  "source_hashes_and_paths": true,
+  "neighbor_previews": 148,
+  "native_geometry_and_unchanged_splits": true,
+  "selection_and_output_hashes": true,
+  "static_links": true,
+  "emitted_javascript_syntax": true,
+  "unreviewed_export_rejected": true,
+  "partial_ambiguous_import_excludes_scoring": true,
+  "synthetic_test_reviews_saved": false,
+  "relevant_pytest_tests_passed": 11,
+  "browser_visual_test": false,
+  "selection_sha256": "2a23bc417007d7444649ee11896ade967dc76b6f40de3e38504689fa9149d030"
+}

@@ -1,0 +1,817 @@
+{
+  "status": "AI visual draft decisions; no human approvals",
+  "defaults": {
+    "illumination_glare": true,
+    "background_similarity": false,
+    "local_illumination_impairment": false
+  },
+  "frames": {
+    "B001": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": false,
+      "note": "Nearby ball at the net; clear yellow footprint. Confirm the soft boundary."
+    },
+    "B002": {
+      "choices": [
+        "C0"
+      ],
+      "motion_blur": false,
+      "note": "Ball remains visible at the net in the next frame, but YOLO has no saved proposal. Color component is only a starting box."
+    },
+    "B003": {
+      "choices": [],
+      "ball_state": "ambiguous",
+      "motion_blur": null,
+      "background_similarity": null,
+      "local_illumination_impairment": null,
+      "note": "No ball reliably located in the original; foreground player may obscure it. Inspect neighboring frames. Do not assume absence."
+    },
+    "B004": {
+      "choices": [
+        "M1"
+      ],
+      "motion_blur": true,
+      "note": "Full diagonal ball streak above the far player. Use the longer extent, not the shorter duplicate box. Below the fixed detector threshold."
+    },
+    "B005": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": false,
+      "note": "Small far-court ball against the dark fence. Retention control; check its soft oval footprint."
+    },
+    "B006": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": true,
+      "note": "Short moving ball streak above the far player. Confirm visible extent rather than the box alone."
+    },
+    "B007": {
+      "choices": [
+        "M0",
+        "M1"
+      ],
+      "motion_blur": true,
+      "note": "Two apparent real balls: main-rally ball near the far player and another yellow ball on the left court. Ground sliver M2/M3 is not a ball. Confirm the secondary ball."
+    },
+    "B008": {
+      "choices": [
+        "M1",
+        "M0"
+      ],
+      "motion_blur": false,
+      "note": "Main ball near the far net plus a second yellow ball on the left court. Main ball is below threshold. Confirm both identities."
+    },
+    "B009": {
+      "choices": [
+        "C0"
+      ],
+      "motion_blur": true,
+      "note": "Yellow ball beside the far-right player; model instead proposes a green bag/object at the left edge. Confirm full visible ball extent."
+    },
+    "B010": {
+      "choices": [
+        "M0",
+        "M1"
+      ],
+      "motion_blur": false,
+      "note": "Main lob above the fence and a smaller yellow ball on the distant left court. Secondary identity/boundary needs careful human confirmation."
+    },
+    "B011": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": true,
+      "note": "High lob above the fence. Left-edge M1 is a paddle/equipment, not a ball."
+    },
+    "B012": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": true,
+      "note": "High lob, softly elongated by motion. Left-edge M1 is a paddle/equipment."
+    },
+    "B013": {
+      "choices": [],
+      "motion_blur": null,
+      "note": "No reliable ball located; possible player occlusion. No ball absence claim.",
+      "ball_state": "ambiguous",
+      "background_similarity": null,
+      "local_illumination_impairment": null
+    },
+    "B014": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": true,
+      "note": "Diagonal yellow ball streak above the far player."
+    },
+    "B015": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": true,
+      "note": "Long diagonal streak by the far net post. Reject M1 paddle and M2 ground sliver."
+    },
+    "B016": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": true,
+      "note": "Short diagonal ball streak against the fence."
+    },
+    "B017": {
+      "choices": [
+        "M1"
+      ],
+      "motion_blur": true,
+      "note": "Main ball just above net; reject M0 green paddle on the neighboring court."
+    },
+    "B018": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": true,
+      "note": "Near-net ball streak next to far player. Check soft extent."
+    },
+    "B019": {
+      "choices": [
+        "M2",
+        "M0"
+      ],
+      "motion_blur": false,
+      "note": "Main ball above far player plus a small yellow ball over left court. M1 is a paddle; confirm secondary ball."
+    },
+    "B020": {
+      "choices": [
+        "M0",
+        "C8"
+      ],
+      "motion_blur": true,
+      "note": "Main descending ball below net band plus a smaller yellow ball on left court. Confirm secondary ball; do not label paddle at left."
+    },
+    "B021": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": false,
+      "note": "Ball below the right net end; M1 is a paddle on adjacent court."
+    },
+    "B022": {
+      "choices": [],
+      "motion_blur": true,
+      "note": "Visible yellow ball held in the near-right player hand, missing from detector proposals. Soft/partly occluded boundary; manual draft box.",
+      "boxes": [
+        [
+          3470,
+          610,
+          3530,
+          660
+        ]
+      ]
+    },
+    "B023": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": true,
+      "note": "Blurred yellow ball above near-right paddle; other model boxes are stationary ground debris."
+    },
+    "B024": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": true,
+      "note": "Ball in front of the left player near net. Reject model proposals on near paddle, farther paddle and green flare ghost."
+    },
+    "B025": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": true,
+      "note": "Moving diagonal yellow streak over fence in glare haze. Neighbor frames 108/111/114 show trajectory; stationary flare ghost is separate.",
+      "local_illumination_impairment": true
+    },
+    "B026": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": false,
+      "note": "Round yellow ball at far-right edge near player hand; reject stationary ground sliver."
+    },
+    "B027": {
+      "choices": [],
+      "motion_blur": null,
+      "note": "No unambiguous ball located; model proposals are ground debris or a flare ghost. Right green object is paddle. Inspect original/temporal context.",
+      "ball_state": "ambiguous",
+      "background_similarity": null,
+      "local_illumination_impairment": null
+    },
+    "B028": {
+      "choices": [],
+      "motion_blur": false,
+      "note": "Visible yellow ball in near-right hand. Model boxes include paddle, debris and flare ghosts; manual draft separates ball from fingers.",
+      "boxes": [
+        [
+          3330,
+          765,
+          3367,
+          801
+        ]
+      ]
+    },
+    "B029": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": true,
+      "note": "Small diagonal yellow ball on far-left side; model ground patches are debris."
+    },
+    "B030": {
+      "choices": [],
+      "motion_blur": true,
+      "note": "Small yellow ball in front of far-left player leg; detector boxes instead cover paddle, ground debris and flare ghost. Extend color footprint slightly.",
+      "boxes": [
+        [
+          1117,
+          621,
+          1145,
+          650
+        ]
+      ]
+    },
+    "B031": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": true,
+      "note": "Yellow ball in front of far net band. Reject duplicate ground-sliver proposals."
+    },
+    "B032": {
+      "choices": [],
+      "motion_blur": null,
+      "note": "No confident ball box: yellow streak crossing orange player may be ball or paddle. Inspect neighboring originals; avoid declaring absence.",
+      "ball_state": "ambiguous",
+      "background_similarity": null,
+      "local_illumination_impairment": null
+    },
+    "B033": {
+      "choices": [
+        "M1"
+      ],
+      "motion_blur": true,
+      "note": "Main yellow ball above near paddle. M0/M2/M3 are ground debris."
+    },
+    "B034": {
+      "choices": [
+        "M1"
+      ],
+      "motion_blur": true,
+      "note": "Small low-contrast yellow ball around far net; check soft edges.",
+      "local_illumination_impairment": true
+    },
+    "B035": {
+      "choices": [],
+      "motion_blur": null,
+      "note": "No reliable ball located; model only proposes ground debris. Possible held/occluded ball; inspect full frame.",
+      "ball_state": "ambiguous",
+      "background_similarity": null,
+      "local_illumination_impairment": null
+    },
+    "B036": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": true,
+      "note": "Horizontal yellow ball streak near net. Extend/adjust if soft tail falls outside draft."
+    },
+    "B037": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": true,
+      "note": "Yellow ball above player, visible through broad glare haze. Reject ground sliver.",
+      "local_illumination_impairment": true
+    },
+    "B038": {
+      "choices": [],
+      "motion_blur": null,
+      "note": "No reliable ball located. The sole detector proposal is stationary ground debris.",
+      "ball_state": "ambiguous",
+      "background_similarity": null,
+      "local_illumination_impairment": null
+    },
+    "B039": {
+      "choices": [
+        "M1"
+      ],
+      "motion_blur": true,
+      "note": "Small yellow ball close to net band; background haze and net make boundary soft.",
+      "local_illumination_impairment": true
+    },
+    "B040": {
+      "choices": [
+        "C0"
+      ],
+      "motion_blur": false,
+      "note": "Yellow ball by far-left player hand; missing from detector proposals. Reject near paddle handle, building light, debris and flare ghost."
+    },
+    "B041": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": true,
+      "note": "Main yellow ball below net band; reject ground sliver and stationary building sign/light."
+    },
+    "B042": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": true,
+      "note": "Large lob near light pole; reject model box on green shirt and ground debris."
+    },
+    "B043": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": false,
+      "note": "Round yellow ball below near net. Same event as B044; do not treat these as independent trials."
+    },
+    "B044": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": false,
+      "note": "Round ball beneath near net, two frames after B043. Reject flare ghost and debris."
+    },
+    "B045": {
+      "choices": [],
+      "motion_blur": true,
+      "note": "Soft yellow ball by near-right hand; missing from model proposals. Manual draft excludes most fingers.",
+      "boxes": [
+        [
+          3234,
+          542,
+          3275,
+          580
+        ]
+      ]
+    },
+    "B046": {
+      "choices": [],
+      "motion_blur": null,
+      "note": "No reliably located ball. Model proposals are paddle edge, ground debris and flare ghost.",
+      "ball_state": "ambiguous",
+      "background_similarity": null,
+      "local_illumination_impairment": null
+    },
+    "B047": {
+      "choices": [
+        "C0"
+      ],
+      "motion_blur": false,
+      "note": "Small yellow ball next to far-left player hand; detector misses it. Near-right yellow-green feature is paddle handle."
+    },
+    "B048": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": true,
+      "note": "Long near-vertical yellow ball streak near net. M3 is a separate paddle edge; M1 flare ghost and M2 building light."
+    },
+    "B049": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": true,
+      "note": "Yellow moving ball on far-left side of net; ground proposals are debris."
+    },
+    "B050": {
+      "choices": [
+        "C9"
+      ],
+      "motion_blur": false,
+      "note": "Apparent small yellow ball held by far-right black-shirted player. Confirm identity/partial occlusion in original; other green feature is near paddle edge."
+    },
+    "B051": {
+      "choices": [
+        "M4"
+      ],
+      "motion_blur": true,
+      "note": "Main diagonal yellow ball in front of far court; use full extent rather than shorter duplicate M0. M1 is hanging equipment; ground boxes are debris."
+    },
+    "B052": {
+      "choices": [],
+      "motion_blur": null,
+      "note": "No reliable ball boundary near far-player contact; hands/background lights overlap. Model proposals are hanging equipment and leaves.",
+      "ball_state": "ambiguous",
+      "background_similarity": null,
+      "local_illumination_impairment": null
+    },
+    "B053": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": true,
+      "note": "Very faint long yellow ball streak over the bright blue court. Confirm full diagonal extent; shorter M2 clips its trail. Low ball/background contrast.",
+      "background_similarity": true,
+      "local_illumination_impairment": true
+    },
+    "B054": {
+      "choices": [],
+      "motion_blur": null,
+      "note": "No unambiguous visible ball located; players appear between rallies. Hanging equipment is not a ball. Do not assume absence.",
+      "ball_state": "ambiguous",
+      "background_similarity": null,
+      "local_illumination_impairment": null
+    },
+    "B055": {
+      "choices": [],
+      "motion_blur": null,
+      "note": "No unambiguous visible ball located. All model proposals appear static equipment/debris.",
+      "ball_state": "ambiguous",
+      "background_similarity": null,
+      "local_illumination_impairment": null
+    },
+    "B056": {
+      "choices": [],
+      "motion_blur": null,
+      "note": "No confident ball found near near-left outstretched hand; possible occlusion. No detector proposals.",
+      "ball_state": "ambiguous",
+      "background_similarity": null,
+      "local_illumination_impairment": null
+    },
+    "B057": {
+      "choices": [],
+      "motion_blur": false,
+      "note": "Visible yellow ball held by far player before serve; detector misses it. Manual box from original enlarged context, not the ground proposals.",
+      "boxes": [
+        [
+          1333,
+          424,
+          1352,
+          439
+        ]
+      ]
+    },
+    "B058": {
+      "choices": [],
+      "motion_blur": false,
+      "note": "Small yellow ball held low beside far player torso. Missing from model proposals; manual native box. Confirm partial hand occlusion.",
+      "boxes": [
+        [
+          1478,
+          463,
+          1491,
+          473
+        ]
+      ]
+    },
+    "B059": {
+      "choices": [],
+      "motion_blur": false,
+      "note": "Small yellow ball just under far player hand near paddle before serve; missing from YOLO. Manual native box.",
+      "boxes": [
+        [
+          1474,
+          486,
+          1485,
+          496
+        ]
+      ]
+    },
+    "B060": {
+      "choices": [
+        "M1"
+      ],
+      "motion_blur": true,
+      "note": "Horizontal yellow ball streak above fence. Other model boxes cover hanging equipment and ground debris."
+    },
+    "B061": {
+      "choices": [],
+      "motion_blur": null,
+      "note": "Possible tiny ball near high fence/far player, but identity against lights is unresolved. All saved YOLO boxes are equipment/debris; review temporal originals.",
+      "ball_state": "ambiguous",
+      "background_similarity": null,
+      "local_illumination_impairment": null
+    },
+    "B062": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": true,
+      "note": "Long diagonal yellow ball streak by near-left net post; other proposals are equipment/debris."
+    },
+    "B063": {
+      "choices": [
+        "C5"
+      ],
+      "motion_blur": false,
+      "note": "Apparent yellow ball raised beside far player face before serve. Missing from YOLO; confirm against green paddle lower down."
+    },
+    "B064": {
+      "choices": [],
+      "motion_blur": null,
+      "note": "Fast near player partly occludes court; bright patch near head/fence is not confidently a ball. Require temporal human check.",
+      "ball_state": "ambiguous",
+      "background_similarity": null,
+      "local_illumination_impairment": null
+    },
+    "B065": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": true,
+      "note": "Large yellow ball beside near-left hand, preparing a serve."
+    },
+    "B066": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": true,
+      "note": "Horizontal ball streak above left net post; hanging equipment and court debris are distractors."
+    },
+    "B067": {
+      "choices": [],
+      "motion_blur": null,
+      "note": "Far player hands/paddle overlap; no confident distinct ball boundary located. Do not label green equipment as ball.",
+      "ball_state": "ambiguous",
+      "background_similarity": null,
+      "local_illumination_impairment": null
+    },
+    "B068": {
+      "choices": [
+        "M1"
+      ],
+      "motion_blur": true,
+      "note": "Yellow ball close to far-right net edge; reject green leaves by left post and ground debris."
+    },
+    "B069": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": true,
+      "note": "Yellow ball near extreme right edge on adjacent court/net. Confirm identity and complete-frame coverage."
+    },
+    "B070": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": true,
+      "note": "Bright short yellow ball streak by near-left hand. Ground proposal is debris."
+    },
+    "B071": {
+      "choices": [],
+      "motion_blur": false,
+      "note": "Round yellow ball in near-left hand before serve. Detector misses it. Manual box trims fingers from color component.",
+      "boxes": [
+        [
+          211,
+          480,
+          234,
+          500
+        ]
+      ]
+    },
+    "B072": {
+      "choices": [],
+      "motion_blur": false,
+      "note": "Yellow ball just above near-left paddle before serve; detector instead finds equipment/debris. Manual box separates ball from paddle.",
+      "boxes": [
+        [
+          252,
+          555,
+          273,
+          579
+        ]
+      ]
+    },
+    "B073": {
+      "choices": [],
+      "motion_blur": true,
+      "note": "Small yellow ball in front of net below far player outstretched arm; missing from YOLO. Manual extent around C10 after larger context check.",
+      "boxes": [
+        [
+          1405,
+          531,
+          1424,
+          544
+        ]
+      ]
+    },
+    "B074": {
+      "choices": [
+        "C3"
+      ],
+      "motion_blur": true,
+      "note": "Long horizontal yellow ball streak at far-right net edge; detector only proposes stationary ground debris."
+    },
+    "B075": {
+      "choices": [],
+      "motion_blur": null,
+      "note": "Ball not reliably located in original; between-rally posture. Do not convert lack of model proposals to absence.",
+      "ball_state": "ambiguous",
+      "background_similarity": null,
+      "local_illumination_impairment": null
+    },
+    "B076": {
+      "choices": [],
+      "motion_blur": null,
+      "note": "White streak by near-player paddle may be edge/background tie; no confident ball located. Check temporal context.",
+      "ball_state": "ambiguous",
+      "background_similarity": null,
+      "local_illumination_impairment": null
+    },
+    "B077": {
+      "choices": [],
+      "motion_blur": null,
+      "note": "Strong whole-image camera blur. No reliable ball boundary; ambiguous original rather than guessed box.",
+      "ball_state": "ambiguous",
+      "background_similarity": null,
+      "local_illumination_impairment": null
+    },
+    "B078": {
+      "choices": [],
+      "motion_blur": null,
+      "note": "No reliable ball located; apparent yellow patch on adjacent player chest is shirt logo. Model proposal is debris.",
+      "ball_state": "ambiguous",
+      "background_similarity": null,
+      "local_illumination_impairment": null
+    },
+    "B079": {
+      "choices": [],
+      "motion_blur": null,
+      "note": "Ball/paddle/hand overlap during far-player reach and camera blur. Need human temporal check before placing box.",
+      "ball_state": "ambiguous",
+      "background_similarity": null,
+      "local_illumination_impairment": null
+    },
+    "B080": {
+      "choices": [],
+      "motion_blur": null,
+      "note": "Far-player hand/paddle overlap; no confident separate ball boundary found. Model predicts hanging equipment.",
+      "ball_state": "ambiguous",
+      "background_similarity": null,
+      "local_illumination_impairment": null
+    },
+    "B081": {
+      "choices": [
+        "C7"
+      ],
+      "motion_blur": false,
+      "note": "Small yellow ball held by adjacent right-court player; distinguish it from yellow shirt logo. Main-rally ball not confidently located; check full frame."
+    },
+    "B082": {
+      "choices": [],
+      "motion_blur": null,
+      "note": "No distinct ball confidently located; saved proposals are leaves and hanging gear. Shirt logo on adjacent court is not a ball.",
+      "ball_state": "ambiguous",
+      "background_similarity": null,
+      "local_illumination_impairment": null
+    },
+    "B083": {
+      "choices": [],
+      "motion_blur": null,
+      "note": "Far player raised arm may occlude ball or toss may leave image. Do not guess a box from model leaf proposal.",
+      "ball_state": "ambiguous",
+      "background_similarity": null,
+      "local_illumination_impairment": null
+    },
+    "B084": {
+      "choices": [
+        "M1"
+      ],
+      "motion_blur": true,
+      "note": "Near-vertical yellow streak below net band; use longer soft extent versus M0 short duplicate."
+    },
+    "B085": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": false,
+      "note": "Small yellow ball high against fence near lamp; other model proposal is hanging equipment."
+    },
+    "B086": {
+      "choices": [],
+      "motion_blur": null,
+      "note": "Far-player raised hand and motion overlap; no confident ball boundary. Saved proposals are leaves and ground debris.",
+      "ball_state": "ambiguous",
+      "background_similarity": null,
+      "local_illumination_impairment": null
+    },
+    "B087": {
+      "choices": [
+        "M1"
+      ],
+      "motion_blur": true,
+      "note": "Small yellow diagonal moving ball by left fence, separate from leaves and hanging gear."
+    },
+    "B088": {
+      "choices": [],
+      "motion_blur": null,
+      "note": "Far player appears retrieving/holding ball but boundary unresolved. Model boxes are debris/leaves; adjacent shirt logo is not ball.",
+      "ball_state": "ambiguous",
+      "background_similarity": null,
+      "local_illumination_impairment": null
+    },
+    "B089": {
+      "choices": [],
+      "motion_blur": null,
+      "note": "Ball not confidently located around far-player hands. Model proposals are debris/leaves; no absence assertion.",
+      "ball_state": "ambiguous",
+      "background_similarity": null,
+      "local_illumination_impairment": null
+    },
+    "B090": {
+      "choices": [
+        "C1"
+      ],
+      "motion_blur": true,
+      "note": "Horizontal yellow ball streak directly above hanging green gear. YOLO predicts the gear while missing the actual streak; strong candidate for review."
+    },
+    "B091": {
+      "choices": [
+        "C7"
+      ],
+      "motion_blur": true,
+      "note": "Horizontal yellow ball streak across blue bin. Temporal originals 97/100/103 confirm leftward motion, separate from bin detail. YOLO misses it."
+    },
+    "B092": {
+      "choices": [],
+      "motion_blur": null,
+      "note": "No distinct ball confidently located during far-player stroke; no detector proposals. Inspect temporal originals.",
+      "ball_state": "ambiguous",
+      "background_similarity": null,
+      "local_illumination_impairment": null
+    },
+    "B093": {
+      "choices": [
+        "C4"
+      ],
+      "motion_blur": true,
+      "note": "Yellow ball beside far player hip. Temporal originals 167/170/173 confirm downward motion, distinct from paddle. YOLO misses it."
+    },
+    "B094": {
+      "choices": [],
+      "motion_blur": null,
+      "note": "No confident ball located; foreground player crosses court and may occlude it. Leaves are not ball.",
+      "ball_state": "ambiguous",
+      "background_similarity": null,
+      "local_illumination_impairment": null
+    },
+    "B095": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": false,
+      "note": "Yellow ball near adjacent right-court net. Main-court ball not confidently located; full-frame check still needed."
+    },
+    "B096": {
+      "choices": [],
+      "motion_blur": null,
+      "note": "No reliable ball located; no detector proposals. Possible held or occluded ball; human check required.",
+      "ball_state": "ambiguous",
+      "background_similarity": null,
+      "local_illumination_impairment": null
+    },
+    "B097": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": true,
+      "note": "Bright diagonal lob above adjacent right court. Confirm other courts as part of complete-frame check."
+    },
+    "B098": {
+      "choices": [
+        "M0"
+      ],
+      "motion_blur": true,
+      "note": "Small vertical yellow streak in front of main net. Reject leaves near left post."
+    },
+    "B099": {
+      "choices": [
+        "M0",
+        "M2"
+      ],
+      "motion_blur": true,
+      "note": "Main yellow ball by net plus a faint moving ball over adjacent right court. Confirm the weaker secondary identity/extent."
+    },
+    "B100": {
+      "choices": [],
+      "motion_blur": true,
+      "note": "Yellow ball/streak below net band near blue-bin post; detector only proposes leaves. Enlarge color-component box to cover pale motion tail.",
+      "boxes": [
+        [
+          998,
+          588,
+          1016,
+          600
+        ]
+      ],
+      "background_similarity": true
+    }
+  }
+}

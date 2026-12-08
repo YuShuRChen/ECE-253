@@ -1,0 +1,40 @@
+{
+  "all_five_arms_verified": true,
+  "paired_inputs_model_detector_code": true,
+  "original_evaluator_recount_matches": true,
+  "independent_S_aggregation_matches": true,
+  "original_baseline_reproduces_prior_results": true,
+  "ultralytics_version": "8.4.215",
+  "arms": {
+    "original": {
+      "matched": 5,
+      "recall": 0.5,
+      "ap50": 0.4333,
+      "S": 0.1422
+    },
+    "msr": {
+      "matched": 4,
+      "recall": 0.4,
+      "ap50": 0.3333,
+      "S": 0.0793
+    },
+    "msr_adapted": {
+      "matched": 5,
+      "recall": 0.5,
+      "ap50": 0.4929,
+      "S": 0.1188
+    },
+    "uformer": {
+      "matched": 5,
+      "recall": 0.5,
+      "ap50": 0.4114,
+      "S": 0.1406
+    },
+    "uformer_adapted": {
+      "matched": 5,
+      "recall": 0.5,
+      "ap50": 0.4114,
+      "S": 0.1419
+    }
+  }
+}

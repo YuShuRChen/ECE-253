@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-06",
+  "source": "Explicit user reply in this project chat during the 72-image comparison",
+  "question": "For the 72 confirmed images, did you check every visible ball in each full frame, or only the boxes I proposed?",
+  "user_statement": "i looked at the zoomed-in you labeled, which i assume is the one you label for that image",
+  "interpretation": "The user reviewed labeled target crops. Exhaustive all-ball coverage of each full frame is not confirmed.",
+  "confirmed_scope": "Previously approved proposed target boxes",
+  "complete_frame_coverage_confirmed": false,
+  "precision_reporting": "Lower bound against known references only. Unmatched detections are not all verified false positives.",
+  "source_annotations_changed": false
+}

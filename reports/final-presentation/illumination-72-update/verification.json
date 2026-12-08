@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "source_deck_sha256": "c744eb54583696ba8a29fcf4c6073ca291f12d2a48ed9ad16ae5568c2709f4d0",
+  "updated_deck_sha256": "ecd541b2287c32176a9bed953e56c0d8e184c32b6ccabf32288f7ddf79fa9bb2",
+  "stored_slides": 12,
+  "visible_slides": 11,
+  "edited_visible_slide": 7,
+  "top_row": "B090 target recovery with fine-tuned YOLO",
+  "top_row_original_msr_protected_matches": [
+    false,
+    true,
+    true
+  ],
+  "bottom_row": "T08 false-alarm suppression with pretrained YOLO",
+  "bottom_row_false_alarms_original_msr": [
+    5,
+    0
+  ],
+  "model_versions_explicitly_labeled": true,
+  "fine_tuned_T08_already_zero_false_alarms_disclosed": true,
+  "other_slides_preserved_byte_for_byte": true,
+  "native_table_values_verified": true,
+  "speaker_notes_verified": true,
+  "artifact_tool_import_passed": true,
+  "libreoffice_render_checked": true
+}

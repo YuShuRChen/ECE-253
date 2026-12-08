@@ -78,8 +78,9 @@ All 22 original recordings are stored in the private **dataset** repository
 [`CourtRef/ece-253`](https://huggingface.co/datasets/CourtRef/ece-253), with the
 verified revision pinned in `configs/storage.json`. See `data/README.md` and
 `data/manifests/sessions.json` for the four recording visits and stable session IDs.
-Create a separate **model**
-repository when we have a checkpoint to preserve. Third-party datasets and
+The shared fine-tuned detector is stored separately in the private **model**
+repository [`CourtRef/ece-253-models`](https://huggingface.co/CourtRef/ece-253-models).
+Its verified revision is also pinned in `configs/storage.json`. Third-party datasets and
 pretrained models are downloaded from their original sources, with their own
 attribution and terms; they are not part of the pilot upload bundle. No
 project-wide or dataset license has been selected.
@@ -114,6 +115,31 @@ make data-check
 The frame/label JSON uses project-relative `data/...` paths, so retain this layout.
 Then rebuild local reports using the commands below. See the
 [detailed restore guide](docs/huggingface/README.md) for checksum/provenance rules.
+
+### Fine-tuned YOLO model download
+
+Keep the trained weights at the path expected by the existing detector config:
+
+```text
+models/checkpoints/finetune-a-v1/yolo11n-ball-original.pt
+```
+
+From the repository root, after authenticating with access to the private model
+repo, download directly into the correct layout:
+
+```sh
+uv run --frozen --extra detector hf download CourtRef/ece-253-models \
+  finetune-a-v1/yolo11n-ball-original.pt \
+  --revision d8f147cdfb9c66092e9b39032519a8e86351b74c \
+  --local-dir models/checkpoints
+```
+
+The command retains the remote `finetune-a-v1/` directory, so no manual move is
+needed. If downloading through the HF website, create
+`models/checkpoints/finetune-a-v1/` and put `yolo11n-ball-original.pt` there.
+The weight file stays ignored by Git; its config and checksum record are tracked.
+See [model details and verification](models/README.md#shared-fine-tuned-yolo-detector)
+and the [fine-tuned detector config](workspaces/contrast/experiments/finetune-a-v1/detector-finetuned.yaml).
 
 ## Current annotation batch
 

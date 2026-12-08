@@ -1,0 +1,339 @@
+{
+  "status": "complete",
+  "run_root": "runs/illumination/uformer-context-v1",
+  "targets": [
+    {
+      "candidate_id": "G1",
+      "frame_id": "IMG_0529_f000120",
+      "role": "candidate",
+      "proposed_tasks": [
+        "glare_distractor"
+      ],
+      "inspection_roi_xyxy": [
+        1680,
+        320,
+        1760,
+        385
+      ],
+      "context_crop_xyxy": [
+        1350,
+        50,
+        2050,
+        650
+      ],
+      "selection_reason": "YOLO places a box on the green section of a spectral flare ray, at confidence about 0.45. Test whether flare removal suppresses this distraction while retaining real balls.",
+      "uncertainty": "AI-proposed artifact identity, not a reviewed false positive. Real balls and other distractors in the full frame still need annotation. Same flare family as G2.",
+      "event_group": "session003-spectral-flare-family",
+      "support_frame_ids": [
+        "IMG_0529_f000119",
+        "IMG_0529_f000120",
+        "IMG_0529_f000121"
+      ],
+      "human_review_status": "pending",
+      "reviewed_objects": null,
+      "reviewed_issues": null
+    },
+    {
+      "candidate_id": "E3",
+      "frame_id": "IMG_0530_f000030",
+      "role": "control",
+      "proposed_tasks": [
+        "veiling_haze_hypothesis",
+        "motion_blur"
+      ],
+      "inspection_roi_xyxy": [
+        1820,
+        805,
+        1930,
+        915
+      ],
+      "context_crop_xyxy": [
+        1550,
+        600,
+        2250,
+        1200
+      ],
+      "selection_reason": "A ball in the hazy scene is already detected at about 0.766. Check ball retention while testing glare removal.",
+      "uncertainty": "Lamp haze in the scene does not prove that glare limits this particular detection.",
+      "event_group": "session003-IMG0530-near-return",
+      "support_frame_ids": [
+        "IMG_0530_f000029",
+        "IMG_0530_f000030",
+        "IMG_0530_f000031"
+      ],
+      "human_review_status": "pending",
+      "reviewed_objects": null,
+      "reviewed_issues": null
+    }
+  ],
+  "frames": [
+    {
+      "frame_id": "IMG_0529_f000120",
+      "video_id": "IMG_0529",
+      "frame_index": 120,
+      "pts": 2400,
+      "time_base": "1/600",
+      "timestamp_seconds": 4.0,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0529/IMG_0529_f000120.webp",
+      "bytes": 4435894,
+      "sha256": "7afa1a7a6837adf4eba7e41323440ae33729de9684f601515b4d7e8393e01d2d",
+      "rgb_sha256": "51006017b7a2dc364f2f625f159ec1238ef1714c5bf853d262bbb0c90faf4307",
+      "source_path": "raw/session-003/IMG_0529.MOV",
+      "source_sha256": "f6ad462a953a3e54902949836e686e56e3504319a627ddeda07954f450c2e7ba",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "unreviewed"
+    },
+    {
+      "frame_id": "IMG_0530_f000030",
+      "video_id": "IMG_0530",
+      "frame_index": 30,
+      "pts": 600,
+      "time_base": "1/600",
+      "timestamp_seconds": 1.0,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0530/IMG_0530_f000030.webp",
+      "bytes": 4633580,
+      "sha256": "536e1d1003f1676adff28040da8e94d1f4076df6b8f47c2ba04fa2145ee20bba",
+      "rgb_sha256": "3db07d45c3e2927cb6fd194c45b08de7333c6f1c4feda7f0f7547a4dc12a77e6",
+      "source_path": "raw/session-003/IMG_0530.MOV",
+      "source_sha256": "82adebfd22b7a1f7c96530a34f4540d63aa6954f089c4115705241f784d72f89",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "unreviewed"
+    }
+  ],
+  "prior_record_sha256": "bf454776cad6ba428bd7c611a9cbf8ff59353ed221312d8c932a58afc79dce2d",
+  "plan_sha256": "168e718c88f63816abe7fcf4b4306ec0174b9e0710069ef6355bb8fb4f273eda",
+  "runner_sha256": "28bd065485563e2b3d81eccbbfa8a39fb6e9a2a04ec80f9e0ca384d8c58c0689",
+  "source_hashes": {
+    "configs/all-frames-v1.yaml": "f8b1de4eb9c7f655d909f8d020f64b8bc779a4fd88ba92b6091d8b778811ec27",
+    "configs/detector.yaml": "e4303cb5808255a03f6372873a9c6e969e5dd85751c745d380365cebc1044534",
+    "configs/development.yaml": "f78fa9603d5f64d42d3e724b74fd671bf33ede76eac24ba90abcbe45c17654d4",
+    "configs/identity.yaml": "7a64e6173f517a91de11a30cce5364133fc872366cecc5f9b644acf63f3d882c",
+    "models/flare7kpp-uformer.json": "15e6901f23bde3e6b14ba595dd3efc0c739bdb4e321c33e4a30e548c88069b81",
+    "models/yolo11n.json": "9075c501f6e88301acd84bdb3f15415c0caaae7f1bc317db15bf6ff1b736f99b",
+    "pyproject.toml": "98cdb71e4250e602dff7cd4acb2e51f5160d6d3c6d9fe7c02fd3165777c4df49",
+    "scripts/apply_seven100_review.py": "1cc9619311d24bffb897ac07d04048c645f1019039cb23ee58c5d53873792861",
+    "scripts/build_annotation_seven.py": "2ff861daac635fb28f422c2939c7995cb0dbc079686b8b03c8afb2412c8f7cf5",
+    "scripts/build_frame_archive_index.py": "350dd02ceab2ff9d943abbdd385ac2d4f082536514533439e6dc51679ed6ee2a",
+    "scripts/build_html_index.py": "308540227ec2addb63fc2415a0646f9744dd5bf5e57e261c2d92adeff19ac055",
+    "scripts/build_labbook.py": "680660225a4ad69a71fb7ff3ddb2e1b42cb86a6f8c0abf957ab06ff487dac6ce",
+    "scripts/check_repository.py": "f23e68142842abf1d6eaa95b8ad9eb6bd61ba80bee8688164c145f86c481ee19",
+    "scripts/prepare_annotation_seven.py": "25718901648775ed8a6aecce3f5e255fe682059bdf4cc86930fa23ea4f830120",
+    "scripts/prepare_hf_dataset.py": "1b5a25bc420ab3bbb310f2a78042b22c03f800b589c096442baff262dcd684db",
+    "scripts/run_development_baselines.py": "cca24f32cd9359f15705a794b73cd306f220371ab2e90a8f9e792ae6ec41b22e",
+    "scripts/score_seven100.py": "a4326b79ab4a6693a2ff3273bb386411188e4606ef14bd333ca50ba8ec289a9c",
+    "src/ece253/__init__.py": "e3d9dffc0cf82665267cfec1f92081f564853f75cddfa1050c44d1661476cc5f",
+    "src/ece253/annotations.py": "5542531a48b0cb4bcdfec1dfa58120492f1f67da3c7c6271475ba03014dee5ac",
+    "src/ece253/cli.py": "6d5810a27b3dc3c8f63f99881fa0ae10a1e2ad4022ae3f8696d1822c14eaf6ea",
+    "src/ece253/color.py": "f0fd6aadb5ea2343f1c32fb27b60752ab6c28cf7df4a5841affc0fb5fa70a095",
+    "src/ece253/data.py": "f8f1d82bb33e425c298d9daae3cc4f5d586a411c51a0955e66eeb3abd53d6882",
+    "src/ece253/detector.py": "bec142f441f4d16cd8c0425a5ab104f247b15d1b4c963c0e393703cffa834d97",
+    "src/ece253/diagnostics.py": "a125e2336dae978db6955b296c010f3647efc54d8cc1dec99ca10466428c3a66",
+    "src/ece253/evaluation.py": "e4c81777d94b2b4efd73b917cc024dbb0ef3bf37181ef6f660e746c7333d1277",
+    "src/ece253/frame_archive.py": "575d1129f12935e660edc7d58f6f505c5a3c0c210755584dd90eae3639e3d67d",
+    "src/ece253/frame_inspection.py": "1eb4904c908c1d98e7fd92836606d9b6c65eb66a1f68445b13bd054f5c4da544",
+    "src/ece253/pipeline.py": "380a8701695b028345e7e4630e316ca163c8cedf7a6893ef4d8ffe7e31d03b82",
+    "src/ece253/processing.py": "ff57d444e86f363c1618ce807f58cabf362be77d5358cee1229ad77ac74b454d",
+    "src/ece253/video.py": "e45f6b921c0b916809167b13c50f20511bb08025f78ca2e0ea5c50464906708b",
+    "uv.lock": "77af5a57c00a110c59078fe89d28c0159823ae12a61690067f28a36c76047bff",
+    "workspaces/contrast/__init__.py": "860cc4452d551183ed80f3e2d46703b0bad3d8008dc12d899a6def22e5f3e3f2",
+    "workspaces/contrast/configs/clahe.yaml": "ed80099fd0a1f8a796331e28ec9ecea4b498865b1a656bab230752260f7b5be5",
+    "workspaces/contrast/configs/decorrelation.yaml": "1b3e60577006fb48b33d9b4fdd4eabbbd9c03f2036e4c48b891918cfe92bc703",
+    "workspaces/contrast/methods.py": "0e7d9f67280a9e153dfb53f436ed7852b2ad873f469b14a52f109e5b4f56bedc",
+    "workspaces/deblurring/__init__.py": "860cc4452d551183ed80f3e2d46703b0bad3d8008dc12d899a6def22e5f3e3f2",
+    "workspaces/deblurring/configs/richardson_lucy.yaml": "932ab103796d7f2065cc914cdcd5ec3a61b4b1994c45d7bdef9601b01f195316",
+    "workspaces/deblurring/configs/wiener.yaml": "23846ddc273870c79a0d6774354796ae5fbad869bd4e2820016571f8eaac2a87",
+    "workspaces/deblurring/methods.py": "e2302aa02fa2f1a2679139ed18ab7cafd2a4d78b19fb4c3deefb9e1755f27c53",
+    "workspaces/illumination/__init__.py": "860cc4452d551183ed80f3e2d46703b0bad3d8008dc12d899a6def22e5f3e3f2",
+    "workspaces/illumination/checkpoints.py": "bcd66090529895cf04f696cbb1ce7466f098c60225450bd657b4fef18e876d92",
+    "workspaces/illumination/configs/msr.yaml": "01729a09e194ce550b57567e4ec2cd365d86e37f9371070607a324f2a121f493",
+    "workspaces/illumination/configs/msr_adapted.yaml": "e7cd61fa2183d25742d38f39446b4760ac1a8b474bfd08505e90b36646928326",
+    "workspaces/illumination/configs/uformer.yaml": "490d71ab3d0c61e84ffe4c16ab8c2ec9a094d1fa5ed3bea714455a1946b72f09",
+    "workspaces/illumination/configs/uformer_adapted.yaml": "5cdabb51838d347ed5681fded69b6c04e1445d5cd5d299e8cc6c9dfc83322215",
+    "workspaces/illumination/highlights.py": "f8498fb2cf2694500603d6b44e5caa63a5b89649ee1fcef15f21348a7b631b5d",
+    "workspaces/illumination/inspect.py": "77556af3a46ac106531c4f905aac782354167a14234d65c3fc7a2d80723f4e2c",
+    "workspaces/illumination/inspection.py": "4f42c628b12438357b10b8477c419701a64643007a9363ff9d6b5fc65bfbf0fb",
+    "workspaces/illumination/methods.py": "9f5b3144e04b7bb648d5d1da34a9d84ab6bfff0d2b791b29eae42e7943e0ed0b",
+    "workspaces/illumination/prepare_uformer.py": "3ec08cc8f4c3a204ebd1e98d0fc64749636c976c0fff317e22518e54cabfc6ff",
+    "workspaces/illumination/tiling.py": "bc696fe7705d6994c89d1f8a6a544b21db4d0c3a0196c16b4f009a360afa0030",
+    "workspaces/illumination/uformer_backend.py": "03036443eea463b3bde18f5fd161d493c02d377a8871b5c617240061dcef6e84",
+    "workspaces/illumination/uformer_context.py": "8c3d80d7804dfc03b4cd56bb8ef2ebc5ba059a6e2b488e3b6c27a97876ee3564",
+    "workspaces/illumination/vendor/__init__.py": "a03f678809f44f16163680917adaa892405a9c23193ae196c3b4ed3b044c3029",
+    "workspaces/illumination/vendor/flare7k/LICENSE": "cfd654022bdc44fdd809670d50239bcb1ebf2f4a661dca7e328f93c269538246",
+    "workspaces/illumination/vendor/flare7k/UPSTREAM.json": "b22927f512a2b9dd22c521252b2f769d5895250f0986da02be2f7d92898e0d3f",
+    "workspaces/illumination/vendor/flare7k/__init__.py": "a03f678809f44f16163680917adaa892405a9c23193ae196c3b4ed3b044c3029",
+    "workspaces/illumination/vendor/flare7k/uformer_arch.py": "361414b180d3d6f8408b4262b25c0af84f53b37922c09ff0c7476d351f5eccdf"
+  },
+  "upstream_sources": {
+    "tmp/uformer-setup/upstream/test.py": "f469772cd7b2cdd29bd868b28e96f9d6193c6d0eed9c8c8e487b421a8da41e00",
+    "tmp/uformer-setup/upstream/test_large.py": "09925b8a961e053718ed675fc2beb6ffda81337a9a9e1bb9493b5b096147623e",
+    "tmp/uformer-setup/upstream/basicsr/utils/flare_util.py": "fa7e8b76f732fe31141bb1622220c4a77d1952c44c4f7c3e280395148af83b9f"
+  },
+  "upstream_manifest_sha256": "b22927f512a2b9dd22c521252b2f769d5895250f0986da02be2f7d92898e0d3f",
+  "method_configs": {
+    "original": {
+      "method": "identity",
+      "workspace": "shared",
+      "variant": "baseline",
+      "status": "implemented",
+      "entrypoint": "identity",
+      "params": {}
+    },
+    "native": {
+      "method": "uformer",
+      "workspace": "illumination",
+      "variant": "standard",
+      "status": "implemented",
+      "entrypoint": "workspaces.illumination.methods:uformer",
+      "params": {
+        "checkpoint_manifest": "models/flare7kpp-uformer.json",
+        "device": "auto",
+        "tile_size": 512,
+        "overlap": 64
+      }
+    },
+    "resize_only": {
+      "method": "resize_roundtrip",
+      "workspace": "illumination",
+      "variant": "scale-control-v1",
+      "status": "implemented",
+      "entrypoint": "workspaces.illumination.methods:resize_roundtrip",
+      "params": {}
+    },
+    "reference": {
+      "method": "uformer",
+      "workspace": "illumination",
+      "variant": "upstream-large-audit-v1",
+      "status": "implemented",
+      "entrypoint": "workspaces.illumination.methods:uformer",
+      "params": {
+        "checkpoint_manifest": "models/flare7kpp-uformer.json",
+        "device": "auto",
+        "inference_policy": "upstream_large"
+      }
+    },
+    "reference_adapted": {
+      "method": "uformer",
+      "workspace": "illumination",
+      "variant": "upstream-large-protected-audit-v1",
+      "status": "implemented",
+      "entrypoint": "workspaces.illumination.methods:uformer",
+      "params": {
+        "checkpoint_manifest": "models/flare7kpp-uformer.json",
+        "device": "auto",
+        "inference_policy": "upstream_large",
+        "highlight_blend": {
+          "threshold": 0.95,
+          "min_area_fraction": 5e-05,
+          "feather_fraction": 0.005,
+          "strength": 0.5
+        }
+      }
+    }
+  },
+  "detector": {
+    "checkpoint": "models/checkpoints/finetune-a-v1/yolo11n-ball-original.pt",
+    "checkpoint_manifest": "workspaces/contrast/experiments/finetune-a-v1/checkpoint.json",
+    "classes": [
+      0
+    ],
+    "expected_class": "item",
+    "imgsz": 1280,
+    "conf": 0.05,
+    "iou": 0.7,
+    "max_det": 100,
+    "device": "cpu"
+  },
+  "model": {
+    "name": "YOLO11n fine-tuned on original training frames (design A)",
+    "path": "models/checkpoints/finetune-a-v1/yolo11n-ball-original.pt",
+    "sha256": "270d55a84a4b1ba66aff0273f7cd1b366a1a1367712fbe504bb39f3639b0ba51",
+    "bytes": 5572954,
+    "base": "models/pretrained/yolo11n.pt",
+    "labels": "seven100-v1-review1 training frames (90)",
+    "settings": {
+      "epochs": 60,
+      "imgsz": 1280,
+      "batch": 4,
+      "device": "mps",
+      "seed": 0,
+      "deterministic": true,
+      "single_cls": true,
+      "workers": 2,
+      "patience": 0,
+      "plots": false,
+      "val": false
+    },
+    "selection": "last epoch; no validation-based checkpoint selection"
+  },
+  "operating_threshold": 0.25,
+  "annotation_status": "unreviewed development diagnostic; no accuracy metrics",
+  "runs": {
+    "original": {
+      "path": "runs/illumination/uformer-context-v1/original",
+      "run_json_sha256": "9936b52f7241bf0920afd4eb509ce028cc7a9e8cc786388b8756d0866fe3d43d",
+      "predictions_sha256": "e3f83094af346f79f65f179c430678da4152981c39a5c2bf80224452511f3d47"
+    },
+    "native": {
+      "path": "runs/illumination/uformer-context-v1/native",
+      "run_json_sha256": "a476620aeeefb9c158ee642209655b2a21488b308a3eecfcfd9ca5b7c9a86990",
+      "predictions_sha256": "7113394da22cf8e5c9bce1f5cfedbbb92c01d35b19714d67e59e485ccf1a6784"
+    },
+    "resize_only": {
+      "path": "runs/illumination/uformer-context-v1/resize_only",
+      "run_json_sha256": "1db4a19c16a75a3d2d1cab50b8d3f409f2a579c47dea0af1af7776f9590872fc",
+      "predictions_sha256": "ff13c0c7ab330803b4b7cd2b55e42cb129d19f2d7bd615df51d904cd4e995eba"
+    },
+    "reference": {
+      "path": "runs/illumination/uformer-context-v1/reference",
+      "run_json_sha256": "5105a1097a527579ee85557f28b6991fcfad02f66d9439d0ddde78908ee39c44",
+      "predictions_sha256": "98eb8ae2a1d0f5f58e10856107ce72f3f8c87dfd9b65e0382e37dc1db05f47c5"
+    },
+    "reference_adapted": {
+      "path": "runs/illumination/uformer-context-v1/reference_adapted",
+      "run_json_sha256": "45620d9373fbbb8a4ae4688110b55611d6f7dd92daf26fcd4de4bf850fe9fe91",
+      "predictions_sha256": "0ecd531490091aeaef856a0615e604d71ea5e919e4a1fa25eb1f1eb11e81689e"
+    }
+  },
+  "regression_checks": {
+    "G1": {
+      "native_max_pixel_delta": 0,
+      "native_mean_abs_delta": 0.0,
+      "original_predictions_identical": true
+    },
+    "E3": {
+      "native_max_pixel_delta": 0,
+      "native_mean_abs_delta": 0.0,
+      "original_predictions_identical": true
+    }
+  },
+  "oracle_checks": {
+    "G1": {
+      "max_pixel_delta": 0,
+      "mean_abs_pixel_delta": 0.0,
+      "resized_shape": [
+        512,
+        910
+      ]
+    },
+    "E3": {
+      "max_pixel_delta": 0,
+      "mean_abs_pixel_delta": 0.0,
+      "resized_shape": [
+        512,
+        910
+      ]
+    }
+  }
+}

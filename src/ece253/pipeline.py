@@ -6,21 +6,30 @@ import time
 import shutil
 import importlib.metadata
 import sys
+import os
 from pathlib import Path
 import numpy as np
 from PIL import Image
 from .data import sha256
-from .processing import apply_method
+from .processing import apply_method, describe_method_runtime
 
 
 def capture_source_hashes(root):
     root = Path(root)
     files = set((root / 'src/ece253').glob('*.py'))
-    files.update((root / 'workspaces').glob('*/methods.py'))
+    # Model adapters, masks and vendored architectures are result-affecting code.
+    for workspace in (root / 'workspaces').glob('*'):
+        if not workspace.is_dir():
+            continue
+        files.update(p for p in workspace.rglob('*.py')
+                     if not {'tests', 'experiments', '__pycache__'} & set(p.relative_to(workspace).parts))
+        files.update(p for p in (workspace / 'vendor').rglob('*')
+                     if p.is_file() and p.name in {'LICENSE', 'UPSTREAM.json'})
     files.update((root / 'workspaces').glob('*/configs/*.yaml'))
     files.update((root / 'configs').glob('*.yaml'))
     files.update((root / 'scripts').glob('*.py'))
-    files.update(root / name for name in ('pyproject.toml', 'uv.lock', 'models/yolo11n.json'))
+    files.update(root / name for name in ('pyproject.toml', 'uv.lock'))
+    files.update((root / 'models').glob('*.json'))
     return {str(path.relative_to(root)): sha256(path) for path in sorted(files) if path.is_file()}
 
 
@@ -38,7 +47,17 @@ def read_frame_manifest(root, manifest):
     return data, records
 
 
-def process_frames(frames, config, output):
+def process_frames(frames, config, output, *, identity_storage='png'):
+    """Process frames, optionally hardlinking verified lossless identity inputs.
+
+    The optional hardlink policy is identity-only and never changes input bytes.
+    It avoids duplicating a complete RGB archive for baseline detector runs.
+    Linked run images and their source archive must both remain immutable.
+    """
+    if identity_storage not in ('png', 'hardlink'):
+        raise ValueError('identity_storage must be png or hardlink')
+    if identity_storage == 'hardlink' and (config.get('entrypoint') != 'identity' or config.get('params', {})):
+        raise ValueError('Hardlinked storage requires pure identity with no parameters')
     output = Path(output)
     if output.exists():
         raise FileExistsError(f'Choose a new output/run ID: {output}')
@@ -58,14 +77,23 @@ def process_frames(frames, config, output):
     for row in frames:
         source = Path(row['path'])
         with Image.open(source) as im:
+            if identity_storage == 'hardlink' and (im.mode != 'RGB' or im.format not in {'PNG', 'WEBP'}):
+                raise ValueError('Hardlinked identity requires native RGB PNG or WebP inputs')
             image = np.asarray(im.convert('RGB'))
         started = time.perf_counter()
         processed = apply_method(image, config)
         elapsed = time.perf_counter() - started
-        destination = output / f'{row["frame_id"]}.png'
-        Image.fromarray(processed).save(destination)
+        if identity_storage == 'hardlink':
+            if not np.array_equal(processed, image):
+                raise ValueError('Identity processing changed pixels; refusing a misleading link')
+            destination = output / f'{row["frame_id"]}{source.suffix.lower()}'
+            os.link(source, destination)
+        else:
+            destination = output / f'{row["frame_id"]}.png'
+            Image.fromarray(processed).save(destination)
         records.append({'frame_id': row['frame_id'], 'input_path': str(source), 'input_sha256': sha256(source),
                         'output_path': destination.name, 'output_sha256': sha256(destination), 'preprocessing_seconds': elapsed})
+    method_runtime = describe_method_runtime(config)
     if capture_source_hashes(root) != source_hashes:
         raise ValueError('Code/config changed during processing; this incomplete run is not valid')
     try:
@@ -77,5 +105,7 @@ def process_frames(frames, config, output):
     versions['python'] = sys.version.split()[0]
     (output / 'run.json').write_text(json.dumps({'config': config, 'code_commit': commit, 'working_tree_dirty': dirty,
                                                'source_hashes': source_hashes, 'source_snapshot': 'source', 'runtime_versions': versions,
+                                               'method_runtime': method_runtime,
+                                               'image_storage': identity_storage,
                                                'frames': records, 'status': 'processing only; no detector metrics'}, indent=2) + '\n')
     return records

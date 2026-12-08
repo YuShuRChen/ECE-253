@@ -21,3 +21,18 @@ def apply_method(image, config):
     if output.shape != image.shape:
         raise ValueError('Method output shape must equal input shape; geometric transforms are not part of this interface')
     return output
+
+
+def describe_method_runtime(config):
+    """Collect optional backend/weight metadata without requiring it of every method."""
+    if config['entrypoint'] == 'identity':
+        return {}
+    module, _, function = config['entrypoint'].partition(':')
+    hook = getattr(import_module(module), 'describe_runtime', None)
+    if hook is None:
+        return {}
+    # Describe the callable actually executed, even if a display label is stale.
+    result = hook(function, dict(config.get('params', {})))
+    if not isinstance(result, dict):
+        raise ValueError('Method runtime metadata must be a mapping')
+    return result

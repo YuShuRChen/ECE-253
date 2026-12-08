@@ -1,0 +1,10 @@
+{
+  "renderer_sha256": "17ecdeb5d68eef02c90206796681b9fa7fdd9d5035223c23319943b3195bc8cc",
+  "measurements_sha256": "60b316a8a9cc5f879f97e71b901834f7a0215c87333e89df2290d97395c0fae3",
+  "html_sha256": "6d526abb2fa0948b91d4ece890996f4ca1bde20d8463a56981af473ec20659b0",
+  "posthoc_inspection_sha256": "a4af5498933b21df00a85cf8218396062a70cbbf531cc74c94bee95e24327906",
+  "comparison_strips": {
+    "runs/illumination/glare-pair-v1/G1-comparison.jpg": "800399cda73aaf42ed66950892f79d73d058572434a8f6db72ded21fd713f227",
+    "runs/illumination/glare-pair-v1/E3-comparison.jpg": "17743043f5b9790240d1b5d0c67816c44cf1ffa4136ca8c3e3d18b03bc70feb5"
+  }
+}
