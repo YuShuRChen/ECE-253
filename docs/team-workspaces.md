@@ -36,7 +36,7 @@ also download it at the pinned revision into `data/`:
 
 ```sh
 uv run --frozen --extra detector hf download CourtRef/ece-253 --repo-type dataset \
-  --revision 77e5428dc5d56f31ffffe05d846b4fbf50225c12 --local-dir data \
+  --revision a10259f6b472d47f4dfac5ab29bf1a3703e1c6d7 --local-dir data \
   --include "raw/**" --include "frames/seven100-v1/**" \
   --include "annotations/seven100-v1/**" --include "manifests/**" \
   --include "recipes/seven100-v1/**"
@@ -60,7 +60,7 @@ are left to its owner: validate an upstream-compatible isolated environment if t
 conflict with the shared one, and integrate through the common image contract.
 
 `make data-check` and the compatibility script now verify all registered capture
-manifests. `make hf-prepare` stages all seven recordings and manifests locally; it
+manifests. `make hf-prepare` stages all 22 recordings and capture manifests locally; it
 never uploads. Original videos and weights are ignored by Git. Do not copy them
 into workspace directories.
 
@@ -89,6 +89,18 @@ every paired comparison. Labels are human-reviewed (`seven100-v1-review1`, singl
 `make frames` reuses an identical verified extraction. Changed recipes require a
 new version. Annotation setup preserves existing human edits. See
 [annotation protocol](annotation-protocol.md) before labeling.
+
+## Exhaustive frames before labeling
+
+For exhaustive extraction before selecting new labels or artifact subsets, use
+`uv run --frozen ece253 archive-frames --config configs/all-frames-v1.yaml`.
+This separate archive preserves every decoded frame from all four sessions as
+lossless RGB WebP views; HLG conversion is explicitly selected in its config.
+Build its saved-output browser with
+`uv run --frozen python scripts/build_frame_archive_index.py`.
+See [the complete frame archive](../data/README.md#complete-frame-archive) for
+provenance, disk-reserve/resume behavior and source-session split constraints.
+The existing 100-frame labels and default sampled SDR command are unchanged.
 
 ## Method interface
 

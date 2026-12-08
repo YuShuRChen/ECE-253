@@ -1,0 +1,113 @@
+{
+  "values": [
+    [
+      "Input",
+      "Found",
+      "S_ref",
+      "Precision*"
+    ],
+    [
+      "Original",
+      "1/2",
+      "0.404",
+      "16.7%"
+    ],
+    [
+      "MSR",
+      "0/2",
+      "0.062",
+      "0.0%"
+    ],
+    [
+      "MSR + protection",
+      "1/2",
+      "0.372",
+      "16.7%"
+    ],
+    [
+      "Uformer (large)",
+      "1/2",
+      "0.395",
+      "16.7%"
+    ],
+    [
+      "Uformer + protection",
+      "1/2",
+      "0.395",
+      "16.7%"
+    ],
+    [
+      "Resize control",
+      "1/2",
+      "0.400",
+      "20.0%"
+    ],
+    [
+      "Wiener ROI",
+      "1/2",
+      "0.365",
+      "16.7%"
+    ],
+    [
+      "Richardson\u2013Lucy ROI",
+      "1/2",
+      "0.393",
+      "16.7%"
+    ],
+    [
+      "CLAHE (L,b)",
+      "1/2",
+      "0.384",
+      "16.7%"
+    ],
+    [
+      "Decorrelation",
+      "1/2",
+      "0.388",
+      "16.7%"
+    ],
+    [
+      "CLAHE + decorrelation",
+      "1/2",
+      "0.385",
+      "14.3%"
+    ]
+  ],
+  "figures": [
+    {
+      "review_id": "B053",
+      "full": "assets/B053-full.png",
+      "images": [
+        "assets/B053-original.png",
+        "assets/B053-uformer_large_adapted.png"
+      ],
+      "captions": [
+        "Matched",
+        "Matched"
+      ]
+    },
+    {
+      "review_id": "B100",
+      "full": "assets/B100-full.png",
+      "images": [
+        "assets/B100-original.png",
+        "assets/B100-uformer_large_adapted.png"
+      ],
+      "captions": [
+        "No match",
+        "No match"
+      ]
+    }
+  ],
+  "sources": [
+    "workspaces/illumination/experiments/combined-artifacts-cases-v1/{PLAN.md,record.json,summary.csv,per-reference.csv,verification.json}",
+    "workspaces/illumination/experiments/broader100-review-v1/review-selection.json (original-only AI artifact assessment)",
+    "data/annotations/broader100-review-v1/review-1.json (human-confirmed target boxes)"
+  ],
+  "notes": [
+    "About 45 seconds. We also checked the combined-artifact requirement. These two original frames show bright court-light glare, a motion streak and low target contrast. We selected both from the original-image review packet before running the extra methods. The ball boxes are human-confirmed, but the artifact tags are our visual assessment.",
+    "We compared eleven fixed settings with the same fine-tuned YOLO. The original finds one of the two targets and has the highest confidence-times-IoU score, about zero point four zero four. Most methods keep that one match. Standard MSR loses it, and none recover the second target.",
+    "For these cases, keeping the original is the best choice on that score. This is a small development illustration, not evidence that preprocessing always fails on combined artifacts. Precision is still a lower bound because other visible balls may be unlabelled.",
+    "Reference only: ROI Wiener and RL retain their existing input-only COCO-pretrained proposal mechanism. All final detections use the same fine-tuned checkpoint. No label crops enter inference. Original-only AI flags were used to select every eligible all-three candidate, without replacing failures. Some visits were already used in team method development."
+  ]
+}

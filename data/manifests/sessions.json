@@ -1,0 +1,99 @@
+{
+  "convention": "session-NNN; monotonically allocated project-wide, minimum three zero-padded digits; stable opaque identifiers; never reuse retired IDs",
+  "session_definition": "One recording visit. Clip boundaries, phone identity, lighting, format, upload date and split do not define a session.",
+  "date_policy": "Capture dates are separate metadata; no date inferred from folder labels or container timestamps.",
+  "confirmation": "Existing first two groupings were previously confirmed. User confirmed on 2026-12-05 that each supplied source folder represents one recording visit.",
+  "sessions": [
+    {
+      "session_id": "session-001",
+      "path": "raw/session-001",
+      "legacy_session_ids": [
+        "2026-11-03-night-pilot"
+      ],
+      "previous_local_directory": "raw/pilot",
+      "capture_date": null,
+      "video_ids": [
+        "IMG_0416",
+        "IMG_0417",
+        "IMG_0419",
+        "IMG_0420"
+      ],
+      "split_policy": "Existing pilot/development role retained"
+    },
+    {
+      "session_id": "session-002",
+      "path": "raw/session-002",
+      "legacy_session_ids": [
+        "new-three-session-01"
+      ],
+      "previous_local_directory": "raw/incoming/2026-11-17",
+      "capture_date": null,
+      "video_ids": [
+        "IMG_2041",
+        "IMG_2044",
+        "IMG_2045"
+      ],
+      "split_policy": "Existing seven100-v1 validation role retained"
+    },
+    {
+      "session_id": "session-003",
+      "path": "raw/session-003",
+      "legacy_session_ids": [],
+      "previous_local_directory": "raw/incoming/2026-12-05/sdr-4k",
+      "capture_date": null,
+      "video_ids": [
+        "IMG_0526",
+        "IMG_0527",
+        "IMG_0528",
+        "IMG_0529",
+        "IMG_0530",
+        "IMG_0531",
+        "IMG_0532"
+      ],
+      "split_policy": "Unassigned; no train/validation/test designation yet"
+    },
+    {
+      "session_id": "session-004",
+      "path": "raw/session-004",
+      "legacy_session_ids": [],
+      "previous_local_directory": "raw/incoming/2026-12-05/hlg-1080p",
+      "capture_date": null,
+      "video_ids": [
+        "IMG_7807",
+        "IMG_7808",
+        "IMG_7809",
+        "IMG_7810",
+        "IMG_7811",
+        "IMG_7812",
+        "IMG_7813",
+        "IMG_7814"
+      ],
+      "split_policy": "Unassigned; no train/validation/test designation yet"
+    }
+  ],
+  "path_migration": {
+    "raw/pilot/IMG_0416.MOV": "raw/session-001/IMG_0416.MOV",
+    "raw/pilot/IMG_0417.MOV": "raw/session-001/IMG_0417.MOV",
+    "raw/pilot/IMG_0419.MOV": "raw/session-001/IMG_0419.MOV",
+    "raw/pilot/IMG_0420.MOV": "raw/session-001/IMG_0420.MOV",
+    "raw/incoming/2026-11-17/IMG_2041.MOV": "raw/session-002/IMG_2041.MOV",
+    "raw/incoming/2026-11-17/IMG_2044.MOV": "raw/session-002/IMG_2044.MOV",
+    "raw/incoming/2026-11-17/IMG_2045.MOV": "raw/session-002/IMG_2045.MOV",
+    "raw/incoming/2026-12-05/sdr-4k/IMG_0526.MOV": "raw/session-003/IMG_0526.MOV",
+    "raw/incoming/2026-12-05/sdr-4k/IMG_0527.MOV": "raw/session-003/IMG_0527.MOV",
+    "raw/incoming/2026-12-05/sdr-4k/IMG_0528.MOV": "raw/session-003/IMG_0528.MOV",
+    "raw/incoming/2026-12-05/sdr-4k/IMG_0529.MOV": "raw/session-003/IMG_0529.MOV",
+    "raw/incoming/2026-12-05/sdr-4k/IMG_0530.MOV": "raw/session-003/IMG_0530.MOV",
+    "raw/incoming/2026-12-05/sdr-4k/IMG_0531.MOV": "raw/session-003/IMG_0531.MOV",
+    "raw/incoming/2026-12-05/sdr-4k/IMG_0532.MOV": "raw/session-003/IMG_0532.MOV",
+    "raw/incoming/2026-12-05/hlg-1080p/IMG_7807.MOV": "raw/session-004/IMG_7807.MOV",
+    "raw/incoming/2026-12-05/hlg-1080p/IMG_7808.MOV": "raw/session-004/IMG_7808.MOV",
+    "raw/incoming/2026-12-05/hlg-1080p/IMG_7809.MOV": "raw/session-004/IMG_7809.MOV",
+    "raw/incoming/2026-12-05/hlg-1080p/IMG_7810.MOV": "raw/session-004/IMG_7810.MOV",
+    "raw/incoming/2026-12-05/hlg-1080p/IMG_7811.MOV": "raw/session-004/IMG_7811.MOV",
+    "raw/incoming/2026-12-05/hlg-1080p/IMG_7812.MOV": "raw/session-004/IMG_7812.MOV",
+    "raw/incoming/2026-12-05/hlg-1080p/IMG_7813.MOV": "raw/session-004/IMG_7813.MOV",
+    "raw/incoming/2026-12-05/hlg-1080p/IMG_7814.MOV": "raw/session-004/IMG_7814.MOV"
+  },
+  "publication_status": "sessions-v1 release payload; immutable publication commit is recorded in the GitHub release receipt and storage pin"
+}

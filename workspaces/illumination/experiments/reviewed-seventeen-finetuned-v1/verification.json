@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "frames": 17,
+  "arms": 4,
+  "outputs": 68,
+  "source_input_output_model_config_hashes_verified": true,
+  "original_replays": {
+    "finetuned-validation-v1": {
+      "predictions_sha256": "f94f426c245a74359f6a13b3fc644f0d3b11dcc00e8f4bf8b29cc8605420fa47",
+      "identical_original_predictions": true
+    },
+    "reviewed-seven-finetuned-v1": {
+      "predictions_sha256": "02bdb770dca8f1c07a8211eea009506dc0cbc91daba72a81f3c8da50da7216c9",
+      "identical_original_predictions": true
+    }
+  },
+  "independent_match_recounts_agree": true,
+  "source_splits_preserved": true,
+  "excluded_training_frames": 90,
+  "summary_sha256": "be3252e72b447f9c7691183291523c38c549c8a0be0d7e9253fa898f86c146ae",
+  "html_sha256": "79fd890f0ee218c8072cbe462ab960a4b1cdf13695e778a7addaf607f4cb591d"
+}

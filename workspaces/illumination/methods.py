@@ -4,7 +4,7 @@ import numpy as np
 from ece253.processing import validate_rgb
 
 
-def msr(image, params):
+def _msr_baseline(image, params):
     """Equal-weight RGB MSR with one documented common percentile output mapping.
 
     Sigmas are native-frame pixels. This is not MSRCR. Reflected Gaussian
@@ -32,5 +32,60 @@ def msr(image, params):
     return np.clip(np.rint((response - low) * (255.0 / (high - low))), 0, 255).astype(np.uint8)
 
 
+def _highlight_options(params):
+    if 'highlight_blend' not in params:
+        return None
+    from .highlights import parse_options
+    return parse_options(params['highlight_blend'])
+
+
+def _finish(image, restored, options):
+    if options is None:
+        return restored
+    from .highlights import protected_blend
+    return protected_blend(image, restored, options)
+
+
+def msr(image, params):
+    """Existing MSR, optionally followed by the explicitly configured adaptation."""
+    validate_rgb(image)
+    options = _highlight_options(params)
+    return _finish(image, _msr_baseline(image, params), options)
+
+
 def uformer(image, params):
-    raise NotImplementedError('Pretrained Flare7K++ Uformer integration is pending')
+    """Released Flare7K++ weights; default native tiles or explicit scale audit."""
+    validate_rgb(image)
+    options = _highlight_options(params)
+    from .uformer_backend import restore
+    return _finish(image, restore(image, params), options)
+
+
+def resize_roundtrip(image, params):
+    """Explicit scale-audit control, with no model or adaptation."""
+    if params:
+        raise ValueError('The resize-only reference control takes no parameters')
+    from .uformer_context import resize_roundtrip as resize
+    return resize(image)
+
+
+def describe_runtime(method, params):
+    """Optional shared-runner hook; MSR never loads the learned-model stack."""
+    options = _highlight_options(params)
+    if method == 'uformer':
+        from .uformer_backend import runtime_metadata
+        result = runtime_metadata(params)
+    elif method == 'msr':
+        result = {'baseline': 'Equal-weight RGB MSR; common percentile output mapping'}
+    elif method == 'resize_roundtrip':
+        if params:
+            raise ValueError('The resize-only reference control takes no parameters')
+        result = {'baseline': 'PIL short-side 512 resize followed by bicubic native-size reconstruction', 'learned_inference': False}
+    else:
+        raise ValueError(f'Unknown illumination method: {method}')
+    if options is not None:
+        from .highlights import options_record
+        result = {**result, 'highlight_blend': options_record(options),
+                  'mask_policy': 'Input-only encoded-RGB brightness; 8-connected area gate; outward smoothstep distance feather',
+                  'blend_policy': 'w=strength*(1-protection); output=(1-w)*input+w*baseline'}
+    return result

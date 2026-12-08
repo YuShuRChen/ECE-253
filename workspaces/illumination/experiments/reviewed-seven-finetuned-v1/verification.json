@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "frames": 7,
+  "arms": 8,
+  "all_56_lossless_inputs_identical_to_pretrained": true,
+  "same_input_inodes_and_hashes": true,
+  "model_config_class_geometry_source_hashes_verified": true,
+  "independent_match_recount": {
+    "original": 3,
+    "msr": 4,
+    "msr_adapted": 4,
+    "uformer": 3,
+    "uformer_adapted": 3,
+    "uformer_large": 3,
+    "uformer_large_adapted": 4,
+    "resize_only": 3
+  },
+  "labels_sha256": "688f9a339a9b87b34dc5b19a0baa0fb43744c6b8fcb869966e48b4e5649224da",
+  "summary_sha256": "2e18b0bb7ec428fb3a3b79dccfa01824152263b7be446bf4878747cb35d16c10",
+  "per_frame_sha256": "19a8d108a9ef1b0de12a9b7e92bada49ee0a6fe35b8cdc5a32524588d8c717ac",
+  "model_comparison_sha256": "64d27e12bd3ea4dd4f192212c64856b851ddf42805e96cba9dec7633bce27857",
+  "reporter_sha256": "09b612b621e11a713eb696b72ea6ac2b7de3d9670a944c54b7d66fc28a26cfbd",
+  "html_sha256": "88f5cdc5b6f6827b1a843b4d611923248ca4b9aa3af234baf3171075c0880835"
+}

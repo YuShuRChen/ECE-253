@@ -1,6 +1,6 @@
 {
   "hf_dataset_repo": "CourtRef/ece-253",
-  "hf_dataset_revision": "77e5428dc5d56f31ffffe05d846b4fbf50225c12",
-  "hf_model_repo": null,
-  "hf_model_revision": null
+  "hf_dataset_revision": "a10259f6b472d47f4dfac5ab29bf1a3703e1c6d7",
+  "hf_model_repo": "CourtRef/ece-253-models",
+  "hf_model_revision": "d8f147cdfb9c66092e9b39032519a8e86351b74c"
 }

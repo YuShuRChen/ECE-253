@@ -1,5 +1,5 @@
 video_id,path,bytes,sha256,session_id,split,purpose
-IMG_0416,raw/pilot/IMG_0416.MOV,15568153,9755a9d12669d50812ee072f50907f5978432cb6125a69e7d0dbd1a9d6b82eb8,2026-11-03-night-pilot,pilot,proposal illustration; not held-out test
-IMG_0417,raw/pilot/IMG_0417.MOV,18280711,7e38c4b233c5b23bf8eb73704c9999e6fb03adaed51801f28388adaedf531f2d,2026-11-03-night-pilot,pilot,proposal illustration; not held-out test
-IMG_0419,raw/pilot/IMG_0419.MOV,14712827,a2a7fc2acdc3a06890208815912bb49e46c0af690fe4e21415d07feb7181766b,2026-11-03-night-pilot,pilot,proposal illustration; not held-out test
-IMG_0420,raw/pilot/IMG_0420.MOV,22751031,fd68b45d03e92f8075f6cb450d7dc8d971affa4c3cfb53b1d1911b8c609f85a1,2026-11-03-night-pilot,pilot,proposal illustration; not held-out test
+IMG_0416,raw/session-001/IMG_0416.MOV,15568153,9755a9d12669d50812ee072f50907f5978432cb6125a69e7d0dbd1a9d6b82eb8,session-001,pilot,proposal illustration; not held-out test
+IMG_0417,raw/session-001/IMG_0417.MOV,18280711,7e38c4b233c5b23bf8eb73704c9999e6fb03adaed51801f28388adaedf531f2d,session-001,pilot,proposal illustration; not held-out test
+IMG_0419,raw/session-001/IMG_0419.MOV,14712827,a2a7fc2acdc3a06890208815912bb49e46c0af690fe4e21415d07feb7181766b,session-001,pilot,proposal illustration; not held-out test
+IMG_0420,raw/session-001/IMG_0420.MOV,22751031,fd68b45d03e92f8075f6cb450d7dc8d971affa4c3cfb53b1d1911b8c609f85a1,session-001,pilot,proposal illustration; not held-out test

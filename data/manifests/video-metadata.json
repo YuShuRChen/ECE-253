@@ -1,19 +1,19 @@
 {
   "dataset": {
     "hf_dataset_repo": "CourtRef/ece-253",
-    "hf_dataset_revision": "4fa17a48233b7ef3f92518e7a9f1c3e6f20d006d",
+    "hf_dataset_revision": "77e5428dc5d56f31ffffe05d846b4fbf50225c12",
     "hf_model_repo": null,
     "hf_model_revision": null
   },
   "videos": [
     {
       "video_id": "IMG_2041",
-      "path": "raw/incoming/2026-11-17/IMG_2041.MOV",
+      "path": "raw/session-002/IMG_2041.MOV",
       "bytes": "7816551",
       "sha256": "6a72e8fbbb4473bd78ec84c7b9a8a9a591d1e06b7f47779dc7cace34cd8fff95",
-      "session_id": "new-three-session-01",
+      "session_id": "session-002",
       "split": "validation",
-      "purpose": "User-confirmed separate recording session; validation source group for seven100-v1",
+      "purpose": "User confirmed the three new clips share a session distinct from the old four; reserved validation source group for seven100-v1",
       "media": {
         "width": 1920,
         "height": 1080,
@@ -32,12 +32,12 @@
     },
     {
       "video_id": "IMG_2044",
-      "path": "raw/incoming/2026-11-17/IMG_2044.MOV",
+      "path": "raw/session-002/IMG_2044.MOV",
       "bytes": "9532940",
       "sha256": "b4431bcf8f3c2f2bdb5c2850ce8945f563b5bc5cc172242db53ae6555ab45824",
-      "session_id": "new-three-session-01",
+      "session_id": "session-002",
       "split": "validation",
-      "purpose": "User-confirmed separate recording session; validation source group for seven100-v1",
+      "purpose": "User confirmed the three new clips share a session distinct from the old four; reserved validation source group for seven100-v1",
       "media": {
         "width": 1920,
         "height": 1080,
@@ -56,12 +56,12 @@
     },
     {
       "video_id": "IMG_2045",
-      "path": "raw/incoming/2026-11-17/IMG_2045.MOV",
+      "path": "raw/session-002/IMG_2045.MOV",
       "bytes": "14161133",
       "sha256": "72c2de68525c74778bfa8f15cb919f3bdeaf32f35e9f991f84d186e33bd127e8",
-      "session_id": "new-three-session-01",
+      "session_id": "session-002",
       "split": "validation",
-      "purpose": "User-confirmed separate recording session; validation source group for seven100-v1",
+      "purpose": "User confirmed the three new clips share a session distinct from the old four; reserved validation source group for seven100-v1",
       "media": {
         "width": 1920,
         "height": 1080,
@@ -79,11 +79,371 @@
       }
     },
     {
+      "video_id": "IMG_0526",
+      "path": "raw/session-003/IMG_0526.MOV",
+      "bytes": "9649635",
+      "sha256": "33e66f9c977d5ccfb9dbb4230e318933723469c5d331b09b22222dcc77c9bcf1",
+      "session_id": "session-003",
+      "split": "unassigned",
+      "purpose": "User confirmed one source folder per recording visit; evaluation role not yet assigned",
+      "media": {
+        "width": 3840,
+        "height": 2160,
+        "average_fps": 30.0,
+        "duration_seconds": 1.798333,
+        "codec": "hevc",
+        "pixel_format": "yuv420p",
+        "color_transfer": 1,
+        "color_primaries": 1,
+        "color_space": 1,
+        "metadata": {
+          "creation_time": "2026-12-04T04:11:35.000000Z"
+        },
+        "orientation_policy": "stored raster; no automatic rotation or geometric warp"
+      }
+    },
+    {
+      "video_id": "IMG_0527",
+      "path": "raw/session-003/IMG_0527.MOV",
+      "bytes": "26925778",
+      "sha256": "1bbe79a2810851a06ee25fe48f37436f7231159da80f8a3fb3c724a4fa03e204",
+      "session_id": "session-003",
+      "split": "unassigned",
+      "purpose": "User confirmed one source folder per recording visit; evaluation role not yet assigned",
+      "media": {
+        "width": 3840,
+        "height": 2160,
+        "average_fps": 30.0,
+        "duration_seconds": 5.233333,
+        "codec": "hevc",
+        "pixel_format": "yuv420p",
+        "color_transfer": 1,
+        "color_primaries": 1,
+        "color_space": 1,
+        "metadata": {
+          "creation_time": "2026-12-04T04:11:41.000000Z"
+        },
+        "orientation_policy": "stored raster; no automatic rotation or geometric warp"
+      }
+    },
+    {
+      "video_id": "IMG_0528",
+      "path": "raw/session-003/IMG_0528.MOV",
+      "bytes": "71444373",
+      "sha256": "5779c1cdadbf580d83fe27ed2432b7368546b9174d534326e4433c9f4b90a3d8",
+      "session_id": "session-003",
+      "split": "unassigned",
+      "purpose": "User confirmed one source folder per recording visit; evaluation role not yet assigned",
+      "media": {
+        "width": 3840,
+        "height": 2160,
+        "average_fps": 29.99645431982035,
+        "duration_seconds": 14.1,
+        "codec": "hevc",
+        "pixel_format": "yuv420p",
+        "color_transfer": 1,
+        "color_primaries": 1,
+        "color_space": 1,
+        "metadata": {
+          "creation_time": "2026-12-04T04:11:52.000000Z"
+        },
+        "orientation_policy": "stored raster; no automatic rotation or geometric warp"
+      }
+    },
+    {
+      "video_id": "IMG_0529",
+      "path": "raw/session-003/IMG_0529.MOV",
+      "bytes": "76043483",
+      "sha256": "f6ad462a953a3e54902949836e686e56e3504319a627ddeda07954f450c2e7ba",
+      "session_id": "session-003",
+      "split": "unassigned",
+      "purpose": "User confirmed one source folder per recording visit; evaluation role not yet assigned",
+      "media": {
+        "width": 3840,
+        "height": 2160,
+        "average_fps": 29.996681782988606,
+        "duration_seconds": 15.066667,
+        "codec": "hevc",
+        "pixel_format": "yuv420p",
+        "color_transfer": 1,
+        "color_primaries": 1,
+        "color_space": 1,
+        "metadata": {
+          "creation_time": "2026-12-04T04:12:30.000000Z"
+        },
+        "orientation_policy": "stored raster; no automatic rotation or geometric warp"
+      }
+    },
+    {
+      "video_id": "IMG_0530",
+      "path": "raw/session-003/IMG_0530.MOV",
+      "bytes": "17065926",
+      "sha256": "82adebfd22b7a1f7c96530a34f4540d63aa6954f089c4115705241f784d72f89",
+      "session_id": "session-003",
+      "split": "unassigned",
+      "purpose": "User confirmed one source folder per recording visit; evaluation role not yet assigned",
+      "media": {
+        "width": 3840,
+        "height": 2160,
+        "average_fps": 30.0,
+        "duration_seconds": 3.231667,
+        "codec": "hevc",
+        "pixel_format": "yuv420p",
+        "color_transfer": 1,
+        "color_primaries": 1,
+        "color_space": 1,
+        "metadata": {
+          "creation_time": "2026-12-04T04:13:00.000000Z"
+        },
+        "orientation_policy": "stored raster; no automatic rotation or geometric warp"
+      }
+    },
+    {
+      "video_id": "IMG_0531",
+      "path": "raw/session-003/IMG_0531.MOV",
+      "bytes": "17589935",
+      "sha256": "ca9ee83cf1b8fcc842d09dde94c22fab4a741cadece8ff40d6fe4fc8647344bd",
+      "session_id": "session-003",
+      "split": "unassigned",
+      "purpose": "User confirmed one source folder per recording visit; evaluation role not yet assigned",
+      "media": {
+        "width": 3840,
+        "height": 2160,
+        "average_fps": 30.0,
+        "duration_seconds": 3.333333,
+        "codec": "hevc",
+        "pixel_format": "yuv420p",
+        "color_transfer": 1,
+        "color_primaries": 1,
+        "color_space": 1,
+        "metadata": {
+          "creation_time": "2026-12-04T04:13:10.000000Z"
+        },
+        "orientation_policy": "stored raster; no automatic rotation or geometric warp"
+      }
+    },
+    {
+      "video_id": "IMG_0532",
+      "path": "raw/session-003/IMG_0532.MOV",
+      "bytes": "26469914",
+      "sha256": "6841d46f1bd9a38180cd22e3916b95dbcb88323177543ba8155d522cca636d83",
+      "session_id": "session-003",
+      "split": "unassigned",
+      "purpose": "User confirmed one source folder per recording visit; evaluation role not yet assigned",
+      "media": {
+        "width": 3840,
+        "height": 2160,
+        "average_fps": 30.0,
+        "duration_seconds": 5.1,
+        "codec": "hevc",
+        "pixel_format": "yuv420p",
+        "color_transfer": 1,
+        "color_primaries": 1,
+        "color_space": 1,
+        "metadata": {
+          "creation_time": "2026-12-04T04:13:19.000000Z"
+        },
+        "orientation_policy": "stored raster; no automatic rotation or geometric warp"
+      }
+    },
+    {
+      "video_id": "IMG_7807",
+      "path": "raw/session-004/IMG_7807.MOV",
+      "bytes": "11253334",
+      "sha256": "436b194046c31a17b30445b9547f6c81476cd3d428ef1210b0f43d32a86bb2c9",
+      "session_id": "session-004",
+      "split": "unassigned",
+      "purpose": "User confirmed one source folder per recording visit; evaluation role not yet assigned",
+      "media": {
+        "width": 1920,
+        "height": 1080,
+        "average_fps": 29.9730780735866,
+        "duration_seconds": 5.57,
+        "codec": "hevc",
+        "pixel_format": "yuv420p10le",
+        "color_transfer": 18,
+        "color_primaries": 9,
+        "color_space": 9,
+        "metadata": {
+          "creation_time": "2026-12-04T04:23:37.000000Z"
+        },
+        "orientation_policy": "stored raster; no automatic rotation or geometric warp"
+      }
+    },
+    {
+      "video_id": "IMG_7808",
+      "path": "raw/session-004/IMG_7808.MOV",
+      "bytes": "24343725",
+      "sha256": "d7753f2b7b86d77044b7574c43c6a520db463e0536a584b91414cab4d90974f3",
+      "session_id": "session-004",
+      "split": "unassigned",
+      "purpose": "User confirmed one source folder per recording visit; evaluation role not yet assigned",
+      "media": {
+        "width": 1920,
+        "height": 1080,
+        "average_fps": 29.97434957860022,
+        "duration_seconds": 13.643333,
+        "codec": "hevc",
+        "pixel_format": "yuv420p10le",
+        "color_transfer": 18,
+        "color_primaries": 9,
+        "color_space": 9,
+        "metadata": {
+          "creation_time": "2026-12-04T04:23:57.000000Z"
+        },
+        "orientation_policy": "stored raster; no automatic rotation or geometric warp"
+      }
+    },
+    {
+      "video_id": "IMG_7809",
+      "path": "raw/session-004/IMG_7809.MOV",
+      "bytes": "12770713",
+      "sha256": "1809ae8074ad03287e107574f81ab79250b59f23e1f39dc67eb4f16137af4a19",
+      "session_id": "session-004",
+      "split": "unassigned",
+      "purpose": "User confirmed one source folder per recording visit; evaluation role not yet assigned",
+      "media": {
+        "width": 1920,
+        "height": 1080,
+        "average_fps": 29.978586723768736,
+        "duration_seconds": 7.005,
+        "codec": "hevc",
+        "pixel_format": "yuv420p10le",
+        "color_transfer": 18,
+        "color_primaries": 9,
+        "color_space": 9,
+        "metadata": {
+          "creation_time": "2026-12-04T04:24:18.000000Z"
+        },
+        "orientation_policy": "stored raster; no automatic rotation or geometric warp"
+      }
+    },
+    {
+      "video_id": "IMG_7810",
+      "path": "raw/session-004/IMG_7810.MOV",
+      "bytes": "13751234",
+      "sha256": "bc1fba1355f938ac0af741d3f04b65097574685aa223c8385ed23cad66a53a5d",
+      "session_id": "session-004",
+      "split": "unassigned",
+      "purpose": "User confirmed one source folder per recording visit; evaluation role not yet assigned",
+      "media": {
+        "width": 1920,
+        "height": 1080,
+        "average_fps": 29.97393570807993,
+        "duration_seconds": 7.6717,
+        "codec": "hevc",
+        "pixel_format": "yuv420p10le",
+        "color_transfer": 18,
+        "color_primaries": 9,
+        "color_space": 9,
+        "metadata": {
+          "creation_time": "2026-12-04T04:24:32.000000Z"
+        },
+        "orientation_policy": "stored raster; no automatic rotation or geometric warp"
+      }
+    },
+    {
+      "video_id": "IMG_7811",
+      "path": "raw/session-004/IMG_7811.MOV",
+      "bytes": "19015547",
+      "sha256": "039f4d18a21806fe08f5b6ebb61906490346cf6dd0ba2f02a179410ef43be5c1",
+      "session_id": "session-004",
+      "split": "unassigned",
+      "purpose": "User confirmed one source folder per recording visit; evaluation role not yet assigned",
+      "media": {
+        "width": 1920,
+        "height": 1080,
+        "average_fps": 29.973142345568487,
+        "duration_seconds": 9.3067,
+        "codec": "hevc",
+        "pixel_format": "yuv420p10le",
+        "color_transfer": 18,
+        "color_primaries": 9,
+        "color_space": 9,
+        "metadata": {
+          "creation_time": "2026-12-04T04:24:51.000000Z"
+        },
+        "orientation_policy": "stored raster; no automatic rotation or geometric warp"
+      }
+    },
+    {
+      "video_id": "IMG_7812",
+      "path": "raw/session-004/IMG_7812.MOV",
+      "bytes": "16664282",
+      "sha256": "66284677ef5841f6e6569cf139ffb23c7a7b54d549e6e6e4c510c2e05757e6f1",
+      "session_id": "session-004",
+      "split": "unassigned",
+      "purpose": "User confirmed one source folder per recording visit; evaluation role not yet assigned",
+      "media": {
+        "width": 1920,
+        "height": 1080,
+        "average_fps": 29.97639653815893,
+        "duration_seconds": 8.4717,
+        "codec": "hevc",
+        "pixel_format": "yuv420p10le",
+        "color_transfer": 18,
+        "color_primaries": 9,
+        "color_space": 9,
+        "metadata": {
+          "creation_time": "2026-12-04T04:25:07.000000Z"
+        },
+        "orientation_policy": "stored raster; no automatic rotation or geometric warp"
+      }
+    },
+    {
+      "video_id": "IMG_7813",
+      "path": "raw/session-004/IMG_7813.MOV",
+      "bytes": "14755613",
+      "sha256": "aff88b809ad93394cc6fc9adc2867e71f24839f4bf3a2f90915b454a8ac2236f",
+      "session_id": "session-004",
+      "split": "unassigned",
+      "purpose": "User confirmed one source folder per recording visit; evaluation role not yet assigned",
+      "media": {
+        "width": 1920,
+        "height": 1080,
+        "average_fps": 29.97470489038786,
+        "duration_seconds": 7.905,
+        "codec": "hevc",
+        "pixel_format": "yuv420p10le",
+        "color_transfer": 18,
+        "color_primaries": 9,
+        "color_space": 9,
+        "metadata": {
+          "creation_time": "2026-12-04T04:25:22.000000Z"
+        },
+        "orientation_policy": "stored raster; no automatic rotation or geometric warp"
+      }
+    },
+    {
+      "video_id": "IMG_7814",
+      "path": "raw/session-004/IMG_7814.MOV",
+      "bytes": "14630816",
+      "sha256": "cbaf407378cc104bdd5c64a05921afd1e51355f1af765745c38cbc206d07fd5a",
+      "session_id": "session-004",
+      "split": "unassigned",
+      "purpose": "User confirmed one source folder per recording visit; evaluation role not yet assigned",
+      "media": {
+        "width": 1920,
+        "height": 1080,
+        "average_fps": 29.973118279569892,
+        "duration_seconds": 7.438333,
+        "codec": "hevc",
+        "pixel_format": "yuv420p10le",
+        "color_transfer": 18,
+        "color_primaries": 9,
+        "color_space": 9,
+        "metadata": {
+          "creation_time": "2026-12-04T04:25:37.000000Z"
+        },
+        "orientation_policy": "stored raster; no automatic rotation or geometric warp"
+      }
+    },
+    {
       "video_id": "IMG_0416",
-      "path": "raw/pilot/IMG_0416.MOV",
+      "path": "raw/session-001/IMG_0416.MOV",
       "bytes": "15568153",
       "sha256": "9755a9d12669d50812ee072f50907f5978432cb6125a69e7d0dbd1a9d6b82eb8",
-      "session_id": "2026-11-03-night-pilot",
+      "session_id": "session-001",
       "split": "pilot",
       "purpose": "proposal illustration; not held-out test",
       "media": {
@@ -104,10 +464,10 @@
     },
     {
       "video_id": "IMG_0417",
-      "path": "raw/pilot/IMG_0417.MOV",
+      "path": "raw/session-001/IMG_0417.MOV",
       "bytes": "18280711",
       "sha256": "7e38c4b233c5b23bf8eb73704c9999e6fb03adaed51801f28388adaedf531f2d",
-      "session_id": "2026-11-03-night-pilot",
+      "session_id": "session-001",
       "split": "pilot",
       "purpose": "proposal illustration; not held-out test",
       "media": {
@@ -128,10 +488,10 @@
     },
     {
       "video_id": "IMG_0419",
-      "path": "raw/pilot/IMG_0419.MOV",
+      "path": "raw/session-001/IMG_0419.MOV",
       "bytes": "14712827",
       "sha256": "a2a7fc2acdc3a06890208815912bb49e46c0af690fe4e21415d07feb7181766b",
-      "session_id": "2026-11-03-night-pilot",
+      "session_id": "session-001",
       "split": "pilot",
       "purpose": "proposal illustration; not held-out test",
       "media": {
@@ -152,10 +512,10 @@
     },
     {
       "video_id": "IMG_0420",
-      "path": "raw/pilot/IMG_0420.MOV",
+      "path": "raw/session-001/IMG_0420.MOV",
       "bytes": "22751031",
       "sha256": "fd68b45d03e92f8075f6cb450d7dc8d971affa4c3cfb53b1d1911b8c609f85a1",
-      "session_id": "2026-11-03-night-pilot",
+      "session_id": "session-001",
       "split": "pilot",
       "purpose": "proposal illustration; not held-out test",
       "media": {
@@ -175,8 +535,6 @@
       }
     }
   ],
-  "note": "Container creation_time is metadata, not a confirmed capture/session assignment",
-  "session_assignment_provenance": {
-    "new-three-session-01": "User confirmation in this conversation on 2026-11-17: new three clips share one session distinct from the old four. No precise capture date inferred."
-  }
+  "note": "Session-layout release inventory. dataset.hf_dataset_revision records the parent/source snapshot at inventory generation, not the commit publishing all 22 clips. The publication commit is recorded in the GitHub release receipt and storage pin. Container creation_time is metadata, not a confirmed capture date.",
+  "session_registry": "data/manifests/sessions.json"
 }

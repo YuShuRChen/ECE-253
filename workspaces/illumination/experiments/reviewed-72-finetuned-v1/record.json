@@ -1,0 +1,5024 @@
+{
+  "status": "complete",
+  "run_root": "runs/illumination/reviewed-72-finetuned-v1",
+  "scope": "72 human-confirmed selected-reference images, 78 boxes; not an independent test",
+  "frames": [
+    {
+      "frame_id": "IMG_0527_f000010",
+      "video_id": "IMG_0527",
+      "frame_index": 10,
+      "pts": 200,
+      "time_base": "1/600",
+      "timestamp_seconds": 0.3333333333333333,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000010.webp",
+      "bytes": 4416406,
+      "sha256": "690d67d60c6176a31f305396aae27a5f297a86598ad2030d7dfbf08dbf9130a0",
+      "rgb_sha256": "458eb7299e3f576cb2ec7c605656ea076128fa751437b762519f48930331b92c",
+      "source_path": "raw/session-003/IMG_0527.MOV",
+      "source_sha256": "1bbe79a2810851a06ee25fe48f37436f7231159da80f8a3fb3c724a4fa03e204",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B004",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1783.836181640625,
+            692.14013671875,
+            1896.0670166015625,
+            750.1929931640625
+          ],
+          "center_xy": [
+            1839.9515991210938,
+            721.1665649414062
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0528_f000031",
+      "video_id": "IMG_0528",
+      "frame_index": 31,
+      "pts": 620,
+      "time_base": "1/600",
+      "timestamp_seconds": 1.0333333333333334,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000031.webp",
+      "bytes": 4646732,
+      "sha256": "a647d42799278af5f4f2a91d88f744dc1430c0fe99a49d50d68fd66702fdec37",
+      "rgb_sha256": "1d95f7f247b119535c4d1bbaea5689b87f6a113c7a8b100099ac47e827a4e562",
+      "source_path": "raw/session-003/IMG_0528.MOV",
+      "source_sha256": "5779c1cdadbf580d83fe27ed2432b7368546b9174d534326e4433c9f4b90a3d8",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B009",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            2669,
+            804,
+            2690,
+            824
+          ],
+          "center_xy": [
+            2679.5,
+            814.0
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0528_f000312",
+      "video_id": "IMG_0528",
+      "frame_index": 312,
+      "pts": 6241,
+      "time_base": "1/600",
+      "timestamp_seconds": 10.401666666666667,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000312.webp",
+      "bytes": 4342324,
+      "sha256": "226120f07dbdae75b2b98ae5a616b1ced4aec378a8638f26056130c330b1fc45",
+      "rgb_sha256": "e8bfd7b8e5488f8368a51f4e07ce93d17880b42774b220c59bdb98a692b46322",
+      "source_path": "raw/session-003/IMG_0528.MOV",
+      "source_sha256": "5779c1cdadbf580d83fe27ed2432b7368546b9174d534326e4433c9f4b90a3d8",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B018",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            2543.1279296875,
+            783.4769897460938,
+            2579.297119140625,
+            817.9619750976562
+          ],
+          "center_xy": [
+            2561.2125244140625,
+            800.719482421875
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0528_f000360",
+      "video_id": "IMG_0528",
+      "frame_index": 360,
+      "pts": 7201,
+      "time_base": "1/600",
+      "timestamp_seconds": 12.001666666666667,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000360.webp",
+      "bytes": 4780870,
+      "sha256": "a113b08bdb286016fc201cf0ceef05e75094c2601f0aca553d02f3c7b931736f",
+      "rgb_sha256": "ba4310818c3a206b7e08c990459d26df968d4a6a62349af5aa94b5dc3edd535b",
+      "source_path": "raw/session-003/IMG_0528.MOV",
+      "source_sha256": "5779c1cdadbf580d83fe27ed2432b7368546b9174d534326e4433c9f4b90a3d8",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B020",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            2499.697998046875,
+            996.1272583007812,
+            2530.263671875,
+            1047.8826904296875
+          ],
+          "center_xy": [
+            2514.9808349609375,
+            1022.0049743652344
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        },
+        {
+          "bbox_xyxy": [
+            1338,
+            868,
+            1358,
+            882
+          ],
+          "center_xy": [
+            1348.0,
+            875.0
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0529_f000021",
+      "video_id": "IMG_0529",
+      "frame_index": 21,
+      "pts": 420,
+      "time_base": "1/600",
+      "timestamp_seconds": 0.7,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0529/IMG_0529_f000021.webp",
+      "bytes": 4852144,
+      "sha256": "c6f2940e6e90f0f437c6d595896228ddaf3568e55cec9b5c6c4aea00af818b7a",
+      "rgb_sha256": "91cb1a1c19f82a10e33b752f19f7a4e63b48741d8ff294670c01d80c8d3a0335",
+      "source_path": "raw/session-003/IMG_0529.MOV",
+      "source_sha256": "f6ad462a953a3e54902949836e686e56e3504319a627ddeda07954f450c2e7ba",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B022",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            3470,
+            610,
+            3530,
+            660
+          ],
+          "center_xy": [
+            3500.0,
+            635.0
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0529_f000262",
+      "video_id": "IMG_0529",
+      "frame_index": 262,
+      "pts": 5240,
+      "time_base": "1/600",
+      "timestamp_seconds": 8.733333333333333,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0529/IMG_0529_f000262.webp",
+      "bytes": 4754602,
+      "sha256": "406385d17fae7e6dc7f8ec1199d118dffcd3e08e4764b0b170c577c765a85a26",
+      "rgb_sha256": "2817843b2f78decde8a2153f64e8028fef6bee9d94ab3657502112ab84594e2b",
+      "source_path": "raw/session-003/IMG_0529.MOV",
+      "source_sha256": "f6ad462a953a3e54902949836e686e56e3504319a627ddeda07954f450c2e7ba",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B030",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1117,
+            621,
+            1145,
+            650
+          ],
+          "center_xy": [
+            1131.0,
+            635.5
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0529_f000416",
+      "video_id": "IMG_0529",
+      "frame_index": 416,
+      "pts": 8321,
+      "time_base": "1/600",
+      "timestamp_seconds": 13.868333333333334,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0529/IMG_0529_f000416.webp",
+      "bytes": 4641422,
+      "sha256": "057d52540add396f369f4ad4b23fc6e34f141345fc97eb3d94f4272768003488",
+      "rgb_sha256": "80c925a40c9bef0a900131edfedaf89db9d1250d4cab051b6b821c5d69295d7d",
+      "source_path": "raw/session-003/IMG_0529.MOV",
+      "source_sha256": "f6ad462a953a3e54902949836e686e56e3504319a627ddeda07954f450c2e7ba",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B034",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1449.282470703125,
+            679.654541015625,
+            1472.0245361328125,
+            701.6431274414062
+          ],
+          "center_xy": [
+            1460.6535034179688,
+            690.6488342285156
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0530_f000073",
+      "video_id": "IMG_0530",
+      "frame_index": 73,
+      "pts": 1460,
+      "time_base": "1/600",
+      "timestamp_seconds": 2.433333333333333,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0530/IMG_0530_f000073.webp",
+      "bytes": 4932796,
+      "sha256": "154b3901c12c222420bda64604aeedac279b2c3f0c554a6e0544941b976546d8",
+      "rgb_sha256": "05b92c4e108a447477f90166377fbd536a253c9f915627674e66bf57c5c0f5a6",
+      "source_path": "raw/session-003/IMG_0530.MOV",
+      "source_sha256": "82adebfd22b7a1f7c96530a34f4540d63aa6954f089c4115705241f784d72f89",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B039",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1657.2711181640625,
+            608.6575927734375,
+            1680.0406494140625,
+            629.2430419921875
+          ],
+          "center_xy": [
+            1668.6558837890625,
+            618.9503173828125
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0532_f000000",
+      "video_id": "IMG_0532",
+      "frame_index": 0,
+      "pts": 0,
+      "time_base": "1/600",
+      "timestamp_seconds": 0.0,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0532/IMG_0532_f000000.webp",
+      "bytes": 4210636,
+      "sha256": "e72ca17f138e2fcaa61cc1bf019dad73f07e6d28c0365c170b7135e537baceda",
+      "rgb_sha256": "849612f5fac8e580f44f9ae82e7d70fe1ad83ac2aad889dce939a0d1d325a74c",
+      "source_path": "raw/session-003/IMG_0532.MOV",
+      "source_sha256": "6841d46f1bd9a38180cd22e3916b95dbcb88323177543ba8155d522cca636d83",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B045",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            3234,
+            542,
+            3275,
+            580
+          ],
+          "center_xy": [
+            3254.5,
+            561.0
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_7810_f000115",
+      "video_id": "IMG_7810",
+      "frame_index": 115,
+      "pts": 2302,
+      "time_base": "1/600",
+      "timestamp_seconds": 3.8366666666666664,
+      "width": 1920,
+      "height": 1080,
+      "path": "data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000115.webp",
+      "bytes": 1367842,
+      "sha256": "12a1ffc3409fd8c26eea889b88fa9717d35f53448d2a2b06342228c4c712be48",
+      "rgb_sha256": "11d530ef4aabea201e9b326337da02fd5945fb1704f6fa57cf39627c86509e8e",
+      "source_path": "raw/session-004/IMG_7810.MOV",
+      "source_sha256": "bc1fba1355f938ac0af741d3f04b65097574685aa223c8385ed23cad66a53a5d",
+      "session_id": "session-004",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "HLG",
+      "color_conversion": "hlg1000-reinhard100-srgb-v1",
+      "annotation_status": "human_reviewed",
+      "review_id": "B073",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1405,
+            531,
+            1424,
+            544
+          ],
+          "center_xy": [
+            1414.5,
+            537.5
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_7810_f000180",
+      "video_id": "IMG_7810",
+      "frame_index": 180,
+      "pts": 3603,
+      "time_base": "1/600",
+      "timestamp_seconds": 6.005,
+      "width": 1920,
+      "height": 1080,
+      "path": "data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000180.webp",
+      "bytes": 1388782,
+      "sha256": "72263d035a3381d0f1b2de8d4073aa380b102359643b181fafb22f4a42aec45f",
+      "rgb_sha256": "f42180fc73baa1661f029c172b630470aa62acff22d9efe4703ce5646c46f85f",
+      "source_path": "raw/session-004/IMG_7810.MOV",
+      "source_sha256": "bc1fba1355f938ac0af741d3f04b65097574685aa223c8385ed23cad66a53a5d",
+      "session_id": "session-004",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "HLG",
+      "color_conversion": "hlg1000-reinhard100-srgb-v1",
+      "annotation_status": "human_reviewed",
+      "review_id": "B074",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1704,
+            557,
+            1755,
+            588
+          ],
+          "center_xy": [
+            1729.5,
+            572.5
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_7812_f000185",
+      "video_id": "IMG_7812",
+      "frame_index": 185,
+      "pts": 3703,
+      "time_base": "1/600",
+      "timestamp_seconds": 6.171666666666667,
+      "width": 1920,
+      "height": 1080,
+      "path": "data/frames/all-frames-v1/session-004/IMG_7812/IMG_7812_f000185.webp",
+      "bytes": 1358064,
+      "sha256": "d55e2ac7fbbe9310e8cedd9df3d92e35ab7e35fba4b63e117553cb883143e69e",
+      "rgb_sha256": "1ab9a5cf8c6c409eabeaf6c8aaa6145521727133e2f1173607f4055a886e1ed3",
+      "source_path": "raw/session-004/IMG_7812.MOV",
+      "source_sha256": "66284677ef5841f6e6569cf139ffb23c7a7b54d549e6e6e4c510c2e05757e6f1",
+      "session_id": "session-004",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "HLG",
+      "color_conversion": "hlg1000-reinhard100-srgb-v1",
+      "annotation_status": "human_reviewed",
+      "review_id": "B087",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            753.61181640625,
+            498.3453369140625,
+            767.5728759765625,
+            510.76904296875
+          ],
+          "center_xy": [
+            760.5923461914062,
+            504.55718994140625
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_7813_f000065",
+      "video_id": "IMG_7813",
+      "frame_index": 65,
+      "pts": 1301,
+      "time_base": "1/600",
+      "timestamp_seconds": 2.1683333333333334,
+      "width": 1920,
+      "height": 1080,
+      "path": "data/frames/all-frames-v1/session-004/IMG_7813/IMG_7813_f000065.webp",
+      "bytes": 1303184,
+      "sha256": "7b00731245bfd160d1d7c97a42216c6924075289deadd9a425fe7123536bbfd5",
+      "rgb_sha256": "d5da8c6c2131dbe87c71916c054c2b29b142c1d7b73892893b5a15fa38166275",
+      "source_path": "raw/session-004/IMG_7813.MOV",
+      "source_sha256": "aff88b809ad93394cc6fc9adc2867e71f24839f4bf3a2f90915b454a8ac2236f",
+      "session_id": "session-004",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "HLG",
+      "color_conversion": "hlg1000-reinhard100-srgb-v1",
+      "annotation_status": "human_reviewed",
+      "review_id": "B090",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            958,
+            507,
+            985,
+            520
+          ],
+          "center_xy": [
+            971.5,
+            513.5
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_7813_f000100",
+      "video_id": "IMG_7813",
+      "frame_index": 100,
+      "pts": 2002,
+      "time_base": "1/600",
+      "timestamp_seconds": 3.3366666666666664,
+      "width": 1920,
+      "height": 1080,
+      "path": "data/frames/all-frames-v1/session-004/IMG_7813/IMG_7813_f000100.webp",
+      "bytes": 1310822,
+      "sha256": "ebbbee3725ea1e60051de2548f59e5bf1a7579e502a06e13ac7c5ef5dca3b699",
+      "rgb_sha256": "8f309cdedc2aba53a720f859808b8f322ef6add25045929cd4dfc8e5b5637dc3",
+      "source_path": "raw/session-004/IMG_7813.MOV",
+      "source_sha256": "aff88b809ad93394cc6fc9adc2867e71f24839f4bf3a2f90915b454a8ac2236f",
+      "session_id": "session-004",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "HLG",
+      "color_conversion": "hlg1000-reinhard100-srgb-v1",
+      "annotation_status": "human_reviewed",
+      "review_id": "B091",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1029,
+            531,
+            1044,
+            538
+          ],
+          "center_xy": [
+            1036.5,
+            534.5
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_7813_f000170",
+      "video_id": "IMG_7813",
+      "frame_index": 170,
+      "pts": 3403,
+      "time_base": "1/600",
+      "timestamp_seconds": 5.671666666666667,
+      "width": 1920,
+      "height": 1080,
+      "path": "data/frames/all-frames-v1/session-004/IMG_7813/IMG_7813_f000170.webp",
+      "bytes": 1392026,
+      "sha256": "121fcb2f5ec4308c6175b7163277717b1d32d62b56444b2db5bd29de3628728d",
+      "rgb_sha256": "d9f8ca2ded292a0db97347f8c50f8d36fe9d7e7e86a33f8f9a67759b716daf8a",
+      "source_path": "raw/session-004/IMG_7813.MOV",
+      "source_sha256": "aff88b809ad93394cc6fc9adc2867e71f24839f4bf3a2f90915b454a8ac2236f",
+      "session_id": "session-004",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "HLG",
+      "color_conversion": "hlg1000-reinhard100-srgb-v1",
+      "annotation_status": "human_reviewed",
+      "review_id": "B093",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1059,
+            529,
+            1072,
+            545
+          ],
+          "center_xy": [
+            1065.5,
+            537.0
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_7814_f000169",
+      "video_id": "IMG_7814",
+      "frame_index": 169,
+      "pts": 3383,
+      "time_base": "1/600",
+      "timestamp_seconds": 5.638333333333334,
+      "width": 1920,
+      "height": 1080,
+      "path": "data/frames/all-frames-v1/session-004/IMG_7814/IMG_7814_f000169.webp",
+      "bytes": 1385896,
+      "sha256": "66460288814eb136e454fb4050fc4c1aa0d85ee606443de5b0112001319c8d1e",
+      "rgb_sha256": "d3c515df8ace69aa162ee7e670f88137c119e1036f023b3b5ffefe9ed4598bd8",
+      "source_path": "raw/session-004/IMG_7814.MOV",
+      "source_sha256": "cbaf407378cc104bdd5c64a05921afd1e51355f1af765745c38cbc206d07fd5a",
+      "session_id": "session-004",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "HLG",
+      "color_conversion": "hlg1000-reinhard100-srgb-v1",
+      "annotation_status": "human_reviewed",
+      "review_id": "B099",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1073.08349609375,
+            530.9894409179688,
+            1091.208740234375,
+            550.4066772460938
+          ],
+          "center_xy": [
+            1082.1461181640625,
+            540.6980590820312
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        },
+        {
+          "bbox_xyxy": [
+            1708.474365234375,
+            454.4944152832031,
+            1722.78076171875,
+            465.18511962890625
+          ],
+          "center_xy": [
+            1715.6275634765625,
+            459.8397674560547
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_7814_f000198",
+      "video_id": "IMG_7814",
+      "frame_index": 198,
+      "pts": 3963,
+      "time_base": "1/600",
+      "timestamp_seconds": 6.605,
+      "width": 1920,
+      "height": 1080,
+      "path": "data/frames/all-frames-v1/session-004/IMG_7814/IMG_7814_f000198.webp",
+      "bytes": 1395954,
+      "sha256": "e017de746d01fa4568de87a5b0718020acb3d68f9c278ec626464e70d7e1ea9e",
+      "rgb_sha256": "fd4dbd0b78e41c3ffdab29d7ff2560b8367b0eb4545653b1281a02477c53dc64",
+      "source_path": "raw/session-004/IMG_7814.MOV",
+      "source_sha256": "cbaf407378cc104bdd5c64a05921afd1e51355f1af765745c38cbc206d07fd5a",
+      "session_id": "session-004",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "HLG",
+      "color_conversion": "hlg1000-reinhard100-srgb-v1",
+      "annotation_status": "human_reviewed",
+      "review_id": "B100",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            998,
+            588,
+            1016,
+            600
+          ],
+          "center_xy": [
+            1007.0,
+            594.0
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0526_f000018",
+      "video_id": "IMG_0526",
+      "frame_index": 18,
+      "pts": 360,
+      "time_base": "1/600",
+      "timestamp_seconds": 0.6,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0526/IMG_0526_f000018.webp",
+      "bytes": 4460780,
+      "sha256": "011ef1486b1971b126b19913843e928219746dc870d97db39027197dd584083b",
+      "rgb_sha256": "9028459a68d17ea40037de3265cb22c616925cbf2db5f8f8dcbede892cc1d5a9",
+      "source_path": "raw/session-003/IMG_0526.MOV",
+      "source_sha256": "33e66f9c977d5ccfb9dbb4230e318933723469c5d331b09b22222dcc77c9bcf1",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B002",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            2612,
+            832,
+            2648,
+            858
+          ],
+          "center_xy": [
+            2630.0,
+            845.0
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0527_f000138",
+      "video_id": "IMG_0527",
+      "frame_index": 138,
+      "pts": 2760,
+      "time_base": "1/600",
+      "timestamp_seconds": 4.6,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000138.webp",
+      "bytes": 4662320,
+      "sha256": "c51fd96830f1d9f9363b56cd57078bb06595283d1ddfff51be6feec874c68892",
+      "rgb_sha256": "f30098aa28bd68f5b26b7530e49c0e3bc2987fea67f42c5a988b556b2b3f6e77",
+      "source_path": "raw/session-003/IMG_0527.MOV",
+      "source_sha256": "1bbe79a2810851a06ee25fe48f37436f7231159da80f8a3fb3c724a4fa03e204",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B008",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1935.8441162109375,
+            912.22412109375,
+            1965.2691650390625,
+            940.1748046875
+          ],
+          "center_xy": [
+            1950.556640625,
+            926.199462890625
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        },
+        {
+          "bbox_xyxy": [
+            1000.0252075195312,
+            949.7303466796875,
+            1024.105224609375,
+            972.2156982421875
+          ],
+          "center_xy": [
+            1012.0652160644531,
+            960.9730224609375
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0528_f000059",
+      "video_id": "IMG_0528",
+      "frame_index": 59,
+      "pts": 1180,
+      "time_base": "1/600",
+      "timestamp_seconds": 1.9666666666666666,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000059.webp",
+      "bytes": 4584824,
+      "sha256": "b69be28ea66e7edbf7d4e942d008e42258350ee033d2435e9a6d45de8bb9067f",
+      "rgb_sha256": "725c1d694639a99e25caee0a3ce498a76d857459898657e1408a27e5770c9e57",
+      "source_path": "raw/session-003/IMG_0528.MOV",
+      "source_sha256": "5779c1cdadbf580d83fe27ed2432b7368546b9174d534326e4433c9f4b90a3d8",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B010",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            2646.2080078125,
+            304.304931640625,
+            2686.763671875,
+            341.3810119628906
+          ],
+          "center_xy": [
+            2666.48583984375,
+            322.8429718017578
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        },
+        {
+          "bbox_xyxy": [
+            180.1259002685547,
+            687.9276733398438,
+            212.20057678222656,
+            714.4553833007812
+          ],
+          "center_xy": [
+            196.16323852539062,
+            701.1915283203125
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0528_f000346",
+      "video_id": "IMG_0528",
+      "frame_index": 346,
+      "pts": 6921,
+      "time_base": "1/600",
+      "timestamp_seconds": 11.535,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000346.webp",
+      "bytes": 4714924,
+      "sha256": "481e7db7ac704af862970d5146a826de7628a88014b7e6fdfa6c82649cc2bf8b",
+      "rgb_sha256": "7472ddbd1717f6a74eb41da00ae9174c52c620df78e566254c34aa3916a7ada3",
+      "source_path": "raw/session-003/IMG_0528.MOV",
+      "source_sha256": "5779c1cdadbf580d83fe27ed2432b7368546b9174d534326e4433c9f4b90a3d8",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B019",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            2603.330078125,
+            640.1196899414062,
+            2644.3720703125,
+            672.151123046875
+          ],
+          "center_xy": [
+            2623.85107421875,
+            656.1354064941406
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        },
+        {
+          "bbox_xyxy": [
+            1519.9146728515625,
+            709.127685546875,
+            1549.99658203125,
+            732.7304077148438
+          ],
+          "center_xy": [
+            1534.9556274414062,
+            720.9290466308594
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0529_f000200",
+      "video_id": "IMG_0529",
+      "frame_index": 200,
+      "pts": 4000,
+      "time_base": "1/600",
+      "timestamp_seconds": 6.666666666666667,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0529/IMG_0529_f000200.webp",
+      "bytes": 4511844,
+      "sha256": "7bc3795f7a99db6884b1b5ffeffe9b6bcb5489f2a1c9215882b54061b9192209",
+      "rgb_sha256": "d8d64ce6894326c0b586d4065edc284e77af0e125ba93262abb74d3baaac83e0",
+      "source_path": "raw/session-003/IMG_0529.MOV",
+      "source_sha256": "f6ad462a953a3e54902949836e686e56e3504319a627ddeda07954f450c2e7ba",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B028",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            3330,
+            765,
+            3367,
+            801
+          ],
+          "center_xy": [
+            3348.5,
+            783.0
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0531_f000002",
+      "video_id": "IMG_0531",
+      "frame_index": 2,
+      "pts": 40,
+      "time_base": "1/600",
+      "timestamp_seconds": 0.06666666666666667,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0531/IMG_0531_f000002.webp",
+      "bytes": 5171098,
+      "sha256": "6ae1c8eb368ea5d0c90bc5a87ca078c5d282787b0cfb62f2e9a52dfa2dda85eb",
+      "rgb_sha256": "7cd61102ef0e5d9ae3b51d6527250241d331918ee961234d1fbbf4378dd8998a",
+      "source_path": "raw/session-003/IMG_0531.MOV",
+      "source_sha256": "ca9ee83cf1b8fcc842d09dde94c22fab4a741cadece8ff40d6fe4fc8647344bd",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B040",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1212,
+            488,
+            1236,
+            504
+          ],
+          "center_xy": [
+            1224.0,
+            496.0
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0532_f000064",
+      "video_id": "IMG_0532",
+      "frame_index": 64,
+      "pts": 1280,
+      "time_base": "1/600",
+      "timestamp_seconds": 2.1333333333333333,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0532/IMG_0532_f000064.webp",
+      "bytes": 4645686,
+      "sha256": "ce64767287bc57d497781c0b1f51c6d36b196691b17822db8e88e20d6b4a0d42",
+      "rgb_sha256": "2f9336241b70df4f6cb04c85a0a6d051aed971bc2bc73c2b1a68b9d39f5268de",
+      "source_path": "raw/session-003/IMG_0532.MOV",
+      "source_sha256": "6841d46f1bd9a38180cd22e3916b95dbcb88323177543ba8155d522cca636d83",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B047",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1220,
+            402,
+            1240,
+            422
+          ],
+          "center_xy": [
+            1230.0,
+            412.0
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0532_f000148",
+      "video_id": "IMG_0532",
+      "frame_index": 148,
+      "pts": 2960,
+      "time_base": "1/600",
+      "timestamp_seconds": 4.933333333333334,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0532/IMG_0532_f000148.webp",
+      "bytes": 4677584,
+      "sha256": "7e32d6aed6b9f1fe90c6bdaba35946e2f8ca88a44cfaccce44e921b3977e8986",
+      "rgb_sha256": "f03f74ad39c9f21d90ae6e7854c1e12ab5b8ab4746f9d4e30cfae6f0f58c837d",
+      "source_path": "raw/session-003/IMG_0532.MOV",
+      "source_sha256": "6841d46f1bd9a38180cd22e3916b95dbcb88323177543ba8155d522cca636d83",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B050",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            3250,
+            312,
+            3266,
+            328
+          ],
+          "center_xy": [
+            3258.0,
+            320.0
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_7808_f000054",
+      "video_id": "IMG_7808",
+      "frame_index": 54,
+      "pts": 1081,
+      "time_base": "1/600",
+      "timestamp_seconds": 1.8016666666666667,
+      "width": 1920,
+      "height": 1080,
+      "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000054.webp",
+      "bytes": 1361096,
+      "sha256": "3a104c240588ae9fdbcfd86e825aaf7a9ad4904fc3368ee426d59a1b0c6e52b3",
+      "rgb_sha256": "2d0b9fb412c0f796dc79686dd0fe5cc6fdc337e8e08aa04eaba9f832dc0ffafa",
+      "source_path": "raw/session-004/IMG_7808.MOV",
+      "source_sha256": "d7753f2b7b86d77044b7574c43c6a520db463e0536a584b91414cab4d90974f3",
+      "session_id": "session-004",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "HLG",
+      "color_conversion": "hlg1000-reinhard100-srgb-v1",
+      "annotation_status": "human_reviewed",
+      "review_id": "B057",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1333,
+            424,
+            1352,
+            439
+          ],
+          "center_xy": [
+            1342.5,
+            431.5
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_7808_f000101",
+      "video_id": "IMG_7808",
+      "frame_index": 101,
+      "pts": 2022,
+      "time_base": "1/600",
+      "timestamp_seconds": 3.37,
+      "width": 1920,
+      "height": 1080,
+      "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000101.webp",
+      "bytes": 1276712,
+      "sha256": "73294d1560b6004c3c01866703d97a585f1d3c45aa3755e9434c6863dfac872e",
+      "rgb_sha256": "f1b4c7ad2a73608e6fe2ef0b7d63aeda1888830cc444f22785090433492b0439",
+      "source_path": "raw/session-004/IMG_7808.MOV",
+      "source_sha256": "d7753f2b7b86d77044b7574c43c6a520db463e0536a584b91414cab4d90974f3",
+      "session_id": "session-004",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "HLG",
+      "color_conversion": "hlg1000-reinhard100-srgb-v1",
+      "annotation_status": "human_reviewed",
+      "review_id": "B058",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1478,
+            463,
+            1491,
+            473
+          ],
+          "center_xy": [
+            1484.5,
+            468.0
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_7808_f000165",
+      "video_id": "IMG_7808",
+      "frame_index": 165,
+      "pts": 3303,
+      "time_base": "1/600",
+      "timestamp_seconds": 5.505,
+      "width": 1920,
+      "height": 1080,
+      "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000165.webp",
+      "bytes": 1295678,
+      "sha256": "d5a55c87637e444c20300012dcca0d3fad0d92794fff3fddf971d8ef6b779d1b",
+      "rgb_sha256": "271aad67902aa2bdd096ab9ee21ffd9c6de93a040519d1cfa316889b1c91cf35",
+      "source_path": "raw/session-004/IMG_7808.MOV",
+      "source_sha256": "d7753f2b7b86d77044b7574c43c6a520db463e0536a584b91414cab4d90974f3",
+      "session_id": "session-004",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "HLG",
+      "color_conversion": "hlg1000-reinhard100-srgb-v1",
+      "annotation_status": "human_reviewed",
+      "review_id": "B059",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1474,
+            486,
+            1485,
+            496
+          ],
+          "center_xy": [
+            1479.5,
+            491.0
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_7808_f000359",
+      "video_id": "IMG_7808",
+      "frame_index": 359,
+      "pts": 7186,
+      "time_base": "1/600",
+      "timestamp_seconds": 11.976666666666667,
+      "width": 1920,
+      "height": 1080,
+      "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000359.webp",
+      "bytes": 1342116,
+      "sha256": "72f3ae72ac5c4fbab3579492157be95c0f040b7ad967deedac2712370fb85f4e",
+      "rgb_sha256": "703817adcd23a845f8b0d34837eab999d8e04c6cf24505f358f2a988ac0335a8",
+      "source_path": "raw/session-004/IMG_7808.MOV",
+      "source_sha256": "d7753f2b7b86d77044b7574c43c6a520db463e0536a584b91414cab4d90974f3",
+      "session_id": "session-004",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "HLG",
+      "color_conversion": "hlg1000-reinhard100-srgb-v1",
+      "annotation_status": "human_reviewed",
+      "review_id": "B063",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1268,
+            417,
+            1280,
+            429
+          ],
+          "center_xy": [
+            1274.0,
+            423.0
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_7810_f000053",
+      "video_id": "IMG_7810",
+      "frame_index": 53,
+      "pts": 1061,
+      "time_base": "1/600",
+      "timestamp_seconds": 1.7683333333333333,
+      "width": 1920,
+      "height": 1080,
+      "path": "data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000053.webp",
+      "bytes": 1355744,
+      "sha256": "5eec1cbd94538066de6dda2f889a52fc3a6c5725cf43492f2a15bf44b85deb7a",
+      "rgb_sha256": "83ca8a5c9ba755204c2e12f8eba9827126ae9e067dc14f9756488d5e3ec4e083",
+      "source_path": "raw/session-004/IMG_7810.MOV",
+      "source_sha256": "bc1fba1355f938ac0af741d3f04b65097574685aa223c8385ed23cad66a53a5d",
+      "session_id": "session-004",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "HLG",
+      "color_conversion": "hlg1000-reinhard100-srgb-v1",
+      "annotation_status": "human_reviewed",
+      "review_id": "B071",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            211,
+            480,
+            234,
+            500
+          ],
+          "center_xy": [
+            222.5,
+            490.0
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_7810_f000084",
+      "video_id": "IMG_7810",
+      "frame_index": 84,
+      "pts": 1681,
+      "time_base": "1/600",
+      "timestamp_seconds": 2.8016666666666667,
+      "width": 1920,
+      "height": 1080,
+      "path": "data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000084.webp",
+      "bytes": 1399848,
+      "sha256": "dd223d2a1b6a6b53e31c31486d31b871cbc737c94cd7d0ed977892fcba90a42e",
+      "rgb_sha256": "173c60fb313870e5ee8ad95acae23c6331fc7324f08660d87e198088b1a742c0",
+      "source_path": "raw/session-004/IMG_7810.MOV",
+      "source_sha256": "bc1fba1355f938ac0af741d3f04b65097574685aa223c8385ed23cad66a53a5d",
+      "session_id": "session-004",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "HLG",
+      "color_conversion": "hlg1000-reinhard100-srgb-v1",
+      "annotation_status": "human_reviewed",
+      "review_id": "B072",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            252,
+            555,
+            273,
+            579
+          ],
+          "center_xy": [
+            262.5,
+            567.0
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_7811_f000236",
+      "video_id": "IMG_7811",
+      "frame_index": 236,
+      "pts": 4724,
+      "time_base": "1/600",
+      "timestamp_seconds": 7.873333333333333,
+      "width": 1920,
+      "height": 1080,
+      "path": "data/frames/all-frames-v1/session-004/IMG_7811/IMG_7811_f000236.webp",
+      "bytes": 1351750,
+      "sha256": "4b77d0d73c53b101fe1a1b7e1801132b9953c8ff8fae788dd3a7c15c8f2abcf5",
+      "rgb_sha256": "fe2bf7853fdc82aa554290682c327776de81f7690ea897908c44a6114bf1973c",
+      "source_path": "raw/session-004/IMG_7811.MOV",
+      "source_sha256": "039f4d18a21806fe08f5b6ebb61906490346cf6dd0ba2f02a179410ef43be5c1",
+      "session_id": "session-004",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "HLG",
+      "color_conversion": "hlg1000-reinhard100-srgb-v1",
+      "annotation_status": "human_reviewed",
+      "review_id": "B081",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1812,
+            539,
+            1825,
+            548
+          ],
+          "center_xy": [
+            1818.5,
+            543.5
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0526_f000017",
+      "video_id": "IMG_0526",
+      "frame_index": 17,
+      "pts": 340,
+      "time_base": "1/600",
+      "timestamp_seconds": 0.5666666666666667,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0526/IMG_0526_f000017.webp",
+      "bytes": 4521050,
+      "sha256": "ca303d8889eff72d43ba0176507cb69f8b3fb9775f8d4f5b6500222b2008f18f",
+      "rgb_sha256": "1229b06bec4b5d575fd26fad331cb1732dd03ad576d2805affb07aa16bf129e3",
+      "source_path": "raw/session-003/IMG_0526.MOV",
+      "source_sha256": "33e66f9c977d5ccfb9dbb4230e318933723469c5d331b09b22222dcc77c9bcf1",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B001",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            2601.318115234375,
+            833.8323364257812,
+            2638.541015625,
+            875.5699462890625
+          ],
+          "center_xy": [
+            2619.9295654296875,
+            854.7011413574219
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0527_f000054",
+      "video_id": "IMG_0527",
+      "frame_index": 54,
+      "pts": 1080,
+      "time_base": "1/600",
+      "timestamp_seconds": 1.8,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000054.webp",
+      "bytes": 4502756,
+      "sha256": "6de5706e24cfdf9bc57f83443055d14b230cf2f7fb80806682afa001d10c198d",
+      "rgb_sha256": "1a951d6477165c5e6d51a57bc321e16b8d7c813e944095d845385b0c3ec74189",
+      "source_path": "raw/session-003/IMG_0527.MOV",
+      "source_sha256": "1bbe79a2810851a06ee25fe48f37436f7231159da80f8a3fb3c724a4fa03e204",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B005",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            2561.743896484375,
+            754.870849609375,
+            2592.493896484375,
+            776.2513427734375
+          ],
+          "center_xy": [
+            2577.118896484375,
+            765.5610961914062
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0527_f000068",
+      "video_id": "IMG_0527",
+      "frame_index": 68,
+      "pts": 1360,
+      "time_base": "1/600",
+      "timestamp_seconds": 2.2666666666666666,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000068.webp",
+      "bytes": 4434006,
+      "sha256": "46f494335a6b00924bd8d979f350788fe7271ff37cdd8546be49a95d7548320c",
+      "rgb_sha256": "7574f9ded0fd575c1bec874e70e955d4ec272eb91e5d94de87424ba4e6f8f489",
+      "source_path": "raw/session-003/IMG_0527.MOV",
+      "source_sha256": "1bbe79a2810851a06ee25fe48f37436f7231159da80f8a3fb3c724a4fa03e204",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B006",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            2209.71484375,
+            661.2076416015625,
+            2253.630126953125,
+            690.757568359375
+          ],
+          "center_xy": [
+            2231.6724853515625,
+            675.9826049804688
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0527_f000114",
+      "video_id": "IMG_0527",
+      "frame_index": 114,
+      "pts": 2280,
+      "time_base": "1/600",
+      "timestamp_seconds": 3.8,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000114.webp",
+      "bytes": 4400992,
+      "sha256": "6ff535c4f9272869b4ee3cb3c6eeb17fdb04e7d87932252f829b05eab0224660",
+      "rgb_sha256": "c8f116418373a515ee74ab39f1db43a6d6303667c0dac03ac95fed29b41eda51",
+      "source_path": "raw/session-003/IMG_0527.MOV",
+      "source_sha256": "1bbe79a2810851a06ee25fe48f37436f7231159da80f8a3fb3c724a4fa03e204",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B007",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1718.7540283203125,
+            756.2733764648438,
+            1767.4088134765625,
+            788.5753784179688
+          ],
+          "center_xy": [
+            1743.0814208984375,
+            772.4243774414062
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        },
+        {
+          "bbox_xyxy": [
+            1256.3582763671875,
+            932.8421630859375,
+            1281.94873046875,
+            952.8336181640625
+          ],
+          "center_xy": [
+            1269.1535034179688,
+            942.837890625
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0528_f000077",
+      "video_id": "IMG_0528",
+      "frame_index": 77,
+      "pts": 1540,
+      "time_base": "1/600",
+      "timestamp_seconds": 2.566666666666667,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000077.webp",
+      "bytes": 4744138,
+      "sha256": "9b08a6bd1aa19a49fc1dafbb2580cf5db67dd321a8a016bdbbdc776aefa6d898",
+      "rgb_sha256": "e5629cbbcea0883b81e9cc6896e7fffd96d6112a18470528108959d33cd67025",
+      "source_path": "raw/session-003/IMG_0528.MOV",
+      "source_sha256": "5779c1cdadbf580d83fe27ed2432b7368546b9174d534326e4433c9f4b90a3d8",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B011",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            2494.2509765625,
+            163.5873565673828,
+            2549.009033203125,
+            220.6668243408203
+          ],
+          "center_xy": [
+            2521.6300048828125,
+            192.12709045410156
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0528_f000116",
+      "video_id": "IMG_0528",
+      "frame_index": 116,
+      "pts": 2320,
+      "time_base": "1/600",
+      "timestamp_seconds": 3.8666666666666667,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000116.webp",
+      "bytes": 4261418,
+      "sha256": "8cc7448bfcfdf30111b384eddac97197231fa0ffc5b617022902881e17a1d2a8",
+      "rgb_sha256": "b34fd3009aa152f3ff50f93de397cc3e4953a9fe33fe711d4e8e64408d8dd692",
+      "source_path": "raw/session-003/IMG_0528.MOV",
+      "source_sha256": "5779c1cdadbf580d83fe27ed2432b7368546b9174d534326e4433c9f4b90a3d8",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B012",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            2606.716552734375,
+            200.75811767578125,
+            2667.240966796875,
+            255.56153869628906
+          ],
+          "center_xy": [
+            2636.978759765625,
+            228.15982818603516
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0528_f000171",
+      "video_id": "IMG_0528",
+      "frame_index": 171,
+      "pts": 3420,
+      "time_base": "1/600",
+      "timestamp_seconds": 5.7,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000171.webp",
+      "bytes": 4629362,
+      "sha256": "99dde30bedf625af930d863fe9677bdb80b56152f1843e54e1345b4458153c47",
+      "rgb_sha256": "2e0bc76816acb24d6ce24dd4168052a5df2b2b298d0890f8718be79b40d8fab9",
+      "source_path": "raw/session-003/IMG_0528.MOV",
+      "source_sha256": "5779c1cdadbf580d83fe27ed2432b7368546b9174d534326e4433c9f4b90a3d8",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B014",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            2464.431884765625,
+            485.640869140625,
+            2500.25146484375,
+            517.4039916992188
+          ],
+          "center_xy": [
+            2482.3416748046875,
+            501.5224304199219
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0528_f000197",
+      "video_id": "IMG_0528",
+      "frame_index": 197,
+      "pts": 3940,
+      "time_base": "1/600",
+      "timestamp_seconds": 6.566666666666666,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000197.webp",
+      "bytes": 4371534,
+      "sha256": "fe490036846a3f4bc9aae0a5d766992e78daa65931c0e9cbede887cb1c4acad0",
+      "rgb_sha256": "5de9eef9909f6b0e145ab3b87ee9997558ba892b3004515668adf258aba1ec5f",
+      "source_path": "raw/session-003/IMG_0528.MOV",
+      "source_sha256": "5779c1cdadbf580d83fe27ed2432b7368546b9174d534326e4433c9f4b90a3d8",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B015",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1756.7572021484375,
+            676.9684448242188,
+            1812.9215087890625,
+            742.0217895507812
+          ],
+          "center_xy": [
+            1784.83935546875,
+            709.4951171875
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0528_f000237",
+      "video_id": "IMG_0528",
+      "frame_index": 237,
+      "pts": 4740,
+      "time_base": "1/600",
+      "timestamp_seconds": 7.9,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000237.webp",
+      "bytes": 4654382,
+      "sha256": "3a98da5f2ed0ca24df84d56c2a4100f70c7822bfc2ed97fe4b325fd3dca3b8f3",
+      "rgb_sha256": "6c8127a1c1bc9f8c11a04835f2ae973091aa525537f58a5366d7786929ae1594",
+      "source_path": "raw/session-003/IMG_0528.MOV",
+      "source_sha256": "5779c1cdadbf580d83fe27ed2432b7368546b9174d534326e4433c9f4b90a3d8",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B016",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            2415.38525390625,
+            700.332275390625,
+            2449.06591796875,
+            726.500244140625
+          ],
+          "center_xy": [
+            2432.2255859375,
+            713.416259765625
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0528_f000261",
+      "video_id": "IMG_0528",
+      "frame_index": 261,
+      "pts": 5220,
+      "time_base": "1/600",
+      "timestamp_seconds": 8.7,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000261.webp",
+      "bytes": 4573054,
+      "sha256": "0dad0d4c94f11e9ac13c6fcf54570b0eb0e56d139d82b8aaa0207c4a68a9a798",
+      "rgb_sha256": "72cd946f207e432c91692ae82e358c089881b139e72470937f5de44671a89f19",
+      "source_path": "raw/session-003/IMG_0528.MOV",
+      "source_sha256": "5779c1cdadbf580d83fe27ed2432b7368546b9174d534326e4433c9f4b90a3d8",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B017",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            2202.718017578125,
+            779.5001220703125,
+            2245.92578125,
+            814.7779541015625
+          ],
+          "center_xy": [
+            2224.3218994140625,
+            797.1390380859375
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0528_f000416",
+      "video_id": "IMG_0528",
+      "frame_index": 416,
+      "pts": 8321,
+      "time_base": "1/600",
+      "timestamp_seconds": 13.868333333333334,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000416.webp",
+      "bytes": 4256700,
+      "sha256": "d8f2c7a6c680efc230c5c77a08403ce7a0978251f73c84c015cf69116249d1b2",
+      "rgb_sha256": "108cd50214ccdf58d6b53bdfc312f46c0c240e7673a508a6016f338190e8dbd9",
+      "source_path": "raw/session-003/IMG_0528.MOV",
+      "source_sha256": "5779c1cdadbf580d83fe27ed2432b7368546b9174d534326e4433c9f4b90a3d8",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B021",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            2955.92578125,
+            1012.10888671875,
+            2996.1015625,
+            1052.345703125
+          ],
+          "center_xy": [
+            2976.013671875,
+            1032.227294921875
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0529_f000033",
+      "video_id": "IMG_0529",
+      "frame_index": 33,
+      "pts": 660,
+      "time_base": "1/600",
+      "timestamp_seconds": 1.1,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0529/IMG_0529_f000033.webp",
+      "bytes": 4731034,
+      "sha256": "ff8d6c315e0f1851c91fc4df80a861e5df69baa94e945bf13666f207a75b594c",
+      "rgb_sha256": "100950f0c4cf672f966a679800890f954f0c1d8ceecfa3ec04f8e5227381fee6",
+      "source_path": "raw/session-003/IMG_0529.MOV",
+      "source_sha256": "f6ad462a953a3e54902949836e686e56e3504319a627ddeda07954f450c2e7ba",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B023",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            3074.991943359375,
+            639.5570678710938,
+            3140.851318359375,
+            703.8580322265625
+          ],
+          "center_xy": [
+            3107.921630859375,
+            671.7075500488281
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0529_f000066",
+      "video_id": "IMG_0529",
+      "frame_index": 66,
+      "pts": 1320,
+      "time_base": "1/600",
+      "timestamp_seconds": 2.2,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0529/IMG_0529_f000066.webp",
+      "bytes": 4836354,
+      "sha256": "cc96578fb9348247869a6dbd48c792084b3d04a93edfa0c7c9d7e64b6db1ed36",
+      "rgb_sha256": "784bf158fb0b42d62c5a29fe9e8e6bacc8e589c579c26b3930ea7ed060b765f8",
+      "source_path": "raw/session-003/IMG_0529.MOV",
+      "source_sha256": "f6ad462a953a3e54902949836e686e56e3504319a627ddeda07954f450c2e7ba",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B024",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            939.3394775390625,
+            710.4530029296875,
+            968.6158447265625,
+            739.6536254882812
+          ],
+          "center_xy": [
+            953.9776611328125,
+            725.0533142089844
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0529_f000111",
+      "video_id": "IMG_0529",
+      "frame_index": 111,
+      "pts": 2220,
+      "time_base": "1/600",
+      "timestamp_seconds": 3.7,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0529/IMG_0529_f000111.webp",
+      "bytes": 4688476,
+      "sha256": "6462eb3a4b32a51f7908cf99f23a95d2672eccb418f2c15d5e1994667a7be774",
+      "rgb_sha256": "fdefce9746f6b1c4d401e99102ddea481610c4a3d984d7499a8eba97343cc0f3",
+      "source_path": "raw/session-003/IMG_0529.MOV",
+      "source_sha256": "f6ad462a953a3e54902949836e686e56e3504319a627ddeda07954f450c2e7ba",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B025",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            2325.535400390625,
+            198.16094970703125,
+            2412.33984375,
+            269.799072265625
+          ],
+          "center_xy": [
+            2368.9376220703125,
+            233.98001098632812
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0529_f000157",
+      "video_id": "IMG_0529",
+      "frame_index": 157,
+      "pts": 3140,
+      "time_base": "1/600",
+      "timestamp_seconds": 5.233333333333333,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0529/IMG_0529_f000157.webp",
+      "bytes": 4846328,
+      "sha256": "32ede387201d441384aff3326578586c84e2b2984232b981534d62402df26735",
+      "rgb_sha256": "db1ae14d8d2f4ec1108d885cc7dd42b294dc09cc30f0dd1de729c2cfafd6441c",
+      "source_path": "raw/session-003/IMG_0529.MOV",
+      "source_sha256": "f6ad462a953a3e54902949836e686e56e3504319a627ddeda07954f450c2e7ba",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B026",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            3697.259765625,
+            926.3046264648438,
+            3773.958984375,
+            990.7125244140625
+          ],
+          "center_xy": [
+            3735.609375,
+            958.5085754394531
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0529_f000243",
+      "video_id": "IMG_0529",
+      "frame_index": 243,
+      "pts": 4860,
+      "time_base": "1/600",
+      "timestamp_seconds": 8.1,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0529/IMG_0529_f000243.webp",
+      "bytes": 4868518,
+      "sha256": "dfacce7eff7dda6af42fed9394131db77102d0700f8fb2fa386dfe68c3bfb3df",
+      "rgb_sha256": "22cf175748678d588d8f685c94e1632b46c8bfd4787a90dc9b2d1943fd7c6870",
+      "source_path": "raw/session-003/IMG_0529.MOV",
+      "source_sha256": "f6ad462a953a3e54902949836e686e56e3504319a627ddeda07954f450c2e7ba",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B029",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1396.3326416015625,
+            378.1013488769531,
+            1437.18603515625,
+            409.0963439941406
+          ],
+          "center_xy": [
+            1416.7593383789062,
+            393.5988464355469
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0529_f000304",
+      "video_id": "IMG_0529",
+      "frame_index": 304,
+      "pts": 6081,
+      "time_base": "1/600",
+      "timestamp_seconds": 10.135,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0529/IMG_0529_f000304.webp",
+      "bytes": 4594734,
+      "sha256": "0b7fe53ec290472c977b19a1d0c2906ec6fb34548e3e7ce0ebc330256113cdff",
+      "rgb_sha256": "eb9926154170d38f809141b8e4c09d02d8774490a74a2f678a8f290b0258648f",
+      "source_path": "raw/session-003/IMG_0529.MOV",
+      "source_sha256": "f6ad462a953a3e54902949836e686e56e3504319a627ddeda07954f450c2e7ba",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B031",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            2069.83154296875,
+            647.7916870117188,
+            2111.7978515625,
+            685.7604370117188
+          ],
+          "center_xy": [
+            2090.814697265625,
+            666.7760620117188
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0529_f000385",
+      "video_id": "IMG_0529",
+      "frame_index": 385,
+      "pts": 7701,
+      "time_base": "1/600",
+      "timestamp_seconds": 12.835,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0529/IMG_0529_f000385.webp",
+      "bytes": 4817036,
+      "sha256": "abbd16dfb4c63121b4a567d46bf2713c676c64458685afd123b92f339a6aa7d3",
+      "rgb_sha256": "b658fa0e3b88e55cc3d0bff311f720b5a9a3adbbc62329611df54c3b15d6929e",
+      "source_path": "raw/session-003/IMG_0529.MOV",
+      "source_sha256": "f6ad462a953a3e54902949836e686e56e3504319a627ddeda07954f450c2e7ba",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B033",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1036.3780517578125,
+            497.9447937011719,
+            1090.4088134765625,
+            549.61474609375
+          ],
+          "center_xy": [
+            1063.3934326171875,
+            523.7797698974609
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0530_f000021",
+      "video_id": "IMG_0530",
+      "frame_index": 21,
+      "pts": 420,
+      "time_base": "1/600",
+      "timestamp_seconds": 0.7,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0530/IMG_0530_f000021.webp",
+      "bytes": 4947856,
+      "sha256": "c618edd9d3770eccbce17d176a09b3169ca7426619835a3e67422c4e99de7a00",
+      "rgb_sha256": "7d44f642093104ee95d717aefefcb46efde39ed927b915728cff3c4b08ede5b6",
+      "source_path": "raw/session-003/IMG_0530.MOV",
+      "source_sha256": "82adebfd22b7a1f7c96530a34f4540d63aa6954f089c4115705241f784d72f89",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B036",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1234.09765625,
+            603.6773681640625,
+            1304.55224609375,
+            645.11376953125
+          ],
+          "center_xy": [
+            1269.324951171875,
+            624.3955688476562
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0530_f000045",
+      "video_id": "IMG_0530",
+      "frame_index": 45,
+      "pts": 900,
+      "time_base": "1/600",
+      "timestamp_seconds": 1.5,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0530/IMG_0530_f000045.webp",
+      "bytes": 4899650,
+      "sha256": "979e3f056a5873abbca3272a9ba0cae0342f8cb2849ae6d65d3187a35e3be0a2",
+      "rgb_sha256": "eeda379d39742421ddcfdc1f293c92b67bd3adcf72e687c63cb0daf47b799898",
+      "source_path": "raw/session-003/IMG_0530.MOV",
+      "source_sha256": "82adebfd22b7a1f7c96530a34f4540d63aa6954f089c4115705241f784d72f89",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B037",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1924.865966796875,
+            490.8394775390625,
+            1972.1492919921875,
+            528.7886352539062
+          ],
+          "center_xy": [
+            1948.5076293945312,
+            509.8140563964844
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0531_f000022",
+      "video_id": "IMG_0531",
+      "frame_index": 22,
+      "pts": 440,
+      "time_base": "1/600",
+      "timestamp_seconds": 0.7333333333333333,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0531/IMG_0531_f000022.webp",
+      "bytes": 4998266,
+      "sha256": "000a0d089618af566fb476fcb025c77e064cbab3412464c910816a4bf4562a7d",
+      "rgb_sha256": "9af2e77f9f8d170824e23b583e362c606b1587fe0fcac110b537503f71a00dc4",
+      "source_path": "raw/session-003/IMG_0531.MOV",
+      "source_sha256": "ca9ee83cf1b8fcc842d09dde94c22fab4a741cadece8ff40d6fe4fc8647344bd",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B041",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1876.1077880859375,
+            883.3154296875,
+            1935.2786865234375,
+            931.3787841796875
+          ],
+          "center_xy": [
+            1905.6932373046875,
+            907.3471069335938
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0531_f000050",
+      "video_id": "IMG_0531",
+      "frame_index": 50,
+      "pts": 1000,
+      "time_base": "1/600",
+      "timestamp_seconds": 1.6666666666666667,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0531/IMG_0531_f000050.webp",
+      "bytes": 4911290,
+      "sha256": "5ce870ef88216b57607ba4addaf22d4eb0da1fb7c5850104de260263ed666802",
+      "rgb_sha256": "d69ea08a621e685f3c499aa4d665da912ea27ce2f7c4f57550ffd3831b396689",
+      "source_path": "raw/session-003/IMG_0531.MOV",
+      "source_sha256": "ca9ee83cf1b8fcc842d09dde94c22fab4a741cadece8ff40d6fe4fc8647344bd",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B042",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1345.1280517578125,
+            238.20286560058594,
+            1403.60498046875,
+            285.5670166015625
+          ],
+          "center_xy": [
+            1374.3665161132812,
+            261.8849411010742
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0531_f000079",
+      "video_id": "IMG_0531",
+      "frame_index": 79,
+      "pts": 1580,
+      "time_base": "1/600",
+      "timestamp_seconds": 2.6333333333333333,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0531/IMG_0531_f000079.webp",
+      "bytes": 4996676,
+      "sha256": "aefcf78e652beeb264776ffa271b0919654f8a9994db5eca60c70a839b55a574",
+      "rgb_sha256": "3205e729e6d3660d4c025037572485a2fb1323bcdff203a8ab7f2dc0dede963c",
+      "source_path": "raw/session-003/IMG_0531.MOV",
+      "source_sha256": "ca9ee83cf1b8fcc842d09dde94c22fab4a741cadece8ff40d6fe4fc8647344bd",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B043",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1240.431884765625,
+            858.7200317382812,
+            1279.4520263671875,
+            894.90478515625
+          ],
+          "center_xy": [
+            1259.9419555664062,
+            876.8124084472656
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0531_f000081",
+      "video_id": "IMG_0531",
+      "frame_index": 81,
+      "pts": 1620,
+      "time_base": "1/600",
+      "timestamp_seconds": 2.7,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0531/IMG_0531_f000081.webp",
+      "bytes": 4936900,
+      "sha256": "323e43b6cb8ab2399d23e8a626845c173749114f0db18141386e288b28568724",
+      "rgb_sha256": "70f08067c6dce258967d46644afaa0c447a5a0c3b21d8772523ae0a30f0b954a",
+      "source_path": "raw/session-003/IMG_0531.MOV",
+      "source_sha256": "ca9ee83cf1b8fcc842d09dde94c22fab4a741cadece8ff40d6fe4fc8647344bd",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B044",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1248.379638671875,
+            850.9354248046875,
+            1290.0863037109375,
+            883.6188354492188
+          ],
+          "center_xy": [
+            1269.2329711914062,
+            867.2771301269531
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0532_f000081",
+      "video_id": "IMG_0532",
+      "frame_index": 81,
+      "pts": 1620,
+      "time_base": "1/600",
+      "timestamp_seconds": 2.7,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0532/IMG_0532_f000081.webp",
+      "bytes": 4896554,
+      "sha256": "5dbd87af01dc0413f90502d1bb4fc41faabbe0df4068cf25d6fb4a1af395db5c",
+      "rgb_sha256": "d363575588ae0a44ba124f7dd073f2af310bf0413269766b501285124df8c646",
+      "source_path": "raw/session-003/IMG_0532.MOV",
+      "source_sha256": "6841d46f1bd9a38180cd22e3916b95dbcb88323177543ba8155d522cca636d83",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B048",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1458.7042236328125,
+            588.33447265625,
+            1501.8599853515625,
+            641.6683349609375
+          ],
+          "center_xy": [
+            1480.2821044921875,
+            615.0014038085938
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_0532_f000118",
+      "video_id": "IMG_0532",
+      "frame_index": 118,
+      "pts": 2360,
+      "time_base": "1/600",
+      "timestamp_seconds": 3.933333333333333,
+      "width": 3840,
+      "height": 2160,
+      "path": "data/frames/all-frames-v1/session-003/IMG_0532/IMG_0532_f000118.webp",
+      "bytes": 4700608,
+      "sha256": "e3542f3c9aed6351527d89d93b2ea9acd956b4f4431f6b577d0939a3a84f17d2",
+      "rgb_sha256": "940da1a02f4dfc9101395cb39ad458c40a40d7b81c2c1031e4ec64aaf44dcb2a",
+      "source_path": "raw/session-003/IMG_0532.MOV",
+      "source_sha256": "6841d46f1bd9a38180cd22e3916b95dbcb88323177543ba8155d522cca636d83",
+      "session_id": "session-003",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "SDR",
+      "color_conversion": "original-SDR-RGB24",
+      "annotation_status": "human_reviewed",
+      "review_id": "B049",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            377.11065673828125,
+            537.243408203125,
+            426.3690490722656,
+            579.135009765625
+          ],
+          "center_xy": [
+            401.73985290527344,
+            558.189208984375
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_7807_f000003",
+      "video_id": "IMG_7807",
+      "frame_index": 3,
+      "pts": 60,
+      "time_base": "1/600",
+      "timestamp_seconds": 0.1,
+      "width": 1920,
+      "height": 1080,
+      "path": "data/frames/all-frames-v1/session-004/IMG_7807/IMG_7807_f000003.webp",
+      "bytes": 1270386,
+      "sha256": "e542fd53d7878fa031f3e63bd982aaa67f84de8ea13a7f700929323c07317aa3",
+      "rgb_sha256": "e7fdd18e3d28efd2c5a766e12af48b73ba0a45b231ba6d49b773f0485064d4ea",
+      "source_path": "raw/session-004/IMG_7807.MOV",
+      "source_sha256": "436b194046c31a17b30445b9547f6c81476cd3d428ef1210b0f43d32a86bb2c9",
+      "session_id": "session-004",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "HLG",
+      "color_conversion": "hlg1000-reinhard100-srgb-v1",
+      "annotation_status": "human_reviewed",
+      "review_id": "B051",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1013.5582275390625,
+            425.4895935058594,
+            1034.830078125,
+            446.1334533691406
+          ],
+          "center_xy": [
+            1024.1941528320312,
+            435.8115234375
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_7807_f000096",
+      "video_id": "IMG_7807",
+      "frame_index": 96,
+      "pts": 1922,
+      "time_base": "1/600",
+      "timestamp_seconds": 3.203333333333333,
+      "width": 1920,
+      "height": 1080,
+      "path": "data/frames/all-frames-v1/session-004/IMG_7807/IMG_7807_f000096.webp",
+      "bytes": 1293062,
+      "sha256": "4fa9f6cbbedfbbb545948b3c46a95e1143bcd6e5b57cae4806ac2aa8c98bee60",
+      "rgb_sha256": "c0b8a58f3ce5ac0d37d784456a1ebbb6eec97b0a3cd15144b286c45ebaa73478",
+      "source_path": "raw/session-004/IMG_7807.MOV",
+      "source_sha256": "436b194046c31a17b30445b9547f6c81476cd3d428ef1210b0f43d32a86bb2c9",
+      "session_id": "session-004",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "HLG",
+      "color_conversion": "hlg1000-reinhard100-srgb-v1",
+      "annotation_status": "human_reviewed",
+      "review_id": "B053",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            814.29052734375,
+            573.5654296875,
+            870.275390625,
+            629.877685546875
+          ],
+          "center_xy": [
+            842.282958984375,
+            601.7215576171875
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_7808_f000220",
+      "video_id": "IMG_7808",
+      "frame_index": 220,
+      "pts": 4404,
+      "time_base": "1/600",
+      "timestamp_seconds": 7.34,
+      "width": 1920,
+      "height": 1080,
+      "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000220.webp",
+      "bytes": 1415528,
+      "sha256": "eb72a089c5fe237a39b842edfb7a8439d0196f92da3815965a91df76965c2e8d",
+      "rgb_sha256": "cee825584594c7ef5f40ff5276ca8722c0e6a06f3bc46852578dbf9d83b1b271",
+      "source_path": "raw/session-004/IMG_7808.MOV",
+      "source_sha256": "d7753f2b7b86d77044b7574c43c6a520db463e0536a584b91414cab4d90974f3",
+      "session_id": "session-004",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "HLG",
+      "color_conversion": "hlg1000-reinhard100-srgb-v1",
+      "annotation_status": "human_reviewed",
+      "review_id": "B060",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1084.5140380859375,
+            270.528564453125,
+            1112.69287109375,
+            291.2509460449219
+          ],
+          "center_xy": [
+            1098.6034545898438,
+            280.88975524902344
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_7808_f000288",
+      "video_id": "IMG_7808",
+      "frame_index": 288,
+      "pts": 5765,
+      "time_base": "1/600",
+      "timestamp_seconds": 9.608333333333333,
+      "width": 1920,
+      "height": 1080,
+      "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000288.webp",
+      "bytes": 1257116,
+      "sha256": "cc0f063798a243fa31dd1d8b4457b3273e3233786fa4ccdf395fd951c95dc4fd",
+      "rgb_sha256": "f8adb264e554e87f22322b2603b48f80d72e6969598a768fd58da29c409e2453",
+      "source_path": "raw/session-004/IMG_7808.MOV",
+      "source_sha256": "d7753f2b7b86d77044b7574c43c6a520db463e0536a584b91414cab4d90974f3",
+      "session_id": "session-004",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "HLG",
+      "color_conversion": "hlg1000-reinhard100-srgb-v1",
+      "annotation_status": "human_reviewed",
+      "review_id": "B062",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            930.7168579101562,
+            457.4934997558594,
+            973.7755737304688,
+            492.7550354003906
+          ],
+          "center_xy": [
+            952.2462158203125,
+            475.124267578125
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_7809_f000004",
+      "video_id": "IMG_7809",
+      "frame_index": 4,
+      "pts": 80,
+      "time_base": "1/600",
+      "timestamp_seconds": 0.13333333333333333,
+      "width": 1920,
+      "height": 1080,
+      "path": "data/frames/all-frames-v1/session-004/IMG_7809/IMG_7809_f000004.webp",
+      "bytes": 1225218,
+      "sha256": "04a9d5a2a1ce60c9b714147fc15b2399b976eb818a7553fa20b9e3409a2d9e29",
+      "rgb_sha256": "8f8a297b7f2caf90ebdc76b5350ea6524d321df5d868e564dc798a4fea87c6b4",
+      "source_path": "raw/session-004/IMG_7809.MOV",
+      "source_sha256": "1809ae8074ad03287e107574f81ab79250b59f23e1f39dc67eb4f16137af4a19",
+      "session_id": "session-004",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "HLG",
+      "color_conversion": "hlg1000-reinhard100-srgb-v1",
+      "annotation_status": "human_reviewed",
+      "review_id": "B065",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            346.6453857421875,
+            570.8479614257812,
+            394.2198486328125,
+            604.5059814453125
+          ],
+          "center_xy": [
+            370.4326171875,
+            587.6769714355469
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_7809_f000071",
+      "video_id": "IMG_7809",
+      "frame_index": 71,
+      "pts": 1421,
+      "time_base": "1/600",
+      "timestamp_seconds": 2.368333333333333,
+      "width": 1920,
+      "height": 1080,
+      "path": "data/frames/all-frames-v1/session-004/IMG_7809/IMG_7809_f000071.webp",
+      "bytes": 1348330,
+      "sha256": "13a7aa6e9eb50c33a2015d76f7c898042742fd70c2ce28d28b9d9f31ff947196",
+      "rgb_sha256": "856ff965042e6595b59db83f9f7725de99be772b24249b992056c6579364be6b",
+      "source_path": "raw/session-004/IMG_7809.MOV",
+      "source_sha256": "1809ae8074ad03287e107574f81ab79250b59f23e1f39dc67eb4f16137af4a19",
+      "session_id": "session-004",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "HLG",
+      "color_conversion": "hlg1000-reinhard100-srgb-v1",
+      "annotation_status": "human_reviewed",
+      "review_id": "B066",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1050.5712890625,
+            404.30804443359375,
+            1078.8231201171875,
+            421.2712097167969
+          ],
+          "center_xy": [
+            1064.6972045898438,
+            412.7896270751953
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_7809_f000131",
+      "video_id": "IMG_7809",
+      "frame_index": 131,
+      "pts": 2622,
+      "time_base": "1/600",
+      "timestamp_seconds": 4.37,
+      "width": 1920,
+      "height": 1080,
+      "path": "data/frames/all-frames-v1/session-004/IMG_7809/IMG_7809_f000131.webp",
+      "bytes": 1299258,
+      "sha256": "63e51cd8fd45cf5fd2c84ef4ba9fd7a415a1a533ffbb842743d4afaeae118195",
+      "rgb_sha256": "2b86898580d1231fc928c01da451e76900485bdfc682a50cfab436eb130b2520",
+      "source_path": "raw/session-004/IMG_7809.MOV",
+      "source_sha256": "1809ae8074ad03287e107574f81ab79250b59f23e1f39dc67eb4f16137af4a19",
+      "session_id": "session-004",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "HLG",
+      "color_conversion": "hlg1000-reinhard100-srgb-v1",
+      "annotation_status": "human_reviewed",
+      "review_id": "B068",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1649.947998046875,
+            517.5571899414062,
+            1668.945556640625,
+            531.3677368164062
+          ],
+          "center_xy": [
+            1659.44677734375,
+            524.4624633789062
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_7809_f000209",
+      "video_id": "IMG_7809",
+      "frame_index": 209,
+      "pts": 4183,
+      "time_base": "1/600",
+      "timestamp_seconds": 6.971666666666667,
+      "width": 1920,
+      "height": 1080,
+      "path": "data/frames/all-frames-v1/session-004/IMG_7809/IMG_7809_f000209.webp",
+      "bytes": 1403978,
+      "sha256": "2b720d2d29b1e1b139b9b545310fca9c2f33fc3ff08d469874b47a87b8394ce5",
+      "rgb_sha256": "5442296a648dc08b75cd9d54f8290906ceec89f994b545924c82017d3e2d5a70",
+      "source_path": "raw/session-004/IMG_7809.MOV",
+      "source_sha256": "1809ae8074ad03287e107574f81ab79250b59f23e1f39dc67eb4f16137af4a19",
+      "session_id": "session-004",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "HLG",
+      "color_conversion": "hlg1000-reinhard100-srgb-v1",
+      "annotation_status": "human_reviewed",
+      "review_id": "B069",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1833.53369140625,
+            557.3764038085938,
+            1850.046875,
+            569.8779296875
+          ],
+          "center_xy": [
+            1841.790283203125,
+            563.6271667480469
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_7810_f000019",
+      "video_id": "IMG_7810",
+      "frame_index": 19,
+      "pts": 380,
+      "time_base": "1/600",
+      "timestamp_seconds": 0.6333333333333333,
+      "width": 1920,
+      "height": 1080,
+      "path": "data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000019.webp",
+      "bytes": 1387796,
+      "sha256": "6eee8dd29ba8348bbd9064dfac4646d5527c7960a9a67611309251612a421987",
+      "rgb_sha256": "a216513ebe85301d4db989e7ba54f51baf117b114c7c377b5abc5dc0f92f4bff",
+      "source_path": "raw/session-004/IMG_7810.MOV",
+      "source_sha256": "bc1fba1355f938ac0af741d3f04b65097574685aa223c8385ed23cad66a53a5d",
+      "session_id": "session-004",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "HLG",
+      "color_conversion": "hlg1000-reinhard100-srgb-v1",
+      "annotation_status": "human_reviewed",
+      "review_id": "B070",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            296.40380859375,
+            488.6715087890625,
+            320.5411376953125,
+            507.39239501953125
+          ],
+          "center_xy": [
+            308.47247314453125,
+            498.0319519042969
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_7812_f000068",
+      "video_id": "IMG_7812",
+      "frame_index": 68,
+      "pts": 1361,
+      "time_base": "1/600",
+      "timestamp_seconds": 2.2683333333333335,
+      "width": 1920,
+      "height": 1080,
+      "path": "data/frames/all-frames-v1/session-004/IMG_7812/IMG_7812_f000068.webp",
+      "bytes": 1428698,
+      "sha256": "077338aee22b20b0f89fd73ce945e4a702d9c3f044535357233006deac2d0437",
+      "rgb_sha256": "c185905ce1577c1e23b92a0bb803e1cc28a7151d2c2e792b1ea2169311ee27ef",
+      "source_path": "raw/session-004/IMG_7812.MOV",
+      "source_sha256": "66284677ef5841f6e6569cf139ffb23c7a7b54d549e6e6e4c510c2e05757e6f1",
+      "session_id": "session-004",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "HLG",
+      "color_conversion": "hlg1000-reinhard100-srgb-v1",
+      "annotation_status": "human_reviewed",
+      "review_id": "B084",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1192.251708984375,
+            620.13525390625,
+            1207.029541015625,
+            643.2163696289062
+          ],
+          "center_xy": [
+            1199.640625,
+            631.6758117675781
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_7812_f000096",
+      "video_id": "IMG_7812",
+      "frame_index": 96,
+      "pts": 1922,
+      "time_base": "1/600",
+      "timestamp_seconds": 3.203333333333333,
+      "width": 1920,
+      "height": 1080,
+      "path": "data/frames/all-frames-v1/session-004/IMG_7812/IMG_7812_f000096.webp",
+      "bytes": 1246764,
+      "sha256": "8a9f52e858ecf320d59f43d3a43e1de82ef008985e6db67d0966335348b97a4d",
+      "rgb_sha256": "ffd6c10ce7b117cf085cbfd13adeb704f78c1611edcbe7e0399b5e3939c74aea",
+      "source_path": "raw/session-004/IMG_7812.MOV",
+      "source_sha256": "66284677ef5841f6e6569cf139ffb23c7a7b54d549e6e6e4c510c2e05757e6f1",
+      "session_id": "session-004",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "HLG",
+      "color_conversion": "hlg1000-reinhard100-srgb-v1",
+      "annotation_status": "human_reviewed",
+      "review_id": "B085",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1111.361083984375,
+            457.6619567871094,
+            1129.239501953125,
+            471.7072448730469
+          ],
+          "center_xy": [
+            1120.30029296875,
+            464.6846008300781
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_7814_f000000",
+      "video_id": "IMG_7814",
+      "frame_index": 0,
+      "pts": 0,
+      "time_base": "1/600",
+      "timestamp_seconds": 0.0,
+      "width": 1920,
+      "height": 1080,
+      "path": "data/frames/all-frames-v1/session-004/IMG_7814/IMG_7814_f000000.webp",
+      "bytes": 1410132,
+      "sha256": "8689ffe25459839fb5603a3af0e8ffe61febab25387e2da6c5f8e8bea4079979",
+      "rgb_sha256": "34f2404d9e4c9b2d92f2c982a4e2c0eda953f5c703880520ad7649548acf2984",
+      "source_path": "raw/session-004/IMG_7814.MOV",
+      "source_sha256": "cbaf407378cc104bdd5c64a05921afd1e51355f1af765745c38cbc206d07fd5a",
+      "session_id": "session-004",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "HLG",
+      "color_conversion": "hlg1000-reinhard100-srgb-v1",
+      "annotation_status": "human_reviewed",
+      "review_id": "B095",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1595.217529296875,
+            559.4379272460938,
+            1610.90087890625,
+            575.286376953125
+          ],
+          "center_xy": [
+            1603.0592041015625,
+            567.3621520996094
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_7814_f000082",
+      "video_id": "IMG_7814",
+      "frame_index": 82,
+      "pts": 1641,
+      "time_base": "1/600",
+      "timestamp_seconds": 2.735,
+      "width": 1920,
+      "height": 1080,
+      "path": "data/frames/all-frames-v1/session-004/IMG_7814/IMG_7814_f000082.webp",
+      "bytes": 1403286,
+      "sha256": "d06c2cc31131c339973c804e8e5d94993e8d70ecb5fa9ebfad23f1916f1cbc43",
+      "rgb_sha256": "250636e448e09350c60d3ff2469c351cab9f85ff9755b57e540efab2ef2ff564",
+      "source_path": "raw/session-004/IMG_7814.MOV",
+      "source_sha256": "cbaf407378cc104bdd5c64a05921afd1e51355f1af765745c38cbc206d07fd5a",
+      "session_id": "session-004",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "HLG",
+      "color_conversion": "hlg1000-reinhard100-srgb-v1",
+      "annotation_status": "human_reviewed",
+      "review_id": "B097",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1641.8310546875,
+            282.9584655761719,
+            1662.3505859375,
+            306.5672912597656
+          ],
+          "center_xy": [
+            1652.0908203125,
+            294.76287841796875
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    },
+    {
+      "frame_id": "IMG_7814_f000141",
+      "video_id": "IMG_7814",
+      "frame_index": 141,
+      "pts": 2822,
+      "time_base": "1/600",
+      "timestamp_seconds": 4.703333333333333,
+      "width": 1920,
+      "height": 1080,
+      "path": "data/frames/all-frames-v1/session-004/IMG_7814/IMG_7814_f000141.webp",
+      "bytes": 1450346,
+      "sha256": "b3b3f8b328e9e57d42b1e2bf6b81f8bcb41ae92d50ea0e8af3bd7769341e28d3",
+      "rgb_sha256": "9c405c9d7d31371f6169cb4b981daac03a55044a36a391c49513b5b31d13c81d",
+      "source_path": "raw/session-004/IMG_7814.MOV",
+      "source_sha256": "cbaf407378cc104bdd5c64a05921afd1e51355f1af765745c38cbc206d07fd5a",
+      "session_id": "session-004",
+      "source_split": "unassigned",
+      "split": "unassigned",
+      "source_domain": "HLG",
+      "color_conversion": "hlg1000-reinhard100-srgb-v1",
+      "annotation_status": "human_reviewed",
+      "review_id": "B098",
+      "objects": [
+        {
+          "bbox_xyxy": [
+            1046.524169921875,
+            555.9970703125,
+            1064.2584228515625,
+            577.3737182617188
+          ],
+          "center_xy": [
+            1055.3912963867188,
+            566.6853942871094
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "ball_state": "visible",
+      "review_decision": "accepted_boxes_unchanged",
+      "reviewer": "User (explicit confirmation in this chat)",
+      "review_date": "2026-12-06",
+      "review_method": "explicit_chat_confirmation",
+      "approved_fields": [
+        "objects"
+      ],
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "local_illumination_impairment": null,
+      "artifact_regions": null,
+      "artifact_flags_human_reviewed": false,
+      "complete_frame_checked": false,
+      "label_scope": "selected_reference_only",
+      "deferred": false,
+      "second_review": null,
+      "eligible_for_scoring": false,
+      "proposal_source": {
+        "path": "workspaces/illumination/experiments/broader100-review-v1/review-selection.json",
+        "sha256": "3c0a2beeb44b6fcd7071d62e4623dd8d93e298cb03aff185b74fb427c5c8f590"
+      }
+    }
+  ],
+  "sessions": {
+    "session-003": 43,
+    "session-004": 29
+  },
+  "clips": 15,
+  "labels_path": "data/annotations/broader100-review-v1/review-1.json",
+  "labels_sha256": "3a5b7c4462b3229a478a90fd8c664a0cfbf2cc9ed2def9b9340c7f0821cf9e29",
+  "confirmation_record_sha256": "38eda023adbae1b114dfd91a1cf410f1844d575210b9677c62b176da583bf2f6",
+  "prior_config_record_sha256": "e3cf9e3df87139c14974abed5cf1b73d192b37a91943c22a4dde6edab53b5f52",
+  "source_hashes": {
+    "configs/all-frames-v1.yaml": "f8b1de4eb9c7f655d909f8d020f64b8bc779a4fd88ba92b6091d8b778811ec27",
+    "configs/detector.yaml": "e4303cb5808255a03f6372873a9c6e969e5dd85751c745d380365cebc1044534",
+    "configs/development.yaml": "f78fa9603d5f64d42d3e724b74fd671bf33ede76eac24ba90abcbe45c17654d4",
+    "configs/identity.yaml": "7a64e6173f517a91de11a30cce5364133fc872366cecc5f9b644acf63f3d882c",
+    "models/flare7kpp-uformer.json": "15e6901f23bde3e6b14ba595dd3efc0c739bdb4e321c33e4a30e548c88069b81",
+    "models/yolo11n.json": "9075c501f6e88301acd84bdb3f15415c0caaae7f1bc317db15bf6ff1b736f99b",
+    "pyproject.toml": "98cdb71e4250e602dff7cd4acb2e51f5160d6d3c6d9fe7c02fd3165777c4df49",
+    "scripts/apply_eleven_review.py": "1b7a5284f9e0f3e18f751dd42bb3c07d1266530e93747c72c7d42f93e2df6d05",
+    "scripts/apply_seven100_review.py": "1cc9619311d24bffb897ac07d04048c645f1019039cb23ee58c5d53873792861",
+    "scripts/build_annotation_eleven.py": "ca0c422f0cd768fa1b64548dc9dd06df8ea89828a6dcecd8225860a3b8375d08",
+    "scripts/build_annotation_seven.py": "2ff861daac635fb28f422c2939c7995cb0dbc079686b8b03c8afb2412c8f7cf5",
+    "scripts/build_frame_archive_index.py": "350dd02ceab2ff9d943abbdd385ac2d4f082536514533439e6dc51679ed6ee2a",
+    "scripts/build_html_index.py": "308540227ec2addb63fc2415a0646f9744dd5bf5e57e261c2d92adeff19ac055",
+    "scripts/build_labbook.py": "680660225a4ad69a71fb7ff3ddb2e1b42cb86a6f8c0abf957ab06ff487dac6ce",
+    "scripts/check_repository.py": "f23e68142842abf1d6eaa95b8ad9eb6bd61ba80bee8688164c145f86c481ee19",
+    "scripts/prepare_annotation_eleven.py": "0f781106127cc7333b1105e8e7a5357840eb6f59059a212d243a9062e3b2dfdf",
+    "scripts/prepare_annotation_seven.py": "25718901648775ed8a6aecce3f5e255fe682059bdf4cc86930fa23ea4f830120",
+    "scripts/prepare_hf_dataset.py": "1b5a25bc420ab3bbb310f2a78042b22c03f800b589c096442baff262dcd684db",
+    "scripts/run_development_baselines.py": "cca24f32cd9359f15705a794b73cd306f220371ab2e90a8f9e792ae6ec41b22e",
+    "scripts/score_seven100.py": "a4326b79ab4a6693a2ff3273bb386411188e4606ef14bd333ca50ba8ec289a9c",
+    "src/ece253/__init__.py": "e3d9dffc0cf82665267cfec1f92081f564853f75cddfa1050c44d1661476cc5f",
+    "src/ece253/annotations.py": "5542531a48b0cb4bcdfec1dfa58120492f1f67da3c7c6271475ba03014dee5ac",
+    "src/ece253/cli.py": "6d5810a27b3dc3c8f63f99881fa0ae10a1e2ad4022ae3f8696d1822c14eaf6ea",
+    "src/ece253/color.py": "f0fd6aadb5ea2343f1c32fb27b60752ab6c28cf7df4a5841affc0fb5fa70a095",
+    "src/ece253/data.py": "f8f1d82bb33e425c298d9daae3cc4f5d586a411c51a0955e66eeb3abd53d6882",
+    "src/ece253/detector.py": "bec142f441f4d16cd8c0425a5ab104f247b15d1b4c963c0e393703cffa834d97",
+    "src/ece253/diagnostics.py": "a125e2336dae978db6955b296c010f3647efc54d8cc1dec99ca10466428c3a66",
+    "src/ece253/evaluation.py": "e4c81777d94b2b4efd73b917cc024dbb0ef3bf37181ef6f660e746c7333d1277",
+    "src/ece253/frame_archive.py": "575d1129f12935e660edc7d58f6f505c5a3c0c210755584dd90eae3639e3d67d",
+    "src/ece253/frame_inspection.py": "1eb4904c908c1d98e7fd92836606d9b6c65eb66a1f68445b13bd054f5c4da544",
+    "src/ece253/pipeline.py": "51034c7081c666a2dc65e4a2f93bf30b5f6a87524cf1116ae7b53c513bd5100c",
+    "src/ece253/processing.py": "ff57d444e86f363c1618ce807f58cabf362be77d5358cee1229ad77ac74b454d",
+    "src/ece253/video.py": "e45f6b921c0b916809167b13c50f20511bb08025f78ca2e0ea5c50464906708b",
+    "uv.lock": "77af5a57c00a110c59078fe89d28c0159823ae12a61690067f28a36c76047bff",
+    "workspaces/contrast/__init__.py": "860cc4452d551183ed80f3e2d46703b0bad3d8008dc12d899a6def22e5f3e3f2",
+    "workspaces/contrast/configs/clahe.yaml": "ed80099fd0a1f8a796331e28ec9ecea4b498865b1a656bab230752260f7b5be5",
+    "workspaces/contrast/configs/decorrelation.yaml": "1b3e60577006fb48b33d9b4fdd4eabbbd9c03f2036e4c48b891918cfe92bc703",
+    "workspaces/contrast/methods.py": "0e7d9f67280a9e153dfb53f436ed7852b2ad873f469b14a52f109e5b4f56bedc",
+    "workspaces/deblurring/__init__.py": "860cc4452d551183ed80f3e2d46703b0bad3d8008dc12d899a6def22e5f3e3f2",
+    "workspaces/deblurring/configs/richardson_lucy.yaml": "932ab103796d7f2065cc914cdcd5ec3a61b4b1994c45d7bdef9601b01f195316",
+    "workspaces/deblurring/configs/wiener.yaml": "23846ddc273870c79a0d6774354796ae5fbad869bd4e2820016571f8eaac2a87",
+    "workspaces/deblurring/methods.py": "5d628c01f53dfc54ed8f3e1d3f77e20a471dffbc6ce219e4e914670e820e3ca7",
+    "workspaces/illumination/__init__.py": "860cc4452d551183ed80f3e2d46703b0bad3d8008dc12d899a6def22e5f3e3f2",
+    "workspaces/illumination/checkpoints.py": "bcd66090529895cf04f696cbb1ce7466f098c60225450bd657b4fef18e876d92",
+    "workspaces/illumination/configs/msr.yaml": "01729a09e194ce550b57567e4ec2cd365d86e37f9371070607a324f2a121f493",
+    "workspaces/illumination/configs/msr_adapted.yaml": "e7cd61fa2183d25742d38f39446b4760ac1a8b474bfd08505e90b36646928326",
+    "workspaces/illumination/configs/uformer.yaml": "490d71ab3d0c61e84ffe4c16ab8c2ec9a094d1fa5ed3bea714455a1946b72f09",
+    "workspaces/illumination/configs/uformer_adapted.yaml": "5cdabb51838d347ed5681fded69b6c04e1445d5cd5d299e8cc6c9dfc83322215",
+    "workspaces/illumination/highlights.py": "f8498fb2cf2694500603d6b44e5caa63a5b89649ee1fcef15f21348a7b631b5d",
+    "workspaces/illumination/inspect.py": "77556af3a46ac106531c4f905aac782354167a14234d65c3fc7a2d80723f4e2c",
+    "workspaces/illumination/inspection.py": "4f42c628b12438357b10b8477c419701a64643007a9363ff9d6b5fc65bfbf0fb",
+    "workspaces/illumination/methods.py": "9f5b3144e04b7bb648d5d1da34a9d84ab6bfff0d2b791b29eae42e7943e0ed0b",
+    "workspaces/illumination/prepare_uformer.py": "3ec08cc8f4c3a204ebd1e98d0fc64749636c976c0fff317e22518e54cabfc6ff",
+    "workspaces/illumination/tiling.py": "bc696fe7705d6994c89d1f8a6a544b21db4d0c3a0196c16b4f009a360afa0030",
+    "workspaces/illumination/uformer_backend.py": "03036443eea463b3bde18f5fd161d493c02d377a8871b5c617240061dcef6e84",
+    "workspaces/illumination/uformer_context.py": "8c3d80d7804dfc03b4cd56bb8ef2ebc5ba059a6e2b488e3b6c27a97876ee3564",
+    "workspaces/illumination/vendor/__init__.py": "a03f678809f44f16163680917adaa892405a9c23193ae196c3b4ed3b044c3029",
+    "workspaces/illumination/vendor/flare7k/LICENSE": "cfd654022bdc44fdd809670d50239bcb1ebf2f4a661dca7e328f93c269538246",
+    "workspaces/illumination/vendor/flare7k/UPSTREAM.json": "b22927f512a2b9dd22c521252b2f769d5895250f0986da02be2f7d92898e0d3f",
+    "workspaces/illumination/vendor/flare7k/__init__.py": "a03f678809f44f16163680917adaa892405a9c23193ae196c3b4ed3b044c3029",
+    "workspaces/illumination/vendor/flare7k/uformer_arch.py": "361414b180d3d6f8408b4262b25c0af84f53b37922c09ff0c7476d351f5eccdf"
+  },
+  "plan_sha256": "8a8f191d9308263a1e22fb423a53aa1f8f062aeb6c032bda9dff437caadc1ee4",
+  "runner_sha256": "686d35d4e3fcaf4eb929140ad2e0969264e751068b3cdfa6f17f8ef2b19f4864",
+  "method_configs": {
+    "original": {
+      "method": "identity",
+      "workspace": "shared",
+      "variant": "baseline",
+      "status": "implemented",
+      "entrypoint": "identity",
+      "params": {}
+    },
+    "msr": {
+      "method": "msr",
+      "workspace": "illumination",
+      "variant": "standard",
+      "status": "implemented",
+      "entrypoint": "workspaces.illumination.methods:msr",
+      "params": {
+        "sigmas": [
+          5,
+          15,
+          45
+        ],
+        "epsilon": 1.0,
+        "percentiles": [
+          1,
+          99
+        ]
+      }
+    },
+    "msr_adapted": {
+      "method": "msr",
+      "workspace": "illumination",
+      "variant": "highlight-protected-v1",
+      "status": "implemented",
+      "entrypoint": "workspaces.illumination.methods:msr",
+      "params": {
+        "sigmas": [
+          5,
+          15,
+          45
+        ],
+        "epsilon": 1.0,
+        "percentiles": [
+          1,
+          99
+        ],
+        "highlight_blend": {
+          "threshold": 0.95,
+          "min_area_fraction": 5e-05,
+          "feather_fraction": 0.005,
+          "strength": 0.5
+        }
+      }
+    },
+    "uformer_large": {
+      "method": "uformer",
+      "workspace": "illumination",
+      "variant": "upstream-large-audit-v1",
+      "status": "implemented",
+      "entrypoint": "workspaces.illumination.methods:uformer",
+      "params": {
+        "checkpoint_manifest": "models/flare7kpp-uformer.json",
+        "device": "auto",
+        "inference_policy": "upstream_large"
+      }
+    },
+    "uformer_large_adapted": {
+      "method": "uformer",
+      "workspace": "illumination",
+      "variant": "upstream-large-protected-audit-v1",
+      "status": "implemented",
+      "entrypoint": "workspaces.illumination.methods:uformer",
+      "params": {
+        "checkpoint_manifest": "models/flare7kpp-uformer.json",
+        "device": "auto",
+        "inference_policy": "upstream_large",
+        "highlight_blend": {
+          "threshold": 0.95,
+          "min_area_fraction": 5e-05,
+          "feather_fraction": 0.005,
+          "strength": 0.5
+        }
+      }
+    },
+    "resize_only": {
+      "method": "resize_roundtrip",
+      "workspace": "illumination",
+      "variant": "scale-control-v1",
+      "status": "implemented",
+      "entrypoint": "workspaces.illumination.methods:resize_roundtrip",
+      "params": {}
+    }
+  },
+  "detector": {
+    "checkpoint": "models/checkpoints/finetune-a-v1/yolo11n-ball-original.pt",
+    "checkpoint_manifest": "workspaces/contrast/experiments/finetune-a-v1/checkpoint.json",
+    "classes": [
+      0
+    ],
+    "expected_class": "item",
+    "imgsz": 1280,
+    "conf": 0.05,
+    "iou": 0.7,
+    "max_det": 100,
+    "device": "cpu"
+  },
+  "model": {
+    "name": "YOLO11n fine-tuned on original training frames (design A)",
+    "path": "models/checkpoints/finetune-a-v1/yolo11n-ball-original.pt",
+    "sha256": "270d55a84a4b1ba66aff0273f7cd1b366a1a1367712fbe504bb39f3639b0ba51",
+    "bytes": 5572954,
+    "base": "models/pretrained/yolo11n.pt",
+    "labels": "seven100-v1-review1 training frames (90)",
+    "settings": {
+      "epochs": 60,
+      "imgsz": 1280,
+      "batch": 4,
+      "device": "mps",
+      "seed": 0,
+      "deterministic": true,
+      "single_cls": true,
+      "workers": 2,
+      "patience": 0,
+      "plots": false,
+      "val": false
+    },
+    "selection": "last epoch; no validation-based checkpoint selection"
+  },
+  "operating_confidence": 0.25,
+  "match_iou": 0.5,
+  "source_splits_preserved": true,
+  "source_labels_unchanged": true,
+  "settings_changed_after_results": false,
+  "runs": {
+    "original": {
+      "path": "runs/illumination/reviewed-72-finetuned-v1/original",
+      "run_json_sha256": "9fbd273937aa33a2381973d5ff9a600a6c8dbd9d668444ca84d286ac871898ba",
+      "predictions_sha256": "ac87da1e7adfa5d3fffb932a70e79c3e82bb7cf4443e2861868f5cb6bd1859e5",
+      "wall_seconds": 26.92
+    },
+    "msr": {
+      "path": "runs/illumination/reviewed-72-finetuned-v1/msr",
+      "run_json_sha256": "de685235ef5a3ec61aa25d0659c9e410f2c168207853d8f7b0b7a4028f49879a",
+      "predictions_sha256": "7c902d22db96949c7e8bbd12c0dc37802f7038dfe853432dc5f5181d7181c792",
+      "wall_seconds": 243.835
+    },
+    "msr_adapted": {
+      "path": "runs/illumination/reviewed-72-finetuned-v1/msr_adapted",
+      "run_json_sha256": "e1c1d19870f402e45d42f3847f5b32cc81c25679627a1190eef92e3ddb14a1cb",
+      "predictions_sha256": "dbf1678878d77dc5d725af07c370f3227d12599e217a8b6b4590374b8ec605f5",
+      "wall_seconds": 260.925
+    },
+    "uformer_large": {
+      "path": "runs/illumination/reviewed-72-finetuned-v1/uformer_large",
+      "run_json_sha256": "a05298fac143c5a64557cb2634760f7f9f0de2ca1b10e3485432219809774069",
+      "predictions_sha256": "613c69fdb524b6943f70d3949b6d96b63542643ea55739fbd712f6cbc50197f0",
+      "wall_seconds": 393.62
+    },
+    "uformer_large_adapted": {
+      "path": "runs/illumination/reviewed-72-finetuned-v1/uformer_large_adapted",
+      "run_json_sha256": "8cf9bb376958557f7f10dd4624049fb307003ec76dcb00c451bbafe39997bf7a",
+      "predictions_sha256": "82e91309da36d18bfe66659fc68dd1a15c6c21815010828e913db055551c9c9d",
+      "wall_seconds": 402.171
+    },
+    "resize_only": {
+      "path": "runs/illumination/reviewed-72-finetuned-v1/resize_only",
+      "run_json_sha256": "653b71769983d980b54d7e28199daa6f4dfd4b08a19a1ae0718178b5bb9aa36f",
+      "predictions_sha256": "0b1467c4b1db183c3616e2e36e0112e1d2198b56da817258520e766b4f740bfe",
+      "wall_seconds": 60.875
+    }
+  },
+  "summary_sha256": "662d88a81d9dda75d01772db3a08140cab473fc6fe1ca0049d3d9a679850bba4",
+  "reporter_sha256": "d4603b24b70a77cd1c358a8506036412210352c5fff400f45e2bced5ddda26ba",
+  "evaluator_sha256": "0db51886c28500251db4917b64bc55ae6df35966a543cf84ea0b19614c006e0a"
+}

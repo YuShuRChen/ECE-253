@@ -1,0 +1,50 @@
+[
+  {
+    "path": "assets/B053-original.png",
+    "source": "runs/illumination/reviewed-72-finetuned-v1/original/IMG_7807_f000096.webp",
+    "source_sha256": "4fa9f6cbbedfbbb545948b3c46a95e1143bcd6e5b57cae4806ac2aa8c98bee60",
+    "crop_xyxy": [
+      754,
+      513,
+      931,
+      690
+    ],
+    "sha256": "92f617bd7b6c426d7a06bee602b7956ceb5ab462473f9cd2b22823d1829c236d"
+  },
+  {
+    "path": "assets/B053-uformer_large_adapted.png",
+    "source": "runs/illumination/reviewed-72-finetuned-v1/uformer_large_adapted/IMG_7807_f000096.png",
+    "source_sha256": "3e5a9c5b96c094af71d0317a773dc289abf7e0e6fecf36a83b36cdd197dbec9a",
+    "crop_xyxy": [
+      754,
+      513,
+      931,
+      690
+    ],
+    "sha256": "82244bd9d813dd9da44e61600a9baf88609e0aa252e4994fa27eef1102282b35"
+  },
+  {
+    "path": "assets/B100-original.png",
+    "source": "runs/illumination/reviewed-72-finetuned-v1/original/IMG_7814_f000198.webp",
+    "source_sha256": "e017de746d01fa4568de87a5b0718020acb3d68f9c278ec626464e70d7e1ea9e",
+    "crop_xyxy": [
+      938,
+      528,
+      1077,
+      661
+    ],
+    "sha256": "87062d06d8e68a5144ee8a7234df556fd9c51c35c7c03a6721b22373476695ad"
+  },
+  {
+    "path": "assets/B100-uformer_large_adapted.png",
+    "source": "runs/illumination/reviewed-72-finetuned-v1/uformer_large_adapted/IMG_7814_f000198.png",
+    "source_sha256": "f162b09df9171878b97120ca61589aced6c0672c206323b5925260a0783bd9d2",
+    "crop_xyxy": [
+      938,
+      528,
+      1077,
+      661
+    ],
+    "sha256": "c14d6b8537b403d4fc81f584a994bd89e3101e7b919227fccf79d759a7e67f95"
+  }
+]

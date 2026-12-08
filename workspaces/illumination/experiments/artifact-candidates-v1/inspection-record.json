@@ -1,0 +1,21 @@
+{
+  "all_baseline_frames_verified": 289,
+  "baseline_clips": 15,
+  "model_sha256": "270d55a84a4b1ba66aff0273f7cd1b366a1a1367712fbe504bb39f3639b0ba51",
+  "paired_code_model_settings_checked": true,
+  "source_and_prediction_image_hashes_checked": true,
+  "native_shapes_checked": true,
+  "split_assignments_unchanged": true,
+  "human_review_status": "pending",
+  "accuracy_metrics_computed": false,
+  "selection_sha256": "31059fb6f7b36e07798f68767d20039f722e1403806ed933e24be79db215ce3a",
+  "followup_sha256": "8f0cf5f0551d9b2c1a0c68e5ffff6688cdae2a8bcce6f58b63d6c438caa4f5c7",
+  "shortlist_sha256": "6d5751e6640f112c471f75c2f366eaba56578cdadf196c226bc08fbed6930259",
+  "renderer_sha256": "3870d874a228690145124ae7026882d93444b390abbf66d42c123cb8a05d2568",
+  "candidates_output_sha256": "6ee5a4c03286a556c8b2f7a3c52ffec20a20c8fad360769296463e67946b6f15",
+  "roles": {
+    "candidate": 8,
+    "control": 4,
+    "rejected": 4
+  }
+}

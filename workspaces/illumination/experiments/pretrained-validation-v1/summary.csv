@@ -1,0 +1,6 @@
+arm,S,detected_any_conf,mean_conf_detected,mean_iou_detected,matched,balls,recall,ap50,kept,precision_lb,median_center_error_px,delta_S,gained_vs_original,lost_vs_original
+original,0.1422,5,0.4474,0.6617,5,10,0.5,0.4333,12,0.4167,1.97,0.0,0,0
+msr,0.0793,4,0.3456,0.5975,4,10,0.4,0.3333,15,0.2667,2.94,-0.0629,1,2
+msr_adapted,0.1188,6,0.3315,0.6672,5,10,0.5,0.4929,11,0.4545,3.5,-0.0234,1,1
+uformer,0.1406,5,0.4431,0.661,5,10,0.5,0.4114,12,0.4167,1.96,-0.0016,0,0
+uformer_adapted,0.1419,5,0.4464,0.6627,5,10,0.5,0.4114,12,0.4167,1.97,-0.0003,0,0

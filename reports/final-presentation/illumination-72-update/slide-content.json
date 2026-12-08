@@ -1,0 +1,125 @@
+{
+  "values": [
+    [
+      "Input",
+      "Recall",
+      "Precision*",
+      "S_ref",
+      "+ / \u2212"
+    ],
+    [
+      "Original",
+      "59.0%",
+      "44.7%",
+      "0.429",
+      "0/0"
+    ],
+    [
+      "MSR",
+      "41.0%",
+      "20.1%",
+      "0.235",
+      "2/16"
+    ],
+    [
+      "MSR + protection",
+      "47.4%",
+      "30.6%",
+      "0.302",
+      "1/10"
+    ],
+    [
+      "Uformer (large)",
+      "57.7%",
+      "48.4%",
+      "0.370",
+      "0/1"
+    ],
+    [
+      "Uformer + protection",
+      "57.7%",
+      "45.9%",
+      "0.396",
+      "0/1"
+    ],
+    [
+      "Resize control",
+      "52.6%",
+      "48.2%",
+      "0.335",
+      "0/5"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "B090: MSR recovers a missed target",
+      "labels": [
+        "Original",
+        "MSR",
+        "MSR + protection"
+      ],
+      "images": [
+        "assets/B090-original.png",
+        "assets/B090-msr.png",
+        "assets/B090-msr_adapted.png"
+      ],
+      "captions": [
+        "No match",
+        "Matched",
+        "Matched"
+      ]
+    }
+  ],
+  "right_heading": "Fine-tuned YOLO: 72 images, 78 targets",
+  "study_heading": "Fine-tuned YOLO: 7 full reviews",
+  "study_lines": "Original: 33.3%, Uformer: 42.9% (both 3/7).\nUformer reduces wrong boxes from 6 to 4.\nProtected Uformer: 40.0%, with 4/7 found.",
+  "footnote": "Conf. \u2265 0.25, IoU \u2265 0.5. + / \u2212 = gained / lost.\n* Precision lower bound: only target crops reviewed.\nS_ref: per-box conf. \u00d7 IoU at saved floor 0.05.\n15 clips, 2 visits. Artifact flags remain unreviewed.",
+  "takeaway": "No preprocessing arm exceeds original recall on these 72 images. The seven fully reviewed examples show a precision benefit from reducing wrong detections.",
+  "discussion": {
+    "labels": "We reviewed 78 target boxes in 72 images using target crops. Other balls may remain unlabelled, so precision is a lower bound. Another 28 sampled originals remain unresolved. Artifact flags and full-frame coverage are unconfirmed.",
+    "validation": "The 72-image check covers 15 clips in two previously used development visits. Frames within clips are correlated. Deblurring\u2019s 32 new validation frames share a training visit. We still have no independent test set.",
+    "heading": "Glare and low light: recall and precision trade off",
+    "body": "Protected Uformer recall is 57.7% versus 59.0% originally. MSR reaches 41.0%. On seven full-frame reviews, Uformer cuts wrong boxes from 6 to 4 at the same 3/7 recall. A separate low-light benefit remains untested.",
+    "takeaway": "Illumination: no recall gain on the 72-image check. Motion blur: sharper images do not raise S. Contrast: colour CLAHE improves training S, without a confirmed gain after YOLO fine-tuning."
+  },
+  "notes7": [
+    "Yu-Shu Chen. We expanded the comparison to seventy-two confirmed images, with seventy-eight ball boxes across fifteen clips. The detector and preprocessing settings stay fixed.",
+    "On the originals, YOLO finds 46 of the seventy-eight targets. Standard MSR finds 32. Large-policy Uformer finds 45, and protected Uformer finds 45. No preprocessing arm exceeds original recall on these 72 images.",
+    "The top row shows target recovery in B090 with the fine-tuned detector: original YOLO misses the target, while MSR and protected MSR match it. The lower row is T08 from the earlier exhaustive review, showing the same wide ground area. Pretrained YOLO mistakes five shoe/ground-debris regions for balls. MSR suppresses all five at the same fixed threshold, but still misses the real ball. Fine-tuned YOLO already has zero false alarms on T08, so the lower example does not establish an additional gain over that model. Both detector versions are labeled on the slide.",
+    "Separately, with fine-tuned YOLO on the seven fully reviewed images, Uformer reduces wrong boxes from six to four, raising precision from thirty-three to forty-three percent at unchanged recall. The protected version finds one more ball, with forty percent precision. Keep these statistics separate from the displayed pretrained T08 example.",
+    "For the seventy-two-image batch, we reviewed target crops. Some unmatched predictions could be other real balls. That is why its precision column is a lower bound. These are selected development frames, and we have not isolated a low-light effect.",
+    "Technical detail: S_ref averages one-to-one matched confidence times IoU per approved box at the saved 0.05 floor. No aligned box scores zero, but a subthreshold box can contribute. The denominator is 78 boxes rather than 72 images. Many accepted boxes originated in original-detector proposals, which can favor original-box geometry. This cohort is not an exhaustive all-ball or negative-frame test. The 28 deferred images remain unreviewed. Large-policy Uformer changes scaling, stitching and residual handling together."
+  ],
+  "notes11": [
+    "To wrap up, the larger illumination check is less encouraging than the selected examples. No preprocessing arm exceeds original recall on these 72 images. Protected Uformer finds 45 of seventy-eight targets, compared with 46 originally. Precision also matters: on the seven fully reviewed examples, Uformer reduces wrong boxes from six to four. Precision on the larger batch remains a lower bound because we reviewed target crops.",
+    "Motion blur: at full strength, Wiener and RL visibly sharpen every ball, but S did not follow. Our one fixed kernel is likely too long for the 1080p streaks, so those frames ring, and YOLO shrinks each frame to 1280 pixels and misses even nearly round balls two times in three.",
+    "Look-alike background: the gain comes from equalising the blue-yellow b-star channel. Lightness alone stays within noise. Plain decorrelation compressed brightness contrast by about forty percent and dropped borderline balls. With a YOLO fine-tuned on our training frames, no contrast setting is confirmed, and decorrelation adds false alarms.",
+    "The illumination frames share development visits and have no human-confirmed artifact subgroup. Avoid interpreting this as an independent test or a causal glare/low-light comparison. Keep the seven-frame exhaustive precision cohort separate from the 72-image lower bound. Do not add the 72 to the deck\u2019s dataset total without checking overlap."
+  ],
+  "sources": [
+    "workspaces/illumination/experiments/reviewed-72-finetuned-v1/{PLAN.md,PRECISION_ADDENDUM.md,coverage-clarification.json,summary.csv,per-reference.csv,groups.csv,verification.json}",
+    "workspaces/illumination/experiments/reviewed-seven-finetuned-v1/{summary.csv,verification.json}",
+    "data/annotations/broader100-review-v1/review-1.json; workspaces/illumination/experiments/broader100-review-v1/chat-confirmation.json",
+    "workspaces/illumination/experiments/reviewed-seven-pretrained-v1/{record.json,summary.csv,per-frame.csv,verification.json}; T08, IMG_0530_f000015"
+  ],
+  "ground_comparison": {
+    "title": "T08: ground false alarms with pretrained YOLO",
+    "labels": [
+      "Original: 5 false alarms",
+      "MSR: 0 false alarms"
+    ],
+    "views": [
+      {
+        "full": "assets/T08-pretrained-original-full.png",
+        "ground": "assets/T08-pretrained-original-ground.png"
+      },
+      {
+        "full": "assets/T08-pretrained-msr-full.png",
+        "ground": "assets/T08-pretrained-msr-ground.png"
+      }
+    ],
+    "detail_title": "Same ground area, with court context",
+    "note": "T08: ball missed in both. Fine-tuned YOLO already has 0 false alarms here.\nRed: T08 false alarms, B090 unmatched boxes. Cyan: reference. Green: match."
+  },
+  "mixed_examples": true
+}

@@ -1,0 +1,16 @@
+# Initial, unselected adaptation; weights and tiling match uformer.yaml exactly.
+method: uformer
+workspace: illumination
+variant: highlight-protected-v1
+status: implemented
+entrypoint: workspaces.illumination.methods:uformer
+params:
+  checkpoint_manifest: models/flare7kpp-uformer.json
+  device: auto
+  tile_size: 512
+  overlap: 64
+  highlight_blend:
+    threshold: 0.95
+    min_area_fraction: 0.00005
+    feather_fraction: 0.005
+    strength: 0.5

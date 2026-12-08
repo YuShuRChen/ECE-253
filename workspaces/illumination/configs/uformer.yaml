@@ -1,7 +1,11 @@
-# Owner supplies documented parameters and implements the corresponding function.
+# Pretrained Flare7K++ baseline; native-resolution tiling is shared by both variants.
 method: uformer
 workspace: illumination
 variant: standard
-status: pending
+status: implemented
 entrypoint: workspaces.illumination.methods:uformer
-params: {}
+params:
+  checkpoint_manifest: models/flare7kpp-uformer.json
+  device: auto
+  tile_size: 512
+  overlap: 64

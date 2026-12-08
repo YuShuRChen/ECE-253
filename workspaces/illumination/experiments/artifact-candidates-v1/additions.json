@@ -1,0 +1,15 @@
+{
+  "status": "unreviewed development discovery",
+  "selection_stage": "after original-image survey; before any preprocessing comparison",
+  "frames": [
+    {"frame_id": "IMG_7810_f000089", "reason": "Follow the visible streak before it crosses a bright background light at frames 90–92."},
+    {"frame_id": "IMG_7810_f000091", "reason": "Visible streak overlaps the bright background light; mixed blur/glare candidate."},
+    {"frame_id": "IMG_7810_f000092", "reason": "Follow the same streak after crossing the light; inspect recoverability and visibility."},
+    {"frame_id": "IMG_7810_f000148", "reason": "Inspect the approach to the pale ball/streak over the brightly illuminated court at frame 150."},
+    {"frame_id": "IMG_7810_f000149", "reason": "Inspect the same approach to frame 150."},
+    {"frame_id": "IMG_7810_f000151", "reason": "Inspect the ball immediately after frame 150 for low local contrast and blur."},
+    {"frame_id": "IMG_7810_f000152", "reason": "Inspect the ball immediately after frame 150 for low local contrast and blur."},
+    {"frame_id": "IMG_7814_f000194", "reason": "Confirm the small moving ball over the pale net apron near frame 195."},
+    {"frame_id": "IMG_7814_f000196", "reason": "Confirm the same small moving ball after frame 195."}
+  ]
+}

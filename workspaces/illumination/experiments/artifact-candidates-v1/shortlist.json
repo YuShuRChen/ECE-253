@@ -1,0 +1,511 @@
+{
+  "schema_version": 1,
+  "status": "AI-proposed shortlist; human review pending",
+  "created_date": "2026-12-05",
+  "selection_stage": "original-image inspection and frozen baseline only; no preprocessing outcomes used",
+  "baseline_threshold": 0.25,
+  "selection_file": "runs/illumination/artifact-candidates-v1/selection.json",
+  "followup_file": "runs/illumination/artifact-candidates-v1/followup.json",
+  "policy": "No reviewed labels, accuracy scores, split assignments or confirmed preprocessing gains are created. Inspection ROIs are broad proposed regions, not object boxes; never feed them to preprocessing or YOLO. Event groups preserve correlated neighbors.",
+  "candidates": [
+    {
+      "candidate_id": "G1",
+      "frame_id": "IMG_0529_f000120",
+      "role": "candidate",
+      "proposed_tasks": [
+        "glare_distractor"
+      ],
+      "inspection_roi_xyxy": [
+        1680,
+        320,
+        1760,
+        385
+      ],
+      "context_crop_xyxy": [
+        1350,
+        50,
+        2050,
+        650
+      ],
+      "selection_reason": "YOLO places a box on the green section of a spectral flare ray, at confidence about 0.45. Test whether flare removal suppresses this distraction while retaining real balls.",
+      "uncertainty": "AI-proposed artifact identity, not a reviewed false positive. Real balls and other distractors in the full frame still need annotation. Same flare family as G2.",
+      "event_group": "session003-spectral-flare-family",
+      "support_frame_ids": [
+        "IMG_0529_f000119",
+        "IMG_0529_f000120",
+        "IMG_0529_f000121"
+      ],
+      "human_review_status": "pending",
+      "reviewed_objects": null,
+      "reviewed_issues": null
+    },
+    {
+      "candidate_id": "G2",
+      "frame_id": "IMG_0531_f000090",
+      "role": "candidate",
+      "proposed_tasks": [
+        "glare_distractor"
+      ],
+      "inspection_roi_xyxy": [
+        1670,
+        270,
+        1750,
+        350
+      ],
+      "context_crop_xyxy": [
+        1400,
+        20,
+        2050,
+        620
+      ],
+      "selection_reason": "A similar green flare-ray section receives a ball prediction near 0.45. A second clip checks whether the distraction recurs.",
+      "uncertainty": "Shares one visit and a similar camera/light arrangement with G1; not an independent-session replication or a second reviewed negative.",
+      "event_group": "session003-spectral-flare-family",
+      "support_frame_ids": [
+        "IMG_0531_f000089",
+        "IMG_0531_f000090",
+        "IMG_0531_f000091"
+      ],
+      "human_review_status": "pending",
+      "reviewed_objects": null,
+      "reviewed_issues": null
+    },
+    {
+      "candidate_id": "B1",
+      "frame_id": "IMG_7810_f000090",
+      "role": "candidate",
+      "proposed_tasks": [
+        "motion_blur"
+      ],
+      "inspection_roi_xyxy": [
+        665,
+        445,
+        780,
+        510
+      ],
+      "context_crop_xyxy": [
+        550,
+        350,
+        1050,
+        700
+      ],
+      "selection_reason": "A long horizontal ball streak is visible against the fence; no saved YOLO box overlaps its proposed region even at the 0.05 inference floor.",
+      "uncertainty": "Directional blur is clear, but deconvolution may amplify fence texture. Use the visible streak midpoint and extent for human review.",
+      "event_group": "session004-IMG7810-streak-light-crossing",
+      "support_frame_ids": [
+        "IMG_7810_f000089",
+        "IMG_7810_f000090",
+        "IMG_7810_f000091"
+      ],
+      "human_review_status": "pending",
+      "reviewed_objects": null,
+      "reviewed_issues": null
+    },
+    {
+      "candidate_id": "B2",
+      "frame_id": "IMG_0530_f000015",
+      "role": "candidate",
+      "proposed_tasks": [
+        "motion_blur",
+        "veiling_haze_hypothesis"
+      ],
+      "inspection_roi_xyxy": [
+        845,
+        525,
+        950,
+        610
+      ],
+      "context_crop_xyxy": [
+        650,
+        350,
+        1250,
+        950
+      ],
+      "selection_reason": "A moving horizontal streak above the far net has an overlapping prediction at only about 0.067 confidence.",
+      "uncertainty": "Blur is the clearer problem; illumination contribution is a hypothesis. The ball is small after detector resizing, and nearby net lines complicate restoration.",
+      "event_group": "session003-IMG0530-return",
+      "support_frame_ids": [
+        "IMG_0530_f000014",
+        "IMG_0530_f000015",
+        "IMG_0530_f000016"
+      ],
+      "human_review_status": "pending",
+      "reviewed_objects": null,
+      "reviewed_issues": null
+    },
+    {
+      "candidate_id": "B3",
+      "frame_id": "IMG_0528_f000240",
+      "role": "candidate",
+      "proposed_tasks": [
+        "motion_blur"
+      ],
+      "inspection_roi_xyxy": [
+        2455,
+        715,
+        2540,
+        800
+      ],
+      "context_crop_xyxy": [
+        2230,
+        540,
+        2830,
+        1140
+      ],
+      "selection_reason": "An oblique ball streak near the far player has an overlapping prediction at about 0.145, below the fixed 0.25 operating threshold.",
+      "uncertainty": "Native size and downsampling may matter alongside blur; the ball itself remains visibly different in color from the fence.",
+      "event_group": "session003-IMG0528-return8s",
+      "support_frame_ids": [
+        "IMG_0528_f000239",
+        "IMG_0528_f000240",
+        "IMG_0528_f000241"
+      ],
+      "human_review_status": "pending",
+      "reviewed_objects": null,
+      "reviewed_issues": null
+    },
+    {
+      "candidate_id": "B4",
+      "frame_id": "IMG_7812_f000165",
+      "role": "candidate",
+      "proposed_tasks": [
+        "motion_blur",
+        "partial_occlusion_hypothesis"
+      ],
+      "inspection_roi_xyxy": [
+        515,
+        560,
+        590,
+        640
+      ],
+      "context_crop_xyxy": [
+        380,
+        420,
+        830,
+        770
+      ],
+      "selection_reason": "A short ball streak beside the moving player has an overlapping prediction at about 0.085.",
+      "uncertainty": "Player overlap and camera/player motion coexist. Lower priority than B1 because occlusion may dominate and cannot be repaired reliably from this frame.",
+      "event_group": "session004-IMG7812-swing",
+      "support_frame_ids": [
+        "IMG_7812_f000164",
+        "IMG_7812_f000165",
+        "IMG_7812_f000166"
+      ],
+      "human_review_status": "pending",
+      "reviewed_objects": null,
+      "reviewed_issues": null
+    },
+    {
+      "candidate_id": "C1",
+      "frame_id": "IMG_7814_f000195",
+      "role": "candidate",
+      "proposed_tasks": [
+        "low_local_contrast_hypothesis",
+        "small_scale"
+      ],
+      "inspection_roi_xyxy": [
+        975,
+        560,
+        1055,
+        635
+      ],
+      "context_crop_xyxy": [
+        850,
+        520,
+        1150,
+        750
+      ],
+      "selection_reason": "A small moving ball is visible over the pale strip below the net, with no YOLO box in its proposed region. Inspect local contrast before trying enhancement.",
+      "uncertainty": "This is a provisional contrast target: tiny scale and net/background structure are competing explanations. It is not evidence of general low-light failure.",
+      "event_group": "session004-IMG7814-net-apron",
+      "support_frame_ids": [
+        "IMG_7814_f000194",
+        "IMG_7814_f000195",
+        "IMG_7814_f000196"
+      ],
+      "human_review_status": "pending",
+      "reviewed_objects": null,
+      "reviewed_issues": null
+    },
+    {
+      "candidate_id": "M1",
+      "frame_id": "IMG_7810_f000091",
+      "role": "candidate",
+      "proposed_tasks": [
+        "motion_blur",
+        "glare_overlap",
+        "low_local_contrast_hypothesis"
+      ],
+      "inspection_roi_xyxy": [
+        730,
+        435,
+        835,
+        495
+      ],
+      "context_crop_xyxy": [
+        600,
+        350,
+        1050,
+        700
+      ],
+      "selection_reason": "The same moving streak as B1 crosses a bright background light. YOLO predicts only a short section at about 0.297; review whether its visible extent is covered adequately.",
+      "uncertainty": "Not a thresholded miss. The streak merges with a light, so its complete extent and instantaneous ball location are ambiguous. Paired with B1 as one event.",
+      "event_group": "session004-IMG7810-streak-light-crossing",
+      "support_frame_ids": [
+        "IMG_7810_f000090",
+        "IMG_7810_f000091",
+        "IMG_7810_f000092"
+      ],
+      "human_review_status": "pending",
+      "reviewed_objects": null,
+      "reviewed_issues": null
+    },
+    {
+      "candidate_id": "E1",
+      "frame_id": "IMG_0526_f000006",
+      "role": "control",
+      "proposed_tasks": [
+        "easy_visible_ball"
+      ],
+      "inspection_roi_xyxy": [
+        2370,
+        1110,
+        2500,
+        1240
+      ],
+      "context_crop_xyxy": [
+        2150,
+        900,
+        2750,
+        1500
+      ],
+      "selection_reason": "A clear nearby ball is already detected at about 0.806. Use it to check whether enhancement damages an easier case.",
+      "uncertainty": "A single easy control is not a full clean-image test set.",
+      "event_group": "session003-IMG0526-near-ball",
+      "support_frame_ids": [
+        "IMG_0526_f000005",
+        "IMG_0526_f000006",
+        "IMG_0526_f000007"
+      ],
+      "human_review_status": "pending",
+      "reviewed_objects": null,
+      "reviewed_issues": null
+    },
+    {
+      "candidate_id": "E2",
+      "frame_id": "IMG_0528_f000090",
+      "role": "control",
+      "proposed_tasks": [
+        "motion_blur"
+      ],
+      "inspection_roi_xyxy": [
+        2150,
+        1100,
+        2310,
+        1350
+      ],
+      "context_crop_xyxy": [
+        1950,
+        950,
+        2550,
+        1550
+      ],
+      "selection_reason": "A much longer nearby streak is already detected at about 0.588. Blur severity alone does not establish baseline difficulty.",
+      "uncertainty": "Several duplicate/partial boxes cover the streak; review the full visible extent before any localization metric.",
+      "event_group": "session003-IMG0528-near-streak",
+      "support_frame_ids": [
+        "IMG_0528_f000089",
+        "IMG_0528_f000090",
+        "IMG_0528_f000091"
+      ],
+      "human_review_status": "pending",
+      "reviewed_objects": null,
+      "reviewed_issues": null
+    },
+    {
+      "candidate_id": "E3",
+      "frame_id": "IMG_0530_f000030",
+      "role": "control",
+      "proposed_tasks": [
+        "veiling_haze_hypothesis",
+        "motion_blur"
+      ],
+      "inspection_roi_xyxy": [
+        1820,
+        805,
+        1930,
+        915
+      ],
+      "context_crop_xyxy": [
+        1550,
+        600,
+        2250,
+        1200
+      ],
+      "selection_reason": "A ball in the hazy scene is already detected at about 0.766. Check ball retention while testing glare removal.",
+      "uncertainty": "Lamp haze in the scene does not prove that glare limits this particular detection.",
+      "event_group": "session003-IMG0530-near-return",
+      "support_frame_ids": [
+        "IMG_0530_f000029",
+        "IMG_0530_f000030",
+        "IMG_0530_f000031"
+      ],
+      "human_review_status": "pending",
+      "reviewed_objects": null,
+      "reviewed_issues": null
+    },
+    {
+      "candidate_id": "E4",
+      "frame_id": "IMG_7810_f000149",
+      "role": "control",
+      "proposed_tasks": [
+        "low_local_contrast_hypothesis",
+        "motion_blur"
+      ],
+      "inspection_roi_xyxy": [
+        900,
+        570,
+        1020,
+        710
+      ],
+      "context_crop_xyxy": [
+        700,
+        480,
+        1150,
+        850
+      ],
+      "selection_reason": "A pale streak against the brightly illuminated court is already detected at about 0.764. Keep this as a contrast/blur control rather than treating every washed-out ball as a detector miss.",
+      "uncertainty": "Visible streak extent is faint, and a compact box may cover only its brighter portion. The neighboring frames belong to this same event.",
+      "event_group": "session004-IMG7810-court-bounce",
+      "support_frame_ids": [
+        "IMG_7810_f000148",
+        "IMG_7810_f000149",
+        "IMG_7810_f000150"
+      ],
+      "human_review_status": "pending",
+      "reviewed_objects": null,
+      "reviewed_issues": null
+    },
+    {
+      "candidate_id": "R1",
+      "frame_id": "IMG_7807_f000000",
+      "role": "rejected",
+      "proposed_tasks": [
+        "background_light"
+      ],
+      "inspection_roi_xyxy": [
+        660,
+        420,
+        720,
+        475
+      ],
+      "context_crop_xyxy": [
+        580,
+        330,
+        780,
+        530
+      ],
+      "selection_reason": "The white oval beside the paddle can resemble a ball in one frame, but remains a background light in adjacent frames.",
+      "uncertainty": "This region is rejected as a ball target; this does not label the whole frame ball-absent.",
+      "event_group": "session004-IMG7807-background-light",
+      "support_frame_ids": [
+        "IMG_7807_f000000",
+        "IMG_7807_f000001",
+        "IMG_7807_f000002"
+      ],
+      "human_review_status": "pending",
+      "reviewed_objects": null,
+      "reviewed_issues": null
+    },
+    {
+      "candidate_id": "R2",
+      "frame_id": "IMG_0528_f000150",
+      "role": "rejected",
+      "proposed_tasks": [
+        "uncertain_ground_object"
+      ],
+      "inspection_roi_xyxy": [
+        2970,
+        1960,
+        3100,
+        2100
+      ],
+      "context_crop_xyxy": [
+        2800,
+        1800,
+        3300,
+        2160
+      ],
+      "selection_reason": "A pale sliver on the ground is not confidently identifiable as the rally ball; do not infer a useful miss from an empty prediction list.",
+      "uncertainty": "Could be debris; identity remains unreviewed. This is neither a ball annotation nor a reviewed negative.",
+      "event_group": "session003-IMG0528-ground-sliver",
+      "support_frame_ids": [
+        "IMG_0528_f000149",
+        "IMG_0528_f000150",
+        "IMG_0528_f000151"
+      ],
+      "human_review_status": "pending",
+      "reviewed_objects": null,
+      "reviewed_issues": null
+    },
+    {
+      "candidate_id": "R3",
+      "frame_id": "IMG_7811_f000139",
+      "role": "rejected",
+      "proposed_tasks": [
+        "camera_shake"
+      ],
+      "inspection_roi_xyxy": null,
+      "context_crop_xyxy": [
+        400,
+        200,
+        1500,
+        1000
+      ],
+      "selection_reason": "The whole frame is shaken/blurred, but a reliable ball target has not been identified.",
+      "uncertainty": "An empty or weak detector output is insufficient to establish a restorable ball. Keep out of accuracy scoring without a locatable reference.",
+      "event_group": "session004-IMG7811-shake",
+      "support_frame_ids": [
+        "IMG_7811_f000138",
+        "IMG_7811_f000139",
+        "IMG_7811_f000140"
+      ],
+      "human_review_status": "pending",
+      "reviewed_objects": null,
+      "reviewed_issues": null
+    },
+    {
+      "candidate_id": "R4",
+      "frame_id": "IMG_7810_f000092",
+      "role": "rejected",
+      "proposed_tasks": [
+        "glare_overlap",
+        "visibility_ambiguity"
+      ],
+      "inspection_roi_xyxy": [
+        800,
+        410,
+        980,
+        520
+      ],
+      "context_crop_xyxy": [
+        700,
+        350,
+        1200,
+        700
+      ],
+      "selection_reason": "The moving ball approaches/merges with the bright background region; its extent is no longer confidently separable in this inspection.",
+      "uncertainty": "No predictions are saved, but saturation/visibility ambiguity makes this a poor primary target until a human can specify a credible visible reference.",
+      "event_group": "session004-IMG7810-streak-light-crossing",
+      "support_frame_ids": [
+        "IMG_7810_f000091",
+        "IMG_7810_f000092",
+        "IMG_7810_f000093"
+      ],
+      "human_review_status": "pending",
+      "reviewed_objects": null,
+      "reviewed_issues": null
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+method: uformer
+workspace: illumination
+variant: upstream-large-audit-v1
+status: implemented
+entrypoint: workspaces.illumination.methods:uformer
+params:
+  checkpoint_manifest: models/flare7kpp-uformer.json
+  device: auto
+  inference_policy: upstream_large

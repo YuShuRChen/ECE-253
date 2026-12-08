@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "source_deck_sha256": "81f2b476db68acb347f99c85a6587e351b1cebefa4e5ca74968d30453b3e1409",
+  "updated_deck_sha256": "42d26fc7a3bdc17678ac2baa9bfb327bc01c72ec37f20da4a34e3e81fe066fd7",
+  "stored_slides": 12,
+  "visible_slides": 11,
+  "combined_visible_slide": 10,
+  "discussion_visible_slide": 11,
+  "previous_slide_content_preserved_except_page_markers": true,
+  "table_values_match_verified_results": true,
+  "speaker_notes_verified": true,
+  "artifact_tool_import_passed": true,
+  "libreoffice_render_checked": true,
+  "experiment_verification_sha256": "59fb784c1a7b7461ffa68593228a2ecab8b0c6ded1946fa2d80cb86001acd62b",
+  "existing_geometry_warning_slides": [
+    1,
+    8,
+    10
+  ]
+}

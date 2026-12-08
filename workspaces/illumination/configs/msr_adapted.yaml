@@ -1,0 +1,15 @@
+# Initial, unselected adaptation; baseline MSR parameters match msr.yaml exactly.
+method: msr
+workspace: illumination
+variant: highlight-protected-v1
+status: implemented
+entrypoint: workspaces.illumination.methods:msr
+params:
+  sigmas: [5, 15, 45]
+  epsilon: 1.0
+  percentiles: [1, 99]
+  highlight_blend:
+    threshold: 0.95
+    min_area_fraction: 0.00005
+    feather_fraction: 0.005
+    strength: 0.5

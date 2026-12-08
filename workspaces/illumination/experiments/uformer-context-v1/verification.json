@@ -1,0 +1,49 @@
+{
+  "all_ten_outputs_verified": true,
+  "native_geometry_preserved": true,
+  "original_and_native_regressions": {
+    "G1": {
+      "native_max_pixel_delta": 0,
+      "native_mean_abs_delta": 0.0,
+      "original_predictions_identical": true
+    },
+    "E3": {
+      "native_max_pixel_delta": 0,
+      "native_mean_abs_delta": 0.0,
+      "original_predictions_identical": true
+    }
+  },
+  "upstream_oracle": {
+    "G1": {
+      "max_pixel_delta": 0,
+      "mean_abs_pixel_delta": 0.0,
+      "resized_shape": [
+        512,
+        910
+      ]
+    },
+    "E3": {
+      "max_pixel_delta": 0,
+      "mean_abs_pixel_delta": 0.0,
+      "resized_shape": [
+        512,
+        910
+      ]
+    }
+  },
+  "adaptation_checks": {
+    "G1": {
+      "exact_blend": true,
+      "exact_protected_cores": true
+    },
+    "E3": {
+      "exact_blend": true,
+      "exact_protected_cores": true
+    }
+  },
+  "accuracy_metrics_computed": false,
+  "reporter_sha256": "9250fcb9ef8ae5ae8cf2a983d7d213776b91103307a0950464b440ae351686c3",
+  "summary_sha256": "05e55aa527de7651e972ecdb9a25ed08c5e456d62e0270778487a82a75c1c267",
+  "run_record_sha256": "32c4f1aa3df4f3b80fda3cee7d3644110fcd86794bd3d0726d49364195637a2b",
+  "html_sha256": "193c4e4fa860039fe2a5e131d4cb69aa53c8b5a933fd1f0f848f0521a71a2361"
+}

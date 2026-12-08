@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "source_deck_sha256": "982d3aac3a5b377db5e1f61e5dd9791492ae44b195429cf3c627b3c337c3617a",
+  "updated_deck_sha256": "d83922484d490d08ace85232f37c8cd87bd32c1f23f9315d94ad51d9a23c266c",
+  "visible_slides": 11,
+  "stored_slides": 12,
+  "edited_visible_slides": [
+    2,
+    10
+  ],
+  "changed_parts": [
+    "ppt/slides/slide2.xml",
+    "ppt/notesSlides/notesSlide2.xml",
+    "ppt/slides/slide11.xml"
+  ],
+  "slide9_preserved_byte_for_byte": true,
+  "all_other_slide_parts_preserved": true,
+  "precision_definition_added": true,
+  "selection_score_wording_corrected": true,
+  "two_example_scope_explicit": true,
+  "rendered_with": "LibreOffice",
+  "artifact_tool_import_passed": true
+}

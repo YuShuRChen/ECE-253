@@ -1,0 +1,1143 @@
+{
+  "version": "illumination-review-v1",
+  "status": "AI proposals awaiting human review",
+  "created_date": "2026-12-06",
+  "selection_basis": "Original archived images, original-image baseline predictions and neighboring-frame inspection only. No upstream-scale processing outcome used to select additional frames. G1/E3 were already exposed in earlier development comparisons.",
+  "split_policy": "Preserve original session split. Session 001 stays train; sessions 003/004 stay unassigned. No final-test role assigned.",
+  "frames": [
+    {
+      "review_id": "I01",
+      "frame": {
+        "frame_id": "IMG_0529_f000120",
+        "video_id": "IMG_0529",
+        "frame_index": 120,
+        "pts": 2400,
+        "time_base": "1/600",
+        "timestamp_seconds": 4.0,
+        "width": 3840,
+        "height": 2160,
+        "path": "data/frames/all-frames-v1/session-003/IMG_0529/IMG_0529_f000120.webp",
+        "bytes": 4435894,
+        "sha256": "7afa1a7a6837adf4eba7e41323440ae33729de9684f601515b4d7e8393e01d2d",
+        "rgb_sha256": "51006017b7a2dc364f2f625f159ec1238ef1714c5bf853d262bbb0c90faf4307",
+        "source_path": "raw/session-003/IMG_0529.MOV",
+        "source_sha256": "f6ad462a953a3e54902949836e686e56e3504319a627ddeda07954f450c2e7ba",
+        "session_id": "session-003",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "SDR",
+        "color_conversion": "original-SDR-RGB24",
+        "annotation_status": "unreviewed"
+      },
+      "proposed_role": "spectral_flare_distraction",
+      "inspection_roi_xyxy": [
+        1680,
+        320,
+        1760,
+        385
+      ],
+      "review_crop_xyxy": [
+        1350,
+        50,
+        2050,
+        650
+      ],
+      "proposed_objects": [],
+      "proposal_basis": "AI visual proposal; coordinates may use original-image diagnostic boxes as aids; not ground truth",
+      "note": "Repeated spectral flare ray with a YOLO distraction. Confirm artifact identity and locate real balls in the full image.",
+      "prior_ball_review": null,
+      "detector_training_session": false,
+      "already_processed_in_G1_E3_audit": true,
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "event_group": "session-003/IMG_0529",
+      "reviewer": null
+    },
+    {
+      "review_id": "I02",
+      "frame": {
+        "frame_id": "IMG_0531_f000090",
+        "video_id": "IMG_0531",
+        "frame_index": 90,
+        "pts": 1800,
+        "time_base": "1/600",
+        "timestamp_seconds": 3.0,
+        "width": 3840,
+        "height": 2160,
+        "path": "data/frames/all-frames-v1/session-003/IMG_0531/IMG_0531_f000090.webp",
+        "bytes": 4763618,
+        "sha256": "fca04b796b7f7317683fe6a6c67327324254352f246a8d8a2466bb09cfa6d675",
+        "rgb_sha256": "7aef66105f1f4c41a743147e0ba7c8660fbf8307d5d9a9a467b7e10718ad34a3",
+        "source_path": "raw/session-003/IMG_0531.MOV",
+        "source_sha256": "ca9ee83cf1b8fcc842d09dde94c22fab4a741cadece8ff40d6fe4fc8647344bd",
+        "session_id": "session-003",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "SDR",
+        "color_conversion": "original-SDR-RGB24",
+        "annotation_status": "unreviewed"
+      },
+      "proposed_role": "spectral_flare_distraction",
+      "inspection_roi_xyxy": [
+        1670,
+        270,
+        1750,
+        350
+      ],
+      "review_crop_xyxy": [
+        1400,
+        20,
+        2050,
+        620
+      ],
+      "proposed_objects": [],
+      "proposal_basis": "AI visual proposal; coordinates may use original-image diagnostic boxes as aids; not ground truth",
+      "note": "Same flare family in another clip; not an independent-session repetition.",
+      "prior_ball_review": null,
+      "detector_training_session": false,
+      "already_processed_in_G1_E3_audit": false,
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "event_group": "session-003/IMG_0531",
+      "reviewer": null
+    },
+    {
+      "review_id": "I03",
+      "frame": {
+        "frame_id": "IMG_0532_f000030",
+        "video_id": "IMG_0532",
+        "frame_index": 30,
+        "pts": 600,
+        "time_base": "1/600",
+        "timestamp_seconds": 1.0,
+        "width": 3840,
+        "height": 2160,
+        "path": "data/frames/all-frames-v1/session-003/IMG_0532/IMG_0532_f000030.webp",
+        "bytes": 4720760,
+        "sha256": "19c6748d568191ee601f9503f4550d99d139f8613a30604e6f0df0bf4953ed49",
+        "rgb_sha256": "4086be8229b940085e782519af4f235257c5bab367b0959fced5f52477a61bb4",
+        "source_path": "raw/session-003/IMG_0532.MOV",
+        "source_sha256": "6841d46f1bd9a38180cd22e3916b95dbcb88323177543ba8155d522cca636d83",
+        "session_id": "session-003",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "SDR",
+        "color_conversion": "original-SDR-RGB24",
+        "annotation_status": "unreviewed"
+      },
+      "proposed_role": "ball_near_flare",
+      "inspection_roi_xyxy": [
+        1490,
+        260,
+        1630,
+        380
+      ],
+      "review_crop_xyxy": [
+        1230,
+        90,
+        1900,
+        660
+      ],
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            1532,
+            296,
+            1590,
+            340
+          ],
+          "center_xy": [
+            1561.0,
+            318.0
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "proposal_basis": "AI visual proposal; coordinates may use original-image diagnostic boxes as aids; not ground truth",
+      "note": "Moving lob/streak near the glare field. Distinguish the real ball from the spectral flare section.",
+      "prior_ball_review": null,
+      "detector_training_session": false,
+      "already_processed_in_G1_E3_audit": false,
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "event_group": "session-003/IMG_0532",
+      "reviewer": null
+    },
+    {
+      "review_id": "I04",
+      "frame": {
+        "frame_id": "IMG_0530_f000030",
+        "video_id": "IMG_0530",
+        "frame_index": 30,
+        "pts": 600,
+        "time_base": "1/600",
+        "timestamp_seconds": 1.0,
+        "width": 3840,
+        "height": 2160,
+        "path": "data/frames/all-frames-v1/session-003/IMG_0530/IMG_0530_f000030.webp",
+        "bytes": 4633580,
+        "sha256": "536e1d1003f1676adff28040da8e94d1f4076df6b8f47c2ba04fa2145ee20bba",
+        "rgb_sha256": "3db07d45c3e2927cb6fd194c45b08de7333c6f1c4feda7f0f7547a4dc12a77e6",
+        "source_path": "raw/session-003/IMG_0530.MOV",
+        "source_sha256": "82adebfd22b7a1f7c96530a34f4540d63aa6954f089c4115705241f784d72f89",
+        "session_id": "session-003",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "SDR",
+        "color_conversion": "original-SDR-RGB24",
+        "annotation_status": "unreviewed"
+      },
+      "proposed_role": "detected_ball_haze_control",
+      "inspection_roi_xyxy": [
+        1820,
+        805,
+        1930,
+        915
+      ],
+      "review_crop_xyxy": [
+        1550,
+        600,
+        2250,
+        1200
+      ],
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            1845,
+            835,
+            1898,
+            882
+          ],
+          "center_xy": [
+            1871.5,
+            858.5
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "proposal_basis": "AI visual proposal; coordinates may use original-image diagnostic boxes as aids; not ground truth",
+      "note": "Previously detected ball control in a hazy scene; already used in the two-image audit.",
+      "prior_ball_review": null,
+      "detector_training_session": false,
+      "already_processed_in_G1_E3_audit": true,
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "event_group": "session-003/IMG_0530",
+      "reviewer": null
+    },
+    {
+      "review_id": "I05",
+      "frame": {
+        "frame_id": "IMG_0528_f000090",
+        "video_id": "IMG_0528",
+        "frame_index": 90,
+        "pts": 1800,
+        "time_base": "1/600",
+        "timestamp_seconds": 3.0,
+        "width": 3840,
+        "height": 2160,
+        "path": "data/frames/all-frames-v1/session-003/IMG_0528/IMG_0528_f000090.webp",
+        "bytes": 4601258,
+        "sha256": "802b50a15519342d08af8a1bb7071387545c7fda7234e02ffe0e882bba845e52",
+        "rgb_sha256": "6de090dfc41bd947db2db7e70a76e705b738c3c9a825655c3d464b42c7d73a6c",
+        "source_path": "raw/session-003/IMG_0528.MOV",
+        "source_sha256": "5779c1cdadbf580d83fe27ed2432b7368546b9174d534326e4433c9f4b90a3d8",
+        "session_id": "session-003",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "SDR",
+        "color_conversion": "original-SDR-RGB24",
+        "annotation_status": "unreviewed"
+      },
+      "proposed_role": "detected_blur_control",
+      "inspection_roi_xyxy": [
+        2150,
+        1100,
+        2310,
+        1350
+      ],
+      "review_crop_xyxy": [
+        1950,
+        950,
+        2550,
+        1550
+      ],
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            2190,
+            1135,
+            2280,
+            1325
+          ],
+          "center_xy": [
+            2235.0,
+            1230.0
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "proposal_basis": "AI visual proposal; coordinates may use original-image diagnostic boxes as aids; not ground truth",
+      "note": "Long ball streak already detected. Useful retention control; local blur is clearer than glare.",
+      "prior_ball_review": null,
+      "detector_training_session": false,
+      "already_processed_in_G1_E3_audit": false,
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "event_group": "session-003/IMG_0528",
+      "reviewer": null
+    },
+    {
+      "review_id": "I06",
+      "frame": {
+        "frame_id": "IMG_0526_f000006",
+        "video_id": "IMG_0526",
+        "frame_index": 6,
+        "pts": 120,
+        "time_base": "1/600",
+        "timestamp_seconds": 0.2,
+        "width": 3840,
+        "height": 2160,
+        "path": "data/frames/all-frames-v1/session-003/IMG_0526/IMG_0526_f000006.webp",
+        "bytes": 4314258,
+        "sha256": "b580efd793d256b51834657e40cd5ca8b5f35004b52e79194693edcc44cb6da7",
+        "rgb_sha256": "7570f0d9061bcd836e87452b47a6940ac7e32500d0aac93de7c44ba5ca37204f",
+        "source_path": "raw/session-003/IMG_0526.MOV",
+        "source_sha256": "33e66f9c977d5ccfb9dbb4230e318933723469c5d331b09b22222dcc77c9bcf1",
+        "session_id": "session-003",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "SDR",
+        "color_conversion": "original-SDR-RGB24",
+        "annotation_status": "unreviewed"
+      },
+      "proposed_role": "easy_ball_control",
+      "inspection_roi_xyxy": [
+        2370,
+        1110,
+        2500,
+        1240
+      ],
+      "review_crop_xyxy": [
+        2150,
+        900,
+        2750,
+        1500
+      ],
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            2400,
+            1140,
+            2475,
+            1215
+          ],
+          "center_xy": [
+            2437.5,
+            1177.5
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "proposal_basis": "AI visual proposal; coordinates may use original-image diagnostic boxes as aids; not ground truth",
+      "note": "Clear nearby ball over blue court, with lamp haze elsewhere. Review local impairment rather than assuming the whole scene is difficult.",
+      "prior_ball_review": null,
+      "detector_training_session": false,
+      "already_processed_in_G1_E3_audit": false,
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "event_group": "session-003/IMG_0526",
+      "reviewer": null
+    },
+    {
+      "review_id": "I07",
+      "frame": {
+        "frame_id": "IMG_0527_f000075",
+        "video_id": "IMG_0527",
+        "frame_index": 75,
+        "pts": 1500,
+        "time_base": "1/600",
+        "timestamp_seconds": 2.5,
+        "width": 3840,
+        "height": 2160,
+        "path": "data/frames/all-frames-v1/session-003/IMG_0527/IMG_0527_f000075.webp",
+        "bytes": 4587082,
+        "sha256": "19050cd7c1300f34fe307a399b7673a9aa272b2d87be5e0fb17a0a3fcfd72601",
+        "rgb_sha256": "6070f4585a55bded3f86248157027eaf52ffddf57cd454aeceacd3c6ee01ec0a",
+        "source_path": "raw/session-003/IMG_0527.MOV",
+        "source_sha256": "1bbe79a2810851a06ee25fe48f37436f7231159da80f8a3fb3c724a4fa03e204",
+        "session_id": "session-003",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "SDR",
+        "color_conversion": "original-SDR-RGB24",
+        "annotation_status": "unreviewed"
+      },
+      "proposed_role": "far_ball_haze_context",
+      "inspection_roi_xyxy": [
+        1925,
+        665,
+        2075,
+        805
+      ],
+      "review_crop_xyxy": [
+        1700,
+        500,
+        2350,
+        1150
+      ],
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            1960,
+            704,
+            2028,
+            760
+          ],
+          "center_xy": [
+            1994.0,
+            732.0
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "proposal_basis": "AI visual proposal; coordinates may use original-image diagnostic boxes as aids; not ground truth",
+      "note": "Far-player ball streak with low detector confidence; size and blur compete with any haze contribution.",
+      "prior_ball_review": null,
+      "detector_training_session": false,
+      "already_processed_in_G1_E3_audit": false,
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "event_group": "session-003/IMG_0527",
+      "reviewer": null
+    },
+    {
+      "review_id": "I08",
+      "frame": {
+        "frame_id": "IMG_7808_f000225",
+        "video_id": "IMG_7808",
+        "frame_index": 225,
+        "pts": 4504,
+        "time_base": "1/600",
+        "timestamp_seconds": 7.506666666666667,
+        "width": 1920,
+        "height": 1080,
+        "path": "data/frames/all-frames-v1/session-004/IMG_7808/IMG_7808_f000225.webp",
+        "bytes": 1244526,
+        "sha256": "6d6221fd4dd46fcd783aac6d8c4f7be90373dbcf58c340d73f12faa5d141604c",
+        "rgb_sha256": "79929422e1a71ef1cedb6c50898a57ebd2fb5056cf8127e5508f8e8c0918ef23",
+        "source_path": "raw/session-004/IMG_7808.MOV",
+        "source_sha256": "d7753f2b7b86d77044b7574c43c6a520db463e0536a584b91414cab4d90974f3",
+        "session_id": "session-004",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "HLG",
+        "color_conversion": "hlg1000-reinhard100-srgb-v1",
+        "annotation_status": "unreviewed"
+      },
+      "proposed_role": "ball_near_bright_light",
+      "inspection_roi_xyxy": [
+        1120,
+        250,
+        1230,
+        340
+      ],
+      "review_crop_xyxy": [
+        990,
+        160,
+        1340,
+        510
+      ],
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            1165,
+            282,
+            1197,
+            310
+          ],
+          "center_xy": [
+            1181.0,
+            296.0
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "proposal_basis": "AI visual proposal; coordinates may use original-image diagnostic boxes as aids; not ground truth",
+      "note": "Small lob near the bright-light/tree region. Confirm local glare severity and ball extent.",
+      "prior_ball_review": null,
+      "detector_training_session": false,
+      "already_processed_in_G1_E3_audit": false,
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "event_group": "session-004/IMG_7808",
+      "reviewer": null
+    },
+    {
+      "review_id": "I09",
+      "frame": {
+        "frame_id": "IMG_7810_f000091",
+        "video_id": "IMG_7810",
+        "frame_index": 91,
+        "pts": 1821,
+        "time_base": "1/600",
+        "timestamp_seconds": 3.035,
+        "width": 1920,
+        "height": 1080,
+        "path": "data/frames/all-frames-v1/session-004/IMG_7810/IMG_7810_f000091.webp",
+        "bytes": 1346850,
+        "sha256": "7562db567f02504aa89d03c364cf08329b59fb728bf1a2ca8edfea845cc7e66e",
+        "rgb_sha256": "27f352e10c2e57c937c208bb4bb23c705893a5dc2f2dfb3882f43705891416f5",
+        "source_path": "raw/session-004/IMG_7810.MOV",
+        "source_sha256": "bc1fba1355f938ac0af741d3f04b65097574685aa223c8385ed23cad66a53a5d",
+        "session_id": "session-004",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "HLG",
+        "color_conversion": "hlg1000-reinhard100-srgb-v1",
+        "annotation_status": "unreviewed"
+      },
+      "proposed_role": "mixed_blur_light_overlap",
+      "inspection_roi_xyxy": [
+        730,
+        435,
+        835,
+        495
+      ],
+      "review_crop_xyxy": [
+        600,
+        350,
+        1050,
+        700
+      ],
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            743,
+            452,
+            808,
+            480
+          ],
+          "center_xy": [
+            775.5,
+            466.0
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "proposal_basis": "AI visual proposal; coordinates may use original-image diagnostic boxes as aids; not ground truth",
+      "note": "Streak intersects a bright background light. Complete extent may be ambiguous; exclusion is an acceptable review outcome.",
+      "prior_ball_review": null,
+      "detector_training_session": false,
+      "already_processed_in_G1_E3_audit": false,
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "event_group": "session-004/IMG_7810",
+      "reviewer": null
+    },
+    {
+      "review_id": "I10",
+      "frame": {
+        "frame_id": "IMG_7814_f000195",
+        "video_id": "IMG_7814",
+        "frame_index": 195,
+        "pts": 3903,
+        "time_base": "1/600",
+        "timestamp_seconds": 6.505,
+        "width": 1920,
+        "height": 1080,
+        "path": "data/frames/all-frames-v1/session-004/IMG_7814/IMG_7814_f000195.webp",
+        "bytes": 1367754,
+        "sha256": "2bf0418357ea59e15bee82f081c825c6156b36dc15b647963723eb2124989920",
+        "rgb_sha256": "2cf68be0a01caf77545ab1943995d53065c75284a7bc45e314d72f6481d0d76f",
+        "source_path": "raw/session-004/IMG_7814.MOV",
+        "source_sha256": "cbaf407378cc104bdd5c64a05921afd1e51355f1af765745c38cbc206d07fd5a",
+        "session_id": "session-004",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "HLG",
+        "color_conversion": "hlg1000-reinhard100-srgb-v1",
+        "annotation_status": "unreviewed"
+      },
+      "proposed_role": "small_ball_contrast_control",
+      "inspection_roi_xyxy": [
+        975,
+        560,
+        1055,
+        635
+      ],
+      "review_crop_xyxy": [
+        850,
+        520,
+        1150,
+        750
+      ],
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            1007,
+            587,
+            1029,
+            608
+          ],
+          "center_xy": [
+            1018.0,
+            597.5
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "proposal_basis": "AI visual proposal; coordinates may use original-image diagnostic boxes as aids; not ground truth",
+      "note": "Moving small ball over the pale net apron. Scale and background structure compete with contrast; not a clean underexposure case.",
+      "prior_ball_review": null,
+      "detector_training_session": false,
+      "already_processed_in_G1_E3_audit": false,
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "event_group": "session-004/IMG_7814",
+      "reviewer": null
+    },
+    {
+      "review_id": "I11",
+      "frame": {
+        "frame_id": "IMG_7812_f000075",
+        "video_id": "IMG_7812",
+        "frame_index": 75,
+        "pts": 1501,
+        "time_base": "1/600",
+        "timestamp_seconds": 2.5016666666666665,
+        "width": 1920,
+        "height": 1080,
+        "path": "data/frames/all-frames-v1/session-004/IMG_7812/IMG_7812_f000075.webp",
+        "bytes": 1396818,
+        "sha256": "68d70f2ae0a9ba2d6288c3fe9bac234a828c293cabab5de327ee057f7e84180e",
+        "rgb_sha256": "06b997c88840f8125384f9fe0e2b9bfc3d6a4413626a3c55cd46f033276c18fd",
+        "source_path": "raw/session-004/IMG_7812.MOV",
+        "source_sha256": "66284677ef5841f6e6569cf139ffb23c7a7b54d549e6e6e4c510c2e05757e6f1",
+        "session_id": "session-004",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "HLG",
+        "color_conversion": "hlg1000-reinhard100-srgb-v1",
+        "annotation_status": "unreviewed"
+      },
+      "proposed_role": "night_ball_on_bright_court",
+      "inspection_roi_xyxy": [
+        1140,
+        590,
+        1240,
+        690
+      ],
+      "review_crop_xyxy": [
+        990,
+        470,
+        1400,
+        800
+      ],
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            1177,
+            624,
+            1205,
+            651
+          ],
+          "center_xy": [
+            1191.0,
+            637.5
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "proposal_basis": "AI visual proposal; coordinates may use original-image diagnostic boxes as aids; not ground truth",
+      "note": "Visible ball near a lunging player on bright court; separate player motion, ball blur and glare.",
+      "prior_ball_review": null,
+      "detector_training_session": false,
+      "already_processed_in_G1_E3_audit": false,
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "event_group": "session-004/IMG_7812",
+      "reviewer": null
+    },
+    {
+      "review_id": "I12",
+      "frame": {
+        "frame_id": "IMG_7813_f000180",
+        "video_id": "IMG_7813",
+        "frame_index": 180,
+        "pts": 3603,
+        "time_base": "1/600",
+        "timestamp_seconds": 6.005,
+        "width": 1920,
+        "height": 1080,
+        "path": "data/frames/all-frames-v1/session-004/IMG_7813/IMG_7813_f000180.webp",
+        "bytes": 1449194,
+        "sha256": "be0b8c0b40c5aa65af3acf27dfba4bfce43ac3936e3300c7ac235f586bee0b74",
+        "rgb_sha256": "65def17ab52b85433cf5e3ae2fbca6c6dbd6548de4c2561c487f16f9e7f83e33",
+        "source_path": "raw/session-004/IMG_7813.MOV",
+        "source_sha256": "aff88b809ad93394cc6fc9adc2867e71f24839f4bf3a2f90915b454a8ac2236f",
+        "session_id": "session-004",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "HLG",
+        "color_conversion": "hlg1000-reinhard100-srgb-v1",
+        "annotation_status": "unreviewed"
+      },
+      "proposed_role": "night_ball_on_bright_court",
+      "inspection_roi_xyxy": [
+        1050,
+        620,
+        1160,
+        720
+      ],
+      "review_crop_xyxy": [
+        890,
+        490,
+        1320,
+        830
+      ],
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            1089,
+            655,
+            1114,
+            682
+          ],
+          "center_xy": [
+            1101.5,
+            668.5
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "proposal_basis": "AI visual proposal; coordinates may use original-image diagnostic boxes as aids; not ground truth",
+      "note": "Visible near-court ball/streak with a bright lamp in the scene. Local ball impairment needs review.",
+      "prior_ball_review": null,
+      "detector_training_session": false,
+      "already_processed_in_G1_E3_audit": false,
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "event_group": "session-004/IMG_7813",
+      "reviewer": null
+    },
+    {
+      "review_id": "I13",
+      "frame": {
+        "frame_id": "IMG_7809_f000015",
+        "video_id": "IMG_7809",
+        "frame_index": 15,
+        "pts": 300,
+        "time_base": "1/600",
+        "timestamp_seconds": 0.5,
+        "width": 1920,
+        "height": 1080,
+        "path": "data/frames/all-frames-v1/session-004/IMG_7809/IMG_7809_f000015.webp",
+        "bytes": 1332774,
+        "sha256": "3555194ba8d44d7915d777c8ec21cb8e096e545c76068fa5c1dfc47876999ebb",
+        "rgb_sha256": "c099fed7104a22e589dc66e6f03a3f122f76ba4473daf74dc66a5752fc7fdf32",
+        "source_path": "raw/session-004/IMG_7809.MOV",
+        "source_sha256": "1809ae8074ad03287e107574f81ab79250b59f23e1f39dc67eb4f16137af4a19",
+        "session_id": "session-004",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "HLG",
+        "color_conversion": "hlg1000-reinhard100-srgb-v1",
+        "annotation_status": "unreviewed"
+      },
+      "proposed_role": "near_player_ball_control",
+      "inspection_roi_xyxy": [
+        470,
+        480,
+        565,
+        570
+      ],
+      "review_crop_xyxy": [
+        350,
+        370,
+        750,
+        720
+      ],
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            497,
+            506,
+            537,
+            541
+          ],
+          "center_xy": [
+            517.0,
+            523.5
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "proposal_basis": "AI visual proposal; coordinates may use original-image diagnostic boxes as aids; not ground truth",
+      "note": "Clear near-player ball, with directional motion nearby. Retention control for the HLG view.",
+      "prior_ball_review": null,
+      "detector_training_session": false,
+      "already_processed_in_G1_E3_audit": false,
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "event_group": "session-004/IMG_7809",
+      "reviewer": null
+    },
+    {
+      "review_id": "I14",
+      "frame": {
+        "frame_id": "IMG_7807_f000020",
+        "video_id": "IMG_7807",
+        "frame_index": 20,
+        "pts": 400,
+        "time_base": "1/600",
+        "timestamp_seconds": 0.6666666666666666,
+        "width": 1920,
+        "height": 1080,
+        "path": "data/frames/all-frames-v1/session-004/IMG_7807/IMG_7807_f000020.webp",
+        "bytes": 1457420,
+        "sha256": "6bd56e4dc8c8d706409f0bb30db240ad6a4cac8dfd04237c562697c6ac7861a9",
+        "rgb_sha256": "4ef824466cb8c8a4333bb8af284d831c83f8ccd725cdfa4904b094e1668eab9a",
+        "source_path": "raw/session-004/IMG_7807.MOV",
+        "source_sha256": "436b194046c31a17b30445b9547f6c81476cd3d428ef1210b0f43d32a86bb2c9",
+        "session_id": "session-004",
+        "source_split": "unassigned",
+        "split": "unassigned",
+        "source_domain": "HLG",
+        "color_conversion": "hlg1000-reinhard100-srgb-v1",
+        "annotation_status": "unreviewed"
+      },
+      "proposed_role": "near_ball_bright_court",
+      "inspection_roi_xyxy": [
+        650,
+        560,
+        770,
+        670
+      ],
+      "review_crop_xyxy": [
+        500,
+        430,
+        950,
+        780
+      ],
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            678,
+            590,
+            740,
+            640
+          ],
+          "center_xy": [
+            709.0,
+            615.0
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "proposal_basis": "AI visual proposal; coordinates may use original-image diagnostic boxes as aids; not ground truth",
+      "note": "Nearby ball over bright court, not the stationary white background light rejected in the earlier survey.",
+      "prior_ball_review": null,
+      "detector_training_session": false,
+      "already_processed_in_G1_E3_audit": false,
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "event_group": "session-004/IMG_7807",
+      "reviewer": null
+    },
+    {
+      "review_id": "I15",
+      "frame": {
+        "frame_id": "IMG_0417_f000009",
+        "video_id": "IMG_0417",
+        "frame_index": 9,
+        "pts": 180,
+        "time_base": "1/600",
+        "timestamp_seconds": 0.3,
+        "width": 3840,
+        "height": 2160,
+        "path": "data/frames/all-frames-v1/session-001/IMG_0417/IMG_0417_f000009.webp",
+        "bytes": 4855764,
+        "sha256": "d2a0fcdcf1abc665c955e5d894a41039c82429afb717901aeb6bd1de8dda56db",
+        "rgb_sha256": "a5127505039e16777f528e2a166b7d5dd7e4c778b691f9561409caa320588ae1",
+        "source_path": "raw/session-001/IMG_0417.MOV",
+        "source_sha256": "7e38c4b233c5b23bf8eb73704c9999e6fb03adaed51801f28388adaedf531f2d",
+        "session_id": "session-001",
+        "source_split": "pilot",
+        "split": "train",
+        "source_domain": "SDR",
+        "color_conversion": "original-SDR-RGB24",
+        "annotation_status": "unreviewed"
+      },
+      "proposed_role": "vertical_ray_training_control",
+      "inspection_roi_xyxy": [
+        1234,
+        1436,
+        1375,
+        1609
+      ],
+      "review_crop_xyxy": [
+        954,
+        1222,
+        1654,
+        1822
+      ],
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            1274,
+            1476,
+            1335,
+            1569
+          ],
+          "center_xy": [
+            1304.5,
+            1522.5
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "proposal_basis": "AI visual proposal; coordinates may use original-image diagnostic boxes as aids; not ground truth",
+      "note": "Older training-session example with broad vertical rays. Ball extent was previously reviewed; this frame is not independent of detector training.",
+      "prior_ball_review": {
+        "revision": "seven100-v1-review1",
+        "objects": [
+          {
+            "class_name": "pickleball",
+            "bbox_xyxy": [
+              1274,
+              1476,
+              1335,
+              1569
+            ],
+            "bbox_interpretation": "Approximate discernible visible footprint, including blur; soft boundaries require human confirmation.",
+            "center_xy": null,
+            "center_method": "unresolved; leave null",
+            "visible_streak_axis_endpoints_xy": null,
+            "blur_angle_degrees": null,
+            "visible_streak_axis_extent_px": null,
+            "blur_length_px": null,
+            "visibility": "visible",
+            "boundary_uncertain": true,
+            "axis_annotation_status": "not_annotated"
+          }
+        ]
+      },
+      "detector_training_session": true,
+      "already_processed_in_G1_E3_audit": false,
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "event_group": "session-001/IMG_0417",
+      "reviewer": null
+    },
+    {
+      "review_id": "I16",
+      "frame": {
+        "frame_id": "IMG_0419_f000059",
+        "video_id": "IMG_0419",
+        "frame_index": 59,
+        "pts": 1180,
+        "time_base": "1/600",
+        "timestamp_seconds": 1.9666666666666666,
+        "width": 3840,
+        "height": 2160,
+        "path": "data/frames/all-frames-v1/session-001/IMG_0419/IMG_0419_f000059.webp",
+        "bytes": 4712346,
+        "sha256": "b9b6be7385015dca103678c4fd23efa4b6c0333466309bc7e657f6c879e8946c",
+        "rgb_sha256": "cfca918d9eb2c903ff1b3fb9e799ccc029bda37573e33f06137c14c8d60d6537",
+        "source_path": "raw/session-001/IMG_0419.MOV",
+        "source_sha256": "a2a7fc2acdc3a06890208815912bb49e46c0af690fe4e21415d07feb7181766b",
+        "session_id": "session-001",
+        "source_split": "pilot",
+        "split": "train",
+        "source_domain": "SDR",
+        "color_conversion": "original-SDR-RGB24",
+        "annotation_status": "unreviewed"
+      },
+      "proposed_role": "vertical_ray_training_control",
+      "inspection_roi_xyxy": [
+        674,
+        1643,
+        842,
+        1801
+      ],
+      "review_crop_xyxy": [
+        408,
+        1422,
+        1108,
+        2022
+      ],
+      "proposed_objects": [
+        {
+          "bbox_xyxy": [
+            714,
+            1683,
+            802,
+            1761
+          ],
+          "center_xy": [
+            758.0,
+            1722.0
+          ],
+          "visibility": "visible",
+          "blur_length_px": null,
+          "blur_angle_degrees": null
+        }
+      ],
+      "proposal_basis": "AI visual proposal; coordinates may use original-image diagnostic boxes as aids; not ground truth",
+      "note": "Second older training-session example with vertical flare/haze and a nearby ball. Not a held-out example.",
+      "prior_ball_review": {
+        "revision": "seven100-v1-review1",
+        "objects": [
+          {
+            "class_name": "pickleball",
+            "bbox_xyxy": [
+              714,
+              1683,
+              802,
+              1761
+            ],
+            "bbox_interpretation": "Approximate discernible visible footprint, including blur; soft boundaries require human confirmation.",
+            "center_xy": null,
+            "center_method": "unresolved; leave null",
+            "visible_streak_axis_endpoints_xy": null,
+            "blur_angle_degrees": null,
+            "visible_streak_axis_extent_px": null,
+            "blur_length_px": null,
+            "visibility": "partial",
+            "boundary_uncertain": true,
+            "axis_annotation_status": "not_annotated"
+          }
+        ]
+      },
+      "detector_training_session": true,
+      "already_processed_in_G1_E3_audit": false,
+      "objects": null,
+      "issues": {
+        "illumination_glare": null,
+        "motion_blur": null,
+        "background_similarity": null
+      },
+      "annotation_status": "unreviewed",
+      "eligible_for_scoring": false,
+      "event_group": "session-001/IMG_0419",
+      "reviewer": null
+    }
+  ]
+}
