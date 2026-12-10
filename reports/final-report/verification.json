@@ -1,0 +1,23 @@
+{
+  "status": "Draft verified; contribution percentages await team confirmation",
+  "pages": 12,
+  "page_size": "US Letter",
+  "layout": "ICASSP 2027 two-column; supplied spconf.sty unchanged",
+  "abstract_words": 136,
+  "numbered_figures": 8,
+  "numbered_tables": 8,
+  "generated_tables": 7,
+  "verified_evidence_files": 58,
+  "latex_warnings": [],
+  "pdf_sha256": "06170b2feb728ac197443edef29e3c39ce8844e323228d01af4f3b05e3ee7375",
+  "pdf_bytes": 1232339,
+  "source_sha256": "1d643111baa2f04c5f5c5d020630f5f6119c648d96261501f938f2911d9ed8c3",
+  "underlying_tracked_inputs_modified": false,
+  "submission_gaps": [
+    "Team contribution percentages unconfirmed",
+    "Public external-dataset comparison not completed",
+    "Later local review assets not a verified published data release"
+  ],
+  "all_pages_visually_reviewed": true,
+  "text_outside_page_margins": []
+}

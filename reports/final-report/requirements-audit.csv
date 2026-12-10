@@ -1,0 +1,18 @@
+requirement,source,report_location,status,note
+Minimum 8 pages and ICASSP 2027 double-column format,Handout 7,Entire PDF,complete,Verified 12 US Letter pages; supplied spconf.sty and IEEEbib.bst retained; 9pt two-column body
+Project title and team names,Handout 7,Title,complete,All three authors named
+Abstract with artifacts objectives comparisons and results,Handout 7,Abstract,complete,136 words with cohort-specific conclusions
+Introduction importance effects solution and result summary,Handout 7,Section 1,complete,CourtRef motivation distinguished from unmeasured 3D system
+Broad classical and ML literature for each artifact,Handout 7,Section 2,complete,Implemented pairs distinguished from literature-only learned methods
+At least two methods including one classical per artifact,Handout 2,Sections 2 and 4,complete,MSR/Uformer; Wiener/RL; CLAHE/decorrelation
+Artifacts and own collected dataset,Handout 7,Section 3,complete,Source archive and reviewed cohorts documented separately
+Existing external dataset in addition to own data,Handout 2,Sections 3 and 7,not_completed,Public Roboflow candidate was not evaluated; report states this limitation
+Adapt existing methods to collected data,Handout 2,Section 4,complete,Highlight protection; blur ROI/blending; contrast channel/gain changes
+Overall approach and individual-artifact details,Handout 7,Section 4,complete,Equations and fixed implemented configurations
+Combined-artifact approach and comparison,Handout 7,Sections 4 and 6,complete_with_limited_evidence,Two exploratory cases; AI artifact tags; no independent benchmark or universal cascade claim
+Simulation results and comparisons,Handout 7,Sections 5 and 6,complete,Synthetic known-PSF diagnostic and paired real-image detector comparisons
+Detailed pros cons and interpretation,Handout 7,Section 7,complete,Annotation coverage; target-only metric; correlation; detector dependence; runtime limits
+Summary and future work,Handout 7,Section 8,complete,Plans distinguished from completed work
+Team member contribution percentages,Handout 7,Section 9,awaiting_team_confirmation,Required numeric split affects grades; not inferred
+GitHub link and materials for reproduction,Handout 7,Section 10 and README,partial_asset_availability,Code and compact results tracked; private HF access required; later local review assets not a published release
+Diagrams images figures and tables,Handout 7,Throughout report,complete,Actual saved imagery and generated source-derived numerical tables
