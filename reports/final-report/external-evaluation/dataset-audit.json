@@ -1,0 +1,81 @@
+{
+  "source_url": "https://universe.roboflow.com/pickleball-ball-detection/pickleball-detector/dataset/6",
+  "license": "CC BY 4.0",
+  "version": 6,
+  "archive_sha256": "1fc9e6531dff49c9a3524dfc5adde1b5ff9338648cd1ab685102f661c8703eef",
+  "archive_bytes": 172620358,
+  "split_counts": {
+    "test": 83,
+    "train": 2736,
+    "valid": 217
+  },
+  "retained_test_images": 83,
+  "references": 83,
+  "exclusions": [],
+  "all_seven_audit_sheets_visually_inspected": true,
+  "geometry": [
+    640,
+    640
+  ],
+  "median_box_width_height_px": [
+    4.5,
+    8.0
+  ],
+  "source_screen_recording_groups": {
+    "train": {
+      "Screen-Recording-2025-04-25-at-7_34_14-PM": 30,
+      "Screen-Recording-2025-04-25-at-7_36_05-PM": 21,
+      "Screen-Recording-2025-04-25-at-7_37_00-PM": 72,
+      "Screen-Recording-2025-04-25-at-7_37_49-PM": 33,
+      "Screen-Recording-2025-04-25-at-7_38_34-PM": 42,
+      "Screen-Recording-2025-04-25-at-7_39_04-PM": 9,
+      "Screen-Recording-2025-04-25-at-7_39_20-PM": 66,
+      "Screen-Recording-2025-04-25-at-8_17_09-PM": 54,
+      "Screen-Recording-2025-04-25-at-8_19_54-PM": 27,
+      "Screen-Recording-2025-04-25-at-8_47_45-PM": 21,
+      "Screen-Recording-2025-04-26-at-2_27_07-PM": 571,
+      "Screen-Recording-2025-04-26-at-4_13_28-PM": 99,
+      "Screen-Recording-2025-04-26-at-4_31_38-PM": 30,
+      "Screen-Recording-2025-04-26-at-4_39_32-PM": 219,
+      "Screen-Recording-2025-04-26-at-9_55_54-PM": 274,
+      "Screen-Recording-2025-04-27-at-2_51_14-AM": 150,
+      "Screen-Recording-2025-04-27-at-9_27_15-AM": 26,
+      "Screen-Recording-2025-04-27-at-9_36_55-AM": 27,
+      "green_court-2": 716
+    },
+    "valid": {
+      "Screen-Recording-2025-04-26-at-2_27_07-PM": 46,
+      "Screen-Recording-2025-04-26-at-4_13_28-PM": 9,
+      "Screen-Recording-2025-04-26-at-4_31_38-PM": 3,
+      "Screen-Recording-2025-04-26-at-4_39_32-PM": 21,
+      "Screen-Recording-2025-04-26-at-9_55_54-PM": 26,
+      "Screen-Recording-2025-04-27-at-2_51_14-AM": 14,
+      "Screen-Recording-2025-04-27-at-9_27_15-AM": 3,
+      "Screen-Recording-2025-04-27-at-9_36_55-AM": 3,
+      "green_court-2": 68
+    },
+    "test": {
+      "Screen-Recording-2025-04-26-at-4_13_28-PM": 3,
+      "Screen-Recording-2025-04-26-at-4_31_38-PM": 2,
+      "Screen-Recording-2025-04-26-at-4_39_32-PM": 10,
+      "Screen-Recording-2025-04-26-at-9_55_54-PM": 13,
+      "Screen-Recording-2025-04-27-at-2_51_14-AM": 7,
+      "Screen-Recording-2025-04-27-at-9_27_15-AM": 1,
+      "Screen-Recording-2025-04-27-at-9_36_55-AM": 1,
+      "green_court-2": 34
+    }
+  },
+  "public_train_valid_used_for_training_or_tuning": false,
+  "annotation_scope": "Published ball boxes; full-frame exhaustiveness not independently established",
+  "test_sources_also_present_in_other_publisher_splits": [
+    "Screen-Recording-2025-04-26-at-4_13_28-PM",
+    "Screen-Recording-2025-04-26-at-4_31_38-PM",
+    "Screen-Recording-2025-04-26-at-4_39_32-PM",
+    "Screen-Recording-2025-04-26-at-9_55_54-PM",
+    "Screen-Recording-2025-04-27-at-2_51_14-AM",
+    "Screen-Recording-2025-04-27-at-9_27_15-AM",
+    "Screen-Recording-2025-04-27-at-9_36_55-AM",
+    "green_court-2"
+  ],
+  "frame_manifest_sha256": "d1d73034cfdc0b08af06b90445254b4c6cae5ed4922b8bb675c219f8ab28c4c5"
+}

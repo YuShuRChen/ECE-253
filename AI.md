@@ -38,6 +38,11 @@ for labels. The proposal remains the research specification.
 
 ## Commands
 
+Keep each deliverable PDF beside its LaTeX source under `reports/<document>/`
+(for example, `reports/proposal/project-proposal.pdf` and
+`reports/final-report/final-project-report.pdf`). Do not put report PDFs in
+`output/pdf/`. Keep LaTeX build intermediates in ignored `tmp/pdfs/`.
+
 Use uv for Python: `make bootstrap`, `make data-restore`, `make data-check`,
 `make frames`, `make annotations`, `make workspace-check`, `make test`, `make check`.
 Keep credentials out of source files and commands recorded in documentation.

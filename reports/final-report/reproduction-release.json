@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "release": "releases/final-report-v1",
+  "repo": "CourtRef/ece-253",
+  "status": "prepared_not_published",
+  "scope": "Missing reviewed illumination inputs and four complete saved run folders; no model weights or external dataset redistribution.",
+  "source_frames": 109,
+  "deferred_images_remain_unreviewed": true,
+  "base_data_revision": "a10259f6b472d47f4dfac5ab29bf1a3703e1c6d7",
+  "eleven_revision": "3857027f9eb8691ca0507b86fbd8ef5e1050725f",
+  "model_revision": "d8f147cdfb9c66092e9b39032519a8e86351b74c",
+  "payload_files": 2827,
+  "logical_bytes": 3223246179,
+  "manifest_sha256": "96ce574f0b787b98fb39466408bc0617256ef33a851b5af14a0e5f74f11f80da",
+  "local_stage": "tmp/hf-final-report-v1",
+  "publication_blocker": null,
+  "remote_revision": null,
+  "project_read_write_access_verified": true,
+  "publication_status_note": "Saved CourtRef profile access verified on December 11, 2026; upload and remote content verification have not yet been performed."
+}

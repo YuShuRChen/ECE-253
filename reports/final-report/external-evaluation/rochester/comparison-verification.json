@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "methods": 15,
+  "frames_per_method": 400,
+  "recomputed_point_scores": 6000,
+  "verified_batches": 240,
+  "retained_output_images_rehashed": 106,
+  "all_inputs_and_source_snapshots_rehashed": true,
+  "all_predictions_same_model_config": true,
+  "unchanged_implementation_and_configs_from_prior_comparison": true,
+  "verification_script_sha256": "1d94faad71be557fa351d416c326f5e8479f19ef30d6cd50f8be0d0f41ef93e8",
+  "inspection_notes_sha256": "537e99254c4b1dce44b08798934e2520ccead7a854b5911a7c7bf10f9be52d36",
+  "generated_nonexample_outputs": "Verified before pruning during inference; not retained for post-hoc rehash",
+  "summary_sha256": "103787bb29b3a7ff52311c9ed6a8f14f9a29e26723be0510477cfa05a7dcd35e",
+  "results_sha256": "4ff9d4278db872719067a45359b00366a3e3f21abb6e8d8a31f873bbe35e82f8"
+}

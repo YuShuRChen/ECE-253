@@ -1,0 +1,2657 @@
+{
+  "fine_tuned": {
+    "categories": {
+      "no_saved_ball_box_with_IoU_0p1": 64,
+      "matched_at_frozen_rule": 15,
+      "saved_box_overlaps_but_below_IoU_0p5": 3,
+      "overlapping_box_below_operating_confidence": 1
+    },
+    "threshold_IoU_sensitivity_diagnostic_only": [
+      {
+        "confidence": 0.05,
+        "IoU": 0.1,
+        "matched": 19,
+        "references": 83
+      },
+      {
+        "confidence": 0.05,
+        "IoU": 0.25,
+        "matched": 17,
+        "references": 83
+      },
+      {
+        "confidence": 0.05,
+        "IoU": 0.5,
+        "matched": 16,
+        "references": 83
+      },
+      {
+        "confidence": 0.0582,
+        "IoU": 0.1,
+        "matched": 19,
+        "references": 83
+      },
+      {
+        "confidence": 0.0582,
+        "IoU": 0.25,
+        "matched": 17,
+        "references": 83
+      },
+      {
+        "confidence": 0.0582,
+        "IoU": 0.5,
+        "matched": 16,
+        "references": 83
+      },
+      {
+        "confidence": 0.1,
+        "IoU": 0.1,
+        "matched": 18,
+        "references": 83
+      },
+      {
+        "confidence": 0.1,
+        "IoU": 0.25,
+        "matched": 16,
+        "references": 83
+      },
+      {
+        "confidence": 0.1,
+        "IoU": 0.5,
+        "matched": 15,
+        "references": 83
+      },
+      {
+        "confidence": 0.25,
+        "IoU": 0.1,
+        "matched": 17,
+        "references": 83
+      },
+      {
+        "confidence": 0.25,
+        "IoU": 0.25,
+        "matched": 16,
+        "references": 83
+      },
+      {
+        "confidence": 0.25,
+        "IoU": 0.5,
+        "matched": 15,
+        "references": 83
+      }
+    ],
+    "frames": [
+      {
+        "frame_id": "RF6_ff9b547945a423bb",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          508.5,
+          381.99999999999994,
+          516.5,
+          396.0
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_9ddb86e06736f82e",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          548.5,
+          328.25,
+          557.5,
+          341.75
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_ca36eea099988fb2",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          268.75,
+          163.0,
+          275.25,
+          172.0
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_5bb511c5d160d623",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          443.75,
+          236.0,
+          448.25,
+          244.0
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_a6d70aa5450ef628",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          437.25,
+          241.25,
+          441.75000000000006,
+          248.75
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_435cc09543b40d90",
+        "category": "matched_at_frozen_rule",
+        "best_saved_IoU": 0.6279889979847519,
+        "best_saved_confidence": 0.754622757434845,
+        "reference": [
+          201.0,
+          337.0,
+          209.0,
+          348.0
+        ],
+        "best_saved_box": [
+          199.53695678710938,
+          336.341552734375,
+          209.8302001953125,
+          349.955322265625
+        ]
+      },
+      {
+        "frame_id": "RF6_66e639901d929eff",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          400.99999999999994,
+          168.0,
+          405.0,
+          175.99999999999997
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_2e1dd7fe0987f84a",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          396.99999999999994,
+          171.50000000000003,
+          399.0,
+          174.5
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_34fe63fe8a655da2",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          363.75,
+          145.5,
+          368.25,
+          152.5
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_e16c9d62de418ed7",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          279.75,
+          137.5,
+          284.25,
+          145.5
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_1b130befa77b49b5",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          286.5,
+          120.75000000000001,
+          289.5,
+          127.25
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_86e43d0c09ec5fc2",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          304.25,
+          122.5,
+          308.75,
+          128.5
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_68e1330517c0f950",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          354.0,
+          135.75,
+          358.00000000000006,
+          142.25
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_2ab0b74676c33eaf",
+        "category": "matched_at_frozen_rule",
+        "best_saved_IoU": 0.810496023388348,
+        "best_saved_confidence": 0.5946485996246338,
+        "reference": [
+          261.75,
+          172.0,
+          270.25,
+          182.0
+        ],
+        "best_saved_box": [
+          261.4422302246094,
+          172.98692321777344,
+          269.8909606933594,
+          182.3263397216797
+        ]
+      },
+      {
+        "frame_id": "RF6_e35627dfb51affe0",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          326.25,
+          147.75,
+          331.75,
+          155.25
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_df39af80f5f3bf84",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          344.49999999999994,
+          127.5,
+          348.5,
+          134.5
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_0dd9ab8ceee6aacf",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          359.0,
+          169.25,
+          363.00000000000006,
+          172.75000000000003
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_6a205dd1d023a072",
+        "category": "matched_at_frozen_rule",
+        "best_saved_IoU": 0.709019899699923,
+        "best_saved_confidence": 0.30648332834243774,
+        "reference": [
+          249.75,
+          176.75,
+          257.25,
+          187.24999999999997
+        ],
+        "best_saved_box": [
+          247.96441650390625,
+          175.69869995117188,
+          257.5774230957031,
+          187.24691772460938
+        ]
+      },
+      {
+        "frame_id": "RF6_c292d011685df41f",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          382.5,
+          138.0,
+          388.49999999999994,
+          152.0
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_80a8d8ce3ee5501b",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          269.0,
+          74.25,
+          273.0,
+          80.75
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_0ad92fd9f6ecc569",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          351.99999999999994,
+          173.75,
+          356.0,
+          181.25
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_88d880466c0be19c",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          396.25,
+          130.25,
+          400.75,
+          138.75
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_22a791044d10c0fc",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          397.75000000000006,
+          140.5,
+          401.25,
+          148.5
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_aab781079dbc0ed4",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          286.25,
+          108.25000000000001,
+          289.75,
+          114.75
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_474fd6eb5598a88a",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          308.75,
+          145.5,
+          312.25,
+          157.5
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_031aa297b5b88107",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          344.25000000000006,
+          160.99999999999997,
+          349.75,
+          168.0
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_9d3ff0677dd903d9",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          275.75,
+          133.0,
+          279.25,
+          139.0
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_995440328b8b9061",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          262.0,
+          126.0,
+          265.0,
+          133.0
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_1dd89ba2e791eba4",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          182.75000000000003,
+          213.49999999999997,
+          189.25,
+          230.5
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_be59be516bb4d596",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          256.75,
+          186.25,
+          260.25,
+          194.75
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_ee9d55783b3f8f32",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          174.5,
+          236.75,
+          180.5,
+          252.24999999999997
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_dd62f7dbf608f914",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          368.25,
+          125.25,
+          370.75,
+          130.75
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_8f44a98e640c08b3",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          294.75,
+          187.0,
+          299.25,
+          197.0
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_f39cee60c730a451",
+        "category": "matched_at_frozen_rule",
+        "best_saved_IoU": 0.7132052344127823,
+        "best_saved_confidence": 0.6641138792037964,
+        "reference": [
+          170.25,
+          394.00000000000006,
+          178.75,
+          410.0
+        ],
+        "best_saved_box": [
+          169.69161987304688,
+          394.0231018066406,
+          181.55984497070312,
+          409.9299011230469
+        ]
+      },
+      {
+        "frame_id": "RF6_0a8ddaa74b1d1286",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          304.5,
+          145.75,
+          307.5,
+          151.25
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_3a91d50fee11ab09",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          233.0,
+          145.25,
+          238.0,
+          153.75
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_a452ed6122e07894",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          437.5,
+          162.5,
+          440.5,
+          167.5
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_0eb6589470b3d535",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          279.0,
+          89.5,
+          283.0,
+          99.5
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_1005b4f6d62614b8",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          241.50000000000003,
+          117.74999999999999,
+          245.5,
+          126.25
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_9389ed51af9a82f6",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          266.75,
+          178.75,
+          272.25,
+          193.25000000000003
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_4ec246cd959afb32",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          283.0,
+          114.75000000000001,
+          286.0,
+          121.25
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_de1f426c7e556614",
+        "category": "saved_box_overlaps_but_below_IoU_0p5",
+        "best_saved_IoU": 0.2058794351972418,
+        "best_saved_confidence": 0.5154885053634644,
+        "reference": [
+          350.0,
+          119.50000000000001,
+          354.00000000000006,
+          126.5
+        ],
+        "best_saved_box": [
+          347.40618896484375,
+          116.44186401367188,
+          358.12823486328125,
+          129.12619018554688
+        ]
+      },
+      {
+        "frame_id": "RF6_852f19f637f69244",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          394.25000000000006,
+          122.75,
+          399.75,
+          139.25
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_ecf83c34381f1d83",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          410.5,
+          45.24999999999999,
+          414.5,
+          55.75
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_a92e3c2543c133e1",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          225.0,
+          167.75,
+          232.00000000000003,
+          185.25
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_7c579e48976e3f77",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          303.25,
+          58.99999999999999,
+          308.75,
+          72.0
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_adfe2028ab2b730d",
+        "category": "matched_at_frozen_rule",
+        "best_saved_IoU": 0.5118396806780494,
+        "best_saved_confidence": 0.6645569205284119,
+        "reference": [
+          358.25,
+          101.74999999999999,
+          365.75,
+          112.25
+        ],
+        "best_saved_box": [
+          356.3685607910156,
+          98.48303985595703,
+          367.2399597167969,
+          112.6354751586914
+        ]
+      },
+      {
+        "frame_id": "RF6_359cb42525f1354d",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": 0.05620488524436951,
+        "reference": [
+          267.75,
+          153.5,
+          273.25,
+          160.5
+        ],
+        "best_saved_box": [
+          82.54627990722656,
+          180.37722778320312,
+          97.20826721191406,
+          192.37258911132812
+        ]
+      },
+      {
+        "frame_id": "RF6_9d3ccf866ca96ab8",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          295.25,
+          52.74999999999999,
+          299.75,
+          63.25
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_d1a980abb96180ec",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": 0.1524592638015747,
+        "reference": [
+          462.25,
+          121.25,
+          465.74999999999994,
+          126.75
+        ],
+        "best_saved_box": [
+          405.9534912109375,
+          589.3882446289062,
+          418.1163330078125,
+          604.7898559570312
+        ]
+      },
+      {
+        "frame_id": "RF6_8ebb69f3af16f4df",
+        "category": "matched_at_frozen_rule",
+        "best_saved_IoU": 0.7755113487054532,
+        "best_saved_confidence": 0.7993022203445435,
+        "reference": [
+          427.75,
+          322.5,
+          439.25000000000006,
+          336.50000000000006
+        ],
+        "best_saved_box": [
+          428.0726318359375,
+          322.9744873046875,
+          440.8167724609375,
+          335.5074462890625
+        ]
+      },
+      {
+        "frame_id": "RF6_221463318c5c10a8",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          213.75,
+          168.5,
+          217.25,
+          173.5
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_c399054102c930ac",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": 0.08121911436319351,
+        "reference": [
+          280.75,
+          336.5,
+          286.25,
+          348.5
+        ],
+        "best_saved_box": [
+          384.29937744140625,
+          590.5247802734375,
+          394.00537109375,
+          607.8760986328125
+        ]
+      },
+      {
+        "frame_id": "RF6_ab5b023324ba2d6e",
+        "category": "matched_at_frozen_rule",
+        "best_saved_IoU": 0.6484988877858283,
+        "best_saved_confidence": 0.8328139185905457,
+        "reference": [
+          338.75,
+          265.25,
+          352.24999999999994,
+          291.75
+        ],
+        "best_saved_box": [
+          339.70635986328125,
+          266.71783447265625,
+          351.85028076171875,
+          285.82208251953125
+        ]
+      },
+      {
+        "frame_id": "RF6_5caaa04024fbe794",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          363.5,
+          77.5,
+          366.5,
+          84.5
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_95ab0fd8be4a27f3",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": 0.07914529740810394,
+        "reference": [
+          439.0,
+          133.5,
+          444.0,
+          143.5
+        ],
+        "best_saved_box": [
+          406.59991455078125,
+          588.5093383789062,
+          421.490234375,
+          605.3152465820312
+        ]
+      },
+      {
+        "frame_id": "RF6_df2031d0a6321213",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          262.0,
+          103.5,
+          265.0,
+          108.5
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_5844b5d1985b1659",
+        "category": "saved_box_overlaps_but_below_IoU_0p5",
+        "best_saved_IoU": 0.17949721389940912,
+        "best_saved_confidence": 0.22772251069545746,
+        "reference": [
+          319.0,
+          121.25,
+          325.0,
+          132.75
+        ],
+        "best_saved_box": [
+          318.1147155761719,
+          117.56816101074219,
+          337.2448425292969,
+          137.66249084472656
+        ]
+      },
+      {
+        "frame_id": "RF6_8085ae7ff3d60fc8",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": 0.1205216720700264,
+        "reference": [
+          340.5,
+          87.25,
+          342.5,
+          91.74999999999999
+        ],
+        "best_saved_box": [
+          100.6969985961914,
+          165.265380859375,
+          112.7520980834961,
+          176.90994262695312
+        ]
+      },
+      {
+        "frame_id": "RF6_27d8def92edcb1d9",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": 0.10127593576908112,
+        "reference": [
+          335.25,
+          86.5,
+          336.75000000000006,
+          89.50000000000001
+        ],
+        "best_saved_box": [
+          362.4967041015625,
+          590.0982666015625,
+          373.14306640625,
+          603.1776123046875
+        ]
+      },
+      {
+        "frame_id": "RF6_5fc0925e26e3005a",
+        "category": "matched_at_frozen_rule",
+        "best_saved_IoU": 0.782759575365739,
+        "best_saved_confidence": 0.7131507992744446,
+        "reference": [
+          393.25,
+          204.5,
+          406.75,
+          229.5
+        ],
+        "best_saved_box": [
+          392.9735107421875,
+          204.7764892578125,
+          407.3919677734375,
+          225.44622802734375
+        ]
+      },
+      {
+        "frame_id": "RF6_6950552a2a38c99f",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          287.5,
+          384.5,
+          299.5,
+          417.5
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_894c519ed687f553",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          300.25,
+          77.5,
+          302.75,
+          81.5
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_33c43cf8aad17b6a",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": 0.2118171900510788,
+        "reference": [
+          311.5,
+          86.74999999999999,
+          313.5,
+          90.25
+        ],
+        "best_saved_box": [
+          406.1583557128906,
+          588.7603759765625,
+          420.1122741699219,
+          605.7022705078125
+        ]
+      },
+      {
+        "frame_id": "RF6_41fcd5c0f871d3b7",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          309.25,
+          88.75,
+          311.75,
+          92.25000000000001
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_b62051d8cb6d6d67",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          307.0,
+          91.5,
+          309.0,
+          95.49999999999999
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_38336b66c10ae141",
+        "category": "matched_at_frozen_rule",
+        "best_saved_IoU": 0.7018250198694701,
+        "best_saved_confidence": 0.40205642580986023,
+        "reference": [
+          332.75,
+          470.25,
+          343.24999999999994,
+          495.74999999999994
+        ],
+        "best_saved_box": [
+          331.14361572265625,
+          473.49237060546875,
+          343.97100830078125,
+          494.68585205078125
+        ]
+      },
+      {
+        "frame_id": "RF6_6d68b5c846d5c7db",
+        "category": "matched_at_frozen_rule",
+        "best_saved_IoU": 0.6238493588980656,
+        "best_saved_confidence": 0.7122955918312073,
+        "reference": [
+          331.5,
+          190.75000000000003,
+          340.50000000000006,
+          206.25
+        ],
+        "best_saved_box": [
+          329.04571533203125,
+          188.61529541015625,
+          341.4632568359375,
+          205.82925415039062
+        ]
+      },
+      {
+        "frame_id": "RF6_838b99ba3ac8b9f4",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          339.49999999999994,
+          104.25,
+          341.5,
+          108.75
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_d3b0c570915671be",
+        "category": "overlapping_box_below_operating_confidence",
+        "best_saved_IoU": 0.7468137780296716,
+        "best_saved_confidence": 0.06831128150224686,
+        "reference": [
+          438.25,
+          481.75,
+          448.75,
+          504.25
+        ],
+        "best_saved_box": [
+          438.7044677734375,
+          483.1737060546875,
+          450.2261962890625,
+          505.65069580078125
+        ]
+      },
+      {
+        "frame_id": "RF6_2cab80d5d96a9ecd",
+        "category": "matched_at_frozen_rule",
+        "best_saved_IoU": 0.6054524725135201,
+        "best_saved_confidence": 0.8065878748893738,
+        "reference": [
+          69.0,
+          469.25,
+          78.0,
+          483.75
+        ],
+        "best_saved_box": [
+          67.83154296875,
+          467.5127258300781,
+          80.08047485351562,
+          485.1094665527344
+        ]
+      },
+      {
+        "frame_id": "RF6_d9834435fdee1606",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          318.0,
+          88.75,
+          322.0,
+          95.24999999999999
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_2071c68dcede0df0",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          419.5,
+          164.75,
+          424.5,
+          176.25
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_266d0aaafcfcd01c",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": 0.5561241507530212,
+        "reference": [
+          378.0,
+          155.0,
+          382.0,
+          161.0
+        ],
+        "best_saved_box": [
+          406.52801513671875,
+          590.135498046875,
+          416.543212890625,
+          604.962158203125
+        ]
+      },
+      {
+        "frame_id": "RF6_79509a57ef6b3a16",
+        "category": "matched_at_frozen_rule",
+        "best_saved_IoU": 0.7940183042026254,
+        "best_saved_confidence": 0.6802011728286743,
+        "reference": [
+          194.00000000000003,
+          424.00000000000006,
+          202.0,
+          440.0
+        ],
+        "best_saved_box": [
+          193.39328002929688,
+          423.7921447753906,
+          203.12200927734375,
+          439.5778503417969
+        ]
+      },
+      {
+        "frame_id": "RF6_b118b5090fd092cf",
+        "category": "matched_at_frozen_rule",
+        "best_saved_IoU": 0.6674500758251537,
+        "best_saved_confidence": 0.8239272236824036,
+        "reference": [
+          226.75,
+          384.5,
+          234.25,
+          399.5
+        ],
+        "best_saved_box": [
+          225.52772521972656,
+          383.7031555175781,
+          236.08872985839844,
+          399.6629943847656
+        ]
+      },
+      {
+        "frame_id": "RF6_b4b5fca9f3cb1408",
+        "category": "saved_box_overlaps_but_below_IoU_0p5",
+        "best_saved_IoU": 0.48585247273273713,
+        "best_saved_confidence": 0.7586554288864136,
+        "reference": [
+          421.5,
+          312.5,
+          428.5,
+          322.5
+        ],
+        "best_saved_box": [
+          420.0597229003906,
+          310.8318786621094,
+          431.0721740722656,
+          323.9149475097656
+        ]
+      },
+      {
+        "frame_id": "RF6_4d8245bea24366e9",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": 0.14181092381477356,
+        "reference": [
+          420.75,
+          128.75,
+          423.25,
+          133.25
+        ],
+        "best_saved_box": [
+          407.1575927734375,
+          588.7938232421875,
+          420.862060546875,
+          606.3424072265625
+        ]
+      },
+      {
+        "frame_id": "RF6_aeaf3f61d3327a2d",
+        "category": "matched_at_frozen_rule",
+        "best_saved_IoU": 0.7255036817562127,
+        "best_saved_confidence": 0.2732958495616913,
+        "reference": [
+          349.75,
+          467.0,
+          363.24999999999994,
+          502.0
+        ],
+        "best_saved_box": [
+          349.546875,
+          466.5205078125,
+          364.1343994140625,
+          494.3680419921875
+        ]
+      },
+      {
+        "frame_id": "RF6_6263805ae2c69c02",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          268.5,
+          119.25,
+          272.5,
+          126.75
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_729bc3724972dcc0",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": 0.16585513949394226,
+        "reference": [
+          380.25000000000006,
+          91.5,
+          383.75,
+          98.5
+        ],
+        "best_saved_box": [
+          102.54544067382812,
+          165.5758819580078,
+          112.73123168945312,
+          176.8057098388672
+        ]
+      },
+      {
+        "frame_id": "RF6_bf2db1052691d3c1",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          332.75,
+          71.0,
+          335.25,
+          76.0
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_ba8cab2dc41cee76",
+        "category": "matched_at_frozen_rule",
+        "best_saved_IoU": 0.8364153090948433,
+        "best_saved_confidence": 0.7485362887382507,
+        "reference": [
+          109.50000000000001,
+          394.49999999999994,
+          123.5,
+          413.5
+        ],
+        "best_saved_box": [
+          109.61869812011719,
+          395.8377990722656,
+          123.15068054199219,
+          412.2793273925781
+        ]
+      }
+    ]
+  },
+  "pretrained": {
+    "categories": {
+      "no_saved_ball_box_with_IoU_0p1": 69,
+      "overlapping_box_below_operating_confidence": 5,
+      "matched_at_frozen_rule": 9
+    },
+    "threshold_IoU_sensitivity_diagnostic_only": [
+      {
+        "confidence": 0.05,
+        "IoU": 0.1,
+        "matched": 14,
+        "references": 83
+      },
+      {
+        "confidence": 0.05,
+        "IoU": 0.25,
+        "matched": 14,
+        "references": 83
+      },
+      {
+        "confidence": 0.05,
+        "IoU": 0.5,
+        "matched": 14,
+        "references": 83
+      },
+      {
+        "confidence": 0.0582,
+        "IoU": 0.1,
+        "matched": 14,
+        "references": 83
+      },
+      {
+        "confidence": 0.0582,
+        "IoU": 0.25,
+        "matched": 14,
+        "references": 83
+      },
+      {
+        "confidence": 0.0582,
+        "IoU": 0.5,
+        "matched": 14,
+        "references": 83
+      },
+      {
+        "confidence": 0.1,
+        "IoU": 0.1,
+        "matched": 13,
+        "references": 83
+      },
+      {
+        "confidence": 0.1,
+        "IoU": 0.25,
+        "matched": 13,
+        "references": 83
+      },
+      {
+        "confidence": 0.1,
+        "IoU": 0.5,
+        "matched": 13,
+        "references": 83
+      },
+      {
+        "confidence": 0.25,
+        "IoU": 0.1,
+        "matched": 9,
+        "references": 83
+      },
+      {
+        "confidence": 0.25,
+        "IoU": 0.25,
+        "matched": 9,
+        "references": 83
+      },
+      {
+        "confidence": 0.25,
+        "IoU": 0.5,
+        "matched": 9,
+        "references": 83
+      }
+    ],
+    "frames": [
+      {
+        "frame_id": "RF6_ff9b547945a423bb",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          508.5,
+          381.99999999999994,
+          516.5,
+          396.0
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_9ddb86e06736f82e",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          548.5,
+          328.25,
+          557.5,
+          341.75
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_ca36eea099988fb2",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          268.75,
+          163.0,
+          275.25,
+          172.0
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_5bb511c5d160d623",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          443.75,
+          236.0,
+          448.25,
+          244.0
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_a6d70aa5450ef628",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          437.25,
+          241.25,
+          441.75000000000006,
+          248.75
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_435cc09543b40d90",
+        "category": "overlapping_box_below_operating_confidence",
+        "best_saved_IoU": 0.7371158251961083,
+        "best_saved_confidence": 0.16535402834415436,
+        "reference": [
+          201.0,
+          337.0,
+          209.0,
+          348.0
+        ],
+        "best_saved_box": [
+          200.35040283203125,
+          337.8731689453125,
+          209.03790283203125,
+          349.7203369140625
+        ]
+      },
+      {
+        "frame_id": "RF6_66e639901d929eff",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": 0.052826616913080215,
+        "reference": [
+          400.99999999999994,
+          168.0,
+          405.0,
+          175.99999999999997
+        ],
+        "best_saved_box": [
+          340.29052734375,
+          144.2379150390625,
+          346.7474365234375,
+          154.25689697265625
+        ]
+      },
+      {
+        "frame_id": "RF6_2e1dd7fe0987f84a",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          396.99999999999994,
+          171.50000000000003,
+          399.0,
+          174.5
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_34fe63fe8a655da2",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          363.75,
+          145.5,
+          368.25,
+          152.5
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_e16c9d62de418ed7",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          279.75,
+          137.5,
+          284.25,
+          145.5
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_1b130befa77b49b5",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          286.5,
+          120.75000000000001,
+          289.5,
+          127.25
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_86e43d0c09ec5fc2",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          304.25,
+          122.5,
+          308.75,
+          128.5
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_68e1330517c0f950",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          354.0,
+          135.75,
+          358.00000000000006,
+          142.25
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_2ab0b74676c33eaf",
+        "category": "matched_at_frozen_rule",
+        "best_saved_IoU": 0.6356590555871234,
+        "best_saved_confidence": 0.2986368238925934,
+        "reference": [
+          261.75,
+          172.0,
+          270.25,
+          182.0
+        ],
+        "best_saved_box": [
+          262.29095458984375,
+          174.9276123046875,
+          270.06024169921875,
+          181.88204956054688
+        ]
+      },
+      {
+        "frame_id": "RF6_e35627dfb51affe0",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          326.25,
+          147.75,
+          331.75,
+          155.25
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_df39af80f5f3bf84",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": 0.32450419664382935,
+        "reference": [
+          344.49999999999994,
+          127.5,
+          348.5,
+          134.5
+        ],
+        "best_saved_box": [
+          230.48348999023438,
+          540.2022705078125,
+          267.31475830078125,
+          580.5208740234375
+        ]
+      },
+      {
+        "frame_id": "RF6_0dd9ab8ceee6aacf",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": 0.1392267793416977,
+        "reference": [
+          359.0,
+          169.25,
+          363.00000000000006,
+          172.75000000000003
+        ],
+        "best_saved_box": [
+          230.625732421875,
+          539.6533203125,
+          267.33636474609375,
+          580.7548828125
+        ]
+      },
+      {
+        "frame_id": "RF6_6a205dd1d023a072",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": 0.1252608597278595,
+        "reference": [
+          249.75,
+          176.75,
+          257.25,
+          187.24999999999997
+        ],
+        "best_saved_box": [
+          230.480224609375,
+          539.7784423828125,
+          267.29132080078125,
+          580.7130126953125
+        ]
+      },
+      {
+        "frame_id": "RF6_c292d011685df41f",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": 0.15869814157485962,
+        "reference": [
+          382.5,
+          138.0,
+          388.49999999999994,
+          152.0
+        ],
+        "best_saved_box": [
+          230.64431762695312,
+          539.822509765625,
+          267.2616882324219,
+          580.742431640625
+        ]
+      },
+      {
+        "frame_id": "RF6_80a8d8ce3ee5501b",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": 0.18993179500102997,
+        "reference": [
+          269.0,
+          74.25,
+          273.0,
+          80.75
+        ],
+        "best_saved_box": [
+          230.51992797851562,
+          539.8189086914062,
+          267.2554626464844,
+          580.6998901367188
+        ]
+      },
+      {
+        "frame_id": "RF6_0ad92fd9f6ecc569",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": 0.11124254018068314,
+        "reference": [
+          351.99999999999994,
+          173.75,
+          356.0,
+          181.25
+        ],
+        "best_saved_box": [
+          230.38742065429688,
+          539.747802734375,
+          267.3642272949219,
+          580.6357421875
+        ]
+      },
+      {
+        "frame_id": "RF6_88d880466c0be19c",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": 0.08728071302175522,
+        "reference": [
+          396.25,
+          130.25,
+          400.75,
+          138.75
+        ],
+        "best_saved_box": [
+          230.50234985351562,
+          539.9127807617188,
+          267.3183898925781,
+          580.6603393554688
+        ]
+      },
+      {
+        "frame_id": "RF6_22a791044d10c0fc",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": 0.12175262719392776,
+        "reference": [
+          397.75000000000006,
+          140.5,
+          401.25,
+          148.5
+        ],
+        "best_saved_box": [
+          230.52993774414062,
+          539.757080078125,
+          267.2956848144531,
+          580.7532958984375
+        ]
+      },
+      {
+        "frame_id": "RF6_aab781079dbc0ed4",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": 0.11685483157634735,
+        "reference": [
+          286.25,
+          108.25000000000001,
+          289.75,
+          114.75
+        ],
+        "best_saved_box": [
+          230.59078979492188,
+          539.974853515625,
+          267.2373962402344,
+          580.70947265625
+        ]
+      },
+      {
+        "frame_id": "RF6_474fd6eb5598a88a",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": 0.08166373521089554,
+        "reference": [
+          308.75,
+          145.5,
+          312.25,
+          157.5
+        ],
+        "best_saved_box": [
+          230.41885375976562,
+          540.038818359375,
+          267.24853515625,
+          580.7529296875
+        ]
+      },
+      {
+        "frame_id": "RF6_031aa297b5b88107",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": 0.07994502037763596,
+        "reference": [
+          344.25000000000006,
+          160.99999999999997,
+          349.75,
+          168.0
+        ],
+        "best_saved_box": [
+          230.60882568359375,
+          540.044921875,
+          267.2549133300781,
+          580.706298828125
+        ]
+      },
+      {
+        "frame_id": "RF6_9d3ff0677dd903d9",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": 0.13778246939182281,
+        "reference": [
+          275.75,
+          133.0,
+          279.25,
+          139.0
+        ],
+        "best_saved_box": [
+          230.4625244140625,
+          539.937744140625,
+          267.24041748046875,
+          580.7625732421875
+        ]
+      },
+      {
+        "frame_id": "RF6_995440328b8b9061",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": 0.06912457197904587,
+        "reference": [
+          262.0,
+          126.0,
+          265.0,
+          133.0
+        ],
+        "best_saved_box": [
+          230.63046264648438,
+          539.8927001953125,
+          267.2608642578125,
+          580.7740478515625
+        ]
+      },
+      {
+        "frame_id": "RF6_1dd89ba2e791eba4",
+        "category": "overlapping_box_below_operating_confidence",
+        "best_saved_IoU": 0.8512728884481355,
+        "best_saved_confidence": 0.05864156782627106,
+        "reference": [
+          182.75000000000003,
+          213.49999999999997,
+          189.25,
+          230.5
+        ],
+        "best_saved_box": [
+          182.86376953125,
+          214.67214965820312,
+          189.677001953125,
+          230.71746826171875
+        ]
+      },
+      {
+        "frame_id": "RF6_be59be516bb4d596",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": 0.09411884099245071,
+        "reference": [
+          256.75,
+          186.25,
+          260.25,
+          194.75
+        ],
+        "best_saved_box": [
+          230.31051635742188,
+          551.2113037109375,
+          267.6236877441406,
+          592.0977783203125
+        ]
+      },
+      {
+        "frame_id": "RF6_ee9d55783b3f8f32",
+        "category": "overlapping_box_below_operating_confidence",
+        "best_saved_IoU": 0.5567928557175064,
+        "best_saved_confidence": 0.13912330567836761,
+        "reference": [
+          174.5,
+          236.75,
+          180.5,
+          252.24999999999997
+        ],
+        "best_saved_box": [
+          174.16476440429688,
+          234.54586791992188,
+          183.49551391601562,
+          252.00350952148438
+        ]
+      },
+      {
+        "frame_id": "RF6_dd62f7dbf608f914",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": 0.13164624571800232,
+        "reference": [
+          368.25,
+          125.25,
+          370.75,
+          130.75
+        ],
+        "best_saved_box": [
+          230.154296875,
+          551.7677001953125,
+          267.4054260253906,
+          592.162109375
+        ]
+      },
+      {
+        "frame_id": "RF6_8f44a98e640c08b3",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          294.75,
+          187.0,
+          299.25,
+          197.0
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_f39cee60c730a451",
+        "category": "matched_at_frozen_rule",
+        "best_saved_IoU": 0.741396594558149,
+        "best_saved_confidence": 0.43943220376968384,
+        "reference": [
+          170.25,
+          394.00000000000006,
+          178.75,
+          410.0
+        ],
+        "best_saved_box": [
+          169.5579376220703,
+          394.63348388671875,
+          180.3508758544922,
+          409.46136474609375
+        ]
+      },
+      {
+        "frame_id": "RF6_0a8ddaa74b1d1286",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": 0.06488139182329178,
+        "reference": [
+          304.5,
+          145.75,
+          307.5,
+          151.25
+        ],
+        "best_saved_box": [
+          230.3095703125,
+          551.2037353515625,
+          267.40069580078125,
+          592.0474853515625
+        ]
+      },
+      {
+        "frame_id": "RF6_3a91d50fee11ab09",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": 0.05871247127652168,
+        "reference": [
+          233.0,
+          145.25,
+          238.0,
+          153.75
+        ],
+        "best_saved_box": [
+          230.40496826171875,
+          544.6338500976562,
+          267.26275634765625,
+          585.6763305664062
+        ]
+      },
+      {
+        "frame_id": "RF6_a452ed6122e07894",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          437.5,
+          162.5,
+          440.5,
+          167.5
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_0eb6589470b3d535",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": 0.08236048370599747,
+        "reference": [
+          279.0,
+          89.5,
+          283.0,
+          99.5
+        ],
+        "best_saved_box": [
+          209.05044555664062,
+          616.9617919921875,
+          253.35867309570312,
+          639.906494140625
+        ]
+      },
+      {
+        "frame_id": "RF6_1005b4f6d62614b8",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          241.50000000000003,
+          117.74999999999999,
+          245.5,
+          126.25
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_9389ed51af9a82f6",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          266.75,
+          178.75,
+          272.25,
+          193.25000000000003
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_4ec246cd959afb32",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          283.0,
+          114.75000000000001,
+          286.0,
+          121.25
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_de1f426c7e556614",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          350.0,
+          119.50000000000001,
+          354.00000000000006,
+          126.5
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_852f19f637f69244",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          394.25000000000006,
+          122.75,
+          399.75,
+          139.25
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_ecf83c34381f1d83",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          410.5,
+          45.24999999999999,
+          414.5,
+          55.75
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_a92e3c2543c133e1",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          225.0,
+          167.75,
+          232.00000000000003,
+          185.25
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_7c579e48976e3f77",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          303.25,
+          58.99999999999999,
+          308.75,
+          72.0
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_adfe2028ab2b730d",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          358.25,
+          101.74999999999999,
+          365.75,
+          112.25
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_359cb42525f1354d",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          267.75,
+          153.5,
+          273.25,
+          160.5
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_9d3ccf866ca96ab8",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          295.25,
+          52.74999999999999,
+          299.75,
+          63.25
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_d1a980abb96180ec",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          462.25,
+          121.25,
+          465.74999999999994,
+          126.75
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_8ebb69f3af16f4df",
+        "category": "matched_at_frozen_rule",
+        "best_saved_IoU": 0.6167710530521732,
+        "best_saved_confidence": 0.35786882042884827,
+        "reference": [
+          427.75,
+          322.5,
+          439.25000000000006,
+          336.50000000000006
+        ],
+        "best_saved_box": [
+          429.93511962890625,
+          324.3794860839844,
+          439.51165771484375,
+          335.2278137207031
+        ]
+      },
+      {
+        "frame_id": "RF6_221463318c5c10a8",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          213.75,
+          168.5,
+          217.25,
+          173.5
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_c399054102c930ac",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          280.75,
+          336.5,
+          286.25,
+          348.5
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_ab5b023324ba2d6e",
+        "category": "matched_at_frozen_rule",
+        "best_saved_IoU": 0.8624642867771031,
+        "best_saved_confidence": 0.6597113013267517,
+        "reference": [
+          338.75,
+          265.25,
+          352.24999999999994,
+          291.75
+        ],
+        "best_saved_box": [
+          339.3896789550781,
+          265.9548645019531,
+          352.3277282714844,
+          290.0727233886719
+        ]
+      },
+      {
+        "frame_id": "RF6_5caaa04024fbe794",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          363.5,
+          77.5,
+          366.5,
+          84.5
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_95ab0fd8be4a27f3",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          439.0,
+          133.5,
+          444.0,
+          143.5
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_df2031d0a6321213",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          262.0,
+          103.5,
+          265.0,
+          108.5
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_5844b5d1985b1659",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          319.0,
+          121.25,
+          325.0,
+          132.75
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_8085ae7ff3d60fc8",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          340.5,
+          87.25,
+          342.5,
+          91.74999999999999
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_27d8def92edcb1d9",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": 0.06314965337514877,
+        "reference": [
+          335.25,
+          86.5,
+          336.75000000000006,
+          89.50000000000001
+        ],
+        "best_saved_box": [
+          215.27459716796875,
+          549.3060302734375,
+          261.9853820800781,
+          618.9403076171875
+        ]
+      },
+      {
+        "frame_id": "RF6_5fc0925e26e3005a",
+        "category": "overlapping_box_below_operating_confidence",
+        "best_saved_IoU": 0.9018084643724832,
+        "best_saved_confidence": 0.1312527060508728,
+        "reference": [
+          393.25,
+          204.5,
+          406.75,
+          229.5
+        ],
+        "best_saved_box": [
+          392.48187255859375,
+          205.0072021484375,
+          406.70611572265625,
+          230.14324951171875
+        ]
+      },
+      {
+        "frame_id": "RF6_6950552a2a38c99f",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          287.5,
+          384.5,
+          299.5,
+          417.5
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_894c519ed687f553",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          300.25,
+          77.5,
+          302.75,
+          81.5
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_33c43cf8aad17b6a",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          311.5,
+          86.74999999999999,
+          313.5,
+          90.25
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_41fcd5c0f871d3b7",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": 0.09851659834384918,
+        "reference": [
+          309.25,
+          88.75,
+          311.75,
+          92.25000000000001
+        ],
+        "best_saved_box": [
+          215.3377685546875,
+          549.24755859375,
+          262.04681396484375,
+          619.02392578125
+        ]
+      },
+      {
+        "frame_id": "RF6_b62051d8cb6d6d67",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          307.0,
+          91.5,
+          309.0,
+          95.49999999999999
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_38336b66c10ae141",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          332.75,
+          470.25,
+          343.24999999999994,
+          495.74999999999994
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_6d68b5c846d5c7db",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          331.5,
+          190.75000000000003,
+          340.50000000000006,
+          206.25
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_838b99ba3ac8b9f4",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": 0.07408592104911804,
+        "reference": [
+          339.49999999999994,
+          104.25,
+          341.5,
+          108.75
+        ],
+        "best_saved_box": [
+          215.30426025390625,
+          549.4490356445312,
+          261.9954833984375,
+          619.0993041992188
+        ]
+      },
+      {
+        "frame_id": "RF6_d3b0c570915671be",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          438.25,
+          481.75,
+          448.75,
+          504.25
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_2cab80d5d96a9ecd",
+        "category": "matched_at_frozen_rule",
+        "best_saved_IoU": 0.8466034844525808,
+        "best_saved_confidence": 0.4976133108139038,
+        "reference": [
+          69.0,
+          469.25,
+          78.0,
+          483.75
+        ],
+        "best_saved_box": [
+          68.81826782226562,
+          469.39923095703125,
+          79.02264404296875,
+          484.21795654296875
+        ]
+      },
+      {
+        "frame_id": "RF6_d9834435fdee1606",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          318.0,
+          88.75,
+          322.0,
+          95.24999999999999
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_2071c68dcede0df0",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          419.5,
+          164.75,
+          424.5,
+          176.25
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_266d0aaafcfcd01c",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          378.0,
+          155.0,
+          382.0,
+          161.0
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_79509a57ef6b3a16",
+        "category": "matched_at_frozen_rule",
+        "best_saved_IoU": 0.859505907919666,
+        "best_saved_confidence": 0.46455904841423035,
+        "reference": [
+          194.00000000000003,
+          424.00000000000006,
+          202.0,
+          440.0
+        ],
+        "best_saved_box": [
+          193.64125061035156,
+          425.25836181640625,
+          202.0133514404297,
+          439.5831298828125
+        ]
+      },
+      {
+        "frame_id": "RF6_b118b5090fd092cf",
+        "category": "matched_at_frozen_rule",
+        "best_saved_IoU": 0.7770312838601433,
+        "best_saved_confidence": 0.38583335280418396,
+        "reference": [
+          226.75,
+          384.5,
+          234.25,
+          399.5
+        ],
+        "best_saved_box": [
+          225.95382690429688,
+          384.469482421875,
+          235.40414428710938,
+          399.789794921875
+        ]
+      },
+      {
+        "frame_id": "RF6_b4b5fca9f3cb1408",
+        "category": "matched_at_frozen_rule",
+        "best_saved_IoU": 0.7322961188868986,
+        "best_saved_confidence": 0.33830881118774414,
+        "reference": [
+          421.5,
+          312.5,
+          428.5,
+          322.5
+        ],
+        "best_saved_box": [
+          421.0047912597656,
+          312.14813232421875,
+          429.7372131347656,
+          323.09466552734375
+        ]
+      },
+      {
+        "frame_id": "RF6_4d8245bea24366e9",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          420.75,
+          128.75,
+          423.25,
+          133.25
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_aeaf3f61d3327a2d",
+        "category": "overlapping_box_below_operating_confidence",
+        "best_saved_IoU": 0.7956702906618708,
+        "best_saved_confidence": 0.10523895174264908,
+        "reference": [
+          349.75,
+          467.0,
+          363.24999999999994,
+          502.0
+        ],
+        "best_saved_box": [
+          350.4527587890625,
+          468.228759765625,
+          362.3270263671875,
+          499.8900146484375
+        ]
+      },
+      {
+        "frame_id": "RF6_6263805ae2c69c02",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          268.5,
+          119.25,
+          272.5,
+          126.75
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_729bc3724972dcc0",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": null,
+        "reference": [
+          380.25000000000006,
+          91.5,
+          383.75,
+          98.5
+        ],
+        "best_saved_box": null
+      },
+      {
+        "frame_id": "RF6_bf2db1052691d3c1",
+        "category": "no_saved_ball_box_with_IoU_0p1",
+        "best_saved_IoU": 0.0,
+        "best_saved_confidence": 0.06465060263872147,
+        "reference": [
+          332.75,
+          71.0,
+          335.25,
+          76.0
+        ],
+        "best_saved_box": [
+          215.207275390625,
+          549.279296875,
+          262.10821533203125,
+          619.266357421875
+        ]
+      },
+      {
+        "frame_id": "RF6_ba8cab2dc41cee76",
+        "category": "matched_at_frozen_rule",
+        "best_saved_IoU": 0.7198318199891779,
+        "best_saved_confidence": 0.5377681851387024,
+        "reference": [
+          109.50000000000001,
+          394.49999999999994,
+          123.5,
+          413.5
+        ],
+        "best_saved_box": [
+          110.73272705078125,
+          396.294189453125,
+          122.7684326171875,
+          412.203125
+        ]
+      }
+    ]
+  }
+}

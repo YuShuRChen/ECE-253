@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "datasets": 2,
+  "arms_per_dataset": 15,
+  "frame_scores_verified": 7245,
+  "prior_rochester_scores_preserved": 6000,
+  "normalized_error_and_conditional_population_verified": true,
+  "contract_checks": "scale invariance, confidence-only primary selection, cutoff, wrong-location FP/FN, abstention/absence and error coverage",
+  "no_inference_training_or_label_changes": true,
+  "verification_script_sha256": "719918e4e2bd49060a9cceb43d99345c59cb7173bbf3e7653c3b97fd3496469c",
+  "table_sha256": "aa643a0b1d0f1a427ea57e8676627a96f44084145ccd430fa43372fd12599cd9",
+  "summary_sha256": "1bdc0d471b0722e111b4e78a2cb1943e52f5e488989749317c9b61a9c0e57401"
+}

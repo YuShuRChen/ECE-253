@@ -1,0 +1,32 @@
+{
+  "status": "complete",
+  "scope": "Post-hoc model and matching diagnosis; no tuning or replacement of frozen external results",
+  "plan_sha256": "5d075a0e0343253789bb6370f316e6ffc78ba6e438560c876c088747f9359bb6",
+  "runner_sha256": "9d7e66fbf29771de225c5ef58e6dd9924803b0e4fce46da61897d7a9e090743c",
+  "manifest_sha256": "d1d73034cfdc0b08af06b90445254b4c6cae5ed4922b8bb675c219f8ab28c4c5",
+  "fine_tuned_prediction_sha256": "beb87a56d3689b39ba4d69c9c8f9b77e330549499b8cc0df0108a356efe2ca72",
+  "pretrained_detector": {
+    "checkpoint": "models/pretrained/yolo11n.pt",
+    "checkpoint_manifest": "models/yolo11n.json",
+    "classes": [
+      32
+    ],
+    "expected_class": "sports ball",
+    "imgsz": 1280,
+    "conf": 0.05,
+    "iou": 0.7,
+    "max_det": 100,
+    "device": "cpu"
+  },
+  "original_pixels_and_geometry_verified": true,
+  "pretrained_prediction_sha256": "c00749a93cc59acbe84495f5a614b5a701ba1f4793c1cfa862fdabc08621d53b",
+  "pretrained_model": {
+    "name": "YOLO11n",
+    "path": "models/pretrained/yolo11n.pt",
+    "source": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt",
+    "sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+    "bytes": 5613764,
+    "training_source": "upstream COCO pretrained; not pickleball-fine-tuned",
+    "purpose": "initial diagnostic baseline; no accuracy claimed"
+  }
+}

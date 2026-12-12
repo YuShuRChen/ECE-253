@@ -1,23 +1,127 @@
 {
-  "status": "Draft verified; contribution percentages await team confirmation",
-  "pages": 12,
+  "status": "Report verified; reproduction publication and fresh-checkout restoration pending",
+  "pages": 14,
   "page_size": "US Letter",
   "layout": "ICASSP 2027 two-column; supplied spconf.sty unchanged",
-  "abstract_words": 136,
+  "abstract_words": 150,
   "numbered_figures": 8,
-  "numbered_tables": 8,
-  "generated_tables": 7,
-  "verified_evidence_files": 58,
+  "numbered_tables": 11,
+  "generated_tables": 9,
+  "verified_evidence_files": 146,
   "latex_warnings": [],
-  "pdf_sha256": "06170b2feb728ac197443edef29e3c39ce8844e323228d01af4f3b05e3ee7375",
-  "pdf_bytes": 1232339,
-  "source_sha256": "1d643111baa2f04c5f5c5d020630f5f6119c648d96261501f938f2911d9ed8c3",
+  "pdf_sha256": "7cb883875d651266f7e791be1d6a04547bacfbd402120425913574d40c4e2cc4",
+  "pdf_bytes": 1255218,
+  "source_sha256": "ee876778f4ec7f3ce994a53425d0d2b657396f08ca7da71ad59874e4d71d1e77",
   "underlying_tracked_inputs_modified": false,
   "submission_gaps": [
-    "Team contribution percentages unconfirmed",
-    "Public external-dataset comparison not completed",
-    "Later local review assets not a verified published data release"
+    "The staged illumination and external-prediction packages are not yet published or remotely verified; fresh-checkout restoration is pending."
   ],
   "all_pages_visually_reviewed": true,
-  "text_outside_page_margins": []
+  "text_outside_page_margins": [],
+  "pdf_path": "reports/final-report/final-project-report.pdf",
+  "literature_revision": {
+    "changed_sections": [
+      "Literature Review",
+      "Approach"
+    ],
+    "introduction_unchanged": true,
+    "results_and_conclusions_unchanged": true,
+    "old_literature_words": 880,
+    "new_literature_words": 384,
+    "implementation_details_in": "Approach"
+  },
+  "data_section_revision": {
+    "changed_sections": [
+      "Artifacts and Data Collection"
+    ],
+    "other_sections_unchanged": true,
+    "recordings": 25,
+    "initial_archive_videos": 22,
+    "initial_archive_frames": 4352,
+    "sampling_and_annotation_procedures_added": true,
+    "artifact_figure_and_cohort_table_unchanged": true
+  },
+  "approach_revision": {
+    "changed_sections": [
+      "Approach"
+    ],
+    "other_sections_unchanged": true,
+    "baseline_adaptation_table_rows": 6,
+    "implementation_and_config_checks_passed": true,
+    "uformer_implementation_details_in": "reports/final-report/README.md",
+    "results_tables_and_figures_unchanged": true,
+    "no_training_inference_or_label_changes": true
+  },
+  "approach_clarity_revision": {
+    "brief_design_rationale_added": true,
+    "roi_defined_in_methods_caption": true,
+    "selection_score_cross_reference": "Section 5: Evaluation Protocol",
+    "other_section_prose_unchanged": true,
+    "method_settings_and_results_unchanged": true
+  },
+  "completion_revision": {
+    "earlier_report_revisions_preserved": true,
+    "equal_contributions": "one third (33 1/3%) per member, requested by user",
+    "rl_denominator_matches_implementation": true,
+    "external_status": "completed; all 83 public test images, 15 fixed arms, 1245 outputs verified; no external tuning",
+    "external_runner_contract_checks": "passed malformed-label rejection, pixel-coordinate conversion and train/test duplicate exclusions on offline fixture",
+    "reproduction_payload_files": 2827,
+    "reproduction_source_frames": 109,
+    "reproduction_status": "prepared_not_published",
+    "restore_contract_checks": "passed checksum verification, safe paths and conflict preservation",
+    "no_training_inference_or_upload_performed": false,
+    "training_or_upload_performed": false,
+    "external_inference_completed": true
+  },
+  "external_protocol_sha256": "9ac4c3b5b27df5bcb2b21d5893ca164983218da517182d0346bcda582e636012",
+  "external_runner_sha256": "78380dcadafaa8765b126890ed1e32458d7cb808ab8881172b563e081d9e07d1",
+  "external_revision": {
+    "data_images": 83,
+    "references": 83,
+    "fixed_arms": 15,
+    "outputs_verified": 1245,
+    "verification_path": "reports/final-report/external-evaluation/verification.json",
+    "verification_sha256": "daa79134ad57f195ad9e747f051fa4d5780f645118844bcd3615a679962cc751",
+    "source_export_sha256": "1fc9e6531dff49c9a3524dfc5adde1b5ff9338648cd1ab685102f661c8703eef",
+    "all_earlier_numerical_results_and_figures_unchanged": true,
+    "no_retraining_or_external_tuning": true
+  },
+  "underfull_hbox_notices": 8,
+  "common_center_revision": {
+    "analysis": "post-hoc saved-prediction rescore; no new inference/training/label changes",
+    "cohorts": {
+      "roboflow": {
+        "frames": 83,
+        "visible_targets": 83
+      },
+      "rochester": {
+        "frames": 400,
+        "visible_targets": 359,
+        "publisher_absent": 41
+      }
+    },
+    "fixed_arms_per_cohort": 15,
+    "frame_scores_verified": 7245,
+    "prior_rochester_scores_unchanged": 6000,
+    "confidence": 0.25,
+    "normalized_radius_fraction": 0.0075,
+    "error_population": "all publisher-visible frames with a primary prediction, including wrong locations; abstentions undefined; median normalized error and n reported together",
+    "older_generated_tables_unchanged": 8,
+    "older_figure_artifacts_unchanged": 14,
+    "verification_path": "reports/final-report/external-evaluation/common-center-v1/verification.json",
+    "verification_sha256": "5b28a50c2d371daeeec5ccc5648b18f3fa89c0c5a51f31f62b891ef40d099e28",
+    "new_table_sha256": "aa643a0b1d0f1a427ea57e8676627a96f44084145ccd430fa43372fd12599cd9",
+    "references": 17,
+    "page_render_review": "tmp/pdfs/common-center-review"
+  },
+  "provenance_revision": {
+    "personal_branch_reference_removed": true,
+    "historical_collected_data_base": "42e1311",
+    "later_experiment_specific_code_and_model_records_preserved": true,
+    "courtref_project_read_write_access_verified": true,
+    "external_prediction_package_files": 30,
+    "external_prediction_package_bytes": 5461516,
+    "no_merge_or_upload_performed": true,
+    "numerical_results_unchanged": true
+  }
 }

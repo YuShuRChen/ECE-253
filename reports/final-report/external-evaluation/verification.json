@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "arms": 15,
+  "test_frames": 83,
+  "references": 83,
+  "native_outputs_verified": 1245,
+  "all_saved_metrics_recomputed": true,
+  "source_inputs_and_existing_configs_unchanged": true,
+  "same_frozen_detector_across_all_arms": true,
+  "no_training_or_external_tuning": true,
+  "summary_sha256": "2d20f3a25502a070af9e4090f252f5d9921892c1d9ae499934ef8463cbe143a8",
+  "table_sha256": "37491144e114ae1812aac183affa817ecf57cf59d825b48ee7464ea1126f0b46",
+  "reporter_sha256": "845a8c28cba9a3a79dcaa023ea79aed0f8aba8ff74a37a7f0df8faf8f46728de",
+  "dataset_audit_sha256": "1002c928da496fef493debd77ec14a4cced2f40e50a61c60971b277d1c6bf97b"
+}

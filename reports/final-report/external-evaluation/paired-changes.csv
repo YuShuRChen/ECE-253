@@ -1,0 +1,16 @@
+arm,gained_vs_original,lost_vs_original
+original,0,0
+msr,1,6
+msr_adapted,0,3
+uformer_large,0,0
+uformer_large_adapted,0,1
+resize_only,0,1
+wiener_standard,0,15
+wiener_roi,0,3
+rl_standard,1,14
+rl_roi,0,2
+clahe_standard,0,3
+clahe_Lb,0,2
+decorrelation_standard,6,7
+decorrelation_robust,0,0
+clahe_decorrelation,1,1

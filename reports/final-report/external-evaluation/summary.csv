@@ -1,0 +1,16 @@
+arm,frames,balls,matched,reference_recall,all_references_matched_frames,S_ref,mean_iou_matched,kept_predictions,precision_against_known_references_lower_bound,unmatched_predictions_not_verified_false_positives,selected_reference_ap50_diagnostic
+original,83,83,15,0.1807,15,0.083,0.7023,20,0.75,5,0.1703
+msr,83,83,10,0.1205,10,0.0577,0.6783,30,0.3333,20,0.1007
+msr_adapted,83,83,12,0.1446,12,0.0756,0.7027,24,0.5,12,0.1485
+uformer_large,83,83,15,0.1807,15,0.0822,0.7007,20,0.75,5,0.1758
+uformer_large_adapted,83,83,14,0.1687,14,0.0827,0.7002,19,0.7368,5,0.176
+resize_only,83,83,14,0.1687,14,0.085,0.6983,21,0.6667,7,0.1721
+wiener_standard,83,83,0,0.0,0,0.0,0.0,0,,0,0.0
+wiener_roi,83,83,12,0.1446,12,0.0649,0.6594,20,0.6,8,0.1289
+rl_standard,83,83,2,0.0241,2,0.0122,0.7104,2,1.0,0,0.0331
+rl_roi,83,83,13,0.1566,13,0.0711,0.7114,21,0.619,8,0.1471
+clahe_standard,83,83,12,0.1446,12,0.0724,0.7128,17,0.7059,5,0.1546
+clahe_Lb,83,83,13,0.1566,13,0.0736,0.6929,34,0.3824,21,0.1312
+decorrelation_standard,83,83,14,0.1687,14,0.0754,0.6187,1101,0.0127,1087,0.0353
+decorrelation_robust,83,83,15,0.1807,15,0.094,0.6958,27,0.5556,12,0.176
+clahe_decorrelation,83,83,15,0.1807,15,0.0878,0.6859,60,0.25,45,0.1344

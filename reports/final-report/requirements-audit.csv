@@ -1,18 +1,18 @@
 requirement,source,report_location,status,note
-Minimum 8 pages and ICASSP 2027 double-column format,Handout 7,Entire PDF,complete,Verified 12 US Letter pages; supplied spconf.sty and IEEEbib.bst retained; 9pt two-column body
+Minimum 8 pages and ICASSP 2027 double-column format,Handout 7,Entire PDF,complete,Verified 14 US Letter pages; supplied ICASSP template retained; 9pt two-column body
 Project title and team names,Handout 7,Title,complete,All three authors named
-Abstract with artifacts objectives comparisons and results,Handout 7,Abstract,complete,136 words with cohort-specific conclusions
+Abstract with artifacts objectives comparisons and results,Handout 7,Abstract,complete,150 words with collected-data and external-test comparisons
 Introduction importance effects solution and result summary,Handout 7,Section 1,complete,CourtRef motivation distinguished from unmeasured 3D system
 Broad classical and ML literature for each artifact,Handout 7,Section 2,complete,Implemented pairs distinguished from literature-only learned methods
 At least two methods including one classical per artifact,Handout 2,Sections 2 and 4,complete,MSR/Uformer; Wiener/RL; CLAHE/decorrelation
 Artifacts and own collected dataset,Handout 7,Section 3,complete,Source archive and reviewed cohorts documented separately
-Existing external dataset in addition to own data,Handout 2,Sections 3 and 7,not_completed,Public Roboflow candidate was not evaluated; report states this limitation
+Existing external dataset in addition to own data,Handout 2,"Sections 3.4, 4.6, 5 and 6.5; Tables 10 and 11",complete,"Roboflow: 83 published test targets, original IoU/AP retained; Rochester: 400 fixed native frames, 359 visible targets; same 15 fixed inputs/checkpoint; 7245 common center scores and conditional center errors verified without new inference"
 Adapt existing methods to collected data,Handout 2,Section 4,complete,Highlight protection; blur ROI/blending; contrast channel/gain changes
 Overall approach and individual-artifact details,Handout 7,Section 4,complete,Equations and fixed implemented configurations
 Combined-artifact approach and comparison,Handout 7,Sections 4 and 6,complete_with_limited_evidence,Two exploratory cases; AI artifact tags; no independent benchmark or universal cascade claim
 Simulation results and comparisons,Handout 7,Sections 5 and 6,complete,Synthetic known-PSF diagnostic and paired real-image detector comparisons
-Detailed pros cons and interpretation,Handout 7,Section 7,complete,Annotation coverage; target-only metric; correlation; detector dependence; runtime limits
+Detailed pros cons and interpretation,Handout 7,Section 7,complete,Annotation coverage; target-only metrics; common center versus box scoring; conditional error/coverage; source correlation; detector dependence; runtime limits
 Summary and future work,Handout 7,Section 8,complete,Plans distinguished from completed work
-Team member contribution percentages,Handout 7,Section 9,awaiting_team_confirmation,Required numeric split affects grades; not inferred
-GitHub link and materials for reproduction,Handout 7,Section 10 and README,partial_asset_availability,Code and compact results tracked; private HF access required; later local review assets not a published release
+Team member contribution percentages,Handout 7,Section 9,complete,User requested equal contributions: one third (33 1/3%) for each of the three members
+GitHub link and materials for reproduction,Handout 7,Section 10 and README,partial_asset_availability,"2827 illumination payload files and 30 external prediction files staged/checksummed; CourtRef read/write access verified using the saved project profile; uploads, remote receipts and fresh-checkout restoration remain pending"
 Diagrams images figures and tables,Handout 7,Throughout report,complete,Actual saved imagery and generated source-derived numerical tables

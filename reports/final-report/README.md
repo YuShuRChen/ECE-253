@@ -1,15 +1,16 @@
 # Final project report
 
 The editable report is `final-report.tex`; the built deliverable is
-[`../../output/pdf/final-project-report.pdf`](../../output/pdf/final-project-report.pdf).
+[`final-project-report.pdf`](final-project-report.pdf), beside the LaTeX source.
 The supplied ICASSP 2027 template files remain unchanged. `Template.tex` remains
 the original example, so it can be consulted without losing the template.
 
 The report follows the December 4, 2026 Handout 7 (minimum eight double-column
-pages). It uses saved repository results at base commit `42e1311`, rather than
-re-running models or changing the evaluation protocol. `requirements-audit.csv`
+pages). It combines the original saved results at base commit `42e1311` with the
+separately frozen December 11 external comparisons and common-metric rescore. Typesetting reads saved
+outputs and does not rerun models. `requirements-audit.csv`
 maps the report to the handout. `evidence-manifest.json` pins the table and figure
-sources. Report tables are generated from experiment CSVs, not transcribed from
+sources. Numerical result tables are generated from experiment CSVs, not transcribed from
 rounded slide numbers.
 
 ## Build
@@ -34,10 +35,11 @@ make -C reports/final-report
 ```
 
 This script reads saved outputs. It does not perform training, detection or
-preprocessing, and never writes source images or annotations. A full report
-regeneration currently needs local `runs/illumination/uformer-context-v1/`
-images; those are not part of the GitHub clone. Existing generated figures keep
-the ordinary PDF build independent of that local asset availability.
+preprocessing, and never writes source images or annotations. A full figure
+regeneration needs `runs/illumination/uformer-context-v1/` images. These are
+included in the locally prepared reproduction supplement below. CourtRef
+read/write access is now verified; publication and remote verification remain pending.
+Existing generated figures keep the ordinary PDF build independent of that access.
 
 ## Reproducing the underlying experiments
 
@@ -61,22 +63,137 @@ Face repositories is required; authenticate separately without recording tokens.
    IDs are immutable; inference runners deliberately refuse overwrites. The
    original pretrained threshold (0.0582) and fine-tuned threshold (0.25) belong
    to separate experiments.
-5. The later 72-image human review and its full derived outputs have not been
-   published as a verified dataset release. Its compact result tables/configs
-   and provenance are tracked, but independently reproducing every inference
-   still requires those local review assets. This is an explicit availability
-   gap, not a claim that the whole experiment reproduces from Git alone.
+5. Restore the reproduction supplement after its publication is verified using
+   the receipt described below. Until then, the later illumination review and
+   run assets remain a documented availability gap. The ordinary PDF build
+   already works from the tracked figures and tables.
 
-## Submission details requiring human confirmation
+### Missing-asset release
 
-- The team contribution percentages affect grades. No split was supplied, so
-  the contribution section explicitly awaits team confirmation rather than
-  inferring percentages from commits or ownership. Replace it before submission.
-- The proposal's public-dataset evaluation was not completed. The report
-  discloses this shortfall against Handout 2 instead of inventing results.
-- Ensure the course staff can access the private dataset and model repositories
-  if independent experiment reproduction is expected. This draft does not
-  publish data, change repository visibility, submit to Canvas, commit, or push.
+`reproduction.py` prepares the 109 source images needed by the broader review,
+earlier seven-image review and Uformer diagnostic; both human-review files;
+frame/source metadata; and the four complete saved illumination run folders.
+The 28 deferred broader-review images stay unreviewed. Existing seven100,
+eleven-v1 and model releases retain their separate pins above. No external
+dataset or third-party model weights are redistributed in this supplement.
+
+The prepared supplement has 2,827 payload files (3.22 GB logical size) under
+ignored `tmp/hf-final-report-v1/`. It uses hard links to avoid duplicating large
+immutable local files. Every payload byte size and SHA-256 is in its manifest.
+`reproduction-release.json` distinguishes local preparation from verified
+publication; it currently records **prepared, not published**.
+
+```sh
+uv run --frozen python reports/final-report/reproduction.py verify
+# After the active HF login has read/write access to CourtRef/ece-253:
+uv run --frozen python reports/final-report/reproduction.py upload
+uv run --frozen python reports/final-report/reproduction.py verify --release external-predictions
+uv run --frozen python reports/final-report/reproduction.py upload --release external-predictions
+```
+
+Upload adds only `releases/final-report-v1/` to the existing private dataset. It
+does not change visibility, raw files, previous releases or the main storage pin.
+It verifies every remote file's LFS SHA-256 or Git blob identity and byte size,
+then writes an immutable revision into `reproduction-release.json`. Only after
+that receipt exists with status `published_and_remote_content_verified` should
+another computer restore it:
+
+```sh
+uv run --frozen python reports/final-report/reproduction.py restore \
+  --revision <40-character-revision-from-reproduction-release.json>
+uv run --frozen python reports/final-report/reproduction.py restore \
+  --release external-predictions --revision <40-character-revision-from-prediction-release.json>
+```
+
+Ordinary restoration downloads the pinned manifest and missing payloads directly
+into a temporary local download directory, checks every byte size/SHA-256 and
+moves each file into place without duplicating the full package in the global
+HF cache. Existing files with different bytes are preserved and cause an error.
+For a bandwidth-saving verification in a clean checkout, `--verified-cache-stage`
+may point to the corresponding prepared package. This mode first checks every
+remote file's LFS SHA-256 or Git blob identity and size against that cache, then
+restores checksum-matched local files (copy-on-write copies on macOS). It
+downloads only the manifest and records that it was a cache-assisted restore,
+not a full network redownload. `--restore-receipt` saves the verification scope
+and file counts. Neither mode changes reviewed labels or experiment settings.
+
+Restoration verifies every file and preserves existing files with different
+bytes. Do not infer reviewed labels from the original AI drafts. For inference
+replay of the collected-data experiments, use the recorded base code `42e1311`
+(or the saved run source snapshots) and each experiment's PLAN. Later external
+comparisons and common-center rescoring have separate code/configuration
+records; the historical base alone does not contain all later report runners.
+Historical source-hash checks intentionally reject a changed implementation.
+Publication requires course staff to have access to
+the private dataset/model repositories; no public access is implied.
+
+### Uformer implementation reference
+
+The report's large-image comparisons use `inference_policy: upstream_large`
+with the released Flare7K++ weights pinned by `models/flare7kpp-uformer.json`.
+The adapter reads the first three channels of the six-channel prediction as
+restored RGB and clamps them to [0, 1]. It applies no additional gamma correction
+to that restored output and does not use the legacy Flare7K light-source blend.
+
+The native default uses 512-pixel tiles, 64-pixel overlap and normalized
+overlap-add at the original raster. The upstream-large reference instead:
+
+1. Uses the authors' PIL resize path to set the short side to 512 pixels.
+2. Restores overlapping 512-pixel segments at stride 256, with the recorded
+   sequential overlap blending.
+3. Floors the restored RGB values to uint8, takes the absolute difference from
+   the resized input, and resizes that residual bicubically to native size.
+4. Takes the absolute difference between the native input and that residual.
+
+These two absolute differences reproduce the pinned authors' implementation;
+they are not replaced with signed residual subtraction. The canonical code is
+`workspaces/illumination/uformer_backend.py` and `uformer_context.py`, based on
+upstream revision `d1fb66ecb3c75fb3f4bfa715c49ef9265892d56f`. The protected arm
+then applies the same input-derived mask and blend as MSR. The earlier
+`uformer-context-v1` verification records pixel agreement with the upstream
+reference on its two audited cases; it is not a representative accuracy test.
+
+## External comparison and submission status
+
+The user requested equal contributions: one third (33 1/3%) per member. The
+report now records that split, retaining the existing task descriptions.
+
+The [external comparison](external-evaluation/README.md) is complete: all 83
+published test images from the originally proposed CC BY 4.0 Roboflow Pickleball
+Detector v6 were audited and scored with 15 existing fixed inputs and one
+fine-tuned detector. All 1,245 processing outputs and all reported metrics were
+verified. No method exceeds original IoU-based recall of 15/83 (18.1%). This closes the
+existing-dataset comparison gap, while retaining its processed-image and
+correlated-frame limitations. The dataset source, immutable ZIP checksum,
+protocol, runner, compact audit, metrics and verification are in that directory.
+The source export currently requires Roboflow login. The private reproduction
+supplement is prepared but unpublished; CourtRef read/write access is now verified.
+
+The report additionally includes the [Rochester sample](external-evaluation/rochester/README.md):
+400 native 1080p frames, 359 publisher-visible targets and 41 publisher-absent
+frames. The [common-center analysis](external-evaluation/common-center-v1/README.md)
+rescores both datasets under one confidence-only primary-prediction rule and a
+0.75%-of-diagonal tolerance. Roboflow's original center recall is 17/83 (20.5%),
+distinct from its preserved IoU recall of 18.1%; Rochester's is 39/359 (10.9%).
+Robust decorrelation reaches 18/83 and 50/359, retaining all original center hits,
+but its conditional median center error increases. The new table reports
+normalized median error and prediction coverage together with recall; CSVs also
+retain mean/pixel errors and point precision. All 7,245 saved frame predictions
+are rescored without inference, with exact parity against the earlier 6,000
+Rochester scores. External cohorts remain separate and source-correlated.
+The staged illumination supplement does not include the 30 saved external
+prediction files. Those derived outputs are separately staged at
+`tmp/hf-external-predictions-v1/`, with checksums and a compact
+`external-evaluation/prediction-release.json` receipt (5,461,516 payload bytes;
+planned prefix `releases/external-predictions-v1/`). Publisher images, videos,
+reference annotations and weights are excluded. Both packages still require
+upload, remote content verification and a fresh-checkout restoration check.
+Source datasets should continue to come from their publishers. Merging GitHub
+branches does not upload ignored payloads to Hugging Face.
+
+The RL equation now matches the implementation's denominator clamp
+`max(prediction, epsilon)`. The earlier submitted PDF is preserved separately;
+this revision has not been submitted to Canvas, committed or pushed.
 
 The principal blur table retains all 35 new reviewed validation frames. The
 presentation's 32-frame view is explained as a post-hoc exclusion, with both
