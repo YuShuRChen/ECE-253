@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "verification_mode": "remote-content-identity-verified cache-assisted restore",
+  "github_repository": "https://github.com/YuShuRChen/ECE-253",
+  "clean_checkout_revision": "cf351c68eeac58df525677f7fb58c6a1bcc0cfdd",
+  "environment": "existing project uv environment and local TeX installation; clean checkout source imports",
+  "payload_network_downloads": 0,
+  "pinned_manifests_downloaded": 2,
+  "training_performed": false,
+  "inference_performed": false,
+  "packages": {
+    "illumination": {
+      "status": "all_payloads_restored_and_verified",
+      "repo": "CourtRef/ece-253",
+      "prefix": "releases/final-report-v1",
+      "revision": "56f0abc6452d1096083eba4b6a41df1910eb3b5b",
+      "manifest_sha256": "96ce574f0b787b98fb39466408bc0617256ef33a851b5af14a0e5f74f11f80da",
+      "payload_files": 2827,
+      "verification_mode": "remote-content-identity-verified cache-assisted restore",
+      "remote_files_verified": 2829,
+      "downloaded_and_verified": 0,
+      "downloaded_bytes": 0,
+      "cache_files_verified": 2809,
+      "copy_on_write_clones": 2809,
+      "existing_identical": 18
+    },
+    "external-predictions": {
+      "status": "all_payloads_restored_and_verified",
+      "repo": "CourtRef/ece-253",
+      "prefix": "releases/external-predictions-v1",
+      "revision": "bf501cd859b17758a5ab0a7a2a95006959fbc8d0",
+      "manifest_sha256": "cd2f354bf00b3ad37d48409e7777ed71154c100f3e2026c9b7e5470df5ea98f7",
+      "payload_files": 30,
+      "verification_mode": "remote-content-identity-verified cache-assisted restore",
+      "remote_files_verified": 32,
+      "downloaded_and_verified": 0,
+      "downloaded_bytes": 0,
+      "cache_files_verified": 30,
+      "copy_on_write_clones": 30,
+      "existing_identical": 0
+    }
+  },
+  "cached_publisher_and_model_inputs_sha256": {
+    "data/external/pickleball-detector-v6.zip": "1fc9e6531dff49c9a3524dfc5adde1b5ff9338648cd1ab685102f661c8703eef",
+    "data/external/rochester-tracknet-v1/InPlayBalls_54min_vid.mp4": "4d7f11f63c98add307df1da88c5cca5d5b3df71e9c42cb290ea483a846c1431e",
+    "data/external/rochester-tracknet-v1/InPlayBalls_54min_vid_labels.csv": "ce46dbf0ddb88e26edd06d766db3b2fc44fb1deb928bb84c2143c4663ddb93c2",
+    "models/checkpoints/finetune-a-v1/yolo11n-ball-original.pt": "270d55a84a4b1ba66aff0273f7cd1b366a1a1367712fbe504bb39f3639b0ba51"
+  },
+  "cached_input_scope": "External publisher ZIP/video/labels and the recorded checkpoint were checksum-verified local copies; publisher acquisition and model downloading were not repeated.",
+  "regeneration": {
+    "publisher_manifests_byte_identical": true,
+    "common_center_scores": 7245,
+    "prior_rochester_scores_exactly_reproduced": 6000,
+    "all_generated_tables_byte_identical": {
+      "reports/final-report/tables/combined.tex": "4398c6e066ae00061d3f34c1ec195a2ce95d317445da59a24339a3341b29275e",
+      "reports/final-report/tables/contrast.tex": "3350a8869e54179ef7cac8d4a444acfbbb9b8e48ba3ab98d45ebafcd5c6b2ac5",
+      "reports/final-report/tables/blur.tex": "40166a30ff6783f27a8443c7c2a08090e67913a01a100febcc0a451c380bf34b",
+      "reports/final-report/tables/contrast-finetuned.tex": "ab9cc0d1e2a3dc97c6bfdb997529fc3ab9f03d2f3d5acbccc65147f699036366",
+      "reports/final-report/tables/external.tex": "37491144e114ae1812aac183affa817ecf57cf59d825b48ee7464ea1126f0b46",
+      "reports/final-report/tables/synthetic.tex": "3141da2ad9a39eba1c7cf595d47fcf95d3cd959cecbf6b26a9319360b4cc1d1c",
+      "reports/final-report/tables/illumination.tex": "41347d82dcaa48ed82a869802f1e3311ec59f5c1524ead3f9fe44b2c69086375",
+      "reports/final-report/tables/seven.tex": "96d7db329853231e63fbf76cc1b67cecccf2361d797a5140e1f6eee6f792901f",
+      "reports/final-report/tables/external-center.tex": "aa643a0b1d0f1a427ea57e8676627a96f44084145ccd430fa43372fd12599cd9"
+    },
+    "common_summary_sha256": "1bdc0d471b0722e111b4e78a2cb1943e52f5e488989749317c9b61a9c0e57401",
+    "full_figure_table_regeneration": "passed",
+    "inference_performed": false,
+    "training_performed": false
+  },
+  "pdf_build": "passed from tracked artifacts and again after complete figure/table regeneration in the clean checkout",
+  "limits": "This verifies remote content identities, local cache restoration, saved-output regeneration and rescoring. It does not test full payload transfer over the network, a new environment install, training or preprocessing/detector inference replay."
+}

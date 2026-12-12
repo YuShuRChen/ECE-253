@@ -2,7 +2,7 @@
   "schema": 1,
   "release": "releases/final-report-v1",
   "repo": "CourtRef/ece-253",
-  "status": "prepared_not_published",
+  "status": "published_and_remote_content_verified",
   "scope": "Missing reviewed illumination inputs and four complete saved run folders; no model weights or external dataset redistribution.",
   "source_frames": 109,
   "deferred_images_remain_unreviewed": true,
@@ -14,7 +14,11 @@
   "manifest_sha256": "96ce574f0b787b98fb39466408bc0617256ef33a851b5af14a0e5f74f11f80da",
   "local_stage": "tmp/hf-final-report-v1",
   "publication_blocker": null,
-  "remote_revision": null,
+  "remote_revision": "56f0abc6452d1096083eba4b6a41df1910eb3b5b",
   "project_read_write_access_verified": true,
-  "publication_status_note": "Saved CourtRef profile access verified on December 11, 2026; upload and remote content verification have not yet been performed."
+  "publication_status_note": "Published and remote content identities verified.",
+  "prefix": "releases/final-report-v1",
+  "revision": "56f0abc6452d1096083eba4b6a41df1910eb3b5b",
+  "remote_files_verified": 2829,
+  "verification": "Every remote LFS SHA-256 or Git blob identity and byte size matches the staged bytes."
 }

@@ -1,5 +1,5 @@
 {
-  "status": "Report verified; reproduction publication and fresh-checkout restoration pending",
+  "status": "Report verified; published releases and clean-checkout cache-assisted restoration verified",
   "pages": 14,
   "page_size": "US Letter",
   "layout": "ICASSP 2027 two-column; supplied spconf.sty unchanged",
@@ -7,15 +7,13 @@
   "numbered_figures": 8,
   "numbered_tables": 11,
   "generated_tables": 9,
-  "verified_evidence_files": 146,
+  "verified_evidence_files": 147,
   "latex_warnings": [],
-  "pdf_sha256": "7cb883875d651266f7e791be1d6a04547bacfbd402120425913574d40c4e2cc4",
-  "pdf_bytes": 1255218,
-  "source_sha256": "ee876778f4ec7f3ce994a53425d0d2b657396f08ca7da71ad59874e4d71d1e77",
+  "pdf_sha256": "122d45715f4d876fbac7951ca56a902b928975b28f2ff75bed94c7eb884c941a",
+  "pdf_bytes": 1255607,
+  "source_sha256": "934a04b2c6bd6d03730b979b87942c6bd5960866eb578283bd5eb7c3a5deae0b",
   "underlying_tracked_inputs_modified": false,
-  "submission_gaps": [
-    "The staged illumination and external-prediction packages are not yet published or remotely verified; fresh-checkout restoration is pending."
-  ],
+  "submission_gaps": [],
   "all_pages_visually_reviewed": true,
   "text_outside_page_margins": [],
   "pdf_path": "reports/final-report/final-project-report.pdf",
@@ -67,11 +65,11 @@
     "external_runner_contract_checks": "passed malformed-label rejection, pixel-coordinate conversion and train/test duplicate exclusions on offline fixture",
     "reproduction_payload_files": 2827,
     "reproduction_source_frames": 109,
-    "reproduction_status": "prepared_not_published",
+    "reproduction_status": "published_and_remote_content_verified",
     "restore_contract_checks": "passed checksum verification, safe paths and conflict preservation",
-    "no_training_inference_or_upload_performed": false,
-    "training_or_upload_performed": false,
-    "external_inference_completed": true
+    "external_inference_completed": true,
+    "training_performed": false,
+    "publication_performed": true
   },
   "external_protocol_sha256": "9ac4c3b5b27df5bcb2b21d5893ca164983218da517182d0346bcda582e636012",
   "external_runner_sha256": "78380dcadafaa8765b126890ed1e32458d7cb808ab8881172b563e081d9e07d1",
@@ -121,7 +119,27 @@
     "courtref_project_read_write_access_verified": true,
     "external_prediction_package_files": 30,
     "external_prediction_package_bytes": 5461516,
-    "no_merge_or_upload_performed": true,
-    "numerical_results_unchanged": true
+    "numerical_results_unchanged": true,
+    "github_merged_and_pushed": true,
+    "both_huggingface_packages_published": true
+  },
+  "release_verification": {
+    "receipt": "reports/final-report/restore-verification.json",
+    "receipt_sha256": "19811c3e6581a348fe70597fa15bb6bf195a944ebc28aa66fc068a19727f8532",
+    "clean_checkout_revision": "cf351c68eeac58df525677f7fb58c6a1bcc0cfdd",
+    "payload_files_verified": 2857,
+    "remote_files_verified": 2861,
+    "payload_network_downloads": 0,
+    "verification_mode": "remote-content-identity-verified cache-assisted restore",
+    "generated_tables_byte_identical": 9,
+    "rescored_predictions": 7245,
+    "prior_rochester_scores_preserved": 6000,
+    "full_figure_table_regeneration_passed": true,
+    "clean_checkout_pdf_build_passed": true,
+    "environment_install_or_training_or_inference_repeated": false,
+    "changed_pdf_pages_visually_reviewed": [
+      13,
+      14
+    ]
   }
 }

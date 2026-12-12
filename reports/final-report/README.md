@@ -37,8 +37,8 @@ make -C reports/final-report
 This script reads saved outputs. It does not perform training, detection or
 preprocessing, and never writes source images or annotations. A full figure
 regeneration needs `runs/illumination/uformer-context-v1/` images. These are
-included in the locally prepared reproduction supplement below. CourtRef
-read/write access is now verified; publication and remote verification remain pending.
+included in the published reproduction supplement below. Both packages have
+verified remote content identities and immutable revision receipts.
 Existing generated figures keep the ordinary PDF build independent of that access.
 
 ## Reproducing the underlying experiments
@@ -63,12 +63,10 @@ Face repositories is required; authenticate separately without recording tokens.
    IDs are immutable; inference runners deliberately refuse overwrites. The
    original pretrained threshold (0.0582) and fine-tuned threshold (0.25) belong
    to separate experiments.
-5. Restore the reproduction supplement after its publication is verified using
-   the receipt described below. Until then, the later illumination review and
-   run assets remain a documented availability gap. The ordinary PDF build
-   already works from the tracked figures and tables.
+5. Restore both published supplements at the immutable revisions below.
+   The ordinary PDF build works directly from the tracked figures and tables.
 
-### Missing-asset release
+### Published supplements
 
 `reproduction.py` prepares the 109 source images needed by the broader review,
 earlier seven-image review and Uformer diagnostic; both human-review files;
@@ -77,11 +75,14 @@ The 28 deferred broader-review images stay unreviewed. Existing seven100,
 eleven-v1 and model releases retain their separate pins above. No external
 dataset or third-party model weights are redistributed in this supplement.
 
-The prepared supplement has 2,827 payload files (3.22 GB logical size) under
-ignored `tmp/hf-final-report-v1/`. It uses hard links to avoid duplicating large
-immutable local files. Every payload byte size and SHA-256 is in its manifest.
-`reproduction-release.json` distinguishes local preparation from verified
-publication; it currently records **prepared, not published**.
+The illumination supplement has 2,827 payload files (3.22 GB logical size).
+Every payload byte size and SHA-256 is in its manifest. Both release receipts
+record `published_and_remote_content_verified`:
+
+| Package prefix in `CourtRef/ece-253` | Immutable revision | Payload files |
+| --- | --- | ---: |
+| `releases/final-report-v1/` | `56f0abc6452d1096083eba4b6a41df1910eb3b5b` | 2,827 |
+| `releases/external-predictions-v1/` | `bf501cd859b17758a5ab0a7a2a95006959fbc8d0` | 30 |
 
 ```sh
 uv run --frozen python reports/final-report/reproduction.py verify
@@ -91,18 +92,17 @@ uv run --frozen python reports/final-report/reproduction.py verify --release ext
 uv run --frozen python reports/final-report/reproduction.py upload --release external-predictions
 ```
 
-Upload adds only `releases/final-report-v1/` to the existing private dataset. It
+Upload adds only the selected release prefix to the existing private dataset. It
 does not change visibility, raw files, previous releases or the main storage pin.
 It verifies every remote file's LFS SHA-256 or Git blob identity and byte size,
-then writes an immutable revision into `reproduction-release.json`. Only after
-that receipt exists with status `published_and_remote_content_verified` should
-another computer restore it:
+then writes an immutable revision into the corresponding release receipt.
+Restore the published packages on another computer with:
 
 ```sh
 uv run --frozen python reports/final-report/reproduction.py restore \
-  --revision <40-character-revision-from-reproduction-release.json>
+  --revision 56f0abc6452d1096083eba4b6a41df1910eb3b5b
 uv run --frozen python reports/final-report/reproduction.py restore \
-  --release external-predictions --revision <40-character-revision-from-prediction-release.json>
+  --release external-predictions --revision bf501cd859b17758a5ab0a7a2a95006959fbc8d0
 ```
 
 Ordinary restoration downloads the pinned manifest and missing payloads directly
@@ -116,6 +116,34 @@ restores checksum-matched local files (copy-on-write copies on macOS). It
 downloads only the manifest and records that it was a cache-assisted restore,
 not a full network redownload. `--restore-receipt` saves the verification scope
 and file counts. Neither mode changes reviewed labels or experiment settings.
+
+The completed check used a clean GitHub clone at `cf351c6` and the pinned
+remote revisions above. All 2,857 payloads were verified: 2,839 restored from
+local cache and 18 already identical tracked files. Only two manifests were
+downloaded. With checksum-verified cached publisher inputs and the recorded
+checkpoint, the clean checkout rebuilt both source manifests, rescored all
+7,245 predictions (including exact parity for 6,000 earlier Rochester scores),
+regenerated all figures and nine byte-identical numerical tables, and built
+the PDF. `restore-verification.json` records counts, pins and limitations.
+The check used the existing project environment; it did not rerun training,
+preprocessing or detector inference.
+
+To repeat that cache-assisted check, pass each package's local stage with
+`--verified-cache-stage` and a destination receipt with `--restore-receipt` to
+the pinned restore commands above. After obtaining publisher inputs and the
+recorded checkpoint at their documented paths, rebuild the publisher manifests
+with the external audit and Rochester `prepare` commands, then run:
+
+```sh
+uv run --frozen --extra detector --extra illumination python reports/final-report/external-evaluation/common-center-v1/run.py
+uv run --frozen --extra detector --extra illumination python reports/final-report/external-evaluation/common-center-v1/verify.py
+uv run --frozen --extra detector --extra illumination python reports/final-report/prepare_report.py
+make -B -C reports/final-report
+```
+
+Use a clean checkout: the source preparation and rescore runners preserve
+existing completed experiment folders and refuse overwrites.
+
 
 Restoration verifies every file and preserves existing files with different
 bytes. Do not infer reviewed labels from the original AI drafts. For inference
@@ -166,8 +194,8 @@ verified. No method exceeds original IoU-based recall of 15/83 (18.1%). This clo
 existing-dataset comparison gap, while retaining its processed-image and
 correlated-frame limitations. The dataset source, immutable ZIP checksum,
 protocol, runner, compact audit, metrics and verification are in that directory.
-The source export currently requires Roboflow login. The private reproduction
-supplement is prepared but unpublished; CourtRef read/write access is now verified.
+The source export currently requires Roboflow login. Both private reproduction
+supplements are published with verified content identities.
 
 The report additionally includes the [Rochester sample](external-evaluation/rochester/README.md):
 400 native 1080p frames, 359 publisher-visible targets and 41 publisher-absent
@@ -181,19 +209,16 @@ normalized median error and prediction coverage together with recall; CSVs also
 retain mean/pixel errors and point precision. All 7,245 saved frame predictions
 are rescored without inference, with exact parity against the earlier 6,000
 Rochester scores. External cohorts remain separate and source-correlated.
-The staged illumination supplement does not include the 30 saved external
-prediction files. Those derived outputs are separately staged at
-`tmp/hf-external-predictions-v1/`, with checksums and a compact
-`external-evaluation/prediction-release.json` receipt (5,461,516 payload bytes;
-planned prefix `releases/external-predictions-v1/`). Publisher images, videos,
-reference annotations and weights are excluded. Both packages still require
-upload, remote content verification and a fresh-checkout restoration check.
-Source datasets should continue to come from their publishers. Merging GitHub
-branches does not upload ignored payloads to Hugging Face.
+The illumination supplement and external predictions use separate packages.
+The latter contains 30 derived prediction JSON files (5,461,516 bytes), recorded
+in `external-evaluation/prediction-release.json`. Publisher images, videos,
+reference annotations and weights are excluded. Obtain source datasets from
+their publishers. The immutable release pins above remain valid independently
+of later GitHub or Hugging Face main-branch changes.
 
 The RL equation now matches the implementation's denominator clamp
 `max(prediction, epsilon)`. The earlier submitted PDF is preserved separately;
-this revision has not been submitted to Canvas, committed or pushed.
+this revision has not been submitted to Canvas.
 
 The principal blur table retains all 35 new reviewed validation frames. The
 presentation's 32-frame view is explained as a post-hoc exclusion, with both

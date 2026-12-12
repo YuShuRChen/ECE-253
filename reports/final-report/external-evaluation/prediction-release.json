@@ -2,11 +2,17 @@
   "schema": 1,
   "repo": "CourtRef/ece-253",
   "release": "releases/external-predictions-v1",
-  "status": "prepared_not_published",
+  "status": "published_and_remote_content_verified",
   "payload_files": 30,
   "logical_bytes": 5461516,
   "manifest_sha256": "cd2f354bf00b3ad37d48409e7777ed71154c100f3e2026c9b7e5470df5ea98f7",
   "local_stage": "tmp/hf-external-predictions-v1",
   "scope": "Frozen derived detector predictions only; no publisher images, reference annotations, videos or weights. Obtain source datasets from their publishers.",
-  "remote_revision": null
+  "remote_revision": "bf501cd859b17758a5ab0a7a2a95006959fbc8d0",
+  "prefix": "releases/external-predictions-v1",
+  "revision": "bf501cd859b17758a5ab0a7a2a95006959fbc8d0",
+  "remote_files_verified": 32,
+  "publication_blocker": null,
+  "publication_status_note": "Published and remote content identities verified.",
+  "verification": "Every remote LFS SHA-256 or Git blob identity and byte size matches the staged bytes."
 }

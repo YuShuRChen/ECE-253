@@ -54,6 +54,8 @@ def common_evidence_sources():
         'common-center-v1/summary.csv', 'common-center-v1/README.md',
         'common-center-v1/verify.py', 'common-center-v1/verification.json',
         'prediction-release.json')]
+    fixed += [ROOT / '.gitattributes', HERE / 'restore-verification.json',
+              HERE / 'reproduction-release.json', HERE / 'reproduction.py']
     common = json.loads((base / 'common-center-v1/record.json').read_text())
     return fixed + [ROOT / name for name in common['source_records']] + [ROOT / name for name in common['predictions']]
 
