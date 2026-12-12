@@ -1,11 +1,17 @@
 # Hugging Face storage and restoration
 
-The private dataset is [CourtRef/ece-253](https://huggingface.co/datasets/CourtRef/ece-253).
+The public dataset is [CourtRef/ece-253](https://huggingface.co/datasets/CourtRef/ece-253).
 `configs/storage.json` pins the verified release **a10259f6b472d47f4dfac5ab29bf1a3703e1c6d7**. Its small release
 receipt is `data/manifests/sessions-v1-release.json`. The historical seven100-v1
 receipt is preserved separately.
 
-## Current published batch
+The dataset became public on December 11, 2026. Anonymous downloads are
+available; writes still require an authorized account. The separate
+[model repository](https://huggingface.co/CourtRef/ece-253-models) is also public.
+For later frame batches and report supplements, see the
+[final-report reproduction guide](../../reports/final-report/README.md).
+
+## Original pinned batch
 
 The repository contains 22 unmodified source recordings in four `raw/session-NNN/`
 folders and the unchanged **seven100-v1** annotation batch:
@@ -28,13 +34,14 @@ The release has 143 files. All 22 videos and all changed metadata (31 files in
 total) were re-downloaded at the immutable commit and checked by size/SHA-256.
 The remaining 112 files matched their pre-upload blob identities. All 104 frame
 and annotation files are unchanged. The seven historical raw paths were replaced
-by session paths; their video bytes and the repository's private visibility are
-unchanged.
+by session paths without changing their video bytes. The repository was private
+at publication and has since been made public.
 
 ## Authenticate
 
-Authenticate in your own terminal; never put a token in source or chat. Use a
-fine-grained token with access to the existing CourtRef organization dataset.
+Authentication is optional for public dataset and model downloads. For authorized
+writes, authenticate in your own terminal; never put a token in source or chat.
+Use a fine-grained token scoped to the relevant CourtRef repository.
 
 ```sh
 uv run --frozen hf auth login
@@ -95,7 +102,7 @@ and verifies the original source hashes.
 Raw/derived images, labels and frozen splits belong in the dataset repository.
 Trained weights belong in a separate model repository. Code, small manifests,
 method configs, research documents and selected report assets belong in GitHub.
-Keep the existing dataset private; no public license has been selected.
+The dataset is public; no project-wide or dataset license has been selected.
 
 `make hf-prepare` prepares only a raw-capture bundle under `tmp/` and never uploads.
 For a later annotation version, explicitly select its payload, preserve raw files,

@@ -110,9 +110,10 @@ We collected **25 recordings across four visits**. The original 22-video archive
 later validation clips, selected frame batches and report supplements have
 separate provenance records. Do not pool overlapping reviewed cohorts.
 
-Bulk payloads remain outside Git in the private Hugging Face
+Bulk payloads remain outside Git in the public Hugging Face
 [dataset](https://huggingface.co/datasets/CourtRef/ece-253) and
-[model repository](https://huggingface.co/CourtRef/ece-253-models); access is required.
+[model repository](https://huggingface.co/CourtRef/ece-253-models). Both support
+downloads without signing in.
 See the [data guide](data/README.md), [storage instructions](docs/huggingface/README.md),
 [model guide](models/README.md), and [published report releases](reports/final-report/README.md#published-supplements).
 External source data come from their publishers. Downloading the repository

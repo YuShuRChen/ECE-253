@@ -9,9 +9,9 @@
   "generated_tables": 9,
   "verified_evidence_files": 147,
   "latex_warnings": [],
-  "pdf_sha256": "122d45715f4d876fbac7951ca56a902b928975b28f2ff75bed94c7eb884c941a",
-  "pdf_bytes": 1255607,
-  "source_sha256": "934a04b2c6bd6d03730b979b87942c6bd5960866eb578283bd5eb7c3a5deae0b",
+  "pdf_sha256": "513561bef7616ba58535dfbec47c103f97a572537c36ede2522854a8fae66ba1",
+  "pdf_bytes": 1255606,
+  "source_sha256": "04540946d8bb9f7d8afb8dbce1aa1cda33149b2ace167534fb511c2d2a7f96cd",
   "underlying_tracked_inputs_modified": false,
   "submission_gaps": [],
   "all_pages_visually_reviewed": true,
@@ -141,5 +141,78 @@
       13,
       14
     ]
+  },
+  "public_access_revision": {
+    "checked_date": "2026-12-11",
+    "github_public": true,
+    "dataset_public": true,
+    "dataset_gated": false,
+    "model_public": true,
+    "model_gated": false,
+    "anonymous_checkpoint_head_status": 200,
+    "all_three_urls_clickable_on_page": 13,
+    "report_wording_updated": true,
+    "changed_pages_visually_reviewed": [
+      13,
+      14
+    ],
+    "experimental_results_and_release_pins_unchanged": true,
+    "anonymous_repository_and_checkpoint_checks": {
+      "checked_date": "2026-12-11",
+      "authentication": "none; no Authorization header or cookies",
+      "resources": {
+        "github": {
+          "url": "https://api.github.com/repos/YuShuRChen/ECE-253",
+          "anonymous_http_status": 200,
+          "private": false,
+          "gated": null,
+          "revision": null
+        },
+        "dataset": {
+          "url": "https://huggingface.co/api/datasets/CourtRef/ece-253",
+          "anonymous_http_status": 200,
+          "private": false,
+          "gated": false,
+          "revision": "bf501cd859b17758a5ab0a7a2a95006959fbc8d0"
+        },
+        "model": {
+          "url": "https://huggingface.co/api/models/CourtRef/ece-253-models",
+          "anonymous_http_status": 200,
+          "private": false,
+          "gated": false,
+          "revision": "d8f147cdfb9c66092e9b39032519a8e86351b74c"
+        },
+        "checkpoint": {
+          "url": "https://huggingface.co/CourtRef/ece-253-models/resolve/d8f147cdfb9c66092e9b39032519a8e86351b74c/finetune-a-v1/yolo11n-ball-original.pt",
+          "anonymous_http_status": 200
+        }
+      }
+    },
+    "public_report_and_release_head_checks": {
+      "checked_date": "2026-12-11",
+      "authentication": "none; standard-library HTTP requests without Authorization or cookies",
+      "resources": {
+        "github": {
+          "url": "https://github.com/YuShuRChen/ECE-253",
+          "anonymous_http_status": 200
+        },
+        "github_pdf": {
+          "url": "https://raw.githubusercontent.com/YuShuRChen/ECE-253/main/reports/final-report/final-project-report.pdf",
+          "anonymous_http_status": 200
+        },
+        "dataset": {
+          "url": "https://huggingface.co/datasets/CourtRef/ece-253",
+          "anonymous_http_status": 200
+        },
+        "illumination_manifest": {
+          "url": "https://huggingface.co/datasets/CourtRef/ece-253/resolve/56f0abc6452d1096083eba4b6a41df1910eb3b5b/releases/final-report-v1/manifest.json",
+          "anonymous_http_status": 200
+        },
+        "prediction_manifest": {
+          "url": "https://huggingface.co/datasets/CourtRef/ece-253/resolve/bf501cd859b17758a5ab0a7a2a95006959fbc8d0/releases/external-predictions-v1/manifest.json",
+          "anonymous_http_status": 200
+        }
+      }
+    }
   }
 }

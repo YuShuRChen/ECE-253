@@ -13,9 +13,10 @@ Flare7K++ Uformer. Recover and identify the earlier YOLO demo checkpoint if
 available. Record the exact source, version/revision, checksum, class mapping,
 and training configuration before using any checkpoint in an experiment.
 
-The trained detector is stored in the private HF **model** repository
-`CourtRef/ece-253-models`. Its model card records training/splits, settings,
-metrics and limits. `hf_model_repo` and `hf_model_revision` in
+The trained detector is stored in the public HF **model** repository
+[`CourtRef/ece-253-models`](https://huggingface.co/CourtRef/ece-253-models).
+The pinned checkpoint can be downloaded without signing in. Its model card
+records training/splits, settings, metrics and limits. `hf_model_repo` and `hf_model_revision` in
 `configs/storage.json` pin the verified download.
 
 Existing weights should normally be obtained from their upstream source, rather

@@ -44,8 +44,9 @@ Existing generated figures keep the ordinary PDF build independent of that acces
 ## Reproducing the underlying experiments
 
 Code and configurations are in this repository. Raw/derived dataset payloads
-and trained weights stay outside Git. Access to the private CourtRef Hugging
-Face repositories is required; authenticate separately without recording tokens.
+and trained weights stay outside Git. Both CourtRef Hugging Face repositories
+are public and support downloads without signing in. Authorized writes require
+authentication; never record tokens in code or documentation.
 
 1. Follow `docs/huggingface/README.md` for the main dataset release,
    `a10259f6b472d47f4dfac5ab29bf1a3703e1c6d7`. Apply tracked review decisions
@@ -92,7 +93,7 @@ uv run --frozen python reports/final-report/reproduction.py verify --release ext
 uv run --frozen python reports/final-report/reproduction.py upload --release external-predictions
 ```
 
-Upload adds only the selected release prefix to the existing private dataset. It
+The recorded upload added only the selected release prefix to the dataset. It
 does not change visibility, raw files, previous releases or the main storage pin.
 It verifies every remote file's LFS SHA-256 or Git blob identity and byte size,
 then writes an immutable revision into the corresponding release receipt.
@@ -152,8 +153,10 @@ replay of the collected-data experiments, use the recorded base code `42e1311`
 comparisons and common-center rescoring have separate code/configuration
 records; the historical base alone does not contain all later report runners.
 Historical source-hash checks intentionally reject a changed implementation.
-Publication requires course staff to have access to
-the private dataset/model repositories; no public access is implied.
+The dataset, report supplements and fine-tuned checkpoint are publicly readable
+without signing in.
+The historical upload command retains its private-destination guard; public
+restoration does not require that upload command.
 
 ### Uformer implementation reference
 
@@ -194,8 +197,8 @@ verified. No method exceeds original IoU-based recall of 15/83 (18.1%). This clo
 existing-dataset comparison gap, while retaining its processed-image and
 correlated-frame limitations. The dataset source, immutable ZIP checksum,
 protocol, runner, compact audit, metrics and verification are in that directory.
-The source export currently requires Roboflow login. Both private reproduction
-supplements are published with verified content identities.
+The source export currently requires Roboflow login. Both reproduction
+supplements are publicly readable with verified content identities.
 
 The report additionally includes the [Rochester sample](external-evaluation/rochester/README.md):
 400 native 1080p frames, 359 publisher-visible targets and 41 publisher-absent
