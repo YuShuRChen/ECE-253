@@ -1,5 +1,9 @@
 # Team workspaces and common preparation
 
+The project is complete. For current results and deliverables, start with the
+[project overview](../README.md) and [experiment index](experiment-index.md).
+This guide retains setup and team-workflow instructions for reproducing the work.
+
 ## Ownership
 
 | Member | Directory | Methods | Personal branch |
@@ -122,9 +126,8 @@ uv run --frozen --extra detector ece253 process \
 ```
 
 Each config selects its output namespace: `runs/<workspace>/<run-id>/`. Existing
-run IDs are never overwritten. Pending methods raise `NotImplementedError`. The initial standard MSR, Wiener
-and CLAHE functions now work; standard RL is also implemented and numerically
-tested. Uformer and decorrelation remain pending. The runner records input/output
+run IDs are never overwritten. All six methods are implemented: MSR, Uformer, Wiener, Richardson–Lucy, CLAHE
+and decorrelation. Standard and adapted settings are recorded separately. The runner records input/output
 checksums, method config, data recipe and code revision. Dirty-tree runs are marked.
 
 ## Shared detector diagnostics
