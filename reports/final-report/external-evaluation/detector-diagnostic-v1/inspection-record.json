@@ -1,0 +1,23 @@
+{
+  "no_saved_ball_prediction_frames": 54,
+  "missed_reference_with_prediction_center_within_5_pixels": 3,
+  "target_size_summary": {
+    "matched": {
+      "frames": 15,
+      "median_width": 9.0,
+      "median_height": 15.499999999999972
+    },
+    "missed": {
+      "frames": 68,
+      "median_width": 4.000000000000057,
+      "median_height": 7.250000000000014
+    }
+  },
+  "inspection_path": "runs/external/roboflow-v6-detector-diagnostic-v1/inspection.png",
+  "selected_inspection_frames": [
+    "RF6_2ab0b74676c33eaf",
+    "RF6_031aa297b5b88107",
+    "RF6_5844b5d1985b1659",
+    "RF6_d3b0c570915671be"
+  ]
+}

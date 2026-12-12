@@ -1,0 +1,517 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{spconf,amsmath,amssymb,graphicx,booktabs,tabularx,array,tikz,xurl,placeins,flushend,hyperref}
+\usetikzlibrary{arrows.meta,positioning}
+\hypersetup{hidelinks,pdftitle={Image Processing for Robust Pickleball Detection},
+ pdfauthor={Yu-Shu Chen, Chi-Han Chiu, Yuan Lin Huang}}
+\graphicspath{{figures/}}
+\newcommand{\plb}{P_{\mathrm{LB}}}
+\newcommand{\sref}{S_{\mathrm{ref}}}
+\newcommand{\cfg}[1]{\nolinkurl{#1}}
+\setlength{\tabcolsep}{4pt}
+\setcounter{dbltopnumber}{4}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\input{tables/illumination.tex}
+\input{tables/seven.tex}
+\input{tables/synthetic.tex}
+\input{tables/blur.tex}
+\input{tables/contrast.tex}
+\input{tables/contrast-finetuned.tex}
+\input{tables/combined.tex}
+\input{tables/external.tex}
+\input{tables/external-center.tex}
+\title{Image Processing for Robust Pickleball Detection}
+\name{Yu-Shu Chen \qquad Chi-Han Chiu \qquad Yuan Lin Huang}
+\address{Department of Electrical and Computer Engineering\\
+University of California, San Diego\\
+\texttt{yuc067@ucsd.edu, c8chiu@ucsd.edu, ylinhuang@ucsd.edu}}
+\begin{document}
+\ninept
+\raggedbottom
+\maketitle
+
+\begin{abstract}
+We study preprocessing for pickleball detection under glare and low light, motion blur, and low ball--background contrast. We implement multiscale Retinex, Flare7K++ Uformer, Wiener and Richardson--Lucy deconvolution, CLAHE, and decorrelation with restrained adaptations. Paired comparisons fix the detector. On 72 reviewed images containing 78 targets, no illumination method exceeds original-input recall of 59.0\%; seven exhaustive reviews show fewer false alarms with Uformer. Deblurring does not improve training selection score on 246 frames, although fusion recovers validation targets. Contrast enhancement improves pretrained development results, without established gains on the small fine-tuned validation cohort. Two combined-artifact cases favor original input by selection score. On 83 public targets, no preprocessing exceeds original IoU recall of 18.1\%. A common center metric separately scores Roboflow and Rochester targets: robust decorrelation raises recall from 20.5\% to 21.7\% and 10.9\% to 13.9\%, respectively, while conditional center error increases. Benefits depend on input distribution, metric, and prediction coverage.
+\end{abstract}
+\begin{keywords}
+Pickleball detection, image preprocessing, lens flare, motion deblurring, contrast enhancement
+\end{keywords}
+
+\section{Introduction}
+CourtRef motivates this project: two phones observe a pickleball court, and corresponding two-dimensional ball locations could support triangulation of the ball's three-dimensional position. A missed ball interrupts that process, while a confident detection on a light, shoe, or ground object can produce an incorrect correspondence. Reliable localization in each image is therefore a necessary component of a useful court-analysis system. This report evaluates that image-processing component; camera calibration, synchronization, tracking, triangulation, and line-call accuracy are outside the experiments reported here.
+
+Smartphone footage makes ball detection difficult even when the court is clearly visible to a person. Floodlights create halos, rays, and uneven illumination. A moving ball can spread into an elongated streak during exposure. The yellow-green ball can also have little contrast against a court, fence, clothing, or grass. These conditions can occur together, and processing that helps one condition can amplify another. Brightening a dark region may reveal texture that produces false detections; sharpening a streak can introduce ringing; expanding color differences can change the appearance learned by the detector.
+
+Our question is whether preprocessing the recorded image improves the downstream detector, rather than only making the image look cleaner. We compare each processed image with its unchanged counterpart under the same detector weights, input size, class mapping, confidence policy, and matching rule. This follows the task-based motivation of DeblurGAN's detection evaluation and the UG$^2$ restoration-for-recognition benchmark \cite{kupyn2018,vidal2018}. A restoration model trained for perceptual or reconstruction quality need not preserve the features used by a small-object detector.
+
+We investigate three method pairs. For illumination, multiscale Retinex (MSR) provides a classical baseline, while a released Flare7K++ Uformer supplies a learned flare-removal baseline. For blur, Wiener and Richardson--Lucy (RL) deconvolution offer two classical inverse-problem formulations. For weak color contrast, contrast-limited adaptive histogram equalization (CLAHE) and decorrelation stretch provide local histogram and covariance-based transformations. Adaptations limit processing strength, protect bright light cores, restrict deblurring to input-derived candidate regions, and emphasize the blue--yellow color channel.
+
+The completed contribution is a reproducible application study with documented failures as well as successes. It includes session-linked source recordings, reviewed target annotations, modular processing implementations, recorded configurations and checkpoint identities, paired detections, and saved-result inspection tools. It does not introduce a new general restoration architecture or establish a deployment-ready CourtRef system.
+
+The results support selective use of preprocessing. Illumination processing recovers individual targets and removes some verified false alarms, but does not improve recall on the larger 72-image check. Expanded deblurring experiments favor retaining the original input under their selection rule. Contrast enhancement improves pretrained development results, without an established gain on the small fine-tuned validation cohort. Our two combined-artifact cases likewise provide no evidence for a universal preprocessing choice. Public-data transfer depends on the metric: the 83-image Roboflow check gives no IoU-recall gain, while common center-location scoring shows higher target coverage with robust decorrelation on Roboflow and Rochester, at slightly higher conditional median error.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small, >=Latex,
+ b/.style={draw,rounded corners=1pt,align=center,minimum height=8mm,text width=24mm}]
+\node[b,text width=56mm] (i) at (0,0) {Same native RGB input};
+\node[b] (raw) at (-1.55,-1.15) {Original};
+\node[b] (p) at (1.55,-1.15) {Preprocessing};
+\node[b,text width=56mm] (d) at (0,-2.3) {Same frozen YOLO detector\\and inference settings};
+\node[b,text width=56mm] (e) at (0,-3.45) {Paired evaluation against\\the same reviewed targets};
+\draw[->] (i)--(raw); \draw[->] (i)--(p);
+\draw[->] (raw)--(d); \draw[->] (p)--(d); \draw[->] (d)--(e);
+\end{tikzpicture}
+\caption{Paired evaluation isolates the input transformation within an experiment. Detector changes define separate experiments. Display crops and reference boxes are used after inference, not as processing inputs.}
+\label{fig:pipeline}
+\end{figure}
+
+\section{Literature Review}
+\subsection{Illumination and Glare}
+Conventional candidates include gamma correction, histogram equalization, and Retinex normalization. Multiscale Retinex (MSR) combines center--surround responses across scales to compress dynamic range \cite{jobson1997}. Learned alternatives include Zero-DCE's enhancement curves \cite{guo2020}, Retinexformer's illumination-guided restoration \cite{cai2023}, and flare removal trained with Flare7K/Flare7K++ \cite{dai2022,dai2024}. These studies motivate candidates, but do not establish performance on pickleball footage.
+
+We select MSR as the conventional illumination-normalization baseline and a pretrained Flare7K++ Uformer \cite{wang2022} as the learned flare-removal comparison. MSR offers interpretable scale parameters; Uformer targets optical flare rather than merely brightening dark regions. Neither method can guarantee faithful reconstruction of a ball whose information was lost through saturation. Zero-DCE and Retinexformer remain literature alternatives rather than additional experimental baselines.
+
+\subsection{Motion Blur}
+Wiener filtering balances inversion of a point-spread function (PSF) against noise amplification; linear-motion PSFs depend on blur length and direction \cite{wiener1949}. Richardson--Lucy (RL) deconvolution uses nonnegative multiplicative updates, with iteration count controlling restoration and noise amplification \cite{richardson1972,lucy1974}. Learned alternatives include DeblurGAN's conditional adversarial deblurring \cite{kupyn2018} and Restormer \cite{zamir2022}. A tiny moving ball against a largely sharp background differs from typical full-image restoration settings.
+
+We select Wiener deconvolution and early-stopped RL deconvolution. Both are conventional algorithms with inspectable parameters, and their different regularization mechanisms enable a comparison under uncertain PSFs. A fixed kernel can sharpen the ball while damaging clear background structures, so its usefulness must be evaluated through detection. DeblurGAN and Restormer are reviewed as ML alternatives; neither was run as a blur baseline in this study.
+
+\subsection{Low Ball--Background Color Contrast}
+CLAHE limits local histogram peaks to restrain the noise amplification of adaptive equalization \cite{zuiderveld1994}. Decorrelation stretching expands weak channel differences; its multispectral origins motivate investigation rather than assumed transfer to smartphone RGB images \cite{gillespie1986}. Learned enhancement such as Zero-DCE changes image appearance \cite{guo2020}, whereas camouflaged-object recognition such as SINet changes the recognition model \cite{fan2020}. We hold YOLO fixed within each comparison to isolate preprocessing.
+
+We select CLAHE on CIELAB lightness as the conventional contrast baseline and regularized color decorrelation stretching as the second method. This contrasts enhancement of existing intensity boundaries with enhancement of weak chromatic differences. The transformed RGB input must remain useful to YOLO: stronger visual contrast alone does not establish better detection. Similar background color is an issue rather than necessarily a camera distortion, and is considered separately from illumination.
+
+\section{Artifacts and Data Collection}
+\subsection{Observed artifacts and their system effects}
+Glare appears as halos, rays, and scattered brightness around court lights. It can reduce local ball--background separation and add structures that attract detections. Low light also limits the recorded signal and exposes noise when brightness is increased. We group these as an illumination workspace, but do not claim that removing flare proves a separate low-light enhancement benefit. Saturated or completely obscured ball evidence cannot be recovered reliably from a single frame.
+
+Motion blur spreads the visible ball along its trajectory during exposure. The annotation encloses the discernible streak, so its midpoint represents an image target rather than an instantaneous physical ball position. A detector can miss the streak, or identify a smaller part of it whose box fails the overlap criterion. Camera shake, defocus, compression, and phone video processing can also affect boundaries; an elongated box by itself is not proof of pure linear motion blur.
+
+Low contrast occurs when the ball resembles its local background in luminance or color. This can weaken the boundary even when the target is not strongly blurred. Occlusion remains a distinct problem: a hidden ball does not become a valid recoverable target merely because a contrast method is applied. Figure~\ref{fig:artifacts} shows motivating examples from our own footage. These visual categories overlap, and the larger illumination batch does not have independently reviewed artifact tags.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{artifacts.pdf}
+\caption{Motivating crops from the team's original recordings, retained from the proposal: court-light glare, an elongated ball, and weak ball--background color separation. Panel (c) uses adjacent frames; its dashed circle is an approximate visual location, not a reviewed reference box. These illustrate conditions, not controlled degradations or a labeled severity benchmark.}
+\label{fig:artifacts}
+\end{figure*}
+
+\subsection{Source recordings and image preparation}
+We collected 25 smartphone recordings of pickleball play across four recording visits: 22 clips in the initial archive and three later validation clips from session 004. A session denotes one recording visit. Footage is approximately 30 fps, with 3840$\times$2160 SDR inputs in sessions 001/003 and 1920$\times$1080 HLG inputs in sessions 002/004.
+
+The initial 22-video archive contains 4,352 extracted frames; this count excludes the three later clips. Frames retain native geometry, and all methods receive the same RGB input views. HLG sources use one fixed HLG-to-SDR conversion. Original MOV files remain unchanged; conversion and provenance details accompany the data recipes. Unreviewed frames are not ground truth.
+
+\subsection{Frame selection, annotation and splits}
+AI-assisted drafts use native-coordinate boxes enclosing the visible ball, including its discernible motion streak. Only human-approved target boxes are scored. Chi-Han reviewed the seven100 and eleven-v1 labels; neither batch received an independent second review.
+
+The original \emph{seven100} batch selected 100 identifiable-ball frames: 90 training frames from session 001 and ten validation frames from session 002. The \emph{eleven-v1} expansion sampled every sixth decoded frame of eleven session-004 clips, then selected identifiable-ball candidates. Human review retained 191 of 193 drafts, giving 156 additional training and 35 validation frames. The combined blur set therefore contains 246 training and 45 validation targets. Its new training and validation clips share session 004; the original 90/10 split separates visits but also changes resolution and SDR/HLG domain.
+
+For illumination, 100 original frames were sampled from all 15 session-003/004 clips, with 50 per visit and one random frame per temporal bin (seed 2531206). Earlier review examples and nearby frames were excluded. Sampling preceded inspection of predictions or preprocessing outputs. YOLO proposals could assist draft boxes but did not select the initial frames. Human review confirmed 78 targets in 72 images; the other 28 remain unresolved, not confirmed negatives. Review covered proposed target crops, so other visible balls may remain unlabeled.
+
+Seven earlier images received exhaustive full-frame review and support verified false-positive counts. Two images from the 72-image cohort form the combined-artifact comparison. Table~\ref{tab:cohorts} summarizes these overlapping cohorts; their counts must not be added as independent data.
+
+\begin{table*}[t]
+\centering
+\caption{Evaluation cohorts are reported separately. Counts refer to reviewed in-house or published external targets, not the unreviewed archive. Cohorts overlap and must not be added to obtain a unique total. No training/validation split is claimed for the selected illumination or combined-artifact checks.}
+\label{tab:cohorts}
+\begin{tabularx}{\textwidth}{@{}lrrlX@{}}
+\toprule
+Cohort & Images & Targets & Detector / use & Coverage and independence \\
+\midrule
+seven100 training / validation & 90 / 10 & 90 / 10 & Pretrained; contrast also fine-tuned & One selected ball per frame; two distinct visits, with domain shift. \\
+Expanded blur training / validation & 246 / 45 & 246 / 45 & Pretrained; parameter selection / checking & Includes seven100. Session 004 crosses the new training/validation split. \\
+Illumination selected references & 72 & 78 & Fine-tuned; fixed-method check & Target-crop review, 15 clips, two previously used visits. \\
+Illumination exhaustive examples & 7 & 7 & Fine-tuned; precision examples & Full-frame review; small, selected cohort. \\
+Combined-artifact cases & 2 & 2 & Fine-tuned; exploratory comparison & Subset of the 72 images; one visit; AI-proposed artifact flags. \\
+External Roboflow v6 test & 83 & 83 & Fine-tuned; fixed-method transfer check & Published boxes; processed $640\times640$ broadcast images, with correlated source frames. \\
+External Rochester sample & 400 & 359 & Same fine-tuned; fixed-method transfer check & Published centers; $1920\times1080$, one frame/s from one match; 41 publisher-absent frames. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{External published datasets}
+We additionally evaluate the full 83-image test split of Roboflow Pickleball Detector v6, the CC BY 4.0 dataset identified in the proposal \cite{roboflow2025}. The export contains 2,736 training and 217 validation images, which we do not use for training or tuning. Images are auto-oriented and stretched to $640\times640$; the publisher applies brightness/exposure augmentation to training examples. All 83 test images have one published ball box. Their median box dimensions are $4.5\times8$ pixels.
+
+Before inference, we check all coordinates, decoded-image hashes, and original-file stems across splits. No test image is excluded under the fixed duplicate rules. We inspect every test view with its published box, retain the publisher's annotations, and record the export checksum. Related source recordings cross the publisher's partitions, and the footage is mostly daytime broadcast imagery. This is a separate transfer check on processed public data, with no independently verified artifact strata or full-frame annotation coverage.
+
+The Rochester TrackNet-Pickleball project supplies a trimmed match video and center/presence labels \cite{rochester}. The downloaded file is $1920\times1080$ at 30 fps, with 12,810 decoded frames and matching CSV rows. Following the authors' evaluation range, we exclude frame 12,000 onward because the tail is not established as fully labeled. Before inference, we fix one frame per second, indices $0,30,\ldots,11970$: 400 frames with 359 publisher-visible targets and 41 publisher-absent frames. Spot checks support label alignment but do not certify every annotation. The daylight footage includes shadows and motion blur; it is not a reviewed glare/low-light stratum or a set of independent sessions.
+
+\section{Approach}
+\subsection{Shared processing and detectors}
+Methods accept native-size RGB uint8 images and return the same dimensions and type. Each paired comparison fixes the source images, final detector, and inference settings. Configurations and checkpoints are recorded with the outputs; display crops are generated after full-frame processing and detection.
+
+We use COCO-pretrained YOLO11n's sports-ball class and a separate YOLO11n fine-tuned on the 90 original seven100 training frames. Fine-tuning uses 60 epochs, input size 1280, batch size four, seed zero, and deterministic settings. The last epoch is retained without validation-based checkpoint selection. The single fine-tuned class is named \texttt{item}; one checkpoint is shared across all preprocessing arms.
+
+Both detectors use input size 1280, saved confidence floor 0.05, NMS IoU 0.7, and at most 100 predictions. Operating confidence is 0.0582 for the pretrained model (selected on original training frames) and 0.25 for the fine-tuned model (fixed in advance). Comparisons between preprocessing arms use the same detector and threshold. Table~\ref{tab:methods} distinguishes the implemented baselines and adaptations.
+
+\begin{table*}[t]
+\centering
+\caption{Implemented baselines and adaptations. MSR scales and blur kernels use native pixels; ROI denotes a region of interest and $s$ denotes blending strength. The reported Uformer reference uses the upstream-large policy. Historical tuned blur references are reported separately from these standard defaults.}
+\label{tab:methods}
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+Method & Baseline / reference & Implemented adaptation \\
+\midrule
+MSR & RGB scales $\{5,15,45\}$; shared 1st--99th percentile output mapping & Input-derived highlight protection and 50\% RGB blending \\
+Uformer & Released Flare7K++ weights; upstream-large inference, short side 512 & Same weights and inference policy, with highlight protection and 50\% RGB blending \\
+Wiener & Full-frame horizontal 7-pixel PSF; $\lambda=0.01$ & Selected 11-pixel PSF, $\lambda=0.1$, $s=0.5$; input-derived ROI blending \\
+Richardson--Lucy & Full-frame horizontal 7-pixel PSF; 20 iterations & Horizontal 7-pixel PSF, 20 iterations, $s=0.25$; input-derived ROI blending \\
+CLAHE & Lab $L$, clip limit 2, $8\times8$ grid & $L+b^*$, clip limit 1, $16\times16$ grid; 50\% channel blending \\
+Decorrelation & RGB covariance; $\delta=0.001$, uncapped gains, full strength & Robust standalone: $\delta=0.05$, gains $[1,2]$, clipped-pixel exclusion, 25\% RGB blending \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Illumination baselines and protected blending}
+\label{sec:illumination}
+For color channel $c$, MSR averages log center--surround responses:
+\begin{equation}
+R_c(x)=\frac{1}{K}\sum_{k=1}^{K}
+\log\!\left[\frac{I_c(x)+\epsilon}{(G_{\sigma_k}*I_c)(x)+\epsilon}\right].
+\end{equation}
+We use $\epsilon=1$, reflected Gaussian boundaries, and the scales and shared-channel output mapping in Table~\ref{tab:methods}. An earlier training-selected scale/percentile sweep is reported separately; it does not replace the fixed MSR settings in the 72-image comparison.
+
+Uformer uses the released Flare7K++ weights. The native-tile default and the authors' upstream-large policy are compared in Fig.~\ref{fig:context}. The latter resizes the short side to 512, restores overlapping segments, and reconstructs a native-size output from a resized residual. The 72-image and combined-case comparisons use this policy. A resize-only control checks whether resampling alone reproduces its effect; scale, stitching, and reconstruction change together, so the audit does not isolate spatial context. Checkpoint-channel and reconstruction details are in the reproduction notes.
+
+Highlight protection is intended to limit changes near bright sources. The protection mask $M(x)\in[0,1]$ comes only from the original image. BT.709-weighted encoded-RGB brightness of at least 0.95 defines bright cores; retained components occupy at least $5\times10^{-5}$ of the image area, with outward feathering over 0.005 times its larger dimension. For baseline output $B(I)$,
+\begin{equation}
+J(x)=I(x)+\alpha[1-M(x)]\,[B(I)(x)-I(x)],\qquad \alpha=0.5.
+\label{eq:protect}
+\end{equation}
+Core pixels stay unchanged; away from cores, the result is a half-strength blend. The mask uses no labels or detector boxes and may also protect bright ball pixels. These parameters are fixed development settings, not tuned on the 72-image outcomes.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{uformer-context.pdf}
+\caption{Inference-policy diagnostic on G1 (IMG\_0529, frame 120). The same released Uformer weights produce little broad-flare change with native tiles and a larger change with the upstream-large path. This selected, unreviewed-region example illustrates implementation context; it is not a ball-recovery or accuracy result.}
+\label{fig:context}
+\end{figure*}
+
+\subsection{Deblurring and region-limited adaptation}
+For $I=h*X+n$, Wiener restoration uses a unit-sum linear PSF and regularized inversion:
+\begin{equation}
+\widehat X=\mathcal F^{-1}\!\left\{\frac{H^*}{|H|^2+\lambda}\,\mathcal F(I)\right\}.
+\end{equation}
+RL uses the same forward kernel and its adjoint:
+\begin{equation}
+X^{(t+1)}=X^{(t)}\odot\left[h^\dagger *
+\frac{I}{\max(h*X^{(t)},\epsilon)}\right].
+\end{equation}
+Both baselines use 16-pixel reflected padding and return native-size images. RL normalizes RGB to $[0,1]$, initializes $X^{(0)}=\max(I,\epsilon)$, and uses $\epsilon=10^{-6}$ with a fixed iteration cap.
+
+The expanded sweep ranks twelve full-frame settings and four subsequent ROI variants on 246 training frames. Eligible settings retain at most 1.5 times the original prediction count. Ranking uses the training selection score $S$ (defined in Section~\ref{sec:evaluation}), then more matches, fewer predictions, and closeness to the default. If none exceeds original $S$, the decision is no deblurring; the best eligible candidate is still reported and validated.
+
+To limit restoration-induced changes elsewhere, ROI adaptation blends the full-frame restored result with the original only around input-derived candidates. An unchanged pretrained YOLO proposes at most 20 boxes at confidence 0.01; padded neighborhoods are unioned and feathered. No proposal gives an identity fallback. Selected settings appear in Table~\ref{tab:methods}. No reference box guides processing, and the PSF remains fixed per configuration: per-ball PSF estimation was not implemented.
+
+\subsection{CLAHE, decorrelation, and color adaptations}
+CLAHE changes from lightness-only enhancement to $L+b^*$ processing with a gentler clip limit and 50\% blending in each processed Lab channel (Table~\ref{tab:methods}). The gentler limit and partial blending are intended to restrain lightness and color changes. The blend is fixed; the proposal's noise-adaptive gating was not implemented.
+
+For decorrelation, input RGB samples provide mean $\mu$ and covariance $\Sigma=U\operatorname{diag}(\lambda_i)U^\top$. The transform is
+\begin{align}
+z'&=\mu+U\operatorname{diag}(g_i)U^\top(z-\mu),\\
+g_i&=\frac{\tau}{\sqrt{\lambda_i+\delta\lambda_{\max}}}.
+\end{align}
+Here $\tau=\frac{1}{3}\sum_{c=1}^{3}\sqrt{\Sigma_{cc}}$, the mean RGB channel standard deviation of the same input sample. Statistics use every fourth pixel in each direction. The robust standalone variant excludes near-black/saturated pixels, clips gains to $[1,2]$, and blends at strength 0.25 to limit aggressive color stretching.
+
+The composition applies adapted CLAHE followed by decorrelation with $\delta=0.05$, gain capped at two, and strength 0.25. Its decorrelation stage omits the standalone variant's unit gain floor and clipped-pixel exclusion. CLAHE and composition settings maximize $S$ on the 90 pretrained-detector training frames. Robust standalone decorrelation first requires at least the original's 43 matches, then maximizes $S$. These selected contrast settings are reused with the fine-tuned detector and combined-artifact cases without retuning.
+
+\subsection{Combined artifacts and detection fusion}
+We compare eleven previously fixed settings on B053 and B100, selected from the original-only review packet for their three AI-proposed artifact flags. Target boxes are human-reviewed; artifact tags are not. All final detections use the same fine-tuned YOLO, while blur ROI proposals retain the input-only pretrained model. No parameters are retuned. This compares existing methods on co-occurring artifacts; a serial cascade of all three workspaces was not tested.
+
+Separately, detection fusion unions original and processed predictions, then applies greedy NMS at IoU 0.7, keeping the higher-confidence overlapping box. It requires an additional final detector pass and can add unmatched predictions, which the target-only selection score does not penalize.
+
+\subsection{Fixed external comparisons}
+Both external cohorts retain the existing fine-tuned detector and all fifteen fixed inputs: original, four illumination variants, resize control, standard and adapted Wiener, RL, CLAHE and decorrelation, and the contrast composition. Processing uses each distributed raster; native-pixel scales are not retuned. The full Roboflow test split and the uniform Rochester sample are fixed before their respective inference runs. No external label changes the model, thresholds or method settings. The later common-metric comparison rescores saved predictions only; original IoU/AP results are retained.
+
+\section{Evaluation Protocol}
+\label{sec:evaluation}
+For box-labeled cohorts, we use confidence-ordered one-to-one matching at IoU at least 0.5. At the cohort's operating confidence threshold, recall is the number of matched references divided by the number of approved targets. Matched mean IoU describes localization only for those matches and must be interpreted alongside recall. The external common-center analysis below uses a different localization population, including wrong-location predictions.
+
+Where every ball in a frame has been reviewed, precision is the number of matched ball predictions divided by all retained ball predictions. Elsewhere we report
+\begin{equation}
+\plb=\frac{N_{\mathrm{match}}}{N_{\mathrm{pred}}},
+\end{equation}
+where $N_{\mathrm{match}}$ counts predictions matched to known references and $N_{\mathrm{pred}}$ counts all predictions retained at the operating threshold. This is precision against the known annotations, a lower bound under the same box-matching convention. An unmatched box may be another real ball, a duplicate, or a background error. We therefore avoid calling every unmatched prediction a verified false positive. The seven full-frame reviews support stricter precision statements; the 72-image table does not.
+
+For one selected reference per frame, the historical selection score is
+\begin{equation}
+S=\frac{1}{N}\sum_{i=1}^{N} c_i u_i,
+\end{equation}
+where the highest-confidence saved prediction with IoU $u_i\geq0.5$ supplies confidence $c_i$, or the term is zero if no such prediction is saved. The multi-reference illumination extension, $\sref$, averages the analogous products over all approved targets after one-to-one matching. Both use predictions saved at the 0.05 floor. A box below the operating recall threshold can therefore contribute to $S$ or $\sref$; ``missed at threshold'' is not equivalent to a zero selection-score term.
+
+These scores reward target confidence and overlap but do not penalize additional unmatched boxes. We consequently report recall, prediction counts, precision bounds, and where available AP50 rather than select an overall system solely by $S$. AP50 uses pooled, all-point interpolated precision--recall at IoU 0.5, computed from saved predictions; the 0.05 floor limits the accessible curve. With incomplete reference coverage, AP is also reference-dependent. We do not present the 72-image diagnostic AP as exhaustive detection accuracy.
+
+The repository's paired bootstrap intervals resample frames (10,000 resamples, seed 253). They describe within-cohort variation under that resampling scheme. Adjacent frames are correlated, few visits are available, and parameter sweeps create selection bias. An interval excluding zero on training frames does not establish a generalizable improvement. Old validation frames were inspected during earlier development; new blur validation clips still share a visit with training.
+
+\noindent\textbf{Common center-location metric.}
+For both external datasets, the primary location $\hat{\mathbf p}_i$ is the center of the highest-confidence box at confidence at least 0.25, selected without using the reference. Roboflow uses its labeled box midpoint as a center proxy; Rochester supplies a center. With image diagonal $D_i=\sqrt{W_i^2+H_i^2}$, define
+\begin{equation}
+\begin{aligned}
+e_i&=100\frac{\|\hat{\mathbf p}_i-\mathbf p_i\|_2}{D_i},\\
+R_c&=\frac{\sum_{i\in V}\mathbf{1}[\hat{\mathbf p}_i\text{ exists},\ e_i\leq0.75]}{|V|},
+\end{aligned}
+\end{equation}
+where $V$ contains every publisher-visible target. The same tolerance, 0.75\% of diagonal, is 6.79 pixels on Roboflow and 16.52 on Rochester. Wrong locations and abstentions remain misses; a wrong primary prediction also counts as a point-task false positive. This is distinct from exhaustive multi-object precision.
+
+Center error $E_{50}$ is the median $e_i$ over all visible frames with a primary prediction, including wrong locations. We report its sample count $n$ beside recall; abstentions have undefined error, never zero. Means and native-pixel errors are also saved. This post-hoc common scoring changes no inference settings and reproduces every earlier Rochester point score. It standardizes the formula, while leaving differences in scene content, box-midpoint versus point annotations, aspect-ratio stretching and source correlation intact. No pooled or frame-independent significance claim is made.
+
+\section{Results and Comparisons}
+\subsection{Illumination: local successes without a recall gain}
+The early pretrained-detector MSR sweep improved over its default but not over the original image. On 90 training frames, default MSR gave $S=0.0808$ and 34 matches; the selected larger-scale/wider-range configuration gave $S=0.0994$ and 37 matches. Original input gave $S=0.1223$ and 43 matches. On the ten old validation frames, selected MSR matched five targets, equal to original recall, but with lower $S$ (0.0849 versus 0.1422). These results motivated a learned flare baseline and more restrained processing rather than a claim that MSR had solved glare.
+
+Table~\ref{tab:illumination} reports the completed six-arm fine-tuned comparison on 72 images and 78 approved targets. Original input matches 46 targets, or 59.0\%. MSR gains two original misses but loses sixteen original matches; protected MSR gains one and loses ten. Protection thus moderates the baseline's damage but does not outperform identity. Both large-policy Uformer variants match 45 targets, with no new matches and one original match lost. The resize control loses five original matches.
+
+\begin{table}[t]
+\centering
+\caption{Illumination on 72 images / 78 targets with fine-tuned YOLO. Recall and $\plb$ are percentages at confidence 0.25. $+/-$ counts targets gained/lost versus original. Target-crop review makes precision a lower bound.}
+\label{tab:illumination}
+\begin{tabularx}{\columnwidth}{@{}Xrrrr@{}}
+\toprule Input & Recall & $\plb$ & $\sref$ & $+/-$ \\
+\midrule
+\csname reporttableillumination\endcsname
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{illumination-recall.pdf}
+\caption{Confirmed-target recall for the same 78 targets and detector as Table~\ref{tab:illumination}. Counts expose the small one-target difference between original and Uformer; no interval or independent-test inference is implied.}
+\label{fig:recall}
+\end{figure}
+
+Uformer raises precision against known references from 44.7\% to 48.4\%, with 93 retained predictions versus 103 for original. This is evidence of fewer predictions at nearly unchanged reference recall, but it does not establish that all ten removed boxes were false alarms. Protected Uformer raises $\sref$ relative to its unprotected counterpart (0.396 versus 0.370) without recovering another thresholded target. Its score remains below the original's 0.429. Original matched mean IoU is unusually high (0.985): many approved boxes were accepted from original-detector proposals. That agreement can favor original-box geometry and should not be interpreted as an independently measured physical localization ceiling.
+
+The seven exhaustive reviews support a narrower false-alarm claim (Table~\ref{tab:seven}). Large-policy Uformer retains three of seven ball matches while reducing verified wrong boxes from six to four, raising precision from 33.3\% to 42.9\%. Equal total recall does not imply the identical three balls are found: gains and losses can cancel. Protected Uformer finds four balls with six wrong boxes. The cohort is small and selected, so these are illustrative precision/recall trade-offs rather than population estimates.
+
+\begin{table}[t]
+\centering
+\caption{Separate seven-image exhaustive review with fine-tuned YOLO at confidence 0.25. FP counts are supported by full-frame review and are not pooled with the 72-image lower bounds.}
+\label{tab:seven}
+\begin{tabularx}{\columnwidth}{@{}Xrrr@{}}
+\toprule Input & Found & FP & Precision (\%) \\
+\midrule
+\csname reporttableseven\endcsname
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Figure~\ref{fig:illumexamples} preserves two complementary examples. On B090, the fine-tuned detector obtains a match after MSR and protected MSR while missing the approved target in the original. On T08, the \emph{pretrained} detector produces five verified false alarms on ground objects and MSR removes all five, while the real ball remains missed. The fine-tuned detector already has zero false alarms on T08. The second row therefore demonstrates cleanup for a different detector, not an additional fine-tuned-model improvement.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{illumination-examples.pdf}
+\caption{Complementary illumination examples from saved full-frame inference. Top: B090 target crops, fine-tuned YOLO, confidence 0.25; MSR recovers a match. Cyan denotes the approved box and green a matched prediction. Bottom: T08 wider ground views, pretrained YOLO, confidence 0.0582; MSR removes five reviewed false alarms (red), but neither input yields the true ball. The fine-tuned model already removes these T08 false alarms. Native target crops are enlarged only for display.}
+\label{fig:illumexamples}
+\end{figure*}
+
+\subsection{Blur: synthetic inversion versus real detection}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{blur-examples.pdf}
+\caption{Saved deblurring examples from the owner's expanded experiment. Dashed white boxes are reviewed targets; gold marks matched predictions. Numbers are confidence for the matched ball; ``no match'' follows the frozen confidence/IoU rule. Full-strength restoration can add stripes, while selected ROI variants change the input more cautiously. Native crops are enlarged for display only. Examples are selected training outcomes, not a success-rate estimate.}
+\label{fig:blurexamples}
+\end{figure*}
+
+A synthetic diagnostic distinguishes algorithm behavior from unknown real blur. Sixty-four training-image patches are convolved with known linear PSFs and restored without a detector. Matched-kernel RL improves every patch, with median PSNR gains from approximately 2.2 to 3.8 dB across the tested kernels. Table~\ref{tab:synthetic} shows representative direction/length changes. A fixed seven-pixel horizontal kernel can instead lower PSNR when the true blur differs. These noise-free patch tests verify sensitivity to PSF mismatch; they do not reproduce phone processing, spatially varying motion, or ball-detection performance.
+
+\begin{table}[t]
+\centering
+\caption{Representative synthetic RL diagnostic: median PSNR change relative to the blurred input on 64 patches per condition. ``Default'' uses a seven-pixel horizontal PSF; ``matched'' uses the known generating PSF. Duplicate values at the true default serve as a consistency check.}
+\label{tab:synthetic}
+\begin{tabular}{@{}rrrr@{}}
+\toprule Length (px) & Angle ($^\circ$) & Restore PSF & $\Delta$PSNR (dB) \\
+\midrule
+\csname reporttablesynthetic\endcsname
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:blur} uses all 35 newly reviewed validation frames, preserving the locked comparison before post-hoc exclusions. Neither selected deblurring configuration beats original training $S$: Wiener ROI decreases it by 0.0098 (frame-bootstrap interval $[-0.0152,-0.0051]$), and RL ROI by 0.0082 ($[-0.0131,-0.0043]$). On new validation, Wiener decreases $S$ by 0.0247 and RL by 0.0059; the latter interval includes zero. RL matches 13 targets versus the original's 11, illustrating that more thresholded matches can coexist with a lower confidence--overlap score.
+
+The adaptations improve their processing baselines without surpassing identity. Full-strength prior references give training $S=0.0498$ for horizontal 11-pixel Wiener and 0.0544 for seven-pixel, $45^\circ$ RL. The selected full-frame blended settings reach 0.0552 and 0.0608. Restricting those same selected settings to input-derived ROIs raises $S$ to 0.0656 and 0.0671, and matches from 51 to 64 and 60 to 63. This last comparison isolates the ROI restriction at fixed PSF and blend strength; the earlier reference-to-selected comparison changes several parameters together.
+
+\begin{table*}[t]
+\centering
+\caption{Expanded blur results, pretrained YOLO at confidence 0.0582. Training uses 246 frames; new validation uses all 35 reviewed frames before three post-hoc exclusions. ``Boxes'' counts retained predictions, not verified false positives. AP50 is reference-dependent because labels select one ball per frame. ROI settings were selected on training; fusion requires an additional final detector pass.}
+\label{tab:blur}
+\begin{tabularx}{\textwidth}{@{}Xrrrrrrrr@{}}
+\toprule & \multicolumn{4}{c}{Training (246)} & \multicolumn{4}{c}{New validation (35)} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Input & $S$ & Found & AP50 & Boxes & $S$ & Found & AP50 & Boxes \\
+\midrule
+\csname reporttableblur\endcsname
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+The presentation reports 32 new validation frames after excluding three rolling-ball images with boxes no larger than $8\times7$ pixels. That exclusion occurred after validation results were seen and was not in the original plan. All methods and original input score zero on those three targets; removing them changes denominators and score magnitudes without changing the signs of paired score differences. On the 32-frame subset, original, Wiener, RL, and original+RL find 11, 10, 13, and 14 balls respectively, with $S=0.0764$, 0.0494, 0.0699, and 0.0863. We retain the full 35-frame comparison as the principal table so the reduced presentation cohort is not mistaken for a predeclared test.
+
+Fusion recovers more new validation targets: original+RL matches 14/35 with $S=0.0789$, versus 11/35 and 0.0698 originally. Its retained boxes also increase from 149 to 169. On training, original+Wiener slightly raises $S$ but leaves the match count unchanged and increases boxes from 249 to 311. These outcomes show why fusion gains in a target-only score need inspection with precision and AP. Post-hoc AP-based ranking selects different settings whose validation AP falls; that analysis does not replace the original selection protocol.
+
+The saved diagnostics explain a plausible mechanism for the limited benefit. Full-strength deconvolution increases source-resolution Sobel edge magnitude around reviewed balls, with median ratios roughly 1.6--2.5 depending on source and backend. Yet the detector downsizes 4K inputs by about three and 1080p inputs by about 1.5 to reach width 1280. Median streak excess is approximately 10.5 native pixels in the 4K training group but five in the new 1080p group. One fixed PSF can therefore overcorrect one domain, and improved native edges need not produce better detector features. Figure~\ref{fig:blurexamples} illustrates ringing and restrained ROI changes. These observations support, but do not prove, PSF mismatch and resolution loss as explanations.
+
+
+
+\subsection{Contrast: development gains depend on the detector}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{contrast-example.pdf}
+\caption{Saved contrast training example, IMG\_0419 frame 54. White is the reviewed target; green is a matching prediction. The original red prediction does not satisfy the matching criterion; a match is recovered after processing. This selected training example is not an independent success-rate estimate. The same saved crops/overlays are rearranged for legibility, with no new inference.}
+\label{fig:contrastexample}
+\end{figure}
+
+The pretrained contrast results are the clearest positive development comparison (Table~\ref{tab:contrast}). CLAHE on $L+b^*$ raises training $S$ from 0.1223 to 0.1322 with the same 43 matches. The CLAHE--decorrelation composition reaches 0.1333 and 44 matches. Its paired training $\Delta S$ is 0.0109, with frame-bootstrap interval $[0.0038,0.0196]$. This is a selected-on-training result. The small margin over CLAHE alone does not establish that composition is superior.
+
+\begin{table*}[t]
+\centering
+\caption{Contrast comparison with pretrained YOLO, 90 training / 10 old validation frames, confidence 0.0582. Standalone decorrelation is the robust-v6 selected setting; it differs from the composition's light-decorrelation reference. Validation has been available during the broader development history and is descriptive.}
+\label{tab:contrast}
+\begin{tabularx}{\textwidth}{@{}Xrrrrrr@{}}
+\toprule & \multicolumn{3}{c}{Training (90)} & \multicolumn{3}{c}{Validation (10)} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Input & $S$ & Found & AP50 & $S$ & Found & AP50 \\
+\midrule
+\csname reporttablecontrast\endcsname
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+Channel ablations point to color as the useful component. Lightness-only CLAHE settings have training intervals that include zero, while adding $b^*$ produces the positive selected result. Standard decorrelation performs poorly ($S=0.0882$, 30/90 matches). Bounding gains, preventing axis compression, excluding clipped pixels from statistics, and blending bring the robust standalone configuration back to 43/90 and $S=0.1249$. The recorded analysis attributes the standard setting's weakness partly to compressing a brightness-like axis; this is an explanation of the tested transform, not a universal defect of decorrelation.
+
+The original lightness-only CLAHE default (clip two, $8\times8$ tiles) gives training $S=0.1150$ and 39/90 matches. Its early clip/grid sweep reaches $S=0.1228$ and 41 matches with clip one and $16\times16$ tiles. The later channel/blending adaptation therefore improves on both that default and the tuned lightness-only setting. This comparison separates progress over an enhancement baseline from the smaller gain over the original detector input.
+
+On the ten old validation images, all three adapted contrast inputs find six targets versus five originally. The composition reaches $S=0.2060$ versus 0.1422. Those ten images represent one visit, with earlier validation outcomes already inspected in method development. A one-ball improvement changes recall by ten percentage points, so the result needs a new independent session before promotion to a general claim.
+
+
+
+Table~\ref{tab:contrastft} repeats the contrast comparison with one detector fine-tuned on original training inputs. Original validation $S$ is 0.3474. Decorrelation reaches 0.3715, and composition reaches 0.3659; each finds one additional thresholded target. However, their paired intervals include zero, and retained boxes increase from 11 to 16 and 18. Those additional unmatched boxes are not all verified false alarms under the selected-reference protocol. The fine-tuned original-input detector fits all 90 training targets, so training scores are a fit check rather than evidence of generalization. Together these observations do not establish a contrast benefit after fine-tuning.
+
+\begin{table}[t]
+\centering
+\caption{Contrast with the same fine-tuned YOLO on the ten old validation targets, confidence 0.25. All paired $\Delta S$ intervals include zero. Retained boxes include matches, possible other balls, duplicates, and errors.}
+\label{tab:contrastft}
+\begin{tabularx}{\columnwidth}{@{}Xrrrr@{}}
+\toprule Input & $S$ & Found & AP50 & Boxes \\
+\midrule
+\csname reporttablecontrastfinetuned\endcsname
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Combined artifacts: two exploratory cases}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{combined-examples.pdf}
+\caption{Combined-artifact cases, B053 (top) and B100 (bottom). Original full-frame context is followed by original and protected-Uformer target crops. Cyan is the approved reference and green a match; red predictions are unmatched or duplicate boxes, not necessarily reviewed false positives. Both inputs match B053 and miss B100. All processing and inference use full native images; enlarged crops are for inspection.}
+\label{fig:combined}
+\end{figure*}
+
+Table~\ref{tab:combined} holds the final fine-tuned detector fixed across eleven input settings on B053 and B100. Ten settings match B053 and miss B100; standard MSR misses both. Original input has the highest recorded $\sref$, 0.4036, followed by the resize control at 0.4000. Protected Uformer reaches 0.3952. None recovers the harder target.
+
+\begin{table}[t]
+\centering
+\caption{Combined-artifact examples: two reviewed targets from one visit, fine-tuned YOLO, confidence 0.25. Artifact co-occurrence is AI-proposed. $\plb$ is a percentage lower bound, not exhaustive precision.}
+\label{tab:combined}
+\begin{tabularx}{\columnwidth}{@{}Xrrr@{}}
+\toprule Input & Found & $\sref$ & $\plb$ \\
+\midrule
+\csname reporttablecombined\endcsname
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Figure~\ref{fig:combined} shows the original scene context and target crops. These two examples answer the combined-artifact question only within their stated scope: among the tested settings and by the chosen score, keeping the original is the best observed choice. Two targets cannot establish a robust best method when all artifacts are present, and ties at one of two detections offer little resolution. A cascade of all three workspaces remains untested, as do alternative detector training distributions and automatic input-dependent selection.
+
+
+
+\subsection{External public-data transfer}
+Table~\ref{tab:external} reports box-IoU scoring on the full Roboflow test split. Original input matches 15 of 83 targets (18.1\% box recall), with 75.0\% precision against published annotations and AP50 of 0.1703. No method exceeds that box recall. Uformer retains 15 matches and 75.0\% annotation-based precision, with AP50 of 0.1758. Robust decorrelation also finds 15 and raises $\sref$ from 0.0830 to 0.0940, but retained predictions increase from 20 to 27 and annotation-based precision falls to 55.6\%. A larger target-confidence score therefore does not establish an overall improvement.
+
+Full-frame Wiener and RL find zero and two targets; their ROI variants recover 12 and 13, remaining below original recall. Standard decorrelation retains 1,101 predictions for 14 matches, whereas its robust variant retains 27 for 15. This supports restraining the transform, while also showing that the adapted settings do not automatically transfer as a better detector input. The model was fine-tuned on our recordings, and the public export has different scene, resolution and annotation characteristics. These descriptive results neither isolate an artifact-specific effect nor establish a significant advantage from the small AP differences.
+
+\begin{table*}[t]
+\centering
+\caption{Box-IoU comparison on all 83 published test targets, with the same fine-tuned YOLO at confidence 0.25. $P_{\mathrm{ann}}$ is precision against the publisher's annotations; full-frame exhaustiveness is not independently established. AP50 and $\sref$ use predictions saved at the 0.05 floor. A dash denotes no retained predictions. All settings were fixed before external inference; no public training or validation image was used for model fitting or parameter selection.}
+\label{tab:external}
+\begin{tabularx}{\textwidth}{@{}Xrrrrr@{}}
+\toprule Input & Found & Box recall (\%) & $P_{\mathrm{ann}}$ (\%) & AP50 & $\sref$ \\
+\midrule
+\csname reporttableexternal\endcsname
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\noindent\textbf{Common center scoring across both datasets.}
+Table~\ref{tab:external-center} applies the same center rule to both saved prediction sets. Original-input $R_c$ is 20.5\% on Roboflow (17/83) and 10.9\% on Rochester (39/359). The earlier Roboflow value of 18.1\% remains its IoU-based recall, not the common center result. Robust decorrelation preserves every original center hit and adds one Roboflow target and eleven Rochester targets, reaching 21.7\% and 13.9\%. On Rochester, point precision stays near 91\% and no publisher-absent frame receives a prediction. On Roboflow, point precision against the selected reference falls from 94.4\% to 78.3\% as primary predictions rise from 18 to 23.
+
+Greater coverage does not imply lower localization error. Robust decorrelation raises $E_{50}$ from 0.104\% to 0.145\% of diagonal on Roboflow and from 0.268\% to 0.292\% on Rochester; the corresponding pixel medians are 0.94 to 1.31 and 5.90 to 6.44. Mean normalized error also rises, from 2.825\% to 10.636\% and 0.592\% to 1.091\%, respectively, reflecting distant wrong predictions. These conditional populations differ because more targets receive predictions. Standard decorrelation attains higher $R_c$ (30.1\% and 23.4\%), but its median errors are 18.179\% and 36.292\%, and it flags all 41 Rochester absent frames. No illumination configuration exceeds original center recall on either cohort. The common metric therefore exposes both target recoveries and the cost of wrong predictions, without establishing a universally preferable input.
+
+\begin{table*}[t]
+\centering
+\caption{Common center-location scoring with the same fine-tuned YOLO and confidence 0.25. $R_c$ is recall at 0.75\% of image diagonal; $E_{50}$ is median error in percent of diagonal over all visible frames with a primary prediction, including wrong locations. $n$ is that conditional error population (out of 83 or 359 visible targets). Visible-target abstentions remain recall misses and have no error; a dash means $n=0$. Rochester additionally contains 41 publisher-absent frames. Cohorts are separate, correlated samples; Roboflow's stretched raster and box-midpoint reference remain distinct from Rochester's published points.}
+\label{tab:external-center}
+\begin{tabularx}{\textwidth}{@{}Xrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Roboflow: 83 visible targets} & \multicolumn{3}{c}{Rochester: 359 visible targets} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Input & $R_c$ (\%) & $E_{50}$ & $n$ & $R_c$ (\%) & $E_{50}$ & $n$ \\
+\midrule
+\csname reporttableexternalcenter\endcsname
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{Discussion}
+\subsection{When restrained preprocessing helps}
+The strongest practical lesson is to evaluate changes through detection outcomes. MSR can recover a faint target or remove ground-object false alarms, and Uformer can suppress a broad light artifact. These are useful capabilities. Yet MSR's larger changes also remove many originally matched targets, while Uformer adds no thresholded recoveries on the 72-image batch. A plausible enhancement is therefore not automatically a beneficial system component.
+
+Blending is a useful damage-control mechanism. Protected MSR matches five more approved targets overall than standard MSR on the larger illumination check (37 versus 32), raising recall from 41.0\% to 47.4\%. The adaptation's purpose is to reduce transformation strength and preserve cores; it cannot recreate absent signal or guarantee artifact removal. Protected Uformer changes confidence--overlap scores without adding matches in that cohort. Thus restraint improves some baselines but does not establish superiority to the original input.
+
+The blur results similarly favor limited changes. ROI blending improves over aggressive full-frame deconvolution, but the selected settings remain below original training $S$. A detector-based ROI can also make the method least active on the targets it most needs to recover. A broad low-confidence proposal stage partially addresses this, but cannot guarantee coverage. A measured activation/fallback analysis and input-only kernel estimation would be needed to separate proposal failures from restoration failures.
+
+Color processing provides a different mechanism: the positive pretrained training result is associated with enhancing blue--yellow contrast, rather than only brightening the image. Its reduced advantage on the small fine-tuned validation cohort suggests dependence on the recognizer's learned appearance model. The external common-center results add a distinct observation: robust decorrelation recovers targets with the fine-tuned detector, especially on Rochester, while increasing conditional median error. The design-A model was trained on original images; training-distribution and source-scale effects remain hypotheses requiring separate ablations.
+
+\subsection{Metrics and annotation coverage change the conclusion}
+The selection score is useful for ranking target confidence and overlap but incomplete as an overall-system objective. Detection fusion can preserve a high-scoring original prediction while adding background boxes. A positive $\Delta S$ can therefore coexist with worse precision or AP. Conversely, removing a verified false alarm is beneficial even if target recall does not change, as in the seven-image Uformer example. A future CourtRef evaluation should measure target coverage and false alarms together, followed by correspondence and trajectory effects.
+
+Annotation support is another source of apparent improvement. Most cohorts label selected targets rather than every visible ball. We consequently report reference recall and precision bounds, and reserve verified false-positive claims for full-frame reviews. Accepted detector proposals can also make original predicted boxes closely resemble the reference geometry. An independent annotation pass with a consistent streak convention is needed before interpreting near-unit IoU or small localization changes as physical accuracy.
+
+IoU and center recall also answer different questions. A box may place its center near the reference while failing an overlap threshold. The common external metric avoids comparing different formulas, but cannot remove dataset or annotation differences. Conditional center error must retain its coverage count: a method can lower its error by predicting only easy targets, or raise it by recovering harder ones. The original IoU/AP results and the common point results are consequently reported together.
+
+\subsection{Limits of the completed study}
+The experiments contain many correlated frames but few independent visits. The 72-image check uses development visits, the old validation set has been inspected across experiments, and the expanded blur validation shares a session with training. Frame-level bootstrap intervals do not account for these dependencies or the full history of parameter selection. They are descriptive within-cohort uncertainty summaries, not confidence in deployment performance.
+
+Artifact-specific attribution also remains limited. The reviewed target boxes do not establish fully reviewed glare, low-light, blur, and contrast strata. The two combined-artifact flags are visual AI proposals. Our results therefore measure transformations on selected recorded conditions, without proving an isolated low-light effect or an overall co-occurrence success rate. The study lacks a sufficiently broad, exhaustively reviewed collection of ball-absent frames and easier controls.
+
+Finally, runtime records are single-run diagnostics. Learned restoration, region proposals, and fusion introduce substantial extra computation, but no repeated end-to-end latency benchmark was completed. We make no real-time claim. The external cohorts broaden image sources, but Roboflow's processed broadcast views and Rochester's one-match sample do not establish transfer to new smartphone sessions or isolate glare/low-light effects. These gaps restrict the scope of the conclusion but do not erase the observed paired gains and losses.
+
+\section{Summary and Future Work}
+We completed six preprocessing methods and practical adaptations for illumination, blur, and color contrast. The paired experiments show that cleaner or sharper images do not consistently improve pickleball detection. On the larger illumination check, original input retains the best reference recall and selection score. Seven full reviews demonstrate that Uformer can reduce verified wrong detections at unchanged aggregate recall. Expanded blur results support keeping the original under the locked selection rule, while fusion offers a small validation recovery at the cost of additional predictions and inference. Color processing improves pretrained development results, without an established gain on the small fine-tuned validation cohort. The original also has the highest selection score on the two combined-artifact cases. External evidence depends on the task metric: no fixed method improves Roboflow IoU recall, while robust decorrelation increases common center recall from 20.5\% to 21.7\% on Roboflow and 10.9\% to 13.9\% on Rochester. Those coverage gains accompany slightly higher conditional median error and do not establish a universally best method.
+
+The next priority is a new whole-session test set with exhaustive ball and ball-absent annotation, independently reviewed artifact labels, and a consistent blur-box convention. Further public comparisons should include camera-original recordings and source-separated splits, preserving the distinction between processed broadcast imagery and our smartphone footage.
+
+Method improvements should then be evaluated under a locked protocol. For illumination, useful ablations include equal-strength unprotected blending, different inference policies, and a dedicated low-light method. For blur, source-scale-aware PSFs and input-only local kernel estimation may reduce mismatch; activation and fallback rates should accompany detection results. For contrast, training on a balanced mixture of original and transformed inputs could test whether the current detector distribution limits benefit. A validated selector could retain original images when processing is risky, but would require its own training/validation separation.
+
+An overall CourtRef evaluation should finally include synchronized camera observations, false-correspondence rates, trajectory coverage, three-dimensional localization error, and repeated end-to-end timing. Those outcomes would test whether the frame-level recoveries observed here produce a useful court-analysis system.
+
+\section{Team Member Contributions}
+Yu-Shu Chen implemented MSR and Uformer integration, checkpoint and inference-policy verification, highlight-protected variants, illumination inspection and review tools, and the illumination and combined-artifact comparisons. Chi-Han Chiu implemented Wiener and RL deconvolution, parameter sweeps, ROI adaptation and fusion experiments, and reviewed the seven100 and eleven-v1 annotations. Yuan Lin Huang implemented CLAHE and decorrelation adaptations and composition/fusion comparisons, and trained and documented the shared fine-tuned YOLO checkpoint. The team contributed source footage and presentation material.
+
+\noindent\textbf{Contribution percentages:} Yu-Shu Chen, Chi-Han Chiu, and Yuan Lin Huang each contributed equally: one third ($33\tfrac{1}{3}\%$) per member.
+
+\section{GitHub and Reproducibility}
+Project repository: \url{https://github.com/YuShuRChen/ECE-253}. The collected-data experiments use saved records from code base \cfg{42e1311}. Later external comparisons and common-center rescoring record their own code, configuration, and checkpoint identities. The report directory contains editable LaTeX, generated tables, figure sources, a build recipe, and \cfg{evidence-manifest.json}, which pins the report inputs. Generation reads saved results and never trains a model, reruns detection, or changes labels.
+
+Raw data and model payloads are stored outside Git: the private dataset \url{https://huggingface.co/datasets/CourtRef/ece-253} and model repository \url{https://huggingface.co/CourtRef/ece-253-models}. Access is required. The main data pin is \cfg{a10259f6b472d47f4dfac5ab29bf1a3703e1c6d7}; the separate eleven-v1 receipt pins \cfg{3857027f9eb8691ca0507b86fbd8ef5e1050725f}. The detector release is pinned at \cfg{d8f147cdfb9c66092e9b39032519a8e86351b74c}. Reviewed builders apply the tracked review decisions to the released drafts; a draft release alone is not reviewed ground truth.
+
+The later illumination reviews and saved runs are included in a locally prepared reproduction supplement: 109 source images and 2,827 payload files, with per-file sizes and SHA-256 checksums. Repository read/write access has been verified, but the supplement has not yet been published and remotely verified. The reproduction notes give preparation, upload, verification, and pinned-restore commands. Tracked tables and figures suffice to rebuild this PDF, while full inference replay additionally requires the recorded data, weights, and code versions.
+
+The external datasets are obtained from their publishers rather than redistributed in the private collection. Roboflow provides CC BY 4.0 terms; no explicit Rochester dataset redistribution license was found, so its video and labels remain local with source links. The external experiments record checksums, audits, frozen inference plans, configurations and saved predictions. The common-center analysis is a separately documented post-hoc rescore, with all 6,000 earlier Rochester scores reproduced exactly. Compact CSVs and table generators rebuild both external tables without inference. Recomputing metrics additionally requires publisher data and saved predictions. A separate local package contains the 30 external prediction files (5.46 MB), excluding publisher images and labels. Publishing both packages and verifying restoration on a fresh checkout remain reproducibility tasks.
+
+\bibliographystyle{IEEEbib}
+\bibliography{references}
+\end{document}

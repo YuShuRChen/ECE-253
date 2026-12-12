@@ -1,0 +1,443 @@
+{
+  "status": "complete",
+  "dataset_manifest_sha256": "d1d73034cfdc0b08af06b90445254b4c6cae5ed4922b8bb675c219f8ab28c4c5",
+  "plan_sha256": "9ac4c3b5b27df5bcb2b21d5893ca164983218da517182d0346bcda582e636012",
+  "runner_sha256": "78380dcadafaa8765b126890ed1e32458d7cb808ab8881172b563e081d9e07d1",
+  "evaluator_sha256": "0db51886c28500251db4917b64bc55ae6df35966a543cf84ea0b19614c006e0a",
+  "source_hashes": {
+    "configs/all-frames-v1.yaml": "f8b1de4eb9c7f655d909f8d020f64b8bc779a4fd88ba92b6091d8b778811ec27",
+    "configs/detector.yaml": "e4303cb5808255a03f6372873a9c6e969e5dd85751c745d380365cebc1044534",
+    "configs/development.yaml": "f78fa9603d5f64d42d3e724b74fd671bf33ede76eac24ba90abcbe45c17654d4",
+    "configs/identity.yaml": "7a64e6173f517a91de11a30cce5364133fc872366cecc5f9b644acf63f3d882c",
+    "models/flare7kpp-uformer.json": "15e6901f23bde3e6b14ba595dd3efc0c739bdb4e321c33e4a30e548c88069b81",
+    "models/yolo11n.json": "9075c501f6e88301acd84bdb3f15415c0caaae7f1bc317db15bf6ff1b736f99b",
+    "pyproject.toml": "98cdb71e4250e602dff7cd4acb2e51f5160d6d3c6d9fe7c02fd3165777c4df49",
+    "scripts/apply_eleven_review.py": "1b7a5284f9e0f3e18f751dd42bb3c07d1266530e93747c72c7d42f93e2df6d05",
+    "scripts/apply_seven100_review.py": "1cc9619311d24bffb897ac07d04048c645f1019039cb23ee58c5d53873792861",
+    "scripts/build_annotation_eleven.py": "ca0c422f0cd768fa1b64548dc9dd06df8ea89828a6dcecd8225860a3b8375d08",
+    "scripts/build_annotation_seven.py": "2ff861daac635fb28f422c2939c7995cb0dbc079686b8b03c8afb2412c8f7cf5",
+    "scripts/build_frame_archive_index.py": "350dd02ceab2ff9d943abbdd385ac2d4f082536514533439e6dc51679ed6ee2a",
+    "scripts/build_html_index.py": "308540227ec2addb63fc2415a0646f9744dd5bf5e57e261c2d92adeff19ac055",
+    "scripts/build_labbook.py": "680660225a4ad69a71fb7ff3ddb2e1b42cb86a6f8c0abf957ab06ff487dac6ce",
+    "scripts/check_repository.py": "f23e68142842abf1d6eaa95b8ad9eb6bd61ba80bee8688164c145f86c481ee19",
+    "scripts/prepare_annotation_eleven.py": "0f781106127cc7333b1105e8e7a5357840eb6f59059a212d243a9062e3b2dfdf",
+    "scripts/prepare_annotation_seven.py": "25718901648775ed8a6aecce3f5e255fe682059bdf4cc86930fa23ea4f830120",
+    "scripts/prepare_hf_dataset.py": "1b5a25bc420ab3bbb310f2a78042b22c03f800b589c096442baff262dcd684db",
+    "scripts/run_development_baselines.py": "cca24f32cd9359f15705a794b73cd306f220371ab2e90a8f9e792ae6ec41b22e",
+    "scripts/score_seven100.py": "a4326b79ab4a6693a2ff3273bb386411188e4606ef14bd333ca50ba8ec289a9c",
+    "src/ece253/__init__.py": "e3d9dffc0cf82665267cfec1f92081f564853f75cddfa1050c44d1661476cc5f",
+    "src/ece253/annotations.py": "5542531a48b0cb4bcdfec1dfa58120492f1f67da3c7c6271475ba03014dee5ac",
+    "src/ece253/cli.py": "6d5810a27b3dc3c8f63f99881fa0ae10a1e2ad4022ae3f8696d1822c14eaf6ea",
+    "src/ece253/color.py": "f0fd6aadb5ea2343f1c32fb27b60752ab6c28cf7df4a5841affc0fb5fa70a095",
+    "src/ece253/data.py": "f8f1d82bb33e425c298d9daae3cc4f5d586a411c51a0955e66eeb3abd53d6882",
+    "src/ece253/detector.py": "bec142f441f4d16cd8c0425a5ab104f247b15d1b4c963c0e393703cffa834d97",
+    "src/ece253/diagnostics.py": "a125e2336dae978db6955b296c010f3647efc54d8cc1dec99ca10466428c3a66",
+    "src/ece253/evaluation.py": "e4c81777d94b2b4efd73b917cc024dbb0ef3bf37181ef6f660e746c7333d1277",
+    "src/ece253/frame_archive.py": "575d1129f12935e660edc7d58f6f505c5a3c0c210755584dd90eae3639e3d67d",
+    "src/ece253/frame_inspection.py": "1eb4904c908c1d98e7fd92836606d9b6c65eb66a1f68445b13bd054f5c4da544",
+    "src/ece253/pipeline.py": "51034c7081c666a2dc65e4a2f93bf30b5f6a87524cf1116ae7b53c513bd5100c",
+    "src/ece253/processing.py": "ff57d444e86f363c1618ce807f58cabf362be77d5358cee1229ad77ac74b454d",
+    "src/ece253/video.py": "e45f6b921c0b916809167b13c50f20511bb08025f78ca2e0ea5c50464906708b",
+    "uv.lock": "77af5a57c00a110c59078fe89d28c0159823ae12a61690067f28a36c76047bff",
+    "workspaces/contrast/__init__.py": "860cc4452d551183ed80f3e2d46703b0bad3d8008dc12d899a6def22e5f3e3f2",
+    "workspaces/contrast/configs/clahe.yaml": "ed80099fd0a1f8a796331e28ec9ecea4b498865b1a656bab230752260f7b5be5",
+    "workspaces/contrast/configs/decorrelation.yaml": "1b3e60577006fb48b33d9b4fdd4eabbbd9c03f2036e4c48b891918cfe92bc703",
+    "workspaces/contrast/methods.py": "0e7d9f67280a9e153dfb53f436ed7852b2ad873f469b14a52f109e5b4f56bedc",
+    "workspaces/deblurring/__init__.py": "860cc4452d551183ed80f3e2d46703b0bad3d8008dc12d899a6def22e5f3e3f2",
+    "workspaces/deblurring/configs/richardson_lucy.yaml": "932ab103796d7f2065cc914cdcd5ec3a61b4b1994c45d7bdef9601b01f195316",
+    "workspaces/deblurring/configs/wiener.yaml": "23846ddc273870c79a0d6774354796ae5fbad869bd4e2820016571f8eaac2a87",
+    "workspaces/deblurring/methods.py": "5d628c01f53dfc54ed8f3e1d3f77e20a471dffbc6ce219e4e914670e820e3ca7",
+    "workspaces/illumination/__init__.py": "860cc4452d551183ed80f3e2d46703b0bad3d8008dc12d899a6def22e5f3e3f2",
+    "workspaces/illumination/checkpoints.py": "bcd66090529895cf04f696cbb1ce7466f098c60225450bd657b4fef18e876d92",
+    "workspaces/illumination/configs/msr.yaml": "01729a09e194ce550b57567e4ec2cd365d86e37f9371070607a324f2a121f493",
+    "workspaces/illumination/configs/msr_adapted.yaml": "e7cd61fa2183d25742d38f39446b4760ac1a8b474bfd08505e90b36646928326",
+    "workspaces/illumination/configs/uformer.yaml": "490d71ab3d0c61e84ffe4c16ab8c2ec9a094d1fa5ed3bea714455a1946b72f09",
+    "workspaces/illumination/configs/uformer_adapted.yaml": "5cdabb51838d347ed5681fded69b6c04e1445d5cd5d299e8cc6c9dfc83322215",
+    "workspaces/illumination/highlights.py": "f8498fb2cf2694500603d6b44e5caa63a5b89649ee1fcef15f21348a7b631b5d",
+    "workspaces/illumination/inspect.py": "77556af3a46ac106531c4f905aac782354167a14234d65c3fc7a2d80723f4e2c",
+    "workspaces/illumination/inspection.py": "4f42c628b12438357b10b8477c419701a64643007a9363ff9d6b5fc65bfbf0fb",
+    "workspaces/illumination/methods.py": "9f5b3144e04b7bb648d5d1da34a9d84ab6bfff0d2b791b29eae42e7943e0ed0b",
+    "workspaces/illumination/prepare_uformer.py": "3ec08cc8f4c3a204ebd1e98d0fc64749636c976c0fff317e22518e54cabfc6ff",
+    "workspaces/illumination/tiling.py": "bc696fe7705d6994c89d1f8a6a544b21db4d0c3a0196c16b4f009a360afa0030",
+    "workspaces/illumination/uformer_backend.py": "03036443eea463b3bde18f5fd161d493c02d377a8871b5c617240061dcef6e84",
+    "workspaces/illumination/uformer_context.py": "8c3d80d7804dfc03b4cd56bb8ef2ebc5ba059a6e2b488e3b6c27a97876ee3564",
+    "workspaces/illumination/vendor/__init__.py": "a03f678809f44f16163680917adaa892405a9c23193ae196c3b4ed3b044c3029",
+    "workspaces/illumination/vendor/flare7k/LICENSE": "cfd654022bdc44fdd809670d50239bcb1ebf2f4a661dca7e328f93c269538246",
+    "workspaces/illumination/vendor/flare7k/UPSTREAM.json": "b22927f512a2b9dd22c521252b2f769d5895250f0986da02be2f7d92898e0d3f",
+    "workspaces/illumination/vendor/flare7k/__init__.py": "a03f678809f44f16163680917adaa892405a9c23193ae196c3b4ed3b044c3029",
+    "workspaces/illumination/vendor/flare7k/uformer_arch.py": "361414b180d3d6f8408b4262b25c0af84f53b37922c09ff0c7476d351f5eccdf"
+  },
+  "method_configs": {
+    "original": {
+      "method": "identity",
+      "workspace": "shared",
+      "variant": "baseline",
+      "status": "implemented",
+      "entrypoint": "identity",
+      "params": {}
+    },
+    "msr": {
+      "method": "msr",
+      "workspace": "illumination",
+      "variant": "standard",
+      "status": "implemented",
+      "entrypoint": "workspaces.illumination.methods:msr",
+      "params": {
+        "sigmas": [
+          5,
+          15,
+          45
+        ],
+        "epsilon": 1.0,
+        "percentiles": [
+          1,
+          99
+        ]
+      }
+    },
+    "msr_adapted": {
+      "method": "msr",
+      "workspace": "illumination",
+      "variant": "highlight-protected-v1",
+      "status": "implemented",
+      "entrypoint": "workspaces.illumination.methods:msr",
+      "params": {
+        "sigmas": [
+          5,
+          15,
+          45
+        ],
+        "epsilon": 1.0,
+        "percentiles": [
+          1,
+          99
+        ],
+        "highlight_blend": {
+          "threshold": 0.95,
+          "min_area_fraction": 5e-05,
+          "feather_fraction": 0.005,
+          "strength": 0.5
+        }
+      }
+    },
+    "uformer_large": {
+      "method": "uformer",
+      "workspace": "illumination",
+      "variant": "upstream-large-audit-v1",
+      "status": "implemented",
+      "entrypoint": "workspaces.illumination.methods:uformer",
+      "params": {
+        "checkpoint_manifest": "models/flare7kpp-uformer.json",
+        "device": "auto",
+        "inference_policy": "upstream_large"
+      }
+    },
+    "uformer_large_adapted": {
+      "method": "uformer",
+      "workspace": "illumination",
+      "variant": "upstream-large-protected-audit-v1",
+      "status": "implemented",
+      "entrypoint": "workspaces.illumination.methods:uformer",
+      "params": {
+        "checkpoint_manifest": "models/flare7kpp-uformer.json",
+        "device": "auto",
+        "inference_policy": "upstream_large",
+        "highlight_blend": {
+          "threshold": 0.95,
+          "min_area_fraction": 5e-05,
+          "feather_fraction": 0.005,
+          "strength": 0.5
+        }
+      }
+    },
+    "resize_only": {
+      "method": "resize_roundtrip",
+      "workspace": "illumination",
+      "variant": "scale-control-v1",
+      "status": "implemented",
+      "entrypoint": "workspaces.illumination.methods:resize_roundtrip",
+      "params": {}
+    },
+    "wiener_standard": {
+      "method": "wiener",
+      "workspace": "deblurring",
+      "variant": "standard",
+      "status": "implemented",
+      "entrypoint": "workspaces.deblurring.methods:wiener",
+      "params": {
+        "length_px": 7,
+        "angle_deg": 0,
+        "regularization": 0.01,
+        "pad": 16
+      }
+    },
+    "wiener_roi": {
+      "method": "wiener",
+      "workspace": "deblurring",
+      "variant": "sweep-v3-phaseB",
+      "status": "implemented",
+      "entrypoint": "workspaces.deblurring.methods:wiener",
+      "params": {
+        "length_px": 11,
+        "angle_deg": 0,
+        "regularization": 0.1,
+        "pad": 16,
+        "strength": 0.5,
+        "roi": true
+      }
+    },
+    "rl_standard": {
+      "method": "richardson_lucy",
+      "workspace": "deblurring",
+      "variant": "standard",
+      "status": "implemented",
+      "entrypoint": "workspaces.deblurring.methods:richardson_lucy",
+      "params": {
+        "length_px": 7,
+        "angle_deg": 0,
+        "iterations": 20,
+        "epsilon": 1e-06,
+        "pad": 16
+      }
+    },
+    "rl_roi": {
+      "method": "richardson_lucy",
+      "workspace": "deblurring",
+      "variant": "sweep-v3-phaseB",
+      "status": "implemented",
+      "entrypoint": "workspaces.deblurring.methods:richardson_lucy",
+      "params": {
+        "length_px": 7,
+        "angle_deg": 0,
+        "iterations": 20,
+        "epsilon": 1e-06,
+        "pad": 16,
+        "strength": 0.25,
+        "roi": true
+      }
+    },
+    "clahe_standard": {
+      "method": "clahe",
+      "workspace": "contrast",
+      "variant": "standard",
+      "status": "implemented",
+      "entrypoint": "workspaces.contrast.methods:clahe",
+      "params": {
+        "clip_limit": 2.0,
+        "tile_grid": [
+          8,
+          8
+        ]
+      }
+    },
+    "clahe_Lb": {
+      "method": "clahe",
+      "workspace": "contrast",
+      "variant": "adapted",
+      "status": "implemented",
+      "entrypoint": "workspaces.contrast.methods:clahe",
+      "params": {
+        "clip_limit": 1.0,
+        "tile_grid": [
+          16,
+          16
+        ],
+        "channels": [
+          "L",
+          "b"
+        ],
+        "strength": 0.5
+      }
+    },
+    "decorrelation_standard": {
+      "method": "decorrelation",
+      "workspace": "contrast",
+      "variant": "standard",
+      "status": "implemented",
+      "entrypoint": "workspaces.contrast.methods:decorrelation",
+      "params": {
+        "target_sigma": null,
+        "regularization": 0.001,
+        "max_gain": null,
+        "strength": 1.0,
+        "sample_step": 4
+      }
+    },
+    "decorrelation_robust": {
+      "method": "decorrelation",
+      "workspace": "contrast",
+      "variant": "adapted",
+      "status": "implemented",
+      "entrypoint": "workspaces.contrast.methods:decorrelation",
+      "params": {
+        "target_sigma": null,
+        "regularization": 0.05,
+        "sample_step": 4,
+        "space": "rgb",
+        "min_gain": 1.0,
+        "max_gain": 2.0,
+        "strength": 0.25,
+        "exclude_clipped": true
+      }
+    },
+    "clahe_decorrelation": {
+      "method": "clahe_decorrelation",
+      "workspace": "contrast",
+      "variant": "adapted",
+      "status": "implemented",
+      "entrypoint": "workspaces.contrast.methods:clahe_decorrelation",
+      "params": {
+        "order": "clahe_first",
+        "clahe": {
+          "clip_limit": 1.0,
+          "tile_grid": [
+            16,
+            16
+          ],
+          "channels": [
+            "L",
+            "b"
+          ],
+          "strength": 0.5
+        },
+        "decorrelation": {
+          "target_sigma": null,
+          "regularization": 0.05,
+          "sample_step": 4,
+          "space": "rgb",
+          "max_gain": 2.0,
+          "strength": 0.25
+        }
+      }
+    }
+  },
+  "detector": {
+    "checkpoint": "models/checkpoints/finetune-a-v1/yolo11n-ball-original.pt",
+    "checkpoint_manifest": "workspaces/contrast/experiments/finetune-a-v1/checkpoint.json",
+    "classes": [
+      0
+    ],
+    "expected_class": "item",
+    "imgsz": 1280,
+    "conf": 0.05,
+    "iou": 0.7,
+    "max_det": 100,
+    "device": "cpu"
+  },
+  "model": {
+    "name": "YOLO11n fine-tuned on original training frames (design A)",
+    "path": "models/checkpoints/finetune-a-v1/yolo11n-ball-original.pt",
+    "sha256": "270d55a84a4b1ba66aff0273f7cd1b366a1a1367712fbe504bb39f3639b0ba51",
+    "bytes": 5572954,
+    "base": "models/pretrained/yolo11n.pt",
+    "labels": "seven100-v1-review1 training frames (90)",
+    "settings": {
+      "epochs": 60,
+      "imgsz": 1280,
+      "batch": 4,
+      "device": "mps",
+      "seed": 0,
+      "deterministic": true,
+      "single_cls": true,
+      "workers": 2,
+      "patience": 0,
+      "plots": false,
+      "val": false
+    },
+    "selection": "last epoch; no validation-based checkpoint selection"
+  },
+  "operating_confidence": 0.25,
+  "runs": {
+    "original": {
+      "path": "runs/external/roboflow-v6-test-v1/original",
+      "run_json_sha256": "2e0897d02543f96c7995c739adeb613bec8781b1eb351e1c218c03dc37c103ec",
+      "predictions_sha256": "beb87a56d3689b39ba4d69c9c8f9b77e330549499b8cc0df0108a356efe2ca72",
+      "wall_seconds": 17.655
+    },
+    "msr": {
+      "path": "runs/external/roboflow-v6-test-v1/msr",
+      "run_json_sha256": "e1607e539e26900c97aaea6d2f97faa12c7092a44a7a95fb74827582e1e1b56b",
+      "predictions_sha256": "00815079cb5e47c91960074196591aa10273f3d999e5aa5d9ab41937191f7fe8",
+      "wall_seconds": 24.821
+    },
+    "msr_adapted": {
+      "path": "runs/external/roboflow-v6-test-v1/msr_adapted",
+      "run_json_sha256": "0352d52021f7766bd1eeaf432694671e1fc221d35e2d0e11b0ad3715ef0dfe2d",
+      "predictions_sha256": "f6552723d83b0d83d490bbe1907b027065e772fde0cbeb2e6a6070b39cbe2782",
+      "wall_seconds": 25.531
+    },
+    "uformer_large": {
+      "path": "runs/external/roboflow-v6-test-v1/uformer_large",
+      "run_json_sha256": "bf4a33da0e4587bab335ae08ff99785bae51f9c32973bf7d526ae4d3b40d981d",
+      "predictions_sha256": "eef01668850b836cb7d7e196b5c1cc37437e97212f3dde4c35e0b0c803c01387",
+      "wall_seconds": 121.849
+    },
+    "uformer_large_adapted": {
+      "path": "runs/external/roboflow-v6-test-v1/uformer_large_adapted",
+      "run_json_sha256": "0abf1fe77acc46149aa424bd3321368875ae51f470da3da4e6f3fae516611208",
+      "predictions_sha256": "a3aec2701197c526d0d81d74b8231c6d615370202c4f94c3068cca752ab53172",
+      "wall_seconds": 120.336
+    },
+    "resize_only": {
+      "path": "runs/external/roboflow-v6-test-v1/resize_only",
+      "run_json_sha256": "0e5857afb946a78c1df444810758945cabe9a764b547a7ef2c37d38056983163",
+      "predictions_sha256": "2e3eb09ba6f9bccbed69cff864a407891531039e2fec56b13f4a226ca488ab45",
+      "wall_seconds": 15.835
+    },
+    "wiener_standard": {
+      "path": "runs/external/roboflow-v6-test-v1/wiener_standard",
+      "run_json_sha256": "66d704fafa3aed320d2490db686732a95f81dab0ee3d7182c8b893c68b2c2c8a",
+      "predictions_sha256": "74af6f9754815b4d6e7e7f0043bc3f179df0f31550c52bc531ab8fc6e5c9b854",
+      "wall_seconds": 17.121
+    },
+    "wiener_roi": {
+      "path": "runs/external/roboflow-v6-test-v1/wiener_roi",
+      "run_json_sha256": "5b962fd5f2ccbcc2b5b9889e051291ec984fca67a98f03e3e59d95916bb3ac2f",
+      "predictions_sha256": "70321682048f4dd7bd5f7dea95716f30de403da1c57a8a79ffb43082ab4f1a70",
+      "wall_seconds": 29.614
+    },
+    "rl_standard": {
+      "path": "runs/external/roboflow-v6-test-v1/rl_standard",
+      "run_json_sha256": "9b66b292f5b0df9c838e7bc6a2c2e04e4ea86cacb77901372953517a5a7ee715",
+      "predictions_sha256": "ce0ee98c58b3ac0fd5b75f7dd237797773c87714fe25e88f23869f4de2d2d18a",
+      "wall_seconds": 19.836
+    },
+    "rl_roi": {
+      "path": "runs/external/roboflow-v6-test-v1/rl_roi",
+      "run_json_sha256": "0d61ee52e787951957af7a6245b415e05b8b0f0691e08976bb3ada8aaf421580",
+      "predictions_sha256": "5ec90a47d41e6516ee9b1b6a4557bd231b6dede092daadad41511fd4326391f8",
+      "wall_seconds": 32.684
+    },
+    "clahe_standard": {
+      "path": "runs/external/roboflow-v6-test-v1/clahe_standard",
+      "run_json_sha256": "badf843e2b4c39159c09a657590f48c55fad1efbff2682e6f1c4be92d5aba37d",
+      "predictions_sha256": "4d3dcacdb2bb1fa0d480b578bb4c64fd7a66273a8fed6666efc81c09533e7efd",
+      "wall_seconds": 15.31
+    },
+    "clahe_Lb": {
+      "path": "runs/external/roboflow-v6-test-v1/clahe_Lb",
+      "run_json_sha256": "dc80895da40e123d1fd0f9c0ac699cde359c8609283a019762d0cbe24089f821",
+      "predictions_sha256": "c60d6f5f4a908006b69d59484b9a8f57d1b9759ab482cda2436e64d0a1686321",
+      "wall_seconds": 15.524
+    },
+    "decorrelation_standard": {
+      "path": "runs/external/roboflow-v6-test-v1/decorrelation_standard",
+      "run_json_sha256": "cede071c448eb137de2b7c5c59ad08c5d88312c798f1350bcc20e9eab084c56c",
+      "predictions_sha256": "7fc6d9260529fd586d8af41831f744107ae644dfa0e8210cefca43d6fd9b2f8b",
+      "wall_seconds": 16.099
+    },
+    "decorrelation_robust": {
+      "path": "runs/external/roboflow-v6-test-v1/decorrelation_robust",
+      "run_json_sha256": "cbb63f35910a2b1d9501e1879b237bac2c959ee2cba0eb15bf3d351047a66317",
+      "predictions_sha256": "ce061cd6a612dd39a91f1b4d7005e8e0d9299b62936a9b48f0dbf1ab83d9caaa",
+      "wall_seconds": 15.919
+    },
+    "clahe_decorrelation": {
+      "path": "runs/external/roboflow-v6-test-v1/clahe_decorrelation",
+      "run_json_sha256": "97ee1f3ed969e080f8dce5727d9ab0b24461faa2757c55d7d0989d2b606ad069",
+      "predictions_sha256": "a586ba142510072cf3b3bbfc0c169912a2963b3f27e32276281b5b70a00b97ce",
+      "wall_seconds": 16.831
+    }
+  },
+  "summary_sha256": "2d20f3a25502a070af9e4090f252f5d9921892c1d9ae499934ef8463cbe143a8"
+}

@@ -1,0 +1,11 @@
+{
+  "frame_id": "ROC_f00960",
+  "inspection": "Original and protected-MSR native frames visually inspected; a yellow-green ball is visible near the right side of the blue court around (1338,441). Published center and processed detection correspond to that ball.",
+  "original_saved_predictions": 0,
+  "saved_confidence_floor": 0.05,
+  "processed_top_confidence": 0.4594917893409729,
+  "processed_center_error_pixels": 2.656392851288193,
+  "source_image": "data/external/rochester-tracknet-v1/sample-1fps-v1/ROC_f00960.png",
+  "processed_image": "runs/external/rochester-1fps-finetuned-v1/msr_adapted/01/ROC_f00960.png",
+  "scope": "Display-only inspection of the method's single recovered target. No exclusions, selection changes or tuning."
+}

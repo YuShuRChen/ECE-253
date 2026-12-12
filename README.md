@@ -33,8 +33,8 @@ The project-update deck, script and PDF are in [`reports/project-update/`](repor
 ## Repository layout
 
 ```text
-reports/proposal/         Proposal LaTeX, bibliography, selected figures, audit
-output/pdf/               Small, shareable report PDFs
+reports/proposal/         Proposal LaTeX, bibliography, figures, audit and project-proposal.pdf
+reports/final-report/     Final-report LaTeX, figures, tables and final-project-report.pdf
 templates/icassp2027/      Original supplied ICASSP template and examples
 workspaces/               Three human-owned method/config/test directories; experiments/ per owner
 src/ece253/               Shared data, frame, preprocessing and detector tools

@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "dataset": "Rochester TrackNet-Pickleball public example",
+  "upstream_revision": "6c15f954df708d9f153abdc25a4a4ec34d3b5386",
+  "video_source": "https://drive.google.com/file/d/1_IttM4H7DOy-TL_xemQOnQhvGvwnt7TG/view",
+  "labels_source": "https://drive.google.com/file/d/198jLZ56IMKi0wlC45YRw_Suvx_nklPa9/view",
+  "files": {
+    "InPlayBalls_54min_vid.mp4": {
+      "bytes": 437921818,
+      "sha256": "4d7f11f63c98add307df1da88c5cca5d5b3df71e9c42cb290ea483a846c1431e"
+    },
+    "InPlayBalls_54min_vid_labels.csv": {
+      "bytes": 249797,
+      "sha256": "ce46dbf0ddb88e26edd06d766db3b2fc44fb1deb928bb84c2143c4663ddb93c2"
+    }
+  },
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "average_rate": "30",
+    "declared_frames": 12810,
+    "duration_seconds": 427.021995,
+    "pixel_format": "yuv420p",
+    "time_base": "1/15360"
+  },
+  "decoded_frames": 12810,
+  "label_rows": 12810,
+  "ball_counts": {
+    "1": 10464,
+    "0": 2346
+  },
+  "proposed_comparison": {
+    "frame_range_zero_based_half_open": [
+      0,
+      12000
+    ],
+    "ball_counts": {
+      "1": 10463,
+      "0": 1537
+    },
+    "reason": "Pinned upstream evaluation uses [0,12000); authors describe only first 12000 frames as labeled"
+  },
+  "labels_contract": "One normalized ball center and presence flag per decoded frame; no bounding boxes",
+  "license_status": "No explicit license file found in pinned upstream tree; public download does not establish redistribution permission",
+  "inference_run": false,
+  "samples": [
+    {
+      "frame": 0,
+      "timestamp_seconds": 0.0,
+      "status": "visible",
+      "image": "audit-frame-00000.png",
+      "sha256": "ce68d7247990c528c10114156fb9fc11d1250aa14ddfdd46f98e03e801faccc1"
+    },
+    {
+      "frame": 24,
+      "timestamp_seconds": 0.8,
+      "status": "publisher absent",
+      "image": "audit-frame-00024.png",
+      "sha256": "747f7b3c175c78bf54edbc839206a110abdd8b5372836408a36f30c7d25c8c8a"
+    },
+    {
+      "frame": 1000,
+      "timestamp_seconds": 33.333333333333336,
+      "status": "visible",
+      "image": "audit-frame-01000.png",
+      "sha256": "1e24592ca7e3ac024a85d4f9e941881c6e27d3b0271155ed7a691134874e28c6"
+    },
+    {
+      "frame": 2000,
+      "timestamp_seconds": 66.66666666666667,
+      "status": "visible",
+      "image": "audit-frame-02000.png",
+      "sha256": "2f2fe87de855ee2509ecded8dbeb00400d7450c3b48c92038f434842fd468a35"
+    },
+    {
+      "frame": 3000,
+      "timestamp_seconds": 100.0,
+      "status": "visible",
+      "image": "audit-frame-03000.png",
+      "sha256": "0822c654cacd388f4698a07aaf89cc76d87ed22a9e1dc199e873ae4004ceb208"
+    },
+    {
+      "frame": 4000,
+      "timestamp_seconds": 133.33333333333334,
+      "status": "publisher absent",
+      "image": "audit-frame-04000.png",
+      "sha256": "1d49bc4ece72da4cca162832ff738274b97abf01da432da3defd14699cd263e5"
+    },
+    {
+      "frame": 4002,
+      "timestamp_seconds": 133.4,
+      "status": "visible",
+      "image": "audit-frame-04002.png",
+      "sha256": "6d6371051e0330f38c30314922dfcd8be962a81ea3a1918ebc3724532ed3e8f2"
+    },
+    {
+      "frame": 5000,
+      "timestamp_seconds": 166.66666666666666,
+      "status": "visible",
+      "image": "audit-frame-05000.png",
+      "sha256": "910333d10b5067b0fd70be52bf7a6165064c4863a57db16b45da0f900e54f0b4"
+    },
+    {
+      "frame": 6000,
+      "timestamp_seconds": 200.0,
+      "status": "visible",
+      "image": "audit-frame-06000.png",
+      "sha256": "88931eeeba3cf33f84645786f7148b3603f8bceedd9d9a14d8f064e4e0cd7a0c"
+    },
+    {
+      "frame": 7000,
+      "timestamp_seconds": 233.33333333333334,
+      "status": "visible",
+      "image": "audit-frame-07000.png",
+      "sha256": "406e667cdaf21157e8af0cc97fd8bed85f17d611a34a92717a7262d1faf3b4d1"
+    },
+    {
+      "frame": 8000,
+      "timestamp_seconds": 266.6666666666667,
+      "status": "visible",
+      "image": "audit-frame-08000.png",
+      "sha256": "7797855984fd730b2376bff054debdf4e847628ff5c50ea3a8b3994c0d0c924d"
+    },
+    {
+      "frame": 8033,
+      "timestamp_seconds": 267.76666666666665,
+      "status": "publisher absent",
+      "image": "audit-frame-08033.png",
+      "sha256": "3ed0f561af0ea68d0b04fb030dcfdae234ebf342ffd2609876e29acbffe7c98e"
+    },
+    {
+      "frame": 9000,
+      "timestamp_seconds": 300.0,
+      "status": "visible",
+      "image": "audit-frame-09000.png",
+      "sha256": "8fa6b4f86b47ba608c03d6a6e13aeb88169d63f0fc53cb5077aa9b007d849ae2"
+    },
+    {
+      "frame": 10000,
+      "timestamp_seconds": 333.3333333333333,
+      "status": "visible",
+      "image": "audit-frame-10000.png",
+      "sha256": "0747d11b817fc74bacb50776e6b4b3754e09bde32b93106a857f39f7f702ad78"
+    },
+    {
+      "frame": 11000,
+      "timestamp_seconds": 366.6666666666667,
+      "status": "visible",
+      "image": "audit-frame-11000.png",
+      "sha256": "7e8f65a92a8ca50b8f05954d213632fc96b403f428dde0ad7d3a8fb6b777c9a6"
+    },
+    {
+      "frame": 12000,
+      "timestamp_seconds": 400.0,
+      "status": "tail: excluded from proposed comparison",
+      "image": "audit-frame-12000.png",
+      "sha256": "7941868c6f604fa491e0089cf32734e029a1715deba749a668242372b66dbfc9"
+    },
+    {
+      "frame": 12300,
+      "timestamp_seconds": 410.0,
+      "status": "tail: excluded from proposed comparison",
+      "image": "audit-frame-12300.png",
+      "sha256": "9c1d56263025f668af47704132cf51546b7f9277e1d44448be09bf17a46616e8"
+    },
+    {
+      "frame": 12750,
+      "timestamp_seconds": 425.0,
+      "status": "tail: excluded from proposed comparison",
+      "image": "audit-frame-12750.png",
+      "sha256": "685404b6b89692109941bd969ce2adb17c5425d42d8db27aee34d8c6d5be238e"
+    }
+  ],
+  "audit_sheets": [
+    "audit-sheet-1.jpg",
+    "audit-sheet-2.jpg",
+    "audit-sheet-3.jpg"
+  ],
+  "manual_inspection": {
+    "reviewed_contact_sheets": [
+      "audit-sheet-1.jpg",
+      "audit-sheet-2.jpg",
+      "audit-sheet-3.jpg"
+    ],
+    "in_range_visible_samples": 12,
+    "clear_ball_near_center_samples": 11,
+    "ambiguous_samples": [
+      {
+        "frame": 1000,
+        "reason": "Published y=0.001 lies at the top image edge; ball extent cannot be confidently verified in the overview/crop."
+      }
+    ],
+    "full_frame_completeness_certified": false,
+    "all_labels_certified": false,
+    "observations": "Daylight broadcast, court shadows, some motion blur; not a verified nighttime glare/low-light cohort."
+  }
+}
